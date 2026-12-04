@@ -12,10 +12,6 @@ metadata:
   openclaw:
     emoji: '📝'
     homepage: 'https://github.com/tanaabased/canon/tree/main/skills/task-author'
-    requires:
-      bins:
-        - bun
-        - gh
 ---
 
 # Task Author
@@ -62,10 +58,9 @@ Read each applicable document in full, or the explicitly named section, before d
 
 ## Prerequisites
 
-- Require `bun` and GitHub CLI `gh`. When the host supplies a local skill directory, use it as `<skill-path>` and run the commands from the current project.
-- Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
-- Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only a repository that `gh repo view` resolves unambiguously from the active project.
-- Check `gh auth status`. A failed auth probe is a visible warning because public reads may still work; never conceal a private-repository discovery failure.
+- Choose the GitHub route before the first read or helper invocation, including for read-only previews. If the host exposes `agent_system_github`, call it directly with noninteractive GitHub CLI arguments for discovery, authorized writes, and read-back. Do not run a Task Author helper that invokes `gh` on this route.
+- Only when the host does not expose `agent_system_github`, use the bundled helpers with `bun` and bare `gh` under [the shared GitHub CLI routing contract](./references/github-cli-routing.md). Use the host-supplied local skill directory as `<skill-path>` and run the commands from the current project. On this route, check `gh auth status`; report a failed probe because public reads may still work, and never conceal failed private-repository discovery.
+- Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only an unambiguous repository binding verified through the selected route. Pass the resolved repository explicitly in subsequent GitHub calls.
 - Create mode requires GitHub Issues write access. Native type, label, and issue-field values require repository push access and may otherwise be silently dropped, so a successful create response is never sufficient verification.
 - Apply [the task management contract](./references/task-management-contract.md) and the applicable cases from its [fixture corpus](./references/task-management-fixtures.md), selected under Required Reading. Do not independently redefine task shapes, metadata, or labels.
 
@@ -86,6 +81,8 @@ When running a command copied from the skill reader, use the temporary directory
 - Classify labels using the canonical schema descriptions. Set `signals.blocked` or `relationships.externalBlocker` only for a documented external condition that prevents work; a native dependency alone does not qualify. Preserve an existing label during unrelated edits unless its removal is explicitly supported.
 - Optional label signals must be explicit. `regression`, `needs reproduction`, `good first issue`, and `help wanted` still pass their canonical eligibility checks.
 - For label reassessment, send supported boolean `signals` and `reproductionAvailable` values; omit unassessed values. To clear resolved conditions, use `signals.blocked: false`, `signals.needsTriage: false`, or `reproductionAvailable: true` only after reviewing the evidence. Explicit signals still pass eligibility checks; missing inputs never authorize removing an existing label.
+  The command instructions below apply only to the bundled-helper route. The native route follows the same task contract and workflow without these commands.
+
 - For agent-owned command execution, prefer `--input -` and send the JSON request through the execution session's standard input. Start the Bun command directly; do not use `printf`, `echo`, a here-document, or a shell pipeline to feed the request because that can embed publication data in a command approval rule. Request elevated execution only for the stable Task Author command prefix, never for request content. If the harness cannot provide standard input, use a repository-local ignored scratch path under the active workspace, verify the intended path with `git check-ignore` before writing, and do not add a tracked placeholder merely to retain the directory.
 - Run `bun <skill-path>/scripts/draft-task.js --input <path|->` for a read-only draft.
 - Run `bun <skill-path>/scripts/create-task.js --input <path|->` first without publication approval to obtain the exact plan and digest. If an explicit imperative already authorizes that exact bounded creation and the inspected plan contains no material surprise, rerun in the same turn with `publication.safetyReviewed: true`, the exact `publication.approvedTarget`, and the returned `publication.approvedDigest`; do not ask for a second approval solely because the digest is now known.
@@ -105,8 +102,8 @@ When running a command copied from the skill reader, use the temporary directory
 
 ## Failure Handling
 
-- Stop on missing `gh`, an invalid target, or failure to read the target repository.
-- Treat host routing, identity, credential, or policy denials as `gh` failures under the shared routing contract.
+- Stop on an invalid target, failure to read the target repository, or missing `bun` or `gh` on the bundled-helper route.
+- Report routing, identity, credential, and policy failures on the selected route; a failure is not tool absence and never permits switching routes. If a write outcome is uncertain, re-read through the same route. Do not repeat the write to resolve uncertainty; report any result you cannot verify.
 - Keep optional issue-type, issue-field, and label discovery failures as explicit capability warnings; do not mutate schema or assume fallback eligibility to compensate.
 - Preserve underspecified external evidence, add focused questions, and propose `needs triage` only when the label is known to exist.
 - Report absent requested labels as unapplied and never create their definitions.
@@ -120,14 +117,15 @@ When running a command copied from the skill reader, use the temporary directory
 
 1. Resolve and display one exact target. Stop if it remains ambiguous. Draft only the supported outcome and necessary obligations under the shared scope rules.
 2. Before rendering the publication preview, discover and read the authoring agent's applicable voice skill from the available skills; do not select a voice from the assignee or impose a Canon-wide persona. An explicitly requested voice or house style wins; use plain prose when no voice skill is available. Preserve facts, uncertainty, quotations, technical identifiers, acceptance conditions, and permission boundaries; keep sensitive and machine-facing content plain. Trim repetition after styling, then freeze the text for preview and digest approval. A later wording change requires a fresh digest.
-3. Run the draft or create command with JSON on standard input. If standard input is unavailable, verify one repository-local ignored scratch path with `git check-ignore` before writing the request there. Both commands check `gh` and inspect repository issue types, issue fields, and labels before any write.
+3. Inspect repository issue types, issue fields, and labels before any write. On the native route, make those reads with `agent_system_github` and construct the preview locally. On the bundled-helper route, run the applicable command from Inputs.
 4. Review missing substantive evidence, task-specific verification, authorization boundaries, and metadata errors. Ask focused questions instead of filling gaps with low values or generic acceptance criteria.
 5. Review assessment provenance and rationales. Keep agent estimates evidence-based and human-controlled values out of agent ownership.
 6. Review native versus fallback planning. Native values win; the fallback capsule includes only proven-unavailable native concepts.
 7. Assess all eight canonical labels during creation and normalization using the shared contract; during revision, reassess labels affected by new evidence or scope changes. Pass the supported decisions through the existing signals. Show proposed additions and removals with concise evidence, plus unresolved decisions; preserve unassessed labels and keep missing or unverified labels unapplied. Consider `good first issue` proactively when eligible, and require maintainer intent or repository policy for `help wanted`.
-8. For Plan mode or planning, drafting, preview, question, and exploratory intent, return the complete read-only preview and stop without populating publication approval.
+8. For Plan mode or planning, drafting, preview, question, and exploratory intent, return the complete read-only preview and stop without populating publication approval. On the native route, for any write mode, compute the digest of the frozen plan locally and bind the safety attestation and authorization to that exact target and digest. Check each outgoing payload against the authorized plan; if you cannot establish a match, do not write.
+   - Immediately before each native `PATCH` to an existing issue, re-read the state the pending update depends on through `agent_system_github`. Rebuild that update’s plan from the fresh state and the same requested changes. If the update replaces `issue_field_values`, use the complete current set, including unmanaged values. Stop without writing if any required state is unavailable or incomplete. If the rebuilt plan differs from the authorized plan for that update, show the refreshed preview and digest, and stop for fresh authorization.
 9. For create mode, first return the complete payload, comments, exact target, and digest without mutation. Screen every GitHub-facing string for publication safety. An earlier explicit imperative for that exact bounded creation supplies the user authorization; a material surprise requires fresh direction.
-10. When authorized, rerun create mode in the same turn with the exact safety attestation, target, and digest. Create one issue with native type, existing labels, native field values, and fallback metadata, then post only the planned comments. Do not pause merely to ask the user to repeat the authorization after the digest is known.
+10. When authorized, create one issue with native type, existing labels, native field values, and fallback metadata, then post only the planned comments. On the bundled-helper route, rerun create mode with the exact safety attestation, target, and digest. Do not ask the user to repeat the authorization merely because the digest is now known.
 11. Re-read the issue, issue-field values, labels, and comments. Return `created` only when every managed value verifies; otherwise preserve the issue URL and return `partial` with exact mismatches.
 12. For revision or normalization, re-read current state first, preserve unmanaged labels and earlier comments, and show the complete semantic and storage diff. If an explicit imperative already authorized that exact bounded mode and the diff contains no material surprise, bind its target and digest and continue to PATCH and verification in the same turn; otherwise stop at the preview.
 13. For an explicitly requested fallback migration, preview two phases and confirm the plan is limited to that mode. Accept only the current fallback schema, write native values, re-read them, and only then remove the verified fallback keys. Keep conflicts or unavailable supported representations in the capsule and stop for fresh direction on any material surprise.
