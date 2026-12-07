@@ -20,7 +20,9 @@ bun run lint
 
 Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](./.github/workflows/release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
 
-Run `bun run build:plugin` only in CI. The build modifies tracked skills in place and leaves the Git index available to `bun run check:package` for verification. The [release workflow](./.github/workflows/release.yml) uses the same build and verification commands.
+Run `bun run build:plugin` to build and verify the plugin in the ignored `dist/` directory. The build includes working-tree edits to tracked files and leaves the source checkout and the last successful output intact if packaging fails. Rebuild after editing a tracked input.
+
+The [release workflow](./.github/workflows/release.yml) and release rehearsal use `bun run build:plugin --in-place` in disposable CI checkouts. That mode modifies tracked skills in place before packing.
 
 ## Codex cache
 

@@ -36,7 +36,7 @@ jobs:
         with:
           package-field: openclaw.build.openclawVersion
       - name: Build candidate plugin skills
-        run: bun run build:plugin
+        run: bun run build:plugin --in-place
       - name: Pack candidate
         id: pack
         uses: tanaabased/actions/npm-pack@v1
