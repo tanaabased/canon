@@ -2,6 +2,7 @@ node_modules
 dist
 coverage
 temp
+.temp
 cache
 _site
 .vitepress/cache

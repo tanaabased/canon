@@ -41,7 +41,7 @@ jobs:
       - name: Verify generated formatting
         run: bun run format:check
       - name: Build plugin skills
-        run: bun run build:plugin
+        run: bun run build:plugin --in-place
       - name: Pack plugin
         id: pack
         uses: tanaabased/actions/npm-pack@v1
@@ -94,7 +94,7 @@ jobs:
       - name: Verify generated formatting
         run: bun run format:check
       - name: Build plugin skills
-        run: bun run build:plugin
+        run: bun run build:plugin --in-place
       - name: Pack plugin
         id: pack
         uses: tanaabased/actions/npm-pack@v1
