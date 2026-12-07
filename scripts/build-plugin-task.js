@@ -5,7 +5,7 @@ import {
   lstat,
   mkdir,
   mkdtemp,
-  readFile,
+  readdir,
   readlink,
   realpath,
   rename,
@@ -123,26 +123,13 @@ async function snapshotFiles(root, snapshot, tracked) {
 }
 
 async function stagePlugin(snapshot, staged) {
-  const manifest = JSON.parse(await readFile(path.join(snapshot, 'package.json'), 'utf8'));
-  const entries = [...manifest.files, 'package.json', 'README.md', 'LICENSE'];
+  const entries = await readdir(snapshot);
+  await mkdir(staged);
   for (const entry of entries) {
-    const relative = entry.replace(/\/$/, '');
-    if (
-      !relative ||
-      path.isAbsolute(relative) ||
-      relative
-        .split('/')
-        .some((part) => !part || part === '.' || part === '..' || part === '.git') ||
-      /[*?[\]]/.test(relative)
-    ) {
-      throw new Error(`Expected a literal plugin path: ${entry}`);
-    }
-    await cp(path.join(snapshot, relative), path.join(staged, relative), {
+    if (entry === '.git') continue;
+    await cp(path.join(snapshot, entry), path.join(staged, entry), {
       recursive: true,
-      filter: async (source) => {
-        if (!(await lstat(source)).isSymbolicLink()) return true;
-        throw new Error(`Unresolved plugin link: ${path.relative(snapshot, source)}`);
-      },
+      verbatimSymlinks: true,
     });
   }
 }

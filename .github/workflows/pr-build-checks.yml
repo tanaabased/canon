@@ -1,0 +1,28 @@
+name: Build Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  development-plugin:
+    name: Development plugin
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Verify the development build leaves source links intact
+        run: |
+          bun run build:plugin
+          companion=skills/javascript-author/references/coding-stack-preferences.md
+          git diff --exit-code -- skills/
+          test -L "$companion"
+          test ! -e dist/.git
+          test ! -L "dist/$companion"
+          cmp "references/coding-stack-preferences.md" "dist/$companion"
