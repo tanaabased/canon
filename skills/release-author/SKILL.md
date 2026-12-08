@@ -55,7 +55,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - Confirm the target repo has `package.json`, `CHANGELOG.md`, and a GitHub remote.
 - For release preparation, confirm the local worktree is clean before checking out the release target branch; pause if unrelated local changes exist.
-- Confirm `gh` is installed and authenticated for the target repository.
+- Confirm access by reading the target repository and branch. A successful read does not authorize creating a release.
 - Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Confirm `.github/workflows/release.yml` is triggered by `release.published` before relying on draft publication as the release gate.
 - Inspect root workspaces and their manifests. When more than one publishable workspace exists, identify the repo's fixed-version or independent-version and tag strategy before deriving a release.
@@ -107,7 +107,7 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 ### Release Preparation
 
 1. Resolve the target with `gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'` unless the user explicitly supplied another branch.
-2. Check `git status --short`, check out and pull the latest target branch, fetch tags, and verify `gh auth status`.
+2. Check `git status --short`, check out and pull the latest target branch, and fetch tags.
 3. Inspect the root package, any workspace manifests, relevant package versions, matching tags, `CHANGELOG.md`, and `.github/workflows/release.yml`.
 4. Use `$tanaab-changelog-author` to update the unreleased changelog entries when they are incomplete for the upcoming release.
 5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./references/commit-subjects.md) for issue-backed commits.

@@ -35,22 +35,29 @@ export function inspectMilestonePlanningEvidence(rawTarget, client, rawManifest 
       warnings,
     };
   }
-  if (!availability.authenticated && availability.message) warnings.push(availability.message);
 
-  let repository = null;
+  let repository;
+  try {
+    repository = client.fetchRepository(target);
+  } catch (error) {
+    return {
+      ...buildMilestonePlanningEvidence({ manifest, target }),
+      errors: [`repository: ${errorText(error)}`],
+      status: 'unresolved',
+      warnings,
+    };
+  }
   let milestone = null;
   let membershipObserved = false;
   let memberItems = [];
 
   for (const [label, read] of [
-    ['repository', () => client.fetchRepository(target)],
     ['milestone', () => client.fetchMilestone(target)],
     ['milestone membership', () => client.fetchMilestoneItems(target)],
   ]) {
     try {
       const value = read();
-      if (label === 'repository') repository = value;
-      else if (label === 'milestone') milestone = value;
+      if (label === 'milestone') milestone = value;
       else {
         memberItems = value;
         membershipObserved = true;

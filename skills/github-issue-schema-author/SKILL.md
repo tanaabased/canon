@@ -61,7 +61,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - Require Bun and the GitHub CLI (`gh`).
 - Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
-- Verify GitHub CLI availability and authentication without exposing credentials.
+- Read the requested repository or account schema through the GitHub CLI.
 - Treat private repositories and organization schema as permission-sensitive. Preserve partial read results and mark inaccessible surfaces unresolved.
 - Organization field-definition changes, including additions, visibility, and pinning, require an organization owner or equivalent organization Issue Fields write permission. Applying a pinning plan also requires a signed-in browser session with that access.
 - Personal field additions require authentication as the repository owner. Planning requires personal Issue Fields read permission (`read:user` for OAuth or classic tokens). Applying requires personal Issue Fields write permission (`user` for OAuth or classic tokens). See [GitHub's personal issue field API](https://docs.github.com/en/rest/users/issue-fields).
@@ -128,7 +128,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 1. Resolve and validate the explicit target.
 2. Read the canonical schema policy and no unrelated project canon.
-3. Verify `gh` availability and authentication status.
+3. Use the requested schema read to check access.
 4. For read-only inspection, run:
 
    ```bash

@@ -5,7 +5,7 @@ import renderMilestonePlanningEvidence from '../utils/render-milestone-planning-
 
 function createClient(overrides = {}) {
   return {
-    ensureAvailable: () => ({ authenticated: true, ok: true }),
+    ensureAvailable: () => ({ ok: true }),
     fetchIssue: (_target, number) => ({ number, state: 'open', title: `Task ${number}` }),
     fetchIssueComments: () => [],
     fetchIssueFieldValues: () => [],
@@ -87,19 +87,19 @@ describe('skills/project-milestone-planner/lib/milestone-planning-evidence', () 
     assert.deepEqual(report.errors, ['gh missing']);
   });
 
-  it('should continue public reads while surfacing an authentication warning', () => {
+  it('should stop dependent reads and preserve a repository denial', () => {
     const report = inspectMilestonePlanningEvidence(
       'tanaabased/canon#3',
       createClient({
-        ensureAvailable: () => ({
-          authenticated: false,
-          message: 'public reads only',
-          ok: true,
-        }),
+        fetchRepository: () => {
+          throw new Error('denied by host policy');
+        },
+        fetchMilestone: () => assert.fail('milestone read after denial'),
+        fetchMilestoneItems: () => assert.fail('membership read after denial'),
       }),
     );
 
-    assert.equal(report.status, 'ready');
-    assert.deepEqual(report.warnings, ['public reads only']);
+    assert.equal(report.status, 'unresolved');
+    assert.deepEqual(report.errors, ['repository: denied by host policy']);
   });
 });

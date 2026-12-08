@@ -42,7 +42,7 @@ function defaultCommandRunner(command, args, { raw = false } = {}) {
 
 function errorMessage(result, fallback) {
   const stdout = Buffer.isBuffer(result.stdout) ? result.stdout.toString('utf8') : result.stdout;
-  return (result.stderr || stdout || '').trim() || fallback;
+  return (result.stderr || result.error?.message || stdout || '').trim() || fallback;
 }
 
 function parseJson(result, parseError, shapeError, isExpectedShape) {
@@ -93,14 +93,14 @@ export function createGitHubTaskClient({ runner = defaultCommandRunner } = {}) {
 
   function ensureAvailable() {
     const versionResult = runGh(['--version']);
-    if (versionResult.error) {
-      return { message: 'gh is not installed or not on PATH.', ok: false };
+    if (versionResult.error || versionResult.returncode !== 0) {
+      return {
+        message: errorMessage(versionResult, 'gh is not installed or not on PATH.'),
+        ok: false,
+      };
     }
 
-    const authResult = runGh(['auth', 'status']);
-    return authResult.returncode === 0
-      ? { ok: true }
-      : { message: errorMessage(authResult, 'gh not authenticated.'), ok: false };
+    return { ok: true };
   }
 
   function fetchTask(target) {

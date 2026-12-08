@@ -5,7 +5,7 @@ import {
 } from '../../../lib/read-repository-issue-metadata.js';
 
 function commandFailure(result, context) {
-  const detail = String(result.stderr ?? result.error?.message ?? 'unknown error').trim();
+  const detail = String(result.stderr || result.error?.message || 'unknown error').trim();
   return new Error(`${context}: ${detail}`);
 }
 
@@ -68,17 +68,12 @@ export class GitHubCapabilityClient {
     }
     if (version.status !== 0) throw commandFailure(version, 'GitHub CLI availability check failed');
 
-    const auth = this.#run(['auth', 'status']);
-    return auth.status === 0
-      ? []
-      : [
-          'GitHub CLI authentication could not be verified; public reads may still succeed, but private repository discovery can fail.',
-        ];
+    return [];
   }
 
   resolveCurrentRepository() {
     const result = this.#run(['repo', 'view', '--json', 'nameWithOwner']);
-    if (result.status !== 0) return null;
+    if (result.status !== 0) throw commandFailure(result, 'Current repository discovery');
     const payload = parseJson(result, 'Current repository discovery');
     return payload.nameWithOwner ?? null;
   }

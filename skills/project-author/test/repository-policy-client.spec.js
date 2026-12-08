@@ -267,9 +267,16 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     );
   });
 
-  it('should surface authentication and partial protection failures', () => {
-    const authRemote = createRemote({ failAuth: true });
-    assert.throws(() => clientFor(authRemote).inspect(TARGET), /authentication failed/);
+  it('should stop policy writes on denied reads and surface partial protection failures', () => {
+    const deniedRemote = createRemote();
+    const client = new RepositoryPolicyClient({
+      runner: (args, options) =>
+        args[0] === 'api' && args[1] === `/repos/${TARGET}`
+          ? { status: 1, stderr: 'denied by host policy' }
+          : deniedRemote.runner(args, options),
+    });
+    assert.throws(() => client.apply(TARGET), /denied by host policy/);
+    assert.deepEqual(mutatingCommands(deniedRemote), []);
 
     const protection = protectionResponse();
     protection.required_linear_history = { enabled: false };
