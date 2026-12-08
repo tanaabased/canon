@@ -27,12 +27,13 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Always:** [Release Destinations](./references/release-destinations.md) and [Verification Boundaries](./references/verification-boundaries.md).
 - **Before choosing implementation, runtime, or test boundaries:** [Coding Stack Preferences](./references/coding-stack-preferences.md) and [JavaScript Repo Structure](./references/javascript-repo-structure.md).
 - **Before designing, changing, or reviewing runtime integration, workflow state, or model-facing tools and commands:** [Plugin Runtime Contracts](./references/plugin-runtime-contracts.md).
-- **Before changing skill content:** [Skill Standard](./references/skill-standard.md).
+- **Before changing skill content:** [Skill Standard](./standards/skill-standard.md).
 - **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before adding or changing consumer scenarios:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md).
 - **Before using recorded responses or approval expectations in mock-AI tests:** [Recorded Responses and Mock-AI Fixtures](./references/mock-ai-fixtures.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
+- **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
 - **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use

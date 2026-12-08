@@ -34,7 +34,7 @@
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.
 - Put shared runtime code in root `lib/` or `utils/`. Shared code should depend on shared resources and code; skill workflows compose those modules in their own directories.
-- For a workflow handoff, name the skill to load from the catalog. Link to maintained upstream documentation when a reader needs a specific section. Put files that multiple skills need to read or copy in root `references/` or `templates/`.
+- For a workflow handoff, name the skill to load from the catalog. Link to maintained upstream documentation when a reader needs a specific section. Follow the [skill contribution guide](./skills/AGENTS.md) to package shared standards, references, and templates at skill-relative paths.
 - Do not rely on `AGENTS.md` files inside skill storage paths to affect runtime behavior.
 - Verify skill discovery after installation or cache synchronization. [Codex detects skill changes automatically](https://learn.chatgpt.com/docs/build-skills); if updated guidance is unavailable, try a fresh task, then restart only if it remains unavailable. Cache equality alone does not prove runtime pickup.
 

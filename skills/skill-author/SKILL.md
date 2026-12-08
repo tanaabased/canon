@@ -44,7 +44,7 @@ Use this skill when the skill itself is the artifact being created, standardized
 
 Read and apply every applicable document before the dependent work. A summary or resource listing does not replace the read; reuse complete reads already available in the active context.
 
-- **Always:** [Skill Standard](./references/skill-standard.md), including its required-reading contract.
+- **Always:** [Skill Standard](./standards/skill-standard.md), including its required-reading contract.
 - **Before reviewing or optimizing a skill or collection:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a project-management skill name:** [Project Management Model](./references/project-management-model.md).
 - **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
@@ -84,14 +84,14 @@ Read and apply every applicable document before the dependent work. A summary or
 - Use the smallest type that clearly fits the skill's owned surface.
 - For project-management skills, keep domain naming separate from implementation detail and choose `integration` or `workflow` from the actual permission and lifecycle boundary.
 - Keep structure and metadata aligned with the shared canon contract.
-- Require explicit policy reads under the [required-reading contract](./references/skill-standard.md#required-reading); a valid link alone does not establish that the workflow loads or follows the policy.
+- Require explicit policy reads under the [required-reading contract](./standards/skill-standard.md#required-reading); a valid link alone does not establish that the workflow loads or follows the policy.
 - Keep skill ownership separate from product-facing namespace, description, prompt, folder, and brand identity.
 - Keep OpenClaw display metadata in `SKILL.md` and Codex interface metadata in `agents/openai.yaml`.
 - Keep validation results tied to the shared contract and canonical local templates rather than personal preference.
 - Keep material local by default and hoist only on proven reuse, repo-wide contract status, or standalone human value.
 - For `coding` skills, allow broad discovery language only when it still funnels into one dominant implementation pattern.
 - For `coding` skills that retain `Deployment`, keep package, build, artifact, and delivery decisions surface-local and route independent workflow-graph work to the workflow owner.
-- Place annotated starters in `references/` and exact-copy inputs in `templates/` as described in the [Skill Standard](./references/skill-standard.md).
+- Place annotated starters in `references/` and exact-copy inputs in `templates/` as described in the [Skill Standard](./standards/skill-standard.md).
 - For `coding` skills, keep `GitHub Actions` as a thin reference map to owned lifecycle sections and annotated workflow examples rather than another doctrine owner.
 - Name canonical `.github/workflows/*.yml` targets in that reference map so workflow boundaries and check identities remain stable.
 - Prefer a repo template when the reusable contract is a committed starter repository with structure, scripts, examples, and docs that users adopt as a whole; keep a live skill only for cross-repo decision-making that remains after the template choice.
@@ -153,8 +153,8 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 - Patch manually when the task is a partial migration or standardization pass.
 - In Canon, add or update the skill's `build.config.js` according to `skills/AGENTS.md`.
 - Tailor `Required Reading` to the actual governing policies with explicit Always or Before triggers. Keep essential constraints at the decision point, detailed policy in its authoritative reference, and optional background in the resource inventory.
-- Review the scaffolded `Review Criteria` section under the [shared contract](./references/skill-standard.md#review-criteria). Retain and tailor general criteria for persistent surfaces; add Architecture or Testing entry points only when applicable, linking existing authoritative sections before writing new criteria. Remove unused scaffolding and report applicable content gaps without inventing policy.
-- Retain `Preferred Tools` only for concrete recommendations under the [shared contract](./references/skill-standard.md#preferred-tools), connect them to the relevant workflow and Review Criteria checks, and remove unused scaffold guidance. For an upstream recommendation review, follow [Review Preferred Tools](#review-preferred-tools).
+- Review the scaffolded `Review Criteria` section under the [shared contract](./standards/skill-standard.md#review-criteria). Retain and tailor general criteria for persistent surfaces; add Architecture or Testing entry points only when applicable, linking existing authoritative sections before writing new criteria. Remove unused scaffolding and report applicable content gaps without inventing policy.
+- Retain `Preferred Tools` only for concrete recommendations under the [shared contract](./standards/skill-standard.md#preferred-tools), connect them to the relevant workflow and Review Criteria checks, and remove unused scaffold guidance. For an upstream recommendation review, follow [Review Preferred Tools](#review-preferred-tools).
 - Keep support material local by default.
 - Organize skill-owned JavaScript by role at the skill root: public commands in `bin/`, internal commands in `scripts/`, orchestration in `lib/`, independently testable units in `utils/`, and tests in `test/`.
 - Keep skill-owned `test/` directories flat by default, with specs, fixtures, fakes, and support JavaScript as siblings.
@@ -182,7 +182,7 @@ Use this workflow for requests to refresh what selected skills recommend. Keep t
 ## Review Criteria
 
 - **Inspect:** Inventory every in-scope skill's discovery text, owned surface, type, metadata, section shape, bundled resources, code and test placement, Review Criteria applicability, and live consumers. Trace workflow decisions to governing references and their reading triggers, including dependencies hidden behind other references.
-- **Compare:** Evaluate each skill against the shared standard and selected type template, including [Preferred Tools](./references/skill-standard.md#preferred-tools) ownership, applicability, adoption and freshness checks, and point-of-use consistency, then compare the collection for contradictions, duplicated doctrine, fragmented variants, unclear ownership, and mega-skill behavior; treat generic facet boilerplate as drift.
+- **Compare:** Evaluate each skill against the shared standard and selected type template, including [Preferred Tools](./standards/skill-standard.md#preferred-tools) ownership, applicability, adoption and freshness checks, and point-of-use consistency, then compare the collection for contradictions, duplicated doctrine, fragmented variants, unclear ownership, and mega-skill behavior; treat generic facet boilerplate as drift.
 - **Recommend:** Label evidence-backed findings with the applicable shared operation. Preserve clear owners; reconcile contradictions; deduplicate or consolidate repeated doctrine; split overloaded skills; extract or move misplaced resources; tighten scope and discovery; and rename or remove only when identity or live use warrants it. Flag missing, vague, late, or inventory-only policy reads, conflicting summaries, unnecessary required material, and governing policies without effective consumers.
 
 ### Portfolio Review
@@ -195,7 +195,7 @@ Use this workflow for requests to refresh what selected skills recommend. Keep t
 
 ## Bundled Resources
 
-- [./references/skill-standard.md](./references/skill-standard.md): naming, structure, metadata, and validation contract
+- [./standards/skill-standard.md](./standards/skill-standard.md): naming, structure, metadata, and validation contract
 - [./references/optimization-operations.md](./references/optimization-operations.md): shared evidence-led operations for persistent-surface and portfolio optimization
 - [./references/project-management-model.md](./references/project-management-model.md): domain naming, GitHub mappings, lifecycle ownership, and project-management skill type boundaries
 - [./templates/meta.md](./templates/meta.md): canonical full-template model for `meta` skills; sibling templates define the other type shapes

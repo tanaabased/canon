@@ -1,6 +1,6 @@
 # Canon Skill Contributions
 
-Follow the [Skill Standard](../references/skill-standard.md) when creating or editing a skill.
+Follow the [Skill Standard](../standards/skill-standard.md) when creating or editing a skill.
 
 - Link directly to files using skill-relative paths. When a skill directly references a shared file or directory, track a relative symlink at the path the skill uses. Use catalog names when handing off to another skill.
 - Link shared standards at their matching paths under `standards/`. Put reader-facing references and annotated starters in `references/`, exact inputs for commands and builds in `templates/`, and catalog icons in `assets/`. Keep runnable Leia scenarios in the repo’s `examples/` directory.

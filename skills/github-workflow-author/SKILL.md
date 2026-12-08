@@ -35,7 +35,8 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Before configuring Homebrew installation:** [Homebrew CI Freshness](./references/homebrew-ci-freshness.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
+- **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
 - **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
