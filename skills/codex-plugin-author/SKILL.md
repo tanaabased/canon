@@ -25,6 +25,7 @@ Own the installable Codex plugin: its manifest, bundled resources, npm payload, 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Release Destinations](./references/release-destinations.md) and [Verification Boundaries](./references/verification-boundaries.md).
+- **Before composing release jobs:** [Release Composition](./standards/release-composition.md).
 - **Before choosing implementation, runtime, or test boundaries:** [Coding Stack Preferences](./references/coding-stack-preferences.md) and [JavaScript Repo Structure](./references/javascript-repo-structure.md).
 - **Before designing, changing, or reviewing runtime integration, workflow state, or model-facing tools and commands:** [Plugin Runtime Contracts](./references/plugin-runtime-contracts.md).
 - **Before changing skill content:** [Skill Standard](./standards/skill-standard.md).
@@ -110,7 +111,7 @@ For runtime integration, use supported native owners and separate model-authored
 ## GitHub Actions
 
 - `.github/workflows/release-tests.yml`: project the [Testing](#testing) checks onto a prepared package and a native npm publication dry run; no publication credentials or live registry writes in PRs.
-- `.github/workflows/release.yml`: adapt the [npm release example](./references/bun-npm-package-release-workflow-example.yml.md) with plugin stamping and the same extracted-package checks before publication. Follow [release composition](https://github.com/tanaabased/canon/blob/main/skills/github-workflow-author/SKILL.md#release-composition) for independent destinations.
+- `.github/workflows/release.yml`: adapt the [npm release example](./references/bun-npm-package-release-workflow-example.yml.md) with plugin stamping and the same extracted-package checks before publication. Follow [Release Composition](./standards/release-composition.md) for independent destinations.
 
 ## Review Criteria
 

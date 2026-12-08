@@ -35,6 +35,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Before choosing or changing tests:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before testing input normalization:** [Action Input Helper Tests](./references/action-input-helper-tests.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
+- **Before composing release jobs:** [Release Composition](./standards/release-composition.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
 - **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
@@ -96,7 +97,7 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 - For action repos that ship committed artifacts or synchronize changelog changes, use `.github/workflows/release.yml` on `release.published` with the [preferred `publish-repo` action](#preferred-tools). Check out the event commit with full history; the action owns date formatting and verified Git synchronization.
 - Keep final lint, test, build, or smoke commands only where they validate the shipped action. Prepare committed artifacts in `commands`, stamp any version-bearing build inputs before building, then format and validate command-owned output before synchronization.
 - Keep `sync-tags` on the release's intended moving major alias, such as `v1` for `v1.2.3`. Use the established bot credential required by repository rules; the shared action owns the synchronization identity.
-- Follow [release composition](https://github.com/tanaabased/canon/blob/main/skills/github-workflow-author/SKILL.md#release-composition) for checkout inputs, destination names, and independent jobs. The preparation hook precedes upstream package/changelog stamping; validate that path with a native dry run and preserve the stated pre-sync validation limitation.
+- Follow [Release Composition](./standards/release-composition.md) for checkout inputs, destination names, and independent jobs. The preparation hook precedes upstream package/changelog stamping; validate that path with a native dry run and preserve the stated pre-sync validation limitation.
 - Minimal example: [action release workflow](./references/bun-javascript-action-release-workflow-example.yml.md).
 
 ## Review Criteria

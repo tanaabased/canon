@@ -34,6 +34,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Before authoring or reviewing Leia workflows:** [Leia Markdown Scenarios — CI Guidance](./references/leia-markdown-scenarios.md#ci-guidance).
 - **Before configuring Homebrew installation:** [Homebrew CI Freshness](./references/homebrew-ci-freshness.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
+- **Before composing release jobs:** [Release Composition](./standards/release-composition.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
 - **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
@@ -115,12 +116,9 @@ Omit `workflow_dispatch` by default. Add it only for a named operator operation 
 
 ### Release Composition
 
-- Keep npm, ClawHub, plugin-archive, and repository publication as independent peer jobs. Share release version and preparation intent; repository publication is a destination, not a finalizer.
-- In every publication job, set checkout `ref: ${{ github.sha }}` and `fetch-depth: 0`. The event SHA keeps all jobs on the original release commit even if `publish-repo` moves the tag before another job checks out; full history supplies branches and tags for preparation and synchronization. Fetch depth alone does not prevent the race.
-- Use `publish-<destination>` job IDs and matching `Publish <destination>` display names: `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub`, `publish-plugin` / `Publish Codex plugin`, and `publish-repo` / `Publish repo`. Use the same destination wording for live publishing steps; avoid sync/finalizer labels for repository publication. Preserve check identities that are bound to repository rules until those rules can be updated together.
-- Grant permissions and credentials per destination. For npm, prefer trusted publishing and tokenless dist-tag syncing with `publish-npm@v1.0.5` or later; the action installs a compatible Node/npm toolchain. Enable npm's `npm publish` and `npm dist-tag` trusted-publisher permissions. Token auth remains valid for unsupported registries, runners, or clients. Keep repository credentials capable of required verified commit and branch/tag updates. Use `publish-npm`'s preferred `latest-tag` and `edge-tag` inputs for channel customization; its release-status decision and no-release-context SemVer fallback are defined in [npm publishing signals](./references/coding-stack-preferences.md#npm-package-publishing).
-- In PRs, validate real prepared artifacts with native dry runs; leave publication credentials and external writes to real release workflows. Apply [verification boundaries](./references/verification-boundaries.md) to keep completion checks inside the owning actions and avoid duplicate post-publication probes. Do not recreate a disposable registry publication harness; dry runs do not prove live publication.
-- After partial publication, inspect the failed destination before retrying it. npm versions are immutable, plugin uploads can replace an asset, and repository preparation can repeat changelog edits; independent jobs do not make retries universally idempotent.
+Apply [Release Composition](./standards/release-composition.md) when wiring publication jobs.
+
+- For npm, prefer trusted publishing and tokenless dist-tag syncing with `publish-npm@v1.0.5` or later; the action installs a compatible Node/npm toolchain. Enable npm's `npm publish` and `npm dist-tag` trusted-publisher permissions. Token auth remains valid for unsupported registries, runners, or clients. Use `publish-npm`'s preferred `latest-tag` and `edge-tag` inputs for channel customization; its release-status decision and no-release-context SemVer fallback are defined in [npm publishing signals](./references/coding-stack-preferences.md#npm-package-publishing).
 - For Codex plugins, apply `$tanaab-codex-plugin-author` for npm payload checks and archive migration. The archive publisher is no longer Canon's default; upstream deprecation is tracked in [Actions #43](https://github.com/tanaabased/actions/issues/43).
 - Use [JavaScript Author's release example](./references/bun-npm-package-release-workflow-example.yml.md) for the npm lifecycle and add only the destinations the product actually ships.
 

@@ -1,4 +1,4 @@
 export default {
   entrypoints: ['scripts/plugin-info.js'],
-  copy: ['references/**', 'standards/**', 'templates/**'],
+  copy: ['definitions/**', 'references/**', 'standards/**', 'templates/**'],
 };

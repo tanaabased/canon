@@ -1,1 +1,1 @@
-export default { copy: ['references/**', 'standards/**', 'templates/**'] };
+export default { copy: ['definitions/**', 'references/**', 'standards/**', 'templates/**'] };

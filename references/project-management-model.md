@@ -4,15 +4,15 @@ Use this reference for Tanaab project-management terminology and lifecycle owner
 
 ## Canonical Mapping
 
-| Canon concept         | GitHub representation              | Contract                                                                       |
-| --------------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
-| project               | repository (`OWNER/REPO`)          | Canonical project container and source of project identity                     |
-| task                  | issue                              | Atomic, independently trackable unit of work and authority for task state      |
-| project milestone     | milestone                          | Bounded project outcome or timebox that groups tasks                           |
-| change                | pull request                       | Required delivery and completion-review vehicle for one or more tasks          |
-| validation            | check run or GitHub Actions result | Automated evidence about a change or repository state                          |
-| release               | Git tag plus GitHub Release        | Packaged project delivery and its published metadata                           |
-| GitHub Projects board | optional planning view             | Visualization of project work, never the project's identity or source of truth |
+| Canon concept                                            | GitHub representation              |
+| -------------------------------------------------------- | ---------------------------------- |
+| [project](../definitions/project.md)                     | repository (`OWNER/REPO`)          |
+| [task](../definitions/task.md)                           | issue                              |
+| [project milestone](../definitions/project-milestone.md) | milestone                          |
+| [change](../definitions/change.md)                       | pull request                       |
+| [validation](../definitions/validation.md)               | check run or GitHub Actions result |
+| [release](../definitions/release.md)                     | Git tag plus GitHub Release        |
+| GitHub Projects board                                    | optional planning view             |
 
 Treat **project**, **task**, **project milestone**, **change**, **validation**, and **release** as ordinary lowercase domain nouns, not formal type names. Capitalize them only when grammar requires it or when they appear in a proper skill, product, or document name such as **Project Author** or **GitHub Release**.
 
@@ -53,6 +53,6 @@ Use the domain nouns in provider-neutral Canon guidance. Use **repository**, **i
 
 ## Boundaries
 
-- A GitHub Projects board is optional. Do not require or create one merely because a project exists.
+- A GitHub Projects board is an optional view of project work. The project repository owns project identity and remains the source of truth. Do not require or create a board merely because a project exists.
 - Do not infer that a passing check makes a task complete, that a merged pull request satisfies undocumented acceptance criteria, or that an open pull request alone proves every task it references is complete.
 - Do not merge project-container mutation, task-state assessment, release authoring, and whole-project optimization into one umbrella skill.

@@ -37,6 +37,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Before changing plugin-owned commands:** [CLI Style Rules](./standards/cli-style-rules.md).
 - **Before adding or changing installed or runtime scenarios:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md).
 - **Before selecting package privacy or publication:** [Release Destinations](./references/release-destinations.md).
+- **Before composing release jobs:** [Release Composition](./standards/release-composition.md).
 - **Before testing an external response contract or using mock-AI recordings or approval expectations:** [Recorded Responses and Mock-AI Fixtures](./references/mock-ai-fixtures.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
@@ -177,7 +178,7 @@ Use this section as a reference map from the owned testing and deployment lifecy
 ### Release Publication
 
 - Apply `## Deployment` through `.github/workflows/release.yml`, starting from [JavaScript Author's npm release example](./references/bun-npm-package-release-workflow-example.yml.md) and adding a separate ClawHub pipeline that preserves the shared release and package contract.
-- Use the shared publishers as independent destination jobs under [Workflow Author's release composition](https://github.com/tanaabased/canon/blob/main/skills/github-workflow-author/SKILL.md#release-composition), preserving original commit checkouts and destination-specific recovery.
+- Use the shared publishers as independent destination jobs under [Release Composition](./standards/release-composition.md), preserving original commit checkouts and destination-specific recovery.
 
 ## Review Criteria
 

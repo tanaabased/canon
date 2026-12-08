@@ -32,46 +32,14 @@ When the repo owns `.ts` or `.tsx` source, excluding generated output, vendored 
 - the TypeScript ESLint layer for `.ts` and `.tsx`
 - test discovery that includes `.spec.ts` when the repo owns TypeScript tests
 
-## Baseline Rules
+## Configuration
 
-- Use flat ESLint config at the repo root.
-- Keep ESLint and Prettier ownership separate: ESLint handles code-quality and static-analysis rules, while Prettier handles formatting.
-- Run Prettier with `prettier --check` or `prettier --write` instead of routing formatting through ESLint.
-- Use one shared JS/TS/Bun base, then add narrow overrides for CJS, tests, templates, TS, or Vue only when the repo actually needs them.
-- Keep `typecheck` separate from `lint`; a successful Bun execution or build does not replace static type validation.
-- Prefer `eslint-config-prettier` over `eslint-plugin-prettier` for shared repo defaults.
-- Prefer `.js` config filenames in ESM repos; only fall back to `.mjs` when the repo cannot mark itself as ESM.
+Apply [JavaScript Linting and Formatting](../standards/javascript-linting-and-formatting.md) for the baseline rules and scripts.
+
 - Keep `node:` protocol usage and ESM defaults consistent across Bun repos.
-- Treat `prettier.config.js` in this baseline as the formatting authority for shared repo defaults, including quote style.
-- Keep the shared Prettier baseline at `printWidth: 100`, `semi: true`, `singleQuote: true`, `trailingComma: 'all'`, `arrowParens: 'always'`, `bracketSpacing: true`, `proseWrap: 'preserve'`, and `endOfLine: 'lf'`.
-- Add a `.vitepress/**/*.{js,mjs,cjs,ts}` Prettier override with `printWidth: 140` and `objectWrap: 'collapse'` to keep VitePress config objects and `head` arrays more compact without widening the repo-wide formatting baseline.
+- Use the [baseline Prettier config](../templates/prettier.config.js) for the shared formatting options, including quote style and the VitePress override.
 - Treat `objectWrap: 'collapse'` as a modern Prettier 3.x behavior that helps objects stay compact when they fit within the wider VitePress-specific print width.
 - The shared ESLint 10 base intentionally avoids `eslint-plugin-import` until that package declares ESLint 10 support.
-
-## Expected Scripts
-
-```json
-{
-  "scripts": {
-    "lint:eslint": "bun run --bun eslint .",
-    "format:check": "bun run --bun prettier . --check --ignore-unknown",
-    "format:write": "bun run --bun prettier . --write --ignore-unknown",
-    "lint": "bun run lint:eslint && bun run format:check"
-  }
-}
-```
-
-Use this shape by default when standardizing a repo. If an existing repo already exposes equivalent scripts, keep the names aligned unless there is a strong repo-specific reason not to.
-
-When the repo owns TypeScript source, add this separate script without composing it into `lint`:
-
-```json
-{
-  "scripts": {
-    "typecheck": "bun run --bun tsc --noEmit"
-  }
-}
-```
 
 ## Optional Layers
 

@@ -53,6 +53,7 @@
     "assets/",
     "bin/",
     "lib/",
+    "definitions/",
     "references/",
     "skills/",
     "standards/",

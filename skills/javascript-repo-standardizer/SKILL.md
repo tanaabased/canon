@@ -31,6 +31,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - **Always:** [Coding Stack Preferences](./references/coding-stack-preferences.md), [JavaScript Repo Structure](./references/javascript-repo-structure.md), and [Lint and Format Baseline](./references/lint-format-baseline.md).
 - **Before standardizing workspace packages:** [Bun Workspace Baseline](./references/bun-workspace-baseline.md).
+- **Before standardizing lint or formatting:** [JavaScript Linting and Formatting](./standards/javascript-linting-and-formatting.md).
 - **Before selecting package privacy or publication:** [Release Destinations](./references/release-destinations.md).
 - **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
@@ -70,7 +71,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 ## Change Strategy
 
-- Use [./references/lint-format-baseline.md](./references/lint-format-baseline.md) as the local source of truth for the lint and format baseline.
+- Use [./references/lint-format-baseline.md](./references/lint-format-baseline.md) to apply the shared standard using the bundled configs and applicable language layers.
 - Use [./references/bun-workspace-baseline.md](./references/bun-workspace-baseline.md) when a repo contains multiple workspace packages or aggregate and leaf package surfaces.
 - Use [./references/javascript-repo-structure.md](./references/javascript-repo-structure.md) when normalizing owning scopes, role folders, test placement, or hoisting decisions.
 - Use [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md) for Bun development, declared distribution runtimes, and npm package identity defaults rather than re-deciding them locally.
@@ -148,7 +149,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 ## Bundled Resources
 
-- [./references/lint-format-baseline.md](./references/lint-format-baseline.md): local baseline rules and expected script shape
+- [./references/lint-format-baseline.md](./references/lint-format-baseline.md): baseline setup, dependencies, and optional language layers
 - [./references/bun-workspace-baseline.md](./references/bun-workspace-baseline.md): private-root, package-boundary, aggregate-package, and filtered-command guidance for Bun workspaces
 - [./references/repo-agents-lines.md](./references/repo-agents-lines.md): optional copyable repo `AGENTS.md` lines for durable JS/TS/Bun baseline policy
 - [./templates/eslint.config.js](./templates/eslint.config.js): shared JS/TS/Bun ESLint base
@@ -160,7 +161,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./templates/snippets/vue-eslint-layer.js](./templates/snippets/vue-eslint-layer.js): optional Vue layer
 - [./references/javascript-repo-structure.md](./references/javascript-repo-structure.md): shared owning-scope, `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination and package-privacy routing
-- [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md): shared linting and formatting defaults
+- [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md): shared runtime and tooling defaults
 
 ## Validation
 

@@ -80,10 +80,7 @@ Use this reference for default runtime, framework, and tooling choices in Tanaab
 
 ## Linting and Formatting
 
-- Prefer ESLint for code-quality and static-analysis rules.
-- Prefer standalone Prettier for formatting.
-- Keep linting and formatting ownership separate instead of embedding formatting rules into ESLint by default.
-- In ESM-first repos, prefer `eslint.config.js` and `prettier.config.js` over `.mjs` variants unless the surrounding stack requires another shape.
+See [JavaScript Linting and Formatting](../standards/javascript-linting-and-formatting.md) for the shared ESLint and Prettier defaults.
 
 ## Testing Defaults
 

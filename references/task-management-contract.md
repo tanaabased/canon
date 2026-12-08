@@ -26,7 +26,7 @@ The Task, Bug, and Feature bodies and intake prompts are accepted. Complexity an
 
 ## Domain and Provider Terms
 
-A **task** is one GitHub issue in the repository that represents its project. A Task may cover any bounded unit of work, including code, repository administration, research, operations, content, purchasing, scheduling, or another external outcome. Bug and Feature remain the more specific initial task kinds.
+GitHub represents each [task](../definitions/task.md) with one issue in its project’s repository. A Task may cover any bounded unit of work, including code, repository administration, research, operations, content, purchasing, scheduling, or another external outcome. Bug and Feature remain the more specific initial task kinds.
 
 Use task and project in user-facing workflows. Use repository, issue, issue type, issue field, label, milestone, sub-issue, and dependency when the GitHub representation matters.
 
