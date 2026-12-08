@@ -1,1 +1,0 @@
-../../../standards/javascript-linting-and-formatting.md

@@ -4,7 +4,7 @@ Use these criteria for JavaScript or TypeScript unit and component tests, includ
 
 ## Direct-Test Pattern
 
-Apply the shared [Testing Defaults](./coding-stack-preferences.md#testing-defaults) for tools, test placement, naming, and coverage.
+Apply the shared [Testing Defaults](./code-stack-preferences.md#testing-defaults) for tools, test placement, naming, and coverage.
 
 - Keep each spec scoped to one helper surface and assert observable return values or narrow boundary behavior.
 - Hoist tests only when their implementation is also hoisted or the coverage is intentionally cross-scope.
@@ -40,7 +40,7 @@ Apply the shared [Testing Defaults](./coding-stack-preferences.md#testing-defaul
 
 - Inject clocks, delays, schedulers, subprocesses, network clients, and similar boundaries when unit-testing orchestration.
 - Avoid fixed sleeps and assertions that nothing happened after an arbitrary number of milliseconds.
-- Use the [shared testing layers](./coding-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](./leia-markdown-scenarios.md).
+- Use the [shared testing layers](./code-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](./test-leia-markdown-scenarios.md).
 
 ### Test Adapters Without Re-Testing Dependencies
 

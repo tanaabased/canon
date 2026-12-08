@@ -26,10 +26,10 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./references/task-management-contract.md) and [Task Management Schema](./references/task-management-schema.json).
 - **Before invoking GitHub CLI or planning repository changes:** [GitHub CLI Routing](./references/github-cli-routing.md).
-- **Before changing form prose:** [Documentation Standards](./standards/documentation-standards.md).
+- **Before changing form prose:** [Documentation Standards](./standards/docs-authoring.md).
 - **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/git-commit-subjects.md).
 
 ## When to Use
 
@@ -98,7 +98,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 - Require exact repository, default branch, and digest authorization; create or update only the four managed paths, preserve compatible additions, and never delete unknown templates.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/git-commit-subjects.md).
 
 1. Resolve the repository mode and load the shared task-management schema.
 2. Render all four desired files without touching the target repository:

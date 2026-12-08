@@ -24,12 +24,12 @@ Assess whether the requested tests protect intended product behavior with reliab
 
 Read applicable documents before dependent assessment. Reuse complete reads already in context; report missing criteria and pause only the affected judgment.
 
-- **Always:** [Verification Boundaries](./references/verification-boundaries.md), including assertion strength, and [Testing Defaults](./references/coding-stack-preferences.md#testing-defaults).
+- **Always:** [Verification Boundaries](./references/verification-boundaries.md), including assertion strength, and [Testing Defaults](./references/code-stack-preferences.md#testing-defaults).
 - **Always:** [Review Standard](./references/review-standard.md), including criteria loading, completeness, and the shared report format. Apply it to the requested scope and every selected owner.
 - **Before assessing a target:** applicable repository guidance, the agreed product contract and latest authorized decisions, and available earlier findings. Tests and implementation are evidence to check against that contract, not permission to redefine it.
 - **Before judging a test group:** the relevant owner's general Review Criteria and Testing entry point, then its applicable required sections and references under the shared loading rule. Select by the contract exercised: a TypeScript packaging assertion needs packaging criteria, and a mixed spec may have several owners. Read only the applicable criteria; do not execute authoring workflows.
-- **Before assessing Leia journeys:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md) and the available upstream `leia-scenarios` skill's applicable review guidance, or its documentation linked by that reference. Canon owns usage policy; Leia owns syntax and harness behavior. Report genuinely missing upstream criteria rather than inventing competing policy.
-- **Before writing a requested Markdown report:** [Documentation Standards](./standards/documentation-standards.md).
+- **Before assessing Leia journeys:** [Leia Markdown Scenarios](./references/test-leia-markdown-scenarios.md) and the available upstream `leia-scenarios` skill's applicable review guidance, or its documentation linked by that reference. Canon owns usage policy; Leia owns syntax and harness behavior. Report genuinely missing upstream criteria rather than inventing competing policy.
+- **Before writing a requested Markdown report:** [Documentation Standards](./standards/docs-authoring.md).
 
 ## When to Use
 
@@ -75,7 +75,7 @@ Read applicable documents before dependent assessment. Reuse complete reads alre
 ## Bundled Resources
 
 - [Verification Boundaries](./references/verification-boundaries.md): shared evidence and assertion-value principles.
-- [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md): installed-journey usage policy and upstream ownership.
+- [Leia Markdown Scenarios](./references/test-leia-markdown-scenarios.md): installed-journey usage policy and upstream ownership.
 
 ## Validation
 

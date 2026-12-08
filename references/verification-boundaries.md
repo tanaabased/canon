@@ -20,7 +20,7 @@ A successful command is sufficient evidence for the operation its contract promi
 
 ## Evidence and Static Checks
 
-- Classify each assertion by what it establishes, even when one suite mixes evidence. Use the [shared testing layers](./coding-stack-preferences.md#testing-defaults) for behavioral coverage. A runner name does not turn static inspection into a unit test.
+- Classify each assertion by what it establishes, even when one suite mixes evidence. Use the [shared testing layers](./code-stack-preferences.md#testing-defaults) for behavioral coverage. A runner name does not turn static inspection into a unit test.
 - Static checks inspect source or artifacts without executing the behavior they describe. Retain one only for a named correctness, compatibility, safety, or maintenance invariant with a concrete failure consequence that existing validation does not cover. Prefer existing syntax, schema, lint, or build checks to new snapshots of configuration or implementation layout.
 - Justified: parse a workflow and verify its token permissions stay restricted, preventing credential exposure; validate that a package export resolves inside the packed payload, preventing a broken consumer entrypoint. These establish configuration or packaging invariants, not successful execution of a workflow or installed import.
 - Unjustified: snapshot an entire workflow to freeze YAML ordering, compare complete documentation paragraphs, or count helper calls merely to preserve today's implementation. Remove redundant assertions rather than relocating them into another suite.

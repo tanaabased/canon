@@ -27,19 +27,19 @@ Tanaab-based authoring and standardization of GitHub Action product surfaces. Us
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [JavaScript Action Conventions](./references/javascript-action-conventions.md) and [Coding Stack Preferences](./references/coding-stack-preferences.md).
-- **Before changing source layout or implementation:** [JavaScript Repo Structure](./references/javascript-repo-structure.md) and [JavaScript Function Data Flow](./references/javascript-function-data-flow.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
-- **Before changing the action README:** [README Standards](./references/readme-standards.md).
-- **Before changing API documentation or comments:** [Inline Code and API Docs](./references/inline-code-and-api-docs.md).
+- **Always:** [JavaScript Action Conventions](./references/javascript-action-conventions.md) and [Coding Stack Preferences](./references/code-stack-preferences.md).
+- **Before changing source layout or implementation:** [JavaScript Repo Structure](./references/code-javascript-repo-structure.md) and [JavaScript Function Data Flow](./references/code-javascript-function-data-flow.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/docs-authoring.md).
+- **Before changing the action README:** [README Standards](./references/docs-readme.md).
+- **Before changing API documentation or comments:** [Inline Code and API Docs](./references/docs-inline-code-and-api.md).
 - **Before choosing or changing tests:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before testing input normalization:** [Action Input Helper Tests](./references/action-input-helper-tests.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
 - **Before composing release jobs:** [Release Composition](./standards/release-composition.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a tool:** [Tool Selection](./standards/tool-selection.md).
-- **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
+- **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/docs-authoring.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/git-commit-subjects.md).
 
 ## When to Use
 
@@ -84,10 +84,10 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After explicit authorization, make the smallest coherent action-product operations and preserve GitHub Workflow Author ownership of broader workflow graphs.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/git-commit-subjects.md).
 
 1. Confirm the request is action-product-led rather than workflow-led or general-JS/TS-led.
-2. Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before deciding whether prose needs to change, then load the local action conventions and only the shared canon needed for the touched surface.
+2. Apply the [documentation change gate](./standards/docs-authoring.md#documentation-change-gate) before deciding whether prose needs to change, then load the local action conventions and only the shared canon needed for the touched surface.
 3. Keep the action contract coherent across `action.yml`, runtime entrypoint, committed artifact, README, and any dedicated input-normalization helper.
 4. Use [preferred runtime setup](#preferred-tools) in smoke workflows while testing the action itself through `uses: ./`. Validate the resulting action surface with the narrowest reliable local checks and any repo-native smoke paths.
 
@@ -116,10 +116,10 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-javascript-action-release-workflow-example.yml.md](./references/bun-javascript-action-release-workflow-example.yml.md): starter `release.yml` for action artifact and repository publication
 - [./templates/get-inputs.spec.js](./templates/get-inputs.spec.js): starter Mocha spec for a focused action input helper
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./references/readme-standards.md](./references/readme-standards.md): GitHub Action README mode rules
-- [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md): Bun-first runtime and action repo defaults
-- [./references/inline-code-and-api-docs.md](./references/inline-code-and-api-docs.md): sparse inline-comment and public-contract doc guidance for action runtime code
-- [./references/javascript-function-data-flow.md](./references/javascript-function-data-flow.md): shared helper-shape defaults when action runtime code is in scope
+- [./references/docs-readme.md](./references/docs-readme.md): GitHub Action README mode rules
+- [./references/code-stack-preferences.md](./references/code-stack-preferences.md): Bun-first runtime and action repo defaults
+- [./references/docs-inline-code-and-api.md](./references/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
+- [./references/code-javascript-function-data-flow.md](./references/code-javascript-function-data-flow.md): shared helper-shape defaults when action runtime code is in scope
 
 ## Validation
 

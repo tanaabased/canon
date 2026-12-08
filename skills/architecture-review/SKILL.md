@@ -28,8 +28,8 @@ Read and apply each applicable document before dependent work. Reuse complete re
 - **Always:** [Review Standard](./references/review-standard.md), including criteria loading, completeness, and the shared report format. Apply it to the requested scope and every selected owner.
 - **Before assessing a target:** its applicable `AGENTS.md` and declared architecture or review constraints, including `.github/OPTIMIZATION.md` when present. Treat existing design documents as claims to check against source.
 - **Before assessing a language, framework, or runtime boundary:** the relevant owner's general Review Criteria and Architecture entry point, then its applicable required sections and references under the shared loading rule.
-- **Before assessing JavaScript or TypeScript organization and dependency boundaries:** [JavaScript Repo Structure](./references/javascript-repo-structure.md), including its dependency-direction guidance.
-- **Before writing a requested report artifact or recommending documentation changes:** [Documentation Standards](./standards/documentation-standards.md).
+- **Before assessing JavaScript or TypeScript organization and dependency boundaries:** [JavaScript Repo Structure](./references/code-javascript-repo-structure.md), including its dependency-direction guidance.
+- **Before writing a requested report artifact or recommending documentation changes:** [Documentation Standards](./standards/docs-authoring.md).
 
 ## When to Use
 

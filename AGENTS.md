@@ -15,7 +15,7 @@
 
 ## Documentation House Style
 
-- All contributors use the shared [documentation style](./standards/documentation-standards.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
+- All contributors use the shared [documentation style](./standards/docs-authoring.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
 - This choice governs documentation expression only; contributors retain their own identity, credentials, judgment, permissions, and conversational persona.
 
 ## Project Management Model
@@ -60,11 +60,11 @@
 - Name root `standards/` and `references/` files `<domain>-<subject>` in kebab-case. Choose one short domain for the question the file answers. Reuse the corresponding skill subject tag when it fits, such as `code`, `docs`, `test`, `release`, or `skill`. Omit skill types such as `advisor`. A name like `release-composition.md` already carries its domain.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
-- Shared coding-stack defaults for runtime, frameworks, and tooling live in `references/coding-stack-preferences.md`.
-- Shared JS/TS/Bun repo-structure guidance for code-bearing surfaces lives in `references/javascript-repo-structure.md`.
-- Shared JS/TS function-shape guidance lives in `references/javascript-function-data-flow.md`.
-- Apply [Documentation Standards](./standards/documentation-standards.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
-- Shared CLI, README, and frontend preference canon lives in `standards/cli-style-rules.md`, `references/readme-standards.md`, and `references/front-end-preferences.md`.
+- Shared coding-stack defaults for runtime, frameworks, and tooling live in `references/code-stack-preferences.md`.
+- Shared JS/TS/Bun repo-structure guidance for code-bearing surfaces lives in `references/code-javascript-repo-structure.md`.
+- Shared JS/TS function-shape guidance lives in `references/code-javascript-function-data-flow.md`.
+- Apply [Documentation Standards](./standards/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
+- Shared CLI, README, and frontend preference canon lives in `standards/code-cli-style.md`, `references/docs-readme.md`, and `references/code-frontend-preferences.md`.
 - Apply that repo-structure guidance in every code-bearing scope, including individual skills, together with the Canon placement rules here.
 - In Canon, put commands intended for people to invoke in `bin/`, including maintainer commands that CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
 - Keep each scope's `test/` directory flat by default. Put specs, fakes, fixtures, and test-support code directly beneath `test/` with descriptive filenames instead of mirroring source-role folders.
@@ -87,7 +87,7 @@
 ## Change Discipline
 
 - When reviewing Canon, trace a disputed instruction to the source that governs it. Cite the conflicting passages and their practical effect. Correct the consumer when the decision still stands. If the difference suggests a better company decision, propose the source change for review first, then carry an adopted change through affected guides and skills.
-- Apply the shared [commit-subject convention](./standards/commit-subjects.md) when authoring issue-backed commits.
+- Apply the shared [commit-subject convention](./standards/git-commit-subjects.md) when authoring issue-backed commits.
 - When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
 - Call out ambiguity directly when two skills claim overlapping ownership.
 - Before rolling a new canon release, invoke `tanaab-project-review` for a whole-project, read-only review of this repository and review the resulting staged optimization plan.
