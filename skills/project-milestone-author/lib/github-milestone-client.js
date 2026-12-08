@@ -36,12 +36,7 @@ export class GitHubMilestoneClient {
       ).trim();
       throw new Error(`GitHub CLI availability check failed: ${detail}`);
     }
-    const auth = this.#runner(['auth', 'status']);
-    return auth.status === 0
-      ? []
-      : [
-          'GitHub CLI authentication could not be verified; public reads may still work, but private repository access and writes can fail.',
-        ];
+    return [];
   }
 
   #request(method, endpoint, payload = null, { paginate = false } = {}) {

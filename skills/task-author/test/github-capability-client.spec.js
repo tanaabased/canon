@@ -46,7 +46,7 @@ function remote({
     calls,
     runner(args) {
       calls.push([...args]);
-      if (args[0] === '--version' || args[0] === 'auth') return success();
+      if (args[0] === '--version') return success();
       if (args[0] === 'repo') return success({ nameWithOwner: 'acme/widgets' });
 
       const endpoint = args[1];
@@ -93,6 +93,19 @@ function remote({
 }
 
 describe('Task Author GitHub capability client', () => {
+  it('should preserve the original denial when discovering the current repository', () => {
+    const client = new GitHubCapabilityClient({
+      runner: (args) => {
+        if (args[0] === '--version') return success();
+        assert.equal(args[0], 'repo');
+        return failure('denied by host policy');
+      },
+    });
+
+    client.ensureAvailable();
+    assert.throws(() => client.resolveCurrentRepository(), /denied by host policy/);
+  });
+
   it('should use only read-only repository, issue-type, issue-field, and label requests', () => {
     const fake = remote();
     const client = new GitHubCapabilityClient({ runner: fake.runner });

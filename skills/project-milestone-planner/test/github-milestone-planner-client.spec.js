@@ -14,9 +14,10 @@ const target = {
 };
 
 describe('skills/project-milestone-planner/lib/github-milestone-planner-client', () => {
-  it('should report missing gh and allow unauthenticated public reads', () => {
+  it('should report missing gh and read the repository without an auth probe', () => {
     const missing = createGitHubMilestonePlannerClient({
-      runner: () => result('', { error: new Error('missing'), returncode: 1 }),
+      runner: () =>
+        result('', { error: new Error('gh is not installed or not on PATH.'), returncode: 1 }),
     });
     assert.deepEqual(missing.ensureAvailable(), {
       message: 'gh is not installed or not on PATH.',
@@ -24,16 +25,14 @@ describe('skills/project-milestone-planner/lib/github-milestone-planner-client',
     });
 
     const publicClient = createGitHubMilestonePlannerClient({
-      runner: (_command, args) =>
-        args[0] === '--version'
-          ? result('gh version')
-          : result('', { returncode: 1, stderr: 'not authenticated' }),
+      runner: (_command, args) => {
+        if (args[0] === '--version') return result('gh version');
+        assert.equal(args[0], 'repo');
+        return result(JSON.stringify({ nameWithOwner: target.slug }));
+      },
     });
-    assert.deepEqual(publicClient.ensureAvailable(), {
-      authenticated: false,
-      message: 'not authenticated',
-      ok: true,
-    });
+    assert.deepEqual(publicClient.ensureAvailable(), { ok: true });
+    assert.equal(publicClient.fetchRepository(target).nameWithOwner, target.slug);
   });
 
   it('should inspect repository and milestone through read-only commands', () => {

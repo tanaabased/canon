@@ -172,11 +172,6 @@ export class RepositoryPolicyClient {
         commandFailureMessage(version, 'gh is not installed or available on PATH.'),
       );
     }
-
-    const auth = this.runner(['auth', 'status']);
-    if (auth.error || auth.status !== 0) {
-      throw new RepositoryPolicyError(commandFailureMessage(auth, 'gh is not authenticated.'));
-    }
   }
 
   request(method, endpoint, body, options = {}) {

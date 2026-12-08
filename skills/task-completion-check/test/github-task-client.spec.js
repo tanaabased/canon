@@ -7,22 +7,28 @@ function result(stdout = '', overrides = {}) {
 }
 
 describe('skills/task-completion-check/lib/github-task-client', () => {
-  it('should report unavailable and unauthenticated gh clients', () => {
+  it('should report unavailable gh and surface the required read timeout', () => {
     const missing = createGitHubTaskClient({
-      runner: () => result('', { error: new Error('missing'), returncode: 1 }),
+      runner: () =>
+        result('', { error: new Error('gh is not installed or not on PATH.'), returncode: 1 }),
     });
     assert.deepEqual(missing.ensureAvailable(), {
       message: 'gh is not installed or not on PATH.',
       ok: false,
     });
 
-    const unauthenticated = createGitHubTaskClient({
-      runner: (_command, args) =>
-        args[0] === '--version'
-          ? result('gh version')
-          : result('', { returncode: 1, stderr: 'no auth' }),
+    const client = createGitHubTaskClient({
+      runner: (_command, args) => {
+        if (args[0] === '--version') return result('gh version');
+        assert.equal(args[0], 'issue');
+        return result('', { returncode: 1, error: new Error('spawn gh ETIMEDOUT') });
+      },
     });
-    assert.deepEqual(unauthenticated.ensureAvailable(), { message: 'no auth', ok: false });
+    assert.deepEqual(client.ensureAvailable(), { ok: true });
+    assert.throws(
+      () => client.fetchTask({ number: '7', slug: 'tanaabased/canon' }),
+      /spawn gh ETIMEDOUT/,
+    );
   });
 
   it('should inspect an explicit task through the issue API surface', () => {

@@ -208,12 +208,7 @@ export class GitHubSchemaClient {
       throw new Error(resultError(version, 'GitHub CLI availability check failed.'));
     }
 
-    const auth = this.#run(['auth', 'status']);
-    return githubCliResultStatus(auth) === 0
-      ? []
-      : [
-          'GitHub CLI authentication could not be verified; public reads may still succeed, but private or organization schema reads can fail.',
-        ];
+    return [];
   }
 
   #query(target, labelCursor = null) {

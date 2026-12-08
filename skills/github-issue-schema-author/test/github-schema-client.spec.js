@@ -51,8 +51,10 @@ describe('skills/github-issue-schema-author/lib/github-schema-client', () => {
     const report = client.inspect({ owner: 'tanaabased', repo: 'canon', slug: 'tanaabased/canon' });
 
     assert.equal(report.repository.slug, 'tanaabased/canon');
-    assert.deepEqual(fake.calls[2].args.slice(0, 2), ['api', 'graphql']);
-    assert.ok(fake.calls[2].args.some((arg) => arg.includes('query=\n  query SchemaInspection')));
+    const query = fake.calls.find(({ args }) => args[0] === 'api');
+    assert.equal(query.args[1], 'graphql');
+    assert.ok(query.args.some((arg) => arg.includes('query=\n  query SchemaInspection')));
+    assert.ok(fake.calls.every(({ args }) => args[0] !== 'auth'));
     assert.ok(fake.calls.every(({ args }) => !args.includes('--method')));
   });
 

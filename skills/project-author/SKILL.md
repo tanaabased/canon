@@ -53,9 +53,8 @@ Read each applicable document in full, or the explicitly named section, before d
 ## Prerequisites
 
 - Require an explicit GitHub slug in `OWNER/REPO` form; never infer a mutation target from a nearby checkout.
-- Confirm `gh` is installed, authenticated to the intended GitHub host, and authorized to administer the target owner and repository.
+- Inspect the target repository through the managed GitHub route. Repository visibility does not establish administrative permission.
 - Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory. Do not force a Homebrew or other absolute executable when a host shim is active.
-- If sandboxed `gh auth status` disagrees with the interactive terminal, retry the read-only probe with Keychain access before declaring authentication invalid.
 - Load [the checked-in policy](./references/canonical-repository-settings.json) as the only runtime source of desired managed settings; description and topic proposals remain repository-specific. Do not recapture policy from the live `tanaabased/canon` repository.
 - GitHub merge and squash settings choose message sources; apply the shared [commit-subject convention](./references/commit-subjects.md) when authoring issue-backed commits.
 - The canonical `main` push allowlist contains only `pirog` and `tanaabot`, with no teams or apps, and is separate from review bypass. [GitHub supports this restriction only for organization repositories and retains administrator push access](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches); the existing `enforce_admins: false` policy is unchanged. Personal or unknown owners remain inspectable, with an owner-type warning; only creation and settings apply are blocked before writes. Metadata-only operations remain available.

@@ -12,7 +12,7 @@ function defaultCommandRunner(command, args) {
 }
 
 function errorMessage(result, fallback) {
-  return (result.stderr || result.stdout || '').trim() || fallback;
+  return (result.stderr || result.error?.message || result.stdout || '').trim() || fallback;
 }
 
 function parseJson(result, parseError, shapeError, isExpectedShape) {
@@ -51,20 +51,13 @@ export function createGitHubMilestonePlannerClient({ runner = defaultCommandRunn
   function ensureAvailable() {
     const versionResult = runGh(['--version']);
     if (versionResult.error || versionResult.returncode !== 0) {
-      return { message: 'gh is not installed or not on PATH.', ok: false };
+      return {
+        message: errorMessage(versionResult, 'gh is not installed or not on PATH.'),
+        ok: false,
+      };
     }
 
-    const authResult = runGh(['auth', 'status']);
-    return authResult.returncode === 0
-      ? { authenticated: true, ok: true }
-      : {
-          authenticated: false,
-          message: errorMessage(
-            authResult,
-            'gh is not authenticated; public reads may still work.',
-          ),
-          ok: true,
-        };
+    return { ok: true };
   }
 
   function fetchRepository(target) {

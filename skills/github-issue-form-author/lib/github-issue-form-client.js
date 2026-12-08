@@ -60,10 +60,7 @@ export class GitHubIssueFormClient {
     if (githubCliResultStatus(version) !== 0) {
       throw new Error(githubCliResultDetail(version) || 'GitHub CLI availability check failed.');
     }
-    const auth = this.#run(['auth', 'status']);
-    return githubCliResultStatus(auth) === 0
-      ? []
-      : ['GitHub CLI authentication could not be verified; repository reads or writes can fail.'];
+    return [];
   }
 
   #readFile(slug, path, branch) {
