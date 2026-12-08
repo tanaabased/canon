@@ -59,7 +59,8 @@
     "standards/",
     "templates/",
     "test/task-management-fixtures.js",
-    "utils/"
+    "utils/",
+    "values/"
   ],
   "openclaw": {
     "extensions": [

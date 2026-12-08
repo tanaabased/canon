@@ -56,7 +56,7 @@
 
 ## Canon Design
 
-- Keep `definitions/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, and `templates/` flat by default.
+- Keep `definitions/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, `templates/`, and `values/` flat by default.
 - Name root `standards/` and `references/` files `<domain>-<subject>` in kebab-case. Choose one short domain for the question the file answers. Reuse the corresponding skill subject tag when it fits, such as `code`, `docs`, `test`, `release`, or `skill`. Omit skill types such as `advisor`. A name like `release-composition.md` already carries its domain.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.

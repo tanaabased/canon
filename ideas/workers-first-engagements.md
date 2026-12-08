@@ -10,7 +10,7 @@ Small teams are another audience. A volunteer project may have more issues than 
 
 ## How the values apply
 
-[Tanaab in one page](./company-foundations.md) holds the draft mission, positioning, and values. In an engagement, mutual benefit means choosing a result the people doing the work and the customer both value. Fixing a recurring outage can give the client a more reliable service and the on-call team its weekends back. A fee for resolving the underlying problem gives Tanaab a stake in that same outcome. Tandem explored a similar idea in how it structured client engagements. [Tandem’s values](https://handbook.thinktandem.io/manifesto/values.html)
+[Tanaab in one page](./company-foundations.md) summarizes the draft mission and positioning alongside the [company values](../values/). In an engagement, mutual benefit means choosing a result the people doing the work and the customer both value. Fixing a recurring outage can give the client a more reliable service and the on-call team its weekends back. A fee for resolving the underlying problem gives Tanaab a stake in that same outcome. Tandem explored a similar idea in how it structured client engagements. [Tandem’s values](https://handbook.thinktandem.io/manifesto/values.html)
 
 ## Which engagements fit?
 

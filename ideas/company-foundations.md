@@ -12,11 +12,11 @@ Tanaab helps software developers and small teams put open-source agents to work.
 
 ## What we value
 
-- **Workers first.** We design changes with the people who do the work. Their livelihoods, time, and opportunities shape what we build and which engagements we take.
-- **Mutual benefit.** We build our success around outcomes that also serve the people doing the work and the people depending on it. That shapes what we promise, what we charge for, and how we judge the result.
-- **Human agency.** People should have the knowledge, tools, and freedom to make choices that matter to them. We share what we learn and build things people can understand, adapt, and take with them.
-- **Candor.** We tell people what we believe and why, especially when it is uncomfortable. We welcome a correction and own our mistakes while there is still time to put things right.
-- **Craft.** We take care to make what we create easy to understand, use, and carry forward. We learn how people already work and spend our effort where it will make their work easier.
+- **[Workers first](../values/workers-first.md).** We design changes with the people who do the work. Their livelihoods, time, and opportunities shape what we build and which engagements we take.
+- **[Mutual benefit](../values/mutual-benefit.md).** We build our success around outcomes that also serve the people doing the work and the people depending on it. That shapes what we promise, what we charge for, and how we judge the result.
+- **[Human agency](../values/human-agency.md).** People should have the knowledge, tools, and freedom to make choices that matter to them. We share what we learn and build things people can understand, adapt, and take with them.
+- **[Candor](../values/candor.md).** We tell people what we believe and why, especially when it is uncomfortable. We welcome a correction and own our mistakes while there is still time to put things right.
+- **[Craft](../values/craft.md).** We take care to make what we create easy to understand, use, and carry forward. We learn how people already work and spend our effort where it will make their work easier.
 
 ## How that shapes our work
 
