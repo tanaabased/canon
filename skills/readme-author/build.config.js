@@ -1,3 +1,3 @@
 export default {
-  copy: ['references/**', 'templates/**'],
+  copy: ['references/**', 'standards/**', 'templates/**'],
 };

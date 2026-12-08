@@ -2,7 +2,7 @@
 
 Use these rules when deciding how much user-facing documentation should live in `README.md`, when a repository should add root-level companion guides, and when those guides should graduate into a VitePress docs site.
 
-- Apply [Documentation Standards](./documentation-standards.md) to the README and every companion guide before selecting content or structure.
+- Apply [Documentation Standards](../standards/documentation-standards.md) to the README and every companion guide before selecting content or structure.
 - Pair this reference with [coding-stack-preferences.md](./coding-stack-preferences.md) for default docs-stack choices.
 - Treat `README.md` as the repository entrypoint, not as a dumping ground for every possible detail.
 - Treat the line-count and guide-count thresholds below as authoring guidance and manual review prompts, not mechanical validation errors.

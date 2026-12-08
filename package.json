@@ -55,6 +55,7 @@
     "lib/",
     "references/",
     "skills/",
+    "standards/",
     "templates/",
     "test/task-management-fixtures.js",
     "utils/"

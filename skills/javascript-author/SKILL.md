@@ -29,14 +29,14 @@ Tanaab-based JavaScript, TypeScript, and Bun implementation and npm package depl
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Coding Stack Preferences](./references/coding-stack-preferences.md), [JavaScript Repo Structure](./references/javascript-repo-structure.md), and [JavaScript Function Data Flow](./references/javascript-function-data-flow.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before changing API documentation or comments:** [Inline Code and API Docs](./references/inline-code-and-api-docs.md).
 - **Before choosing or changing tests:** [Verification Boundaries](./references/verification-boundaries.md) and [Function Tests](./references/javascript-function-tests.md).
 - **Before adding or changing consumer scenarios:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md).
 - **Before selecting package privacy or publication:** [Release Destinations](./references/release-destinations.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -70,7 +70,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Keep aggregate packages thin: depend on leaf workspaces and re-export their public APIs instead of copying their utility implementations.
 - Treat broader package, module, and Bun-runtime edits as support work for the owned JS or TS surface instead of the default authored pattern.
 - Apply [./references/javascript-function-data-flow.md](./references/javascript-function-data-flow.md) when function shape, mutation discipline, or import grouping changes.
-- Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before deciding whether prose needs to change.
+- Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before deciding whether prose needs to change.
 - Use [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md) for Bun-first, incremental TypeScript, npm package identity, and publishing defaults instead of re-deciding them locally.
 
 ## Preferred Tools
@@ -83,7 +83,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After explicit authorization, perform the smallest coherent operations, update imports and callers, add or update focused flat tests that pass the shared value gate, preserve the repository's chosen language and behavior, and avoid unrelated refactors.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Confirm the request is primarily JS- or TS-runtime-led or uses the canonical npm package deployment lifecycle rather than being CLI-, workflow-graph-, or broader release-system-led.
 2. Load only the relevant JavaScript or TypeScript files, or the package manifest and release workflow for npm deployment, plus the shared references that directly shape the change.
@@ -93,7 +93,7 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 
 ## Documentation
 
-- Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before selecting documentation work.
+- Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before selecting documentation work.
 - Use [./references/inline-code-and-api-docs.md](./references/inline-code-and-api-docs.md) when public contracts, API docs, or inline comments change.
 - Prefer JSDoc in JavaScript and contract-focused documentation in TypeScript for exported helpers, public wrappers, side effects, failure behavior, and non-obvious invariants when the code alone does not make the contract clear.
 - Keep inline comments sparse and focused on surprising runtime behavior, mutation boundaries, integration assumptions, or failure modes.

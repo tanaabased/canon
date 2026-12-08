@@ -31,9 +31,9 @@ Use this skill to assess release readiness without changes, or to prepare a rele
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [GitHub CLI Routing](./references/github-cli-routing.md) and [Verification Boundaries](./references/verification-boundaries.md).
-- **Before assessing or preparing release text:** [Documentation Standards](./references/documentation-standards.md) and [Changelog Format and Examples](./references/changelog-format-and-examples.md).
+- **Before assessing or preparing release text:** [Documentation Standards](./standards/documentation-standards.md) and [Changelog Format and Examples](./references/changelog-format-and-examples.md).
 - **Before selecting npm channels:** [Coding Stack — npm Package Publishing](./references/coding-stack-preferences.md#npm-package-publishing).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -110,7 +110,7 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 2. Check `git status --short`, check out and pull the latest target branch, and fetch tags.
 3. Inspect the root package, any workspace manifests, relevant package versions, matching tags, `CHANGELOG.md`, and `.github/workflows/release.yml`.
 4. Use `$tanaab-changelog-author` to update the unreleased changelog entries when they are incomplete for the upcoming release.
-5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./references/commit-subjects.md) for issue-backed commits.
+5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./standards/commit-subjects.md) for issue-backed commits.
 6. Choose the release tag: explicit user version wins; otherwise default to patch, use minor for meaningful user or developer additions, and reserve major for explicit or unusually large incompatible changes.
 7. Confirm the proposed tag does not already exist on the remote before creating the release.
 8. Select GitHub status independently of the tag. Honor an explicit status choice; otherwise default a SemVer prerelease tag such as `v1.0.0-beta.2` to GitHub prerelease and any other tag to regular Latest. Never invent a prerelease suffix automatically, and reject a request to make a GitHub prerelease Latest.

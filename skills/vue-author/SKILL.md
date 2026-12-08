@@ -28,15 +28,15 @@ Tanaab-based authoring, component testing, documentation, and npm packaging of V
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Front End Preferences](./references/front-end-preferences.md) and [Coding Stack Preferences](./references/coding-stack-preferences.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before choosing or changing tests:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before adapting component documentation fallbacks:** [Component Documentation Examples](./references/component-documentation-examples.md).
 - **Before documenting components in VitePress:** [Vitepress Markdown Pages](./references/vitepress-markdown-pages.md).
 - **Before packaging a component library:** [Release Destinations](./references/release-destinations.md) and [Component Package Example](./references/component-package-example.md).
 - **Before adding or changing packaged consumer scenarios:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -80,7 +80,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After explicit authorization, make the smallest coherent component-owned operations while preserving the repository's language and design system.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Confirm the request is Vue-component-led rather than VitePress-, docs-policy-, or generic-JS-led.
 2. Load only the relevant Vue files plus the shared frontend canon needed for this component surface.
@@ -119,7 +119,7 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 
 ## Documentation
 
-- Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before selecting documentation work.
+- Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before selecting documentation work.
 - Prefer existing target-project components, component docs pages, playgrounds, global registration patterns, and theme styles over bundled examples.
 - Document component APIs through props, meaningful public slots, boolean and enum states, a top Usage playground, generated code examples, and source links when the project has stable source paths or URLs.
 - Prefer component docs pages shaped as H1 and intro copy, `<script setup>` schema, `## Usage` playground, then API sections such as Props, Slots, Variables, and focused notes.

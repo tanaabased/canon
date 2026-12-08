@@ -26,7 +26,7 @@ Keep that line exact so CI can stamp the unreleased section correctly.
 - Keep bullets as concise as possible. Aim for under 150 visible characters before any trailing issue or PR link markup.
 - Split a long change into multiple bullets when that reads more cleanly than one overloaded line.
 - If one unreleased list becomes too large to scan comfortably, group bullets under short `###` subsections such as `### New Features`, `### Bug Fixes`, or `### Developer Notes`.
-- When a change belongs to a specific component, name it by the identifier readers use and put that identifier in backticks. For a skill, prefix its declared `name` with `$`, as in `$tanaab-vue-author`. For a package, module, or command, use its published package name, import path, or invocation. Describe project-wide changes in plain language when they have no single owner. Follow [machine-name formatting](./documentation-standards.md#machine-names-and-versions) for other identifiers and versions.
+- When a change belongs to a specific component, name it by the identifier readers use and put that identifier in backticks. For a skill, prefix its declared `name` with `$`, as in `$tanaab-vue-author`. For a package, module, or command, use its published package name, import path, or invocation. Describe project-wide changes in plain language when they have no single owner. Follow [machine-name formatting](../standards/documentation-standards.md#machine-names-and-versions) for other identifiers and versions.
 - Mine commit messages for issue or PR links when the scope comes from commit history.
 - When a bullet can be matched confidently to one or more PRs or issues, append all relevant linked references on the same line.
 

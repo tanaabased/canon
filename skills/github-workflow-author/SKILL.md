@@ -29,14 +29,14 @@ Tanaab-based authoring and standardization of GitHub Actions workflow surfaces. 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Verification Boundaries](./references/verification-boundaries.md).
-- **Before deciding whether comments or documentation need to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether comments or documentation need to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before selecting runtimes, test gates, or npm channels:** [Coding Stack Preferences](./references/coding-stack-preferences.md).
 - **Before authoring or reviewing Leia workflows:** [Leia Markdown Scenarios — CI Guidance](./references/leia-markdown-scenarios.md#ci-guidance).
 - **Before configuring Homebrew installation:** [Homebrew CI Freshness](./references/homebrew-ci-freshness.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -99,10 +99,10 @@ Check each action's supported runners and inputs. Composed actions use `$/` refe
 
 - After explicit authorization, make the smallest coherent graph operations while preserving the boundaries of runtime code and GitHub Action product surfaces.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Confirm the request is workflow-authoring-led rather than triage- or runtime-led.
-2. Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before deciding whether comments or other prose need to change. Load the target workflow YAML plus the Bun-first defaults from [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md) when JavaScript runtime wiring matters. Load [Homebrew Freshness in GitHub Actions](references/homebrew-ci-freshness.md) when Homebrew-backed dependency installation is in scope.
+2. Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before deciding whether comments or other prose need to change. Load the target workflow YAML plus the Bun-first defaults from [./references/coding-stack-preferences.md](./references/coding-stack-preferences.md) when JavaScript runtime wiring matters. Load [Homebrew Freshness in GitHub Actions](references/homebrew-ci-freshness.md) when Homebrew-backed dependency installation is in scope.
 3. Select applicable [Preferred Tools](#preferred-tools) before rewriting setup or publication steps. Keep workflow ownership on independent trigger or permission design, workflow-file boundaries, status-check identity, job topology, matrix shape, reusable workflow boundaries, and CI gate placement. Preserve canonical workflow filenames named by narrower skills, apply the shared pull-request gate defaults when multiple validation surfaces are present, and preserve those skills' surface-local lifecycles.
 4. Require workflows that generate or rewrite tracked files to run the applicable formatter and validation after the mutation and before committing, syncing, or pushing the result.
    For Leia workflows, apply [CI Guidance](./references/leia-markdown-scenarios.md#ci-guidance): prefer consistent linear setup, justify necessary conditions, and keep scenario-specific behavior in examples.

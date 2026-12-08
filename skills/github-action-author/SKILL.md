@@ -29,15 +29,15 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - **Always:** [JavaScript Action Conventions](./references/javascript-action-conventions.md) and [Coding Stack Preferences](./references/coding-stack-preferences.md).
 - **Before changing source layout or implementation:** [JavaScript Repo Structure](./references/javascript-repo-structure.md) and [JavaScript Function Data Flow](./references/javascript-function-data-flow.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before changing the action README:** [README Standards](./references/readme-standards.md).
 - **Before changing API documentation or comments:** [Inline Code and API Docs](./references/inline-code-and-api-docs.md).
 - **Before choosing or changing tests:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before testing input normalization:** [Action Input Helper Tests](./references/action-input-helper-tests.md).
 - **Before selecting release destinations:** [Release Destinations](./references/release-destinations.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -82,10 +82,10 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After explicit authorization, make the smallest coherent action-product operations and preserve GitHub Workflow Author ownership of broader workflow graphs.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Confirm the request is action-product-led rather than workflow-led or general-JS/TS-led.
-2. Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before deciding whether prose needs to change, then load the local action conventions and only the shared canon needed for the touched surface.
+2. Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before deciding whether prose needs to change, then load the local action conventions and only the shared canon needed for the touched surface.
 3. Keep the action contract coherent across `action.yml`, runtime entrypoint, committed artifact, README, and any dedicated input-normalization helper.
 4. Use [preferred runtime setup](#preferred-tools) in smoke workflows while testing the action itself through `uses: ./`. Validate the resulting action surface with the narrowest reliable local checks and any repo-native smoke paths.
 

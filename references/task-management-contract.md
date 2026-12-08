@@ -82,7 +82,7 @@ Every body requires a supported problem or requested outcome and explicit, check
 ### Scope and Proportionality
 
 - Admit a deliverable only when it follows from the request, is necessary to achieve the outcome, or satisfies an applicable requirement. Do not promote speculative improvements, possible follow-ups, or an inventory of inspected surfaces into obligations.
-- Apply the [documentation change gate](./documentation-standards.md#documentation-change-gate) to every task kind before promising prose. Prefer adequate existing or upstream evidence over new tests, fixtures, guides, or CI scaffolding that merely re-prove it; add coverage when the changed local behavior needs it.
+- Apply the [documentation change gate](../standards/documentation-standards.md#documentation-change-gate) to every task kind before promising prose. Prefer adequate existing or upstream evidence over new tests, fixtures, guides, or CI scaffolding that merely re-prove it; add coverage when the changed local behavior needs it.
 - Keep routine completion-PR mechanics and repository validation in their owning guidance. Record task-specific proof, compatibility, migration, or approval requirements only when they affect execution or acceptance. Change-specific rationale and observed results belong in the completion PR unless they serve a durable reader need.
 - Use the shortest body that preserves the requested outcome, meaningful boundaries, and evidence. Extra headings are optional containers for distinct information, not prompts to invent it. Do not repeat scope as acceptance criteria and again as a delivery checklist, or add exclusions merely to fill a section.
 - Apply these decisions internally without a mandatory justification checklist, word-count gate, or boilerplate. Missing substantive evidence remains a question; an unused optional heading does not.
@@ -411,7 +411,7 @@ Every Task, Bug, and Feature requires at least one linked pull request before it
 
 - Keep the pull request in draft while work is in progress. Marking it ready for review requests completion assessment.
 - Link it through GitHub's supported closing or development relationship so Task Completion Check can discover it.
-- Apply the shared [commit-subject convention](./commit-subjects.md) when authoring commits for the task's delivery.
+- Apply the shared [commit-subject convention](../standards/commit-subjects.md) when authoring commits for the task's delivery.
 - Map the task's acceptance criteria to safe supporting evidence in the pull-request body. The body may reference code, repository artifacts, external outcomes, checks, or approved private evidence without publishing sensitive material.
 - For a Bug, use the linked draft completion pull request as the red-to-green delivery envelope. Preserve the failing regression run against the affected baseline, add the fix to the same pull request, and show the same reproduction plus relevant surrounding checks passing before marking it ready. When automated reproduction is unsafe or infeasible, document the exception and equivalent evidence in the pull-request body.
 - Surface failing checks on a draft pull request but classify the path as `pending` while it remains work in progress. Once the pull request is ready for review, failing checks are `blocked` completion evidence.

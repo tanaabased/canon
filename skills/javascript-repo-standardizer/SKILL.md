@@ -32,11 +32,11 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Always:** [Coding Stack Preferences](./references/coding-stack-preferences.md), [JavaScript Repo Structure](./references/javascript-repo-structure.md), and [Lint and Format Baseline](./references/lint-format-baseline.md).
 - **Before standardizing workspace packages:** [Bun Workspace Baseline](./references/bun-workspace-baseline.md).
 - **Before selecting package privacy or publication:** [Release Destinations](./references/release-destinations.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -84,7 +84,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After explicit authorization, make the smallest complete structural and baseline operations, move tests with their source, preserve imports and established exceptions, update package manifests before refreshing and validating lockfiles, and keep behavioral refactoring with JavaScript Author.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Confirm the request is specifically about JS/TS/Bun repo baseline standardization rather than implementation authorship.
 2. Load the local lint baseline reference, the workspace baseline when applicable, and the shared repo-structure and coding-stack canon needed for the target repo surface.
@@ -94,7 +94,7 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 
 ## Documentation
 
-- Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate) before selecting documentation work.
+- Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate) before selecting documentation work.
 - Document durable repo baseline choices only when they affect future maintainers or future agents, such as repo-local `AGENTS.md`, README notes, package scripts, config comments, or template comments.
 - Prefer short repo-local policy notes over broad documentation rewrites when standardizing lint, format, script, or folder baselines.
 - Keep config comments sparse and limited to non-obvious extension points, generated-file exclusions, or project-specific deviations from the shared baseline.

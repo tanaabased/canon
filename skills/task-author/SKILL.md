@@ -33,7 +33,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./references/task-management-contract.md), [Task Management Schema](./references/task-management-schema.json), and [GitHub CLI Routing](./references/github-cli-routing.md).
 - **Before assessing, drafting, creating, revising, normalizing, or migrating a task:** read [Shared Assertions](./references/task-management-fixtures.md#shared-assertions) and the [Fixture Matrix](./references/task-management-fixtures.md#fixture-matrix), then read the case sections matching the task kind, repository capabilities, lifecycle operation, and evidence gaps.
 - **When maintaining this skill or reviewing cross-skill convergence:** read the complete [Task Management Fixtures](./references/task-management-fixtures.md).
-- **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./references/documentation-standards.md#documentation-change-gate).
+- **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./standards/documentation-standards.md#documentation-change-gate).
 - **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
 
 ## When to Use

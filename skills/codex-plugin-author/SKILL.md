@@ -28,12 +28,12 @@ Read each applicable document in full, or the explicitly named section, before d
 - **Before choosing implementation, runtime, or test boundaries:** [Coding Stack Preferences](./references/coding-stack-preferences.md) and [JavaScript Repo Structure](./references/javascript-repo-structure.md).
 - **Before designing, changing, or reviewing runtime integration, workflow state, or model-facing tools and commands:** [Plugin Runtime Contracts](./references/plugin-runtime-contracts.md).
 - **Before changing skill content:** [Skill Standard](./references/skill-standard.md).
-- **Before deciding whether documentation needs to change:** [Documentation Standards](./references/documentation-standards.md).
+- **Before deciding whether documentation needs to change:** [Documentation Standards](./standards/documentation-standards.md).
 - **Before adding or changing consumer scenarios:** [Leia Markdown Scenarios](./references/leia-markdown-scenarios.md).
 - **Before using recorded responses or approval expectations in mock-AI tests:** [Recorded Responses and Mock-AI Fixtures](./references/mock-ai-fixtures.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
+- **Before selecting or assessing preferred tools:** [Skill Standard — Preferred Tools](./references/skill-standard.md#preferred-tools), [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment), and [Documentation Standards — Compatibility and Links](./standards/documentation-standards.md#compatibility-and-links).
+- **Before authoring issue-backed commits:** [Commit Subjects](./standards/commit-subjects.md).
 
 ## When to Use
 
@@ -69,7 +69,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - After authorization, migrate package contents, workflow, and install guidance together; preserve identities and unrelated marketplace entries.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./references/commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/commit-subjects.md).
 
 1. Inspect the plugin manifest, package manifest, installed resource paths, current consumers, and release workflow. Establish host and tooling compatibility before selecting a manifest format.
 2. Apply [Preferred Tools](#preferred-tools) and the owning Skill Author contract for changed skills. Keep the plugin focused on its product surface.
@@ -82,7 +82,7 @@ For runtime integration, use supported native owners and separate model-authored
 
 ## Documentation
 
-- Apply the [documentation change gate](./references/documentation-standards.md#documentation-change-gate). Keep prerequisites, installation, upgrade, and a first useful invocation in the README.
+- Apply the [documentation change gate](./standards/documentation-standards.md#documentation-change-gate). Keep prerequisites, installation, upgrade, and a first useful invocation in the README.
 - Explain npm source selection and marketplace registration using the official packaging contract or Codex Tools setup guidance. Preserve existing marketplace identity during upgrades; publishing a package does not install or activate it.
 - Record any retained archive consumer and its supported install path. Keep developer cache commands separate from consumer installation.
 
