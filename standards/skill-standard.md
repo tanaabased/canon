@@ -77,7 +77,7 @@ skill-folder/
 
 ## Required Reading
 
-- `[manual]` A skill with governing reference documents must include `## Required Reading`. Omit it only when the skill has no such dependencies; a list of optional resources does not satisfy this requirement.
+- `[manual]` An advisor reads its governing contributor guide in the first workflow step. For the other types, a skill with governing reference documents must include `## Required Reading`. Omit it only when the skill has no such dependencies; a list of optional resources does not satisfy this requirement.
 - `[error]` When present, place the section after `## Overview`, in canonical template order. Existing relative-link validation applies to its links.
 - `[manual]` Link each required policy directly and mark it **Always** or **Before a named activity or decision**. Read and apply every applicable document before that work; matching a condition makes the read mandatory, not discretionary. Include governing dependencies that would otherwise be hidden behind another reference.
 - `[manual]` Read required documents in full unless the entry explicitly identifies a self-contained section. Reuse a complete read already available in the active context; a filename, summary, prior familiarity, or truncated output is not a substitute. If required material is unavailable, report the gap and pause only the dependent work rather than guessing its policy.
@@ -85,6 +85,12 @@ skill-folder/
 - `[manual]` Keep `Bundled Resources` as an inventory of supporting material. It neither makes a governing policy optional nor replaces an explicit reading trigger. Remove stale dependencies and resolve conflicting instructions rather than adding more links.
 - `[manual]` During skill optimization, trace each workflow decision to its governing policies and check coverage, trigger timing, direct reachability, and consistency. Report required policies with no effective skill consumer and unnecessary required reads as findings.
 - `[manual]` Structural validation proves shape and link availability, not reading or compliance. For changes intended to improve instruction following, inspect representative task traces and resulting artifacts, including an applicable conditional case and an inapplicable case. Report behavioral evidence separately; if no trial ran, leave compliance unverified rather than claiming the wording guarantees it.
+
+## Advisors
+
+An advisor owns one kind of repository change. End its public name with `-advisor` and choose a subject tag such as `docs`, `code`, `ci`, or `release`. Lead with the workflow that reads the adopted guide in `contributors/` or falls back to the complete bundled guide. Keep the guide usable by a contributor with only a clone. Include a worked example and the checks that demonstrate the change. Use subject headings where they help.
+
+Offer to seed the whole guide when absent. On adoption, connect it to `CONTRIBUTING.md` and `AGENTS.md` and record the source version. Refresh on request and reconcile local decisions. Put tool selection, review criteria, and handoffs in the wrapper when they serve the surface.
 
 ## Workflow Facets
 
@@ -102,16 +108,16 @@ skill-folder/
 - `[manual]` Omit inapplicable specialist entry points; do not create empty headings, placeholder checklists, or mandatory sections for every skill. Whether applicable content is substantive and sufficient remains a manual review, not a structural-validator claim.
 - `[manual]` Apply the evidence-led lenses in [`optimization-operations.md`](../references/optimization-operations.md) as appropriate to the owned surface: keep, reconcile, deduplicate, consolidate or merge, split, extract, move, tighten, and remove. They are not mandatory output fields, and aligned surfaces must not be changed to satisfy the list.
 - `[manual]` Reconcile contradictions and establish one authoritative owner before polishing, reorganizing, or adding another representation.
-- `[manual]` Dedicated review skills must require [Review Standard](../references/review-standard.md) for shared assessment and reporting behavior; surface-specific criteria remain with their owners.
+- `[manual]` Dedicated review skills must require [Review Standard](./review-standard.md) for shared assessment and reporting behavior; surface-specific criteria remain with their owners.
 
 ## Preferred Tools
 
 - `[manual]` Use optional `## Preferred Tools` for packages, actions, skills, or other reusable assets that materially help the owned surface. Omit it when there are no concrete recommendations; do not add empty inventories to every skill.
-- `[error]` When present, this section appears immediately before `## Workflow`, as declared by the type template.
+- `[error]` When present, this section follows the order declared by the type template. Advisors select the contributor guide first.
 - `[manual]` Keep each entry to a short bullet: **linked tool and necessary compatibility minimum or range — when to prefer it; material exceptions.** Follow [compatibility and link guidance](./docs-authoring.md#compatibility-and-links): link maintained upstream docs and avoid patch-pinned documentation URLs. Include runtime, behavioral, or platform limits when they affect selection.
 - `[manual]` When a workflow chooses a tool, require [Tool Selection](./tool-selection.md) at that decision.
 - `[manual]` Keep selection policy with the narrowest skill owner and mechanics upstream. Reference the entry from the workflow or lifecycle that uses it; update affected templates and remove contradictory defaults in the same change. A broader catalog may link the same tools for discovery without repeating their contracts.
-- `[manual]` When the skill has Review Criteria, connect its concrete adoption and version-freshness checks to Preferred Tools and require [Preferred Tool Assessment](../references/review-standard.md#preferred-tool-assessment) before that assessment. Keep tool-specific compatibility and behavior checks with the owning skill.
+- `[manual]` When the skill has Review Criteria, connect its concrete adoption and version-freshness checks to Preferred Tools and require [Preferred Tool Assessment](./review-standard.md#preferred-tool-assessment) before that assessment. Keep tool-specific compatibility and behavior checks with the owning skill.
 
 ## Required OpenClaw Metadata
 
@@ -163,6 +169,17 @@ skill-folder/
 - `[warn]` `generic` is the fallback type. Prefer a narrower type when one clearly fits.
 - `[warn]` Additional skill types should add a new canonical full template under `tanaab-skill-author` instead of inventing an unrelated structure without a strong reason.
 - `[manual]` Check whether each new or retained hoisted file still passes the hoist test instead of merely reflecting historical placement.
+
+## Project-Management Skill Names and Types
+
+- Treat project management as a domain and category, not a skill type.
+- Lead skill names with the domain concept when the skill owns a project, task, project milestone, or release workflow.
+- Lead with GitHub when GitHub-specific mechanics are the owned product surface, such as Actions or workflow topology.
+- Retain repository or repo in a technical skill name when the repository container, layout, configuration, or tooling baseline is the exact owned surface. Do not rename such a surface to project authoring merely to remove provider vocabulary.
+- Use an `integration` skill for one provider-backed object or mutation boundary whose inputs, authorization, and remote failures dominate the workflow.
+- Use a `workflow` skill for a fixed lifecycle that coordinates evidence or handoffs across multiple objects without becoming a dynamic router.
+- Keep separate skills when tools, permissions, mutation boundaries, or failure modes differ materially, even when they participate in the same project lifecycle.
+- Keep project-container mutation, task-state assessment, release authoring, and whole-project review in their owning skills.
 
 ## Scope and Size Rules
 

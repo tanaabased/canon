@@ -145,13 +145,21 @@ describe('skills/skill-author/lib/skill-ownership', () => {
   });
 
   it('should render explicit ownership through all existing type templates', async () => {
-    for (const type of ['generic', 'coding', 'integration', 'workflow', 'meta']) {
-      const { result } = await scaffold({
+    for (const type of ['generic', 'coding', 'integration', 'workflow', 'meta', 'advisor']) {
+      const { result, skillDir } = await scaffold({
         owner: 'pirog',
+        slug: type === 'advisor' ? 'example-advisor' : 'example',
         type,
         outputDir: path.join(rootDir, type),
       });
       assert.deepEqual(result.errors, [], type);
+      if (type === 'advisor') {
+        const guide = await readFile(path.join(skillDir, 'references/example.md'), 'utf8');
+        const wrapper = await readFile(path.join(skillDir, 'SKILL.md'), 'utf8');
+        assert.ok(guide.startsWith('# Example'));
+        assert.ok(wrapper.includes('contributors/example.md'));
+        assert.ok(wrapper.includes('(./references/example.md)'));
+      }
     }
   });
 

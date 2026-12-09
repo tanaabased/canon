@@ -20,9 +20,9 @@ jobs:
       - name: Verify the development build leaves source links intact
         run: |
           bun run build:plugin
-          companion=skills/javascript-author/references/code-stack-preferences.md
+          companion=skills/javascript-advisor/standards/code-stack-preferences.md
           git diff --exit-code -- skills/
           test -L "$companion"
           test ! -e dist/.git
           test ! -L "dist/$companion"
-          cmp "references/code-stack-preferences.md" "dist/$companion"
+          cmp "standards/code-stack-preferences.md" "dist/$companion"

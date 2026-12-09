@@ -24,8 +24,8 @@ Use [ARIA in HTML](https://www.w3.org/TR/aria-in-html/) and [WAI-ARIA Authoring 
 
 ## Current Ownership
 
-- `tanaab-vue-author` owns component-level semantics, ARIA state, accessible names, labels, keyboard behavior, and focus order.
-- `tanaab-vitepress-author` owns reuse of accessible global components and semantic HTML in VitePress Markdown pages.
+- `tanaab-vue-advisor` owns component-level semantics, ARIA state, accessible names, labels, keyboard behavior, and focus order.
+- `tanaab-vitepress-advisor` owns reuse of accessible global components and semantic HTML in VitePress Markdown pages.
 - Repo-local `AGENTS.md` files may carry temporary project-specific accessibility rules for a theme repo, especially when the rule depends on local brand tokens or visual conventions.
 
 ## Revisit Criteria

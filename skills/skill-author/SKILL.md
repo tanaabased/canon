@@ -46,15 +46,15 @@ Read and apply every applicable document before the dependent work. A summary or
 
 - **Always:** [Skill Standard](./standards/skill-standard.md), including its required-reading contract.
 - **Before reviewing or optimizing a skill or collection:** [Optimization Operations](./references/optimization-operations.md).
-- **Before choosing a project-management skill name:** [Project Management Model](./references/project-management-model.md).
+- **Before choosing a project-management skill name:** [Project-Management Skill Names and Types](./standards/skill-standard.md#project-management-skill-names-and-types).
 - **Before authoring issue-backed commits:** [Commit Subjects](./standards/git-commit-subjects.md).
-- **Before maintaining a dedicated review skill:** [Review Standard](./references/review-standard.md).
-- **Before reviewing preferred-tool recommendations:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/docs-authoring.md#compatibility-and-links).
+- **Before maintaining a dedicated review skill:** [Review Standard](./standards/review-standard.md).
+- **Before reviewing preferred-tool recommendations:** [Review Standard — Preferred Tool Assessment](./standards/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/docs-authoring.md#compatibility-and-links).
 - **Before changing skill prose or references, or reviewing their style:** [Documentation Standards](./standards/docs-authoring.md), including style selection for the target repository.
-- **Before changing skill-owned JavaScript or TypeScript:** [Coding Stack Preferences](./references/code-stack-preferences.md), [JavaScript Repo Structure](./references/code-javascript-repo-structure.md), and [JavaScript Function Data Flow](./references/code-javascript-function-data-flow.md).
-- **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
-- **Before creating or editing a Canon skill template:** [Template Placeholders](./references/template-placeholders.md).
-- **Before scaffolding or reviewing type shape:** the matching [generic](./templates/generic.md), [coding](./templates/coding.md), [integration](./templates/integration.md), [workflow](./templates/workflow.md), or [meta](./templates/meta.md) template; read only the selected type.
+- **Before changing skill-owned JavaScript or TypeScript:** [Coding Stack Preferences](./standards/code-stack-preferences.md), [JavaScript Repo Structure](./standards/code-javascript-repo-structure.md), and [JavaScript Function Data Flow](./standards/code-javascript-function-data-flow.md).
+- **Before choosing validation checks:** [Verification Boundaries](./standards/verification-boundaries.md).
+- **Before creating or editing a Canon skill template:** [Template Placeholders](./standards/template-placeholders.md).
+- **Before scaffolding or reviewing type shape:** the matching [advisor](./templates/advisor.md), [generic](./templates/generic.md), [coding](./templates/coding.md), [integration](./templates/integration.md), [workflow](./templates/workflow.md), or [meta](./templates/meta.md) template; read only the selected type.
 
 ## When to Use
 
@@ -139,7 +139,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/git-commit-subjects.md).
 
-1. For a preferred-tool recommendation review, follow [Review Preferred Tools](#review-preferred-tools) and stop at its proposal. Otherwise determine whether the task is create, standardize, validate, or optimize, and whether the target is one skill or a repository-local skill collection. Choose `type` whenever the task changes or asserts skill identity, read any durable project `owner`, `namespace`, or `container` override from the applicable `AGENTS.md`, and challenge whether the surface is really a live skill or would be better owned by a repo template. For project-management surfaces, apply [`./references/project-management-model.md`](./references/project-management-model.md) before choosing a domain- or provider-led name.
+1. For a preferred-tool recommendation review, follow [Review Preferred Tools](#review-preferred-tools) and stop at its proposal. Otherwise determine whether the task is create, standardize, validate, or optimize, and whether the target is one skill or a repository-local skill collection. Choose `type` whenever the task changes or asserts skill identity, read any durable project `owner`, `namespace`, or `container` override from the applicable `AGENTS.md`, and challenge whether the surface is really a live skill or would be better owned by a repo template. For project-management surfaces, apply [Project-Management Skill Names and Types](./standards/skill-standard.md#project-management-skill-names-and-types) before choosing a domain- or provider-led name.
 
 2. Complete the applicable Required Reading before making dependent decisions. When authoring in the Canon source checkout, read `skills/AGENTS.md` before scaffolding or editing a skill.
 
@@ -174,7 +174,7 @@ When authoring issue-backed commits, apply the shared [commit-subject convention
 Use this workflow for requests to refresh what selected skills recommend. Keep the review read-only; Project Review owns adoption and freshness in a consuming project.
 
 1. Complete the applicable Required Reading. Use the skills or upstream repositories named in the request; if neither supplies a bounded scope, ask for one rather than scanning an organization or every installed skill.
-2. Start from those skills' existing tool links and explicitly supplied new sources. Inspect authoritative releases, maintained documentation, and package or action contracts under [Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment). Distinguish shipped compatible capabilities from unreleased or inaccessible candidates; record reviewed releases and uncertainty in the report, while proposed guidance links maintained documentation.
+2. Start from those skills' existing tool links and explicitly supplied new sources. Inspect authoritative releases, maintained documentation, and package or action contracts under [Preferred Tool Assessment](./standards/review-standard.md#preferred-tool-assessment). Distinguish shipped compatible capabilities from unreleased or inaccessible candidates; record reviewed releases and uncertainty in the report, while proposed guidance links maintained documentation.
 3. Assign each justified recommendation to the narrowest existing skill owner. Assess applicability, runtime and platform limits, behavior, migration cost, and maintenance benefit; retain existing choices when replacement has no material payoff.
 4. Reconcile each proposed change with its point-of-use instructions, Review Criteria facet, templates, and shared references. Remove stale or duplicated guidance; keep API and input details upstream. Report ownership gaps without inventing another skill.
 5. Return justified changes and material deferrals with owners, affected paths, upstream evidence, and proportional validation. Stop before editing guidance, installing tools, migrating projects, or publishing anything; implementation requires a later explicit request.
@@ -197,7 +197,7 @@ Use this workflow for requests to refresh what selected skills recommend. Keep t
 
 - [./standards/skill-standard.md](./standards/skill-standard.md): naming, structure, metadata, and validation contract
 - [./references/optimization-operations.md](./references/optimization-operations.md): shared evidence-led operations for persistent-surface and portfolio optimization
-- [./references/project-management-model.md](./references/project-management-model.md): domain naming, GitHub mappings, lifecycle ownership, and project-management skill type boundaries
+- [./references/project-management-model.md](./references/project-management-model.md): domain terms and GitHub mappings
 - [./templates/meta.md](./templates/meta.md): canonical full-template model for `meta` skills; sibling templates define the other type shapes
 - [./scripts/init-skill.js](./scripts/init-skill.js): deterministic scaffolder for canonical full templates
 - [./scripts/validate-skill.js](./scripts/validate-skill.js): validation entrypoint for skill directories

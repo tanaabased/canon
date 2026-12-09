@@ -73,35 +73,35 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Code and interface authoring
 
-| Skill                                                                           | Owns                                                                         |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`tanaab-architecture-review`](./skills/architecture-review/)                   | Source-grounded architecture reviews and proportionate refactoring plans.    |
-| [`tanaab-codex-plugin-author`](./skills/codex-plugin-author/)                   | Codex plugin packaging, validation, npm delivery, and archive migration.     |
-| [`tanaab-javascript-author`](./skills/javascript-author/)                       | JavaScript, TypeScript, and Bun implementation.                              |
-| [`tanaab-javascript-cli-author`](./skills/javascript-cli-author/)               | JavaScript and TypeScript CLI source, distribution, help, and versioning.    |
-| [`tanaab-javascript-repo-standardizer`](./skills/javascript-repo-standardizer/) | JavaScript, TypeScript, and Bun repository baselines.                        |
-| [`tanaab-openclaw-plugin-author`](./skills/openclaw-plugin-author/)             | Native OpenClaw plugin authoring and delivery.                               |
-| [`tanaab-shell-cli-author`](./skills/shell-cli-author/)                         | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety.    |
-| [`tanaab-testing-review`](./skills/testing-review/)                             | Read-only test-value, coverage, reliability, and cost reviews across layers. |
-| [`tanaab-vitepress-author`](./skills/vitepress-author/)                         | VitePress documentation and static-site surfaces.                            |
-| [`tanaab-vue-author`](./skills/vue-author/)                                     | Vue 3 components, behavior tests, docs examples, and npm libraries.          |
+| Skill                                                                 | Owns                                                                         |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [`tanaab-architecture-review`](./skills/architecture-review/)         | Source-grounded architecture reviews and proportionate refactoring plans.    |
+| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.     |
+| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.       |
+| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning.    |
+| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                               |
+| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety.    |
+| [`tanaab-testing-review`](./skills/testing-review/)                   | Read-only test-value, coverage, reliability, and cost reviews across layers. |
+| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                            |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.          |
 
 ### GitHub and delivery
 
-| Skill                                                               | Owns                                                                |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`tanaab-github-action-author`](./skills/github-action-author/)     | GitHub Action metadata, runtime artifacts, and documentation.       |
-| [`tanaab-github-workflow-author`](./skills/github-workflow-author/) | GitHub Actions triggers, permissions, jobs, and reusable workflows. |
-| [`tanaab-release-author`](./skills/release-author/)                 | Changelog-backed GitHub Release drafts and readiness checks.        |
+| Skill                                                                 | Owns                                                                 |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`tanaab-github-action-advisor`](./skills/github-action-advisor/)     | GitHub Action metadata, runtime artifacts, and documentation.        |
+| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/) | GitHub Actions triggers, permissions, jobs, and reusable workflows.  |
+| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/)         | npm package identity, tarball validation, channels, and publication. |
+| [`tanaab-release-author`](./skills/release-author/)                   | Changelog-backed GitHub Release drafts and readiness checks.         |
 
 ### Documentation and meta
 
 | Skill                                                                     | Owns                                                          |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`tanaab-changelog-author`](./skills/changelog-author/)                   | `CHANGELOG.md` authoring and maintenance.                     |
+| [`tanaab-changelog-advisor`](./skills/changelog-advisor/)                 | `CHANGELOG.md` authoring and maintenance.                     |
 | [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/) | Direct file-format checks in the Codex Cloud skill reader.    |
 | [`tanaab-plugin-info`](./skills/plugin-info/)                             | Installed Canon version, author, and shipped skill inventory. |
-| [`tanaab-readme-author`](./skills/readme-author/)                         | Repository READMEs and companion guides.                      |
+| [`tanaab-readme-advisor`](./skills/readme-advisor/)                       | Repository READMEs and companion guides.                      |
 | [`tanaab-skill-author`](./skills/skill-author/)                           | Skill scaffolding, validation, and portfolio review.          |
 
 ## Development

@@ -143,6 +143,7 @@ export async function initializeSkill(options) {
   const slug = rawSlug.startsWith(namespacePrefix)
     ? rawSlug.slice(namespacePrefix.length)
     : rawSlug;
+  const guideSubject = slug.replace(/-advisor$/, '');
   const skillId = `${namespacePrefix}${slug}`;
   const inferredCategoryTag = inferSkillCategoryTag({
     description: normalizedDescription,
@@ -184,6 +185,7 @@ export async function initializeSkill(options) {
     description: normalizedDescription,
     description_yaml: quoteYaml(normalizedDescription),
     display_name: displayName,
+    guide_subject: guideSubject,
     license: CANON_SKILL_LICENSE,
     metadata_tags_yaml: renderMetadataTagsYaml(tags),
     openclaw_emoji: quoteYaml(openclawEmoji),
@@ -208,6 +210,13 @@ export async function initializeSkill(options) {
   try {
     await mkdir(path.join(staged, 'agents'), { recursive: true });
     await mkdir(path.join(staged, 'assets'));
+    if (type === 'advisor') {
+      await mkdir(path.join(staged, 'references'));
+      await writeFile(
+        path.join(staged, 'references', `${guideSubject}.md`),
+        `# ${displayName}\n\nDescribe the change, show a working example, and explain how to verify it in a clone.\n`,
+      );
+    }
     await writeFile(path.join(staged, 'SKILL.md'), skillContent, 'utf8');
     await writeFile(path.join(staged, 'agents/openai.yaml'), openAiContent, 'utf8');
     await writeFile(path.join(staged, 'assets/icon-small.svg'), smallIcon);

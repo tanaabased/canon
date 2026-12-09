@@ -6,7 +6,7 @@ Contract version: `tanaab/task-management/v2`
 
 ## Purpose
 
-These fixtures are the shared comparison surface for Task Author, GitHub Issue Form Author, and GitHub Issue Schema Author. Their completion assertions also constrain Task Completion Check. Apply them with [the task management contract](./task-management-contract.md).
+These fixtures are the shared comparison surface for Task Author, GitHub Issue Form Author, and GitHub Issue Schema Author. Their completion assertions also constrain Task Completion Check. Apply them with [the task management contract](../standards/task-management-contract.md).
 
 The cases are descriptive golden fixtures, not live GitHub operations. The shared executable fixture support and cross-skill equivalence spec live in the repository `test/` surface, while effect-specific fake-client coverage remains with each owning skill.
 
@@ -27,7 +27,7 @@ Unless a case states otherwise, its populated Priority and date values are suppl
 - Keep Complexity model-neutral and Impact independent of delivery cost.
 - Preview every write and re-read every managed value afterward.
 - Report partial success honestly rather than treating an issue URL as complete success.
-- Require at least one linked completion pull request before an open task can become ready. Keep external or sensitive evidence safely summarized rather than publishing private material.
+- For repository work, expect a merged delivery pull request to the default branch and an issue closed as completed. For work outside the repository, an issue closed as completed suffices. An issue closed as not planned or duplicate is unfulfilled. Keep sensitive evidence private.
 
 ## Fixture Matrix
 

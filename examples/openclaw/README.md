@@ -26,9 +26,9 @@ openclaw skills list --json | jq -e --argjson expected "$expected" \
   '[.skills[] | select(.name | startswith("tanaab-"))] | (map(.name) | sort) == $expected and all(.modelVisible)'
 
 # should install the shared coding stack reference as a regular companion file
-skill_file=$(openclaw skills info tanaab-javascript-author --json | jq -er '.filePath')
-companion="$(dirname "$skill_file")/references/code-stack-preferences.md"
-test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/references/code-stack-preferences.md" "$companion"
+skill_file=$(openclaw skills info tanaab-javascript-advisor --json | jq -er '.filePath')
+companion="$(dirname "$skill_file")/standards/code-stack-preferences.md"
+test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/standards/code-stack-preferences.md" "$companion"
 
 # should register guidance when conversation access is granted
 openclaw config set plugins.entries.tanaab.hooks.allowConversationAccess true

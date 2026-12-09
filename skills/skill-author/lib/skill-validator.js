@@ -243,6 +243,9 @@ function validateFrontmatter({
     errors.push(`Frontmatter name must start with \`${namespacePrefix}\`.`);
   }
 
+  if (actualType === 'advisor' && !frontmatter.name?.endsWith('-advisor')) {
+    errors.push('An advisor name must end in -advisor.');
+  }
   if (declaredTags && !Array.isArray(declaredTags)) {
     errors.push('SKILL.md frontmatter metadata.tags must be a list of strings.');
   }
@@ -454,7 +457,9 @@ function buildManualChecks({ expectedType }) {
   const checks = [
     'Check that the description clearly says what the skill does and when to use it.',
     'Check that the skill owns one narrow, concrete surface.',
-    'Check that governing policies appear in Required Reading with direct links and explicit Always or Before triggers, before the decisions they govern; omit the section only when there are no governing references.',
+    expectedType === 'advisor'
+      ? 'Check that Workflow reads the repository guide first, falls back to the complete bundled guide when absent, and preserves local decisions on refresh.'
+      : 'Check that governing policies appear in Required Reading with direct links and explicit Always or Before triggers, before the decisions they govern; omit the section only when there are no governing references.',
     'Check required-reading coverage, nested policy dependencies, point-of-use constraints, and conflicting or unnecessary reads; Bundled Resources alone does not establish coverage.',
     'For instruction-following changes, inspect representative traces and artifacts for timely reads and policy compliance, including applicable and inapplicable conditional cases; report unrun trials separately from structural validation.',
     'Check that bundled resources stay local unless they clearly pass the hoist test for repo-root canon.',

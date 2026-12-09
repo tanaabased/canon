@@ -3,7 +3,7 @@
 Use these rules when shaping human or machine-readable CLI output in Tanaab-managed repos.
 
 - Treat this file as the shared CLI contract layer. Runtime- or shell-specific skills should add only local deltas instead of restating the whole surface.
-- Pair this reference with [code-stack-preferences.md](../references/code-stack-preferences.md) for runtime defaults and with the owning surface skill for implementation details.
+- Pair this reference with [code-stack-preferences.md](./code-stack-preferences.md) for runtime defaults and with the owning surface skill for implementation details.
 
 ## Goals
 
@@ -64,6 +64,10 @@ Use these rules when shaping human or machine-readable CLI output in Tanaab-mana
 - Do not mix human headings, status lines, hints, or ANSI styling into machine-readable `stdout`; send diagnostics to `stderr` or the owning platform's diagnostic logger.
 - Derive human and machine renderers from the same normalized result so fields, ordering, and success or failure state do not drift between modes.
 - Preserve the command's exit-status contract independently of output mode; machine-readable output must not turn failures into success or hide a child command's exit status.
+
+## Shell wrappers
+
+When a shell wrapper delegates to another command, preserve argument boundaries, including quoted spaces and empty arguments, and propagate the command’s exit status. Preserve these behaviors on each supported shell when changing the wrapper or its tests.
 
 ## Implementation Notes
 

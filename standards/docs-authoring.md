@@ -10,7 +10,7 @@ The shared default follows [Agent System's documentation voice](https://github.c
 
 - Lead with what the reader can do or needs to know, then explain the reason, consequence, or next step. Name the tool or runtime when it performs the action.
 - Use familiar words and active verbs. Keep useful technical precision, and explain the practical effect of terms the reader needs to understand.
-- Use normal sentence capitalization, exact product and identifier casing, and natural contractions. For comments in source and code examples, apply [code comment casing](../references/docs-inline-code-and-api.md#code-comment-casing). Be personable without relying on familiarity, catchphrases, teasing, profanity, or inflated claims.
+- Use normal sentence capitalization, exact product and identifier casing, and natural contractions. For comments in source and code examples, apply [code comment casing](./docs-inline-code-and-api.md#code-comment-casing). Be personable without relying on familiarity, catchphrases, teasing, profanity, or inflated claims.
 - Keep paragraphs focused. Use lists for steps or parallel choices and tables for lookup details; cut repetition instead of compressing explanations into fragments.
 - State limitations and failures calmly and specifically. Explain the consequence and the next supported action. Distinguish configured state, accepted requests, execution, and verified completion.
 
@@ -34,11 +34,11 @@ Follow existing links and site navigation to find other documentation. This inve
 
 ## Machine Names and Versions
 
-Use backticks for concrete machine names: packages, skills, channels, tools, files, identifiers, CLI commands and flags, and literal versions or version ranges. Name the affected surface explicitly when it helps the reader identify what changed; retain normal prose for human-facing product names. For example: `tanaab-vue-author`, `@tanaab/component-playground`, `edge`, `bun run test`, and `1.2.3`.
+Use backticks for concrete machine names: packages, skills, channels, tools, files, identifiers, CLI commands and flags, and literal versions or version ranges. Name the affected surface explicitly when it helps the reader identify what changed; retain normal prose for human-facing product names. For example: `tanaab-vue-advisor`, `@tanaab/component-playground`, `edge`, `bun run test`, and `1.2.3`.
 
 ## Compatibility and Links
 
-- Follow the project's [maturity and compatibility commitments](../references/code-stack-preferences.md#project-maturity-and-compatibility) when describing stability, deprecation, or migration; do not invent guarantees or migration obligations for an unsettled surface.
+- Follow the project's [maturity and compatibility commitments](./code-stack-preferences.md#project-maturity-and-compatibility) when describing stability, deprecation, or migration; do not invent guarantees or migration obligations for an unsettled surface.
 - Link to maintained upstream documentation or the upstream default branch for current guidance. Document minimum compatibility or a supported range only when it affects the reader's choice, such as `1.0.2+`, `^2.0.0`, or `2.x`; a range describes supported compatibility, not necessarily an open-ended minimum. Avoid release-tag and commit-pinned documentation links in ongoing guidance.
 - Read current runtime and dependency versions from project declarations rather than repeating them in prose. A current documentation link does not make unreleased features available in the installed package.
 - Preserve exact versions in release history, historical evidence, reproducible fixtures, lockfiles, and intentional execution pins. Record the release or commit inspected during an audit in its review report rather than turning that snapshot into a permanent guidance link.

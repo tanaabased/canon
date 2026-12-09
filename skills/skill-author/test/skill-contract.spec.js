@@ -12,7 +12,9 @@ const TEMPLATE_DIR = path.resolve(TEST_DIR, '..', 'templates');
 
 describe('skills/skill-author/templates', () => {
   it('should allow Required Reading after Overview or omit it, but reject late reading sections', async () => {
-    const templateNames = (await readdir(TEMPLATE_DIR)).filter((name) => name.endsWith('.md'));
+    const templateNames = (await readdir(TEMPLATE_DIR)).filter(
+      (name) => name.endsWith('.md') && name !== 'advisor.md',
+    );
 
     for (const templateName of templateNames) {
       const { body, frontmatter } = splitLeadingSkillFrontmatter(
@@ -38,8 +40,10 @@ describe('skills/skill-author/templates', () => {
     }
   });
 
-  it('should allow Preferred Tools to be present or absent before Workflow for every type', async () => {
-    const templateNames = (await readdir(TEMPLATE_DIR)).filter((name) => name.endsWith('.md'));
+  it('should allow Preferred Tools to be present or absent before Workflow in overview-led templates', async () => {
+    const templateNames = (await readdir(TEMPLATE_DIR)).filter(
+      (name) => name.endsWith('.md') && name !== 'advisor.md',
+    );
 
     for (const templateName of templateNames) {
       const { body, frontmatter } = splitLeadingSkillFrontmatter(
@@ -67,6 +71,26 @@ describe('skills/skill-author/templates', () => {
     }
   });
 
+  it('should put advisor guide selection first and allow optional review and handoff sections', async () => {
+    const { body, frontmatter } = splitLeadingSkillFrontmatter(
+      await readFile(path.join(TEMPLATE_DIR, 'advisor.md'), 'utf8'),
+    );
+    const headings = extractTopLevelSkillHeadings(body);
+    assert.deepEqual(headings.slice(1, 4), [
+      '## Workflow',
+      '## Adopt the guide',
+      '## Update the guide',
+    ]);
+    assert.equal(
+      hasOrderedSkillSections(
+        body.split('## Related skills')[0],
+        headings,
+        frontmatter.optional_top_level_headings,
+      ),
+      true,
+    );
+  });
+
   it('should expose Deployment as an optional coding facet before GitHub Actions', async () => {
     const templateContent = await readFile(path.join(TEMPLATE_DIR, 'coding.md'), 'utf8');
     const { body, frontmatter } = splitLeadingSkillFrontmatter(templateContent);
@@ -80,7 +104,9 @@ describe('skills/skill-author/templates', () => {
   });
 
   it('should expose Review Criteria as an optional facet before bundled resources', async () => {
-    const templateNames = (await readdir(TEMPLATE_DIR)).filter((name) => name.endsWith('.md'));
+    const templateNames = (await readdir(TEMPLATE_DIR)).filter(
+      (name) => name.endsWith('.md') && name !== 'advisor.md',
+    );
 
     for (const templateName of templateNames) {
       const templateContent = await readFile(path.join(TEMPLATE_DIR, templateName), 'utf8');

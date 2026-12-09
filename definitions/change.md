@@ -1,3 +1,3 @@
 # Change
 
-A change is the required vehicle for delivering work and reviewing completion for one or more tasks.
+A change is a reviewable unit of repository work that can deliver one or more tasks.

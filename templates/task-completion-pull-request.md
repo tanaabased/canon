@@ -26,7 +26,7 @@ For a Bug, complete this section. For other task kinds, remove it.
 
 ## Deliverables
 
-List repository artifacts, safe external links, or the verified external outcome. When no repository artifact is appropriate, say so and explain what evidence supports completion.
+List the repository changes and any safe external links that help reviewers verify delivery.
 
 ## Validation
 

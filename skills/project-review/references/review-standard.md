@@ -1,1 +1,0 @@
-../../../references/review-standard.md

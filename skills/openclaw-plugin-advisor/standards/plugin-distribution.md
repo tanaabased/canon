@@ -1,0 +1,1 @@
+../../../standards/plugin-distribution.md
