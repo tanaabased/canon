@@ -2,7 +2,7 @@
 
 ## Validation Contract
 
-Use this file as the source of truth for canon skill validation.
+Apply this standard together with the [required files and host metadata](../references/skill-format.md) when validating a Canon skill.
 
 - `[error]` means the skill should fail validation.
 - `[warn]` means the skill is probably shaped poorly and should be reviewed.
@@ -26,33 +26,6 @@ Use this file as the source of truth for canon skill validation.
 - `[manual]` Prefer domain-led names for skills that own projects, tasks, project milestones, or releases. Treat those concepts as lowercase ordinary nouns in prose; retain capitalization only in proper skill, product, or document names.
 - `[manual]` Prefer provider-led names when provider-specific mechanics are the owned surface, and retain repository or repo when a technical container, layout, configuration, or tooling baseline is the exact owned surface.
 - `[manual]` For project-management surfaces, prefer `integration` for one provider-backed object or mutation boundary and `workflow` for a fixed lifecycle spanning multiple objects.
-
-## Required Files
-
-```text
-skill-folder/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-├── bin/           # optional, public human-facing commands
-├── lib/           # optional, skill-specific libraries and orchestration
-├── scripts/       # optional, internal agent- or machine-facing commands
-├── utils/         # optional, independently testable units
-├── test/          # optional, flat tests and test support owned by this skill
-├── templates/     # optional, only when unique to this skill
-├── assets/        # optional, only when unique to this skill
-└── references/    # optional, only when unique to this skill
-```
-
-- In plugin-contained skill trees, `skill-folder/` is the unprefixed surface id while frontmatter `name` retains the configured public namespace.
-
-- `[error]` `SKILL.md` must exist.
-- `[error]` `agents/openai.yaml` must exist.
-- `[warn]` Create optional resource directories only when the skill actually needs them.
-- `[manual]` Write reader-facing documentation in `references/*.md`. For a starter the model adapts, use `<name>-example.<extension>.md`, as in `release-example.yml.md`. For Markdown or an extensionless dotfile, use a single `.md` suffix, as in `readme-example.md` or `prettierignore-example.md`. Give the destination path and fenced source. Explain when each consuming skill uses it, which behavior must survive adaptation, and which settings change. Use a longer outer fence for Markdown containing code blocks. Link to a concrete file. Reserve repository `examples/<scenario>/README.md` for runnable Leia scenarios.
-- `[manual]` Keep exact-copy and machine-consumed inputs in `templates/` in their original format. Import runtime inputs into the consuming Bun command where practical. Keep catalog icons in `assets/`.
-- `[manual]` Choose formats by consumer. Consult the [skill reader format findings](../references/skill-reader-formats.md) and probe unverified extensions in the intended reader before linking them as instructions.
-- `[warn]` Do not add auxiliary repo-style docs inside a skill such as `README.md`, `CHANGELOG.md`, or installation guides unless a runtime requires them.
 
 ## Required SKILL.md Shape
 
@@ -119,33 +92,6 @@ Offer to seed the whole guide when absent. On adoption, connect it to `CONTRIBUT
 - `[manual]` Keep selection policy with the narrowest skill owner and mechanics upstream. Reference the entry from the workflow or lifecycle that uses it; update affected templates and remove contradictory defaults in the same change. A broader catalog may link the same tools for discovery without repeating their contracts.
 - `[manual]` When the skill has Review Criteria, connect its concrete adoption and version-freshness checks to Preferred Tools and require [Preferred Tool Assessment](./review-standard.md#preferred-tool-assessment) before that assessment. Keep tool-specific compatibility and behavior checks with the owning skill.
 
-## Required OpenClaw Metadata
-
-- `[error]` `metadata.openclaw` must be a mapping.
-- `[error]` `metadata.openclaw.emoji` must be a nonempty skill-specific string.
-- `[error]` `metadata.openclaw.homepage` must be a nonempty HTTPS URL.
-- `[error]` Optional `metadata.openclaw.os` must be a list containing only `darwin`, `linux`, or `win32`.
-- `[error]` Known lists beneath optional `metadata.openclaw.requires` must contain nonempty strings.
-- `[manual]` Add OpenClaw dependency gates only for hard load-time requirements. Do not require Bun universally for prose-only skills.
-- `[manual]` Preserve supported or custom OpenClaw fields that the canonical validator does not own.
-- `[manual]` Keep OpenClaw skill metadata in `SKILL.md`, not `agents/openai.yaml`. Add a native OpenClaw plugin manifest only when the package also owns a native OpenClaw code-plugin surface.
-
-## Required OpenAI Metadata
-
-- `[error]` `agents/openai.yaml` must contain `interface.display_name`, `interface.short_description`, `interface.default_prompt`, and `interface.brand_color`.
-- `[error]` `agents/openai.yaml` must contain `interface.icon_small` and `interface.icon_large`.
-- `[error]` Under the default `tanaab` namespace, `interface.short_description` must start with `Tanaab-based`.
-- `[error]` Under a custom public namespace, preserve product-oriented short-description prose without injecting the Tanaab description prefix.
-- `[error]` `interface.icon_small` and `interface.icon_large` must point to existing relative skill asset paths.
-- `[error]` `interface.default_prompt` should explicitly mention the skill by `$<machine-id>`.
-- `[error]` Under the default `tanaab` namespace, `interface.brand_color` must equal `#00c88a`; under a custom namespace it must be a six-digit hexadecimal product brand color.
-- `[error]` Optional `policy.allow_implicit_invocation` must be a boolean when present.
-- `[error]` Optional `dependencies.tools` entries must declare at least `type` and `value` when present.
-- `[warn]` `display_name` should be unprefixed by default unless the user explicitly wants `Tanaab` in the human-facing title.
-- `[manual]` `short_description` should describe the skill outcome after any namespace-required description prefix.
-- `[manual]` Use `policy.allow_implicit_invocation: false` only when a skill should require explicit `$<machine-id>` invocation.
-- `[manual]` Use `dependencies.tools` only for real tool dependencies that improve execution, such as an MCP server the skill directly needs.
-
 ## Resource Placement Rules
 
 - `[error]` Start every skill from the canonical full type template owned by `tanaab-skill-author`.
@@ -194,7 +140,7 @@ Offer to seed the whole guide when absent. On adoption, connect it to `CONTRIBUT
 - `[warn]` Prefer references for detailed facts, schemas, and long examples instead of stuffing them into `SKILL.md`.
 - `[warn]` Prefer scripts when deterministic reliability matters or the same code keeps being rewritten.
 - `[warn]` Keep bundled references one hop from `SKILL.md`; link to them directly instead of hiding them behind deeper navigation.
-- `[manual]` Skills that deliver issue-backed commits must link to the shared [commit-subject convention](./git-commit-subjects.md) from their authoring workflow rather than duplicating its rules.
+- `[manual]` Skills that deliver issue-backed commits must link to the shared [commit-subject convention](../guides/git-commit-subjects.md) from their authoring workflow rather than duplicating its rules.
 - `[manual]` For `coding` skills, load the [documentation change gate](./docs-authoring.md#documentation-change-gate) before deciding whether prose needs to change. Keep documentation-specific guidance reachable from `## Documentation`; `## Bundled Resources` is an inventory, not the primary discovery path. A required lifecycle section is not a requirement to change docs on every task.
 - `[manual]` For `coding` skills, testing artifacts belong in `## Testing` even when they are README- or Markdown-backed, unless the skill explicitly treats them as durable user-facing examples.
 - `[manual]` For `coding` skills, `Documentation` and `Testing` should each describe one canonical mechanism and one minimal example when an example materially shapes the skill.

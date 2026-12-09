@@ -10,27 +10,13 @@ The shared default follows [Agent System's documentation voice](https://github.c
 
 - Lead with what the reader can do or needs to know, then explain the reason, consequence, or next step. Name the tool or runtime when it performs the action.
 - Use familiar words and active verbs. Keep useful technical precision, and explain the practical effect of terms the reader needs to understand.
-- Use normal sentence capitalization, exact product and identifier casing, and natural contractions. For comments in source and code examples, apply [code comment casing](./docs-inline-code-and-api.md#code-comment-casing). Be personable without relying on familiarity, catchphrases, teasing, profanity, or inflated claims.
+- Use normal sentence capitalization, exact product and identifier casing, and natural contractions. For comments in source and code examples, apply [code comment casing](../guides/docs-inline-code-and-api.md#code-comment-casing). Be personable without relying on familiarity, catchphrases, teasing, profanity, or inflated claims.
 - Keep paragraphs focused. Use lists for steps or parallel choices and tables for lookup details; cut repetition instead of compressing explanations into fragments.
 - State limitations and failures calmly and specifically. Explain the consequence and the next supported action. Distinguish configured state, accepted requests, execution, and verified completion.
 
 Leave already-clear passages alone and apply the [documentation change gate](#documentation-change-gate) to voice cleanup too. Preserve factual claims, commands, identifiers, code, quoted/source material, links and anchors, consequential defaults and caveats, permission boundaries, executable Leia blocks, required formats, and published release history. Style edits must not weaken requirements or imply unverified success. Required skill headings, changelog formats, and language-specific code/comment conventions retain their own rules.
 
-## Inventory
-
-Common places to inspect when relevant to the change, including but not limited to:
-
-- `README.md`, including package- and directory-level READMEs
-- `ADVANCED.md`
-- `DEVELOPMENT.md` and `CONTRIBUTING.md`
-- `API.md` and `CLI.md`
-- `PLUGINS.md`, `CODEX.md`, and `OPENCLAW.md`
-- `CONFIG.md` and `CONFIGURATION.md`
-- `OPERATIONS.md`, `TROUBLESHOOTING.md`, and `UPGRADING.md`
-- Markdown and MDX pages under `docs/`, `doc/`, `website/`, or the project's configured content directories
-- Generated references and their source annotations
-
-Follow existing links and site navigation to find other documentation. This inventory does not require creating missing files or editing every surface inspected.
+See the [documentation inventory](../references/docs-inventory.md) when locating affected documentation.
 
 ## Machine Names and Versions
 

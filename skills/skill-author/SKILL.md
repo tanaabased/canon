@@ -44,16 +44,17 @@ Use this skill when the skill itself is the artifact being created, standardized
 
 Read and apply every applicable document before the dependent work. A summary or resource listing does not replace the read; reuse complete reads already available in the active context.
 
+- **Before creating or validating skill files or host metadata:** [skill format](./references/skill-format.md).
 - **Always:** [Skill Standard](./standards/skill-standard.md), including its required-reading contract.
 - **Before reviewing or optimizing a skill or collection:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a project-management skill name:** [Project-Management Skill Names and Types](./standards/skill-standard.md#project-management-skill-names-and-types).
-- **Before authoring issue-backed commits:** [Commit Subjects](./standards/git-commit-subjects.md).
+- **Before authoring issue-backed commits:** [Commit Subjects](./guides/git-commit-subjects.md).
 - **Before maintaining a dedicated review skill:** [Review Standard](./standards/review-standard.md).
 - **Before reviewing preferred-tool recommendations:** [Review Standard — Preferred Tool Assessment](./standards/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards/docs-authoring.md#compatibility-and-links).
 - **Before changing skill prose or references, or reviewing their style:** [Documentation Standards](./standards/docs-authoring.md), including style selection for the target repository.
-- **Before changing skill-owned JavaScript or TypeScript:** [Coding Stack Preferences](./standards/code-stack-preferences.md), [JavaScript Repo Structure](./standards/code-javascript-repo-structure.md), and [JavaScript Function Data Flow](./standards/code-javascript-function-data-flow.md).
+- **Before changing skill-owned JavaScript or TypeScript:** [Coding Stack Preferences](./standards/code-stack-preferences.md), [JavaScript Repo Structure](./guides/code-javascript-repo-structure.md), and [JavaScript Function Data Flow](./guides/code-javascript-guide.md#modules-and-functions).
 - **Before choosing validation checks:** [Verification Boundaries](./standards/verification-boundaries.md).
-- **Before creating or editing a Canon skill template:** [Template Placeholders](./standards/template-placeholders.md).
+- **Before creating or editing a Canon skill template:** [Template Placeholders](./guides/template-placeholders.md).
 - **Before scaffolding or reviewing type shape:** the matching [advisor](./templates/advisor.md), [generic](./templates/generic.md), [coding](./templates/coding.md), [integration](./templates/integration.md), [workflow](./templates/workflow.md), or [meta](./templates/meta.md) template; read only the selected type.
 
 ## When to Use
@@ -137,7 +138,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 - After explicit authorization, make the smallest contract-aligned individual and portfolio changes, deliberately retain and tailor or remove each Review Criteria facet, and update every affected skill ID, prompt, link, metadata reference, and consumer.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./standards/git-commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./guides/git-commit-subjects.md).
 
 1. For a preferred-tool recommendation review, follow [Review Preferred Tools](#review-preferred-tools) and stop at its proposal. Otherwise determine whether the task is create, standardize, validate, or optimize, and whether the target is one skill or a repository-local skill collection. Choose `type` whenever the task changes or asserts skill identity, read any durable project `owner`, `namespace`, or `container` override from the applicable `AGENTS.md`, and challenge whether the surface is really a live skill or would be better owned by a repo template. For project-management surfaces, apply [Project-Management Skill Names and Types](./standards/skill-standard.md#project-management-skill-names-and-types) before choosing a domain- or provider-led name.
 

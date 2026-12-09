@@ -7,9 +7,24 @@ Use this guide when designing GitHub Actions triggers, permissions, jobs, valida
 - Prefer Bun-first workflow wiring when a repository's runtime surface is JavaScript or TypeScript.
 - Select `tanaabased/actions/setup-bun@v1` or `setup-node@v1`, using project declarations and the correct package directory; retain direct upstream actions when required inputs or runners are unsupported.
 - Keep dependency installation, package caching, lint, and tests caller-owned. Runtime installers do not replace those steps.
-- Choose the workflow file for each gate. Give independent commands, runners, matrices, failure owners, or required checks their own workflow. For example, keep lint in `.github/workflows/pr-linter.yml` and the unit-test matrix in `.github/workflows/pr-unit-tests.yml`. Combine checks only when they run and fail together under the same owner and status check.
+- Choose the workflow file for each gate. Give independent commands, runners, matrices, failure owners, or required checks their own workflow. Combine checks only when they run and fail together under the same owner and status check.
 - For Bun-backed actions authored in JavaScript or TypeScript, prefer composite wrappers that install Bun and invoke a stable built JavaScript runtime artifact such as `dist/index.js`.
 - Keep the action contract in `README.md` when the repository's primary product is a GitHub Action.
+
+### Workflow files
+
+Use the applicable files under `.github/workflows/` for the surfaces the repository ships.
+
+| File                     | Purpose                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `pr-linter.yml`          | Lint, formatting, type-checking, and repository-specific static checks in JS/TS/Bun repositories. |
+| `pr-unit-tests.yml`      | Unit tests and their operating-system matrix.                                                     |
+| `pr-component-tests.yml` | Independently gated component tests, including Vue component behavior.                            |
+| `pr-examples-tests.yml`  | Leia scenarios that exercise the installed product.                                               |
+| `pr-build-checks.yml`    | Frontend lint and production builds.                                                              |
+| `release.yml`            | Deployment triggered by a published release.                                                      |
+
+Give another independent gate a descriptive filename, such as `pr-options-tests.yml` or `pr-sync-tests.yml`, when it needs its own runners, permissions, owner, or status check.
 
 ### Manual Dispatch
 
@@ -17,14 +32,16 @@ Omit `workflow_dispatch` by default. Add or retain it for a named operator opera
 
 ### Release Composition
 
+- In every publication job, set checkout `ref: ${{ github.sha }}` and `fetch-depth: 0`. The event SHA keeps all jobs on the original release commit even if `publish-repo` moves the tag before another job checks out; full history supplies branches and tags for preparation and synchronization. Fetch depth alone does not prevent the race.
+- Use `publish-<destination>` job IDs and matching `Publish <destination>` display names: `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub`, `publish-plugin` / `Publish Codex plugin`, and `publish-repo` / `Publish repo`. Use the same destination wording for live publishing steps; avoid sync/finalizer labels for repository publication. Preserve check identities that are bound to repository rules until those rules can be updated together.
 - For npm, prefer trusted publishing and tokenless dist-tag syncing with `publish-npm@v1.0.5` or later; the action installs a compatible Node/npm toolchain. Enable npm's `npm publish` and `npm dist-tag` trusted-publisher permissions. Token auth remains valid for unsupported registries, runners, or clients. Use `publish-npm`'s preferred `latest-tag` and `edge-tag` inputs for channel customization; select `latest` for a stable GitHub Release and `edge` for a prerelease. When release-event context is absent, use the SemVer fallback.
 - For a Codex plugin distributed through npm, validate the extracted plugin and confirm existing installs can migrate before retiring archive delivery.
 
 ## Pull request validation
 
-Give independently selectable checks separate workflows. Run lint in `pr-linter.yml` and unit tests in `pr-unit-tests.yml`. Install the project runtime and dependencies and add a separate type check when the project owns TypeScript. Format and check generated files after the last rewrite and before syncing. In Leia jobs, share linear setup and scope each credential to the scenarios that use it.
+Install the project runtime and dependencies and add a separate type check when the project owns TypeScript. Format and check generated files after the last rewrite and before syncing. In Leia jobs, share linear setup and scope each credential to the scenarios that use it.
 
-Keep required check names stable. Use `pr-component-tests.yml` for independent component behavior, `pr-examples-tests.yml` for installed scenarios, and `pr-build-checks.yml` for frontend builds. Use `release.yml` for publication on a published release. Give each destination its own permissions and retry boundary and check out the original event commit.
+Keep required check names stable. Give each release destination its own permissions and retry boundary.
 
 ## Usage example
 

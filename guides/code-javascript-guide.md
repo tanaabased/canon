@@ -4,6 +4,8 @@ Use this guide when implementing JavaScript, TypeScript, and Bun modules and mai
 
 ## Modules and functions
 
+These rules apply most strongly to `utils/` and other low-coupling helpers, but they are also a good default for ordinary repo-authored modules. Use them as a default shape, not as a reason to force unnatural refactors when existing local structure is already clearer.
+
 Keep small scopes flat. A focused spec can sit beside the module it exercises. Add role folders when they make the scope easier to navigate. Use `bin/` for commands people run, `scripts/` for automation entrypoints, `lib/` for orchestration, `utils/` for independent helpers, and a flat `test/` when grouping the scope’s tests helps. Preserve framework and package layouts and keep public entrypoints thin.
 
 - Normalize raw input and options near the top of the function.

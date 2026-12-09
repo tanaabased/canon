@@ -1,1 +1,0 @@
-../../../standards/code-javascript-repo-structure.md

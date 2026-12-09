@@ -46,6 +46,18 @@ Use these defaults for runtime, framework, and tooling choices in Tanaab-managed
 - Treat migration of unrelated JavaScript as an explicit follow-on decision rather than automatic cleanup.
 - In mixed-language Bun repos, use `allowJs` to support gradual adoption and keep static type-checking separate from execution or bundling.
 
+## Frontend defaults
+
+- Prefer Vue 3 for front-end component work.
+- Prefer VitePress 1 for static websites and documentation sites.
+- Prefer SCSS for Vue component and VitePress theme styling.
+- Use plain `.css` only when the task explicitly requires raw CSS or the surrounding toolchain does not support SCSS.
+- Do not choose Less or Stylus by default.
+
+## Linting and formatting
+
+Prefer ESLint for code quality and standalone Prettier for formatting. Configure them separately. Use the [JavaScript guide](../guides/code-javascript-guide.md#workspaces-and-development-tools) for the repository baseline.
+
 ## Testing Defaults
 
 The shared behavioral model has three layers. Classify by the boundary exercised, not by runner, duration, or filename; Mocha can run both units and components.
@@ -59,7 +71,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Apply [Validation Selection](./verification-boundaries.md#validation-selection) when choosing local checks and [verification boundaries](./verification-boundaries.md) for additional post-success checks.
 - Strict units avoid real filesystem, subprocess, network, credential, and timing dependencies. Inject those boundaries; extract cohesive decisions into `utils/` when that simplifies the code rather than forcing every function out of its owner.
 - Components can cover a subsystem smaller than a library and need not be UI components. Allow small isolated filesystem, socket, or process fixtures when that native contract is the subject. Inject incidental dependencies, keep external services fake, and keep installed functional loops in end-to-end coverage.
-- End-to-end coverage includes bounded installed integration, such as importing one public package API in an isolated consumer, as well as multi-system journeys such as installation through service restart and recovery. Choose the smaller flow that establishes the supported contract; use deterministic model fixtures when model judgment is not the contract. Follow [Leia policy](./test-leia-markdown-scenarios.md) for execution and artifact isolation.
+- End-to-end coverage includes bounded installed integration, such as importing one public package API in an isolated consumer, as well as multi-system journeys such as installation through service restart and recovery. Choose the smaller flow that establishes the supported contract; use deterministic model fixtures when model judgment is not the contract. Follow [Leia policy](../guides/test-writing-leia-scenarios.md) for execution and artifact isolation.
 - Choose the smallest layer that detects the regression. Composing functions does not require another suite; expose separately selectable fast units and components when their cost or boundary makes that useful. Use disjoint discovery patterns if splitting commands, such as `feature/*.spec.js` and `feature/*.component.js`, without another runner or mandatory component suite.
 - For expensive component suites, provide practical selection of coherent files or groups through the existing runner, preserving required build and fixture preparation. Select by affected contracts and consumers, including shared runtime adapters where applicable. Prefer explicit selection before adding a dependency-based selector; keep full coverage in its designated gate.
 - Classify [evidence per assertion](./verification-boundaries.md#evidence-and-static-checks), including in mixed suites. Lint, schema, build, packaging, and publication checks retain their distinct contracts; they do not require a fourth suite or establish runtime behavior by themselves.
@@ -67,7 +79,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Apply the shared [admission and retention gate](./verification-boundaries.md#assertion-strength) when adding, consolidating, or removing coverage. Identify surviving meaningful protection for consequential safety, protocol, and platform contracts; low-consequence detail may deliberately remain untested without a replacement.
 - For JS/TS/Bun units and components, prefer Mocha plus built-in `node:` assertions and appropriate fixture helpers. Preserve [Vue Advisor's Vitest and Vue Test Utils defaults](https://github.com/tanaabased/canon/blob/main/guides/code-vue-guide.md#verification) and effective existing suites.
 - Add `c8` only when coverage reporting or enforcement is actually needed.
-- Follow [JavaScript Repo Structure](./code-javascript-repo-structure.md#standard-layout-inside-a-scope) for test placement. Keep focused specs beside their source by default. In a larger scope, a local `test/` directory can group suites or substantial fixtures. Reserve root-level coverage for root-owned or cross-scope behavior.
+- Follow [JavaScript Repo Structure](../guides/code-javascript-repo-structure.md#standard-layout-inside-a-scope) for test placement. Keep focused specs beside their source by default. In a larger scope, a local `test/` directory can group suites or substantial fixtures. Reserve root-level coverage for root-owned or cross-scope behavior.
 - Use the module-under-test path without file extension as the `describe` value, relative to the repo root or nearest source root.
 - Start Mocha test names with `should` so each test reads as an expected behavior.
 - OS matrices and stress/volume coverage are independent of these layers; choose them for supported platform contracts and load risks.
@@ -75,21 +87,9 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Omit Windows runners unless the user or repository policy explicitly identifies Windows CI as a maintained surface; a PowerShell script, wrapper, or template alone is not sufficient evidence.
 - When Windows CI is explicitly required, use a supported versioned runner label selected for that repository and never `windows-latest`.
 
-### Test Runtimes
+For runtime setup and testing the shipped entrypoint, use [Testing consumer runtimes](../guides/test-consumer-runtimes.md).
 
-- Select [runtime setup actions](https://github.com/tanaabased/canon/blob/main/skills/github-workflow-advisor/SKILL.md#preferred-tools) by what each job executes: `setup-bun` for development checks; add `setup-node` for Node consumers or Node-only tooling. A Bun harness testing a Node CLI needs both, using project-declared versions.
-- Before adding a runtime installer, inspect the selected actions' setup guarantees. Reuse a compatible runtime they already provide; an npm operation or Node-based action does not by itself require another caller-owned `setup-node` step.
-- Make the tool runtime explicit in package scripts, for example `bun ./node_modules/mocha/bin/mocha.js`. `bun run` alone can honor a tool's Node shebang. [Bun's `--bun` override](https://bun.com/docs/runtime/bunfig#run-bun-auto-alias-node-to-bun) also redirects child `node` commands, so keep it and equivalent configuration out of Node compatibility checks.
-- Exercise the prepared or packed artifact under its declared runtime: the installed CLI through its executable entrypoint, and public library exports through the promised `import`/`require` paths. A Bun-hosted check may launch real Node subprocesses; its own runtime does not prove the consumer's runtime.
-- Keep compatibility checks focused on the package contract and supported runtime boundary. Do not repeat the full development suite across runtimes or add post-publish registry probes without a distinct gap to cover.
-
-## Operational Scenario Testing
-
-- Use Leia-backed markdown scenarios when the main risk is end-to-end operational behavior, machine mutation, CLI contract, file layout, permissions, or log output.
-- Apply [Testing Defaults](#testing-defaults) before choosing Leia: small native-contract components can stay in the owning test runner; installed shell, bootstrap, and other public flows belong in executable scenarios.
-- Use direct command assertions when behavior is deterministic. Use a strict mock when the agent/tool loop matters but model judgment does not; reserve live models for interpretation or provider/native behavior that a mock cannot establish. Keep model selection in the owning runtime or repository configuration.
-- Treat machine-mutating Leia suites as CI-first coverage rather than a normal local-default test path.
-- Apply [Leia's artifact testing policy](./test-leia-markdown-scenarios.md#real-product-execution): exercise the candidate tarball or standalone executable through its consumer interface, with no checkout-source fallback. Select the declared consumer runtime through [Test Runtimes](#test-runtimes).
+Use the [Leia authoring guide](../guides/test-writing-leia-scenarios.md) for operational scenarios.
 
 ## Shell and Scripting Exceptions
 
@@ -107,6 +107,6 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 
 ## Related Guidance
 
-- Apply [frontend and styling defaults](./code-frontend-preferences.md), [JavaScript linting and formatting](./code-javascript-linting-and-formatting.md), and [README modes](../guides/docs-readme-guide.md) for those surfaces.
-- Use [JavaScript repo structure](./code-javascript-repo-structure.md) for code layout and [function data flow](./code-javascript-function-data-flow.md) for implementation.
+- Apply the [Vue component](../guides/code-vue-guide.md), [VitePress site](../guides/docs-vitepress-guide.md), and [README](../guides/docs-readme-guide.md) guides when changing those surfaces.
+- Use [JavaScript repo structure](../guides/code-javascript-repo-structure.md) for code layout and [function data flow](../guides/code-javascript-guide.md#modules-and-functions) for implementation.
 - For packaging, consult [release destinations](../references/release-destinations.md) and use `tanaab-npm-release-advisor` for npm deployment. Use `tanaab-github-workflow-advisor` for workflow layout and gate names.

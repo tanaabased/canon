@@ -1,1 +1,0 @@
-../../../standards/git-commit-subjects.md

@@ -18,6 +18,8 @@ Order the single-file component as `<template>`, `<script setup>`, then `<style 
 
 Look for an existing component, semantic element, theme class, or CSS variable before adding markup and selectors. Use scoped SCSS for layout or state the component owns. If a site-wide treatment is missing, raise it at the theme level. Keep shared tokens and branding with the theme.
 
+Keep SCSS structure readable: shared variables, mixins, token maps, and partials should clarify the design system rather than hide it.
+
 ### Document the component API
 
 Update an example when a consumer needs it to use a changed prop, slot, event, or state. Use the project's existing playground when available. For a new component documentation page, introduce the component, show a working Usage example, then document meaningful props, slots, and styling variables. Exercise boolean and enum states in the example. Keep generated snippets consistent with the live preview. Use an `html` fence for template usage and `vue` for a complete single-file component.

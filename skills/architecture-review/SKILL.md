@@ -25,10 +25,10 @@ Explain the architecture implemented in source, identify consequential structura
 Read and apply each applicable document before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent assessment.
 
 - **Always:** [Optimization Operations](./references/optimization-operations.md) and [Verification Boundaries](./standards/verification-boundaries.md).
-- **Always:** [Review Standard](./standards/review-standard.md), including criteria loading, completeness, and the shared report format. Apply it to the requested scope and every selected owner.
+- **Always:** [Review Standard](./standards/review-standard.md), for criteria loading and completeness, and the [review report guide](./guides/review-reports.md) for presentation. Apply it to the requested scope and every selected owner.
 - **Before assessing a target:** its applicable `AGENTS.md` and declared architecture or review constraints, including `.github/OPTIMIZATION.md` when present. Treat existing design documents as claims to check against source.
 - **Before assessing a language, framework, or runtime boundary:** the relevant owner's general Review Criteria and Architecture entry point, then its applicable required sections and references under the shared loading rule.
-- **Before assessing JavaScript or TypeScript organization and dependency boundaries:** [JavaScript Repo Structure](./standards/code-javascript-repo-structure.md), including its dependency-direction guidance.
+- **Before assessing JavaScript or TypeScript organization and dependency boundaries:** [JavaScript Repo Structure](./guides/code-javascript-repo-structure.md), including its dependency-direction guidance.
 - **Before writing a requested report artifact or recommending documentation changes:** [Documentation Standards](./standards/docs-authoring.md).
 
 ## When to Use
@@ -82,7 +82,7 @@ Read and apply each applicable document before dependent work. Reuse complete re
 
 ### Deliver
 
-12. Use the shared [report format](./standards/review-standard.md#report-format), including its four-bucket coverage summary before findings. Explain the implemented architecture and retained decisions within Findings; put proposed structure and the prioritized roadmap within Plan. Preserve source-grounded diagrams and maintenance-change reasoning where useful. In chat mode, render useful diagrams inline and leave no report files. In Markdown mode, write only the requested artifact(s), link them, and summarize the consequential findings in chat.
+12. Use the shared [report format](./guides/review-reports.md#report-format), including its four-bucket coverage summary before findings. Explain the implemented architecture and retained decisions within Findings; put proposed structure and the prioritized roadmap within Plan. Preserve source-grounded diagrams and maintenance-change reasoning where useful. In chat mode, render useful diagrams inline and leave no report files. In Markdown mode, write only the requested artifact(s), link them, and summarize the consequential findings in chat.
 
 ## Checkpoints
 
@@ -98,7 +98,7 @@ Read and apply each applicable document before dependent work. Reuse complete re
 
 ## Bundled Resources
 
-- [Review Standard](./standards/review-standard.md): shared review contract and report format.
+- [Review Standard](./standards/review-standard.md): shared review criteria and completeness.
 
 ## Validation
 

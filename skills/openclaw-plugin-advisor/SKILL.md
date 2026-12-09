@@ -62,8 +62,8 @@ Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **co
 - `$tanaab-github-workflow-advisor`: independent workflow graph, permission, job, matrix, and reusable-workflow ownership
 - `$tanaab-readme-advisor`: repository entry-surface selection and authoring
 - [Release destinations](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [JavaScript repo structure](./standards/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
+- [JavaScript repo structure](./guides/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
 - [Coding stack preferences](./standards/code-stack-preferences.md): Bun-first runtime and npm identity defaults
-- [JavaScript function data flow](./standards/code-javascript-function-data-flow.md): function shape and mutation boundaries
-- [Inline code and API documentation](./standards/docs-inline-code-and-api.md): public-contract and comment guidance
-- [Leia Markdown scenarios](./standards/test-leia-markdown-scenarios.md): conditional end-to-end scenario contract
+- [JavaScript function data flow](./guides/code-javascript-guide.md#modules-and-functions): function shape and mutation boundaries
+- [Inline code and API documentation](./guides/docs-inline-code-and-api.md): public-contract and comment guidance
+- [Leia Markdown scenarios](./guides/test-writing-leia-scenarios.md): conditional end-to-end scenario contract

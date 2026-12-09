@@ -70,11 +70,12 @@ Use this guide when building JavaScript and TypeScript CLI entrypoints, parsers,
 
 Directly executed files need a shebang and the executable bit. Keep scripts without a shebang non-executable.
 
+- In Bun CLIs, prefer one shared styling mechanism for both semantic colors and branded colors so calling code only deals with style names, not raw ANSI escapes.
+
 ## Version reporting
 
 - For releasable or user-facing CLIs that may be stamped by release automation, keep one injection-friendly top-level `SCRIPT_VERSION` declaration or assignment line in the entrypoint.
 - In Bun or JavaScript CLIs, prefer `let SCRIPT_VERSION;` plus fallback initialization from git metadata or a hardcoded default when unstamped source still needs a usable `--version` value.
-- In shell CLIs, prefer a single top-level `SCRIPT_VERSION=...` or `$SCRIPT_VERSION = ...` assignment that resolves environment override first, then git metadata, then an unreleased fallback such as `0.0.0-unreleased`.
 - When help text mentions a version flag, describe that it reports the current script version rather than presenting the resolved version as a default.
 - Treat `SCRIPT_VERSION` as internal release metadata rather than a documented environment contract unless a repo explicitly opts into that behavior.
 

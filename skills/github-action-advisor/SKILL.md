@@ -62,5 +62,5 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
 - [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): GitHub Action README mode rules
 - [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): Bun-first runtime and action repo defaults
-- [./standards/docs-inline-code-and-api.md](./standards/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
-- [./standards/code-javascript-function-data-flow.md](./standards/code-javascript-function-data-flow.md): shared helper-shape defaults when action runtime code is in scope
+- [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
+- [./guides/code-javascript-guide.md#modules-and-functions](./guides/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope

@@ -1,6 +1,6 @@
 # VitePress sites
 
-Use this guide when editing VitePress pages, navigation, site config, and local subthemes.
+Use this guide when editing VitePress pages, navigation, site config, and local subthemes. Apply its page UI rules only to Markdown rendered inside VitePress or comparable docs sites.
 
 ## Global Component Reuse
 
@@ -48,6 +48,8 @@ Use this guide when editing VitePress pages, navigation, site config, and local 
 - Prefer VitePress 1 and SCSS. Extend the existing theme locally. For Tanaab styling, extend [tanaabased/theme](https://github.com/tanaabased/theme). For other sites, prefer [lando/vitepress-theme-default-plus](https://github.com/lando/vitepress-theme-default-plus). Preserve a justified project-specific theme.
 - Keep implementation work on VitePress pages, local theme wiring, and subtheme structure rather than widening into docs policy or generic Vue ownership.
 - Keep Markdown page implementation centered on existing global components and call out missing shared-system primitives instead of hiding them inside one page.
+
+Keep SCSS structure readable: shared variables, mixins, token maps, and partials should clarify the design system rather than hide it.
 
 ### Lifecycle Surfaces
 

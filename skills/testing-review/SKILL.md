@@ -25,10 +25,10 @@ Assess whether the requested tests protect intended product behavior with reliab
 Read applicable documents before dependent assessment. Reuse complete reads already in context; report missing criteria and pause only the affected judgment.
 
 - **Always:** [Verification Boundaries](./standards/verification-boundaries.md), including assertion strength, and [Testing Defaults](./standards/code-stack-preferences.md#testing-defaults).
-- **Always:** [Review Standard](./standards/review-standard.md), including criteria loading, completeness, and the shared report format. Apply it to the requested scope and every selected owner.
+- **Always:** [Review Standard](./standards/review-standard.md), for criteria loading and completeness, and the [review report guide](./guides/review-reports.md) for presentation. Apply it to the requested scope and every selected owner.
 - **Before assessing a target:** applicable repository guidance, the agreed product contract and latest authorized decisions, and available earlier findings. Tests and implementation are evidence to check against that contract, not permission to redefine it.
 - **Before judging a test group:** the relevant owner's general Review Criteria and Testing entry point, then its applicable required sections and references under the shared loading rule. Select by the contract exercised: a TypeScript packaging assertion needs packaging criteria, and a mixed spec may have several owners. Read only the applicable criteria; do not execute authoring workflows.
-- **Before assessing Leia journeys:** [Leia Markdown Scenarios](./standards/test-leia-markdown-scenarios.md) and the available upstream `leia-scenarios` skill's applicable review guidance, or its documentation linked by that reference. Canon owns usage policy; Leia owns syntax and harness behavior. Report genuinely missing upstream criteria rather than inventing competing policy.
+- **Before assessing Leia journeys:** [Leia Markdown Scenarios](./guides/test-writing-leia-scenarios.md) and the available upstream `leia-scenarios` skill's applicable review guidance, or its documentation linked by that reference. Canon owns usage policy; Leia owns syntax and harness behavior. Report genuinely missing upstream criteria rather than inventing competing policy.
 - **Before writing a requested Markdown report:** [Documentation Standards](./standards/docs-authoring.md).
 
 ## When to Use
@@ -56,7 +56,7 @@ Read applicable documents before dependent assessment. Reuse complete reads alre
 4. Reconcile coverage across owners and layers. Identify missing user journeys and duplicate evidence, retaining distinct integration, packaging, platform, and protection guarantees. Include applicable Leia journeys using their owning policy: compare repeated setup and flows, deterministic versus model-backed evidence, actual product integration, and justified runtime/OS coverage. Do not assume passing units prove installation or that an installed test makes focused negative cases redundant. Separately assess whether developers can select relevant component coverage without unrelated expensive work, following [Validation Selection](./standards/verification-boundaries.md#validation-selection). Inspect affected-consumer selection, required preparation, empty selections, and retained full-suite gates; distinguish test-value improvements from invocation or repository-policy improvements.
 5. Recommend keep, rewrite, consolidate, move to a cheaper boundary, remove, or add. For each consequential finding, cite source and result evidence, the governing contract and owner, consequence, confidence, expected benefit/cost, and focused verification. A removal must explain retained worthwhile coverage, an obsolete requirement, or why deliberately leaving low-consequence detail untested costs less than maintaining its protection. Do not require replacement or relocation for every unique test. Preserve meaningful critical authorization, identity, destination, resource, and duplicate/uncertain-effect coverage; resolve disputed product restrictions against the agreed contract.
 6. Sequence the smallest worthwhile plan, including any replacements needed to preserve critical protection before removal, existing issues, and unresolved contract questions. Reconcile earlier findings as resolved, still present, changed, or unverified. Consolidate overlapping findings; no changes warranted is a valid outcome. Do not invoke another broad review to complete this one.
-7. Deliver in chat using the shared [report format](./standards/review-standard.md#report-format), including its four-bucket coverage summary before findings. Preserve test-value analysis, retained coverage, a prioritized plan, and evidence limits. Write one Markdown report only when requested at the specified or agreed destination; do not invent a repository report directory. Recheck that the audited files are unchanged except requested artifacts.
+7. Deliver in chat using the shared [report format](./guides/review-reports.md#report-format), including its four-bucket coverage summary before findings. Preserve test-value analysis, retained coverage, a prioritized plan, and evidence limits. Write one Markdown report only when requested at the specified or agreed destination; do not invent a repository report directory. Recheck that the audited files are unchanged except requested artifacts.
 
 ## Checkpoints
 
@@ -75,7 +75,7 @@ Read applicable documents before dependent assessment. Reuse complete reads alre
 ## Bundled Resources
 
 - [Verification Boundaries](./standards/verification-boundaries.md): shared evidence and assertion-value principles.
-- [Leia Markdown Scenarios](./standards/test-leia-markdown-scenarios.md): installed-journey usage policy and upstream ownership.
+- [Leia Markdown Scenarios](./guides/test-writing-leia-scenarios.md): installed-journey usage policy and upstream ownership.
 
 ## Validation
 

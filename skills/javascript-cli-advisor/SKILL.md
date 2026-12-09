@@ -42,7 +42,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Preferred Tools
 
-- **[Leia 2.x](https://github.com/lando/leia/blob/main/README.md):** Prefer for observable CLI scenarios; see [Tanaab's usage policy and optional agent-plugin guidance](./standards/test-leia-markdown-scenarios.md).
+- **[Leia 2.x](https://github.com/lando/leia/blob/main/README.md):** Prefer for observable CLI scenarios; see [Tanaab's usage policy and optional agent-plugin guidance](./guides/test-writing-leia-scenarios.md).
 - **Tanaab Actions 1.x — [run-leia](https://github.com/tanaabased/actions/blob/main/run-leia/README.md):** Prefer in scenario CI after runtime, dependency, and artifact preparation. It owns temporary state and cleanup, not scenario setup or sandboxing; retain caller behavior that its inputs cannot express.
 
 ## Review Criteria
@@ -58,11 +58,11 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-cli-template.md](./references/bun-cli-template.md): local notes for the bundled Bun CLI starter
 - [./references/repo-agents-lines.md](./references/repo-agents-lines.md): optional copyable repo `AGENTS.md` lines for durable JS/TS CLI policy
 - [./templates/bun-cli.js](./templates/bun-cli.js): reusable JavaScript starter for true Bun CLI entrypoints; preserve its contract when adapting it to TypeScript
-- [./standards/code-cli-style.md](./standards/code-cli-style.md): shared CLI help, color, stream, and version rules
-- [./standards/docs-inline-code-and-api.md](./standards/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
-- [./standards/code-javascript-repo-structure.md](./standards/code-javascript-repo-structure.md): public `bin/`, internal `scripts/`, `lib/`, `utils/`, scoped `test/`, and hoisting rules
+- [./guides/code-cli-style.md](./guides/code-cli-style.md): shared CLI help, color, stream, and version rules
+- [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
+- [./guides/code-javascript-repo-structure.md](./guides/code-javascript-repo-structure.md): public `bin/`, internal `scripts/`, `lib/`, `utils/`, scoped `test/`, and hoisting rules
 - [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): Bun development and consumer runtime contracts
-- [./standards/test-leia-markdown-scenarios.md](./standards/test-leia-markdown-scenarios.md): shared Leia scenario rules for end-to-end CLI validation
+- [./guides/test-writing-leia-scenarios.md](./guides/test-writing-leia-scenarios.md): shared Leia scenario rules for end-to-end CLI validation
 - [./references/ci-leia-pr-workflow-example.yml.md](./references/ci-leia-pr-workflow-example.yml.md): shared workflow example for running packaged CLI scenarios
 - [./templates/leia-markdown-example-readme.md](./templates/leia-markdown-example-readme.md): shared starter README for one executable Leia scenario
 - [./templates/leia-examples-agents.md](./templates/leia-examples-agents.md): shared starter for examples-level Leia editing policy

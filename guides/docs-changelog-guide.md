@@ -12,7 +12,7 @@ Include new capabilities, fixes, security changes, and other outcomes readers wo
 
 ### Write the entries
 
-For a changelog stamped by `prepare-release`, preserve the unreleased heading exactly so the release job can fill it in:
+For a changelog stamped by [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), preserve the unreleased heading exactly so the release job can fill it in:
 
 ```md
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
@@ -22,6 +22,8 @@ Use a dash bullet and start with a past-tense verb such as “Added” or “Fix
 
 Alphabetize bullets within each section. If the unreleased list is too long to scan, group related entries under short headings such as `### Bug fixes`. Keep bullets alphabetical within each group. Append the relevant issue or PR links on the same line when the change evidence identifies them.
 
+Split a long change into multiple bullets when that reads more cleanly than one overloaded line. When the scope comes from Git history, use the commit messages to find relevant issue and PR links.
+
 ## Usage example
 
 Suppose a pull request adds title search for saved reports, fixes CSV export dropping the final row, and refactors the internal query builder. The first two changes affect readers. Add the following entries under the existing unreleased heading:
@@ -29,6 +31,18 @@ Suppose a pull request adds title search for saved reports, fixes CSV export dro
 ```md
 - Added title search for saved reports.
 - Fixed `reports export` dropping the final row of CSV output.
+```
+
+## Example Bullets
+
+These examples show the intended shape, including release-action entries from the existing changelog contract.
+
+```md
+- Added component testing guidance to `$tanaab-vue-advisor`.
+- Added `PREPARE_RELEASE_VERSION` and the `resolved-version` action output so later steps can reuse the resolved release version.
+- Fixed `version=dev` to fall back to `package.json.version` or `v0.0.0-unreleased.<sha>` when no matching tags exist.
+- Updated `example-tool` to `1.2.3` and published it on the `edge` channel.
+- Updated sync test workflows to validate unsigned (`sync-test`) and verified (`sync-test-verified`) branch flows. [#6](https://github.com/tanaabased/prepare-release-action/pull/6)
 ```
 
 ## Verification

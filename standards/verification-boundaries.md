@@ -38,3 +38,13 @@ A successful command is sufficient evidence for the operation its contract promi
 - For structured data, use an existing parser or validator and assert meaningful fields and relationships. Preserve checks for permissions, credential isolation, artifact selection, and required-check identities; formatting changes alone should not break them. Do not build a bespoke parser to police incidental syntax.
 - Before removing or loosening a check, identify its actual protection and apply the retention gate. Preserve meaningful critical protections, not every unique assertion. A test becoming inconvenient after a change is not evidence that it is unnecessary; quantify or explain fixture coupling and maintenance burden against the consequence it prevents.
 - When supported runtime adapters promise shared configuration semantics, exercise those semantics through each adapter, not only the shared parser. Cover omitted and explicit values, invalid input, and unavailable configuration with focused cases; distinguish an absent optional source from a selected source that cannot be read rather than silently treating both as defaults. Derive expectations from the promised contract, preserve documented runtime differences, and use the existing suite without an automatic OS/runtime cross-product.
+
+## Recorded evidence
+
+Classify each assertion using the [shared testing layers](./code-stack-preferences.md#testing-defaults) and [verification boundaries](#evidence-and-static-checks). Reading a fixture while executing the production parser is behavioral coverage. Keep strict units deterministic, use bounded components for real subsystem wiring with fake external services, and reserve assembled installed-plugin flows for the [owning Leia scenario](../guides/test-writing-leia-scenarios.md#scope-and-placement).
+
+Passing replay establishes local handling of recorded contracts. It does not establish current provider compatibility, live model quality or judgment, or installed runtime behavior. A recording does not replace integration proof: keep real host integration in its focused Leia scenario, which may use mocked responses, and require a separately scoped live call only when existing evidence cannot prove the required behavior.
+
+## Installed product evidence
+
+Exercise the installed public entrypoint when correctness depends on the shipped artifact, installation, or host integration. A component test can establish a bounded filesystem, socket, or process contract. Choose the smallest test that exercises the promised behavior, and require distinct risk to justify two end-to-end harnesses for the same contract. For Leia, follow the [scenario guide](../guides/test-writing-leia-scenarios.md).

@@ -1,1 +1,0 @@
-../../../standards/github-cli-routing.md

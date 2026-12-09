@@ -34,7 +34,7 @@ When the repo owns `.ts` or `.tsx` source, excluding generated output, vendored 
 
 ## Configuration
 
-Apply [JavaScript Linting and Formatting](../standards/code-javascript-linting-and-formatting.md) for the baseline rules and scripts.
+Apply [JavaScript Linting and Formatting](../guides/code-javascript-guide.md#workspaces-and-development-tools) for the baseline rules and scripts.
 
 - Keep `node:` protocol usage and ESM defaults consistent across Bun repos.
 - Use the [baseline Prettier config](../templates/prettier.config.js) for the shared formatting options, including quote style and the VitePress override.

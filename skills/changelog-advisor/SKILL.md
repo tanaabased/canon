@@ -46,4 +46,4 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Bundled Resources
 
-- [./standards/docs-changelog-format-and-examples.md](./standards/docs-changelog-format-and-examples.md): exact `prepare-release` unreleased heading and canonical bullet examples
+- [bundled changelog guide](./references/changelog.md#write-the-entries): exact `prepare-release` unreleased heading

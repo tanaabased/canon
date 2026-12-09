@@ -30,7 +30,7 @@ Existing-issue modes preserve unmanaged labels and earlier comments. Ordinary re
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./standards/task-management-contract.md), [Task Management Schema](./references/task-management-schema.json), and [GitHub CLI Routing](./standards/github-cli-routing.md).
+- **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./standards/task-management-contract.md), [task lifecycle guide](./guides/task-lifecycle.md), [Task Management Schema](./references/task-management-schema.json), and [GitHub CLI Routing](./guides/github-cli-routing.md).
 - **Before assessing, drafting, creating, revising, normalizing, or migrating a task:** read [Shared Assertions](./references/task-management-fixtures.md#shared-assertions) and the [Fixture Matrix](./references/task-management-fixtures.md#fixture-matrix), then read the case sections matching the task kind, repository capabilities, lifecycle operation, and evidence gaps.
 - **When maintaining this skill or reviewing cross-skill convergence:** read the complete [Task Management Fixtures](./references/task-management-fixtures.md).
 - **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./standards/docs-authoring.md#documentation-change-gate).
@@ -63,7 +63,7 @@ Read each applicable document in full, or the explicitly named section, before d
 ## Prerequisites
 
 - Require `bun` and GitHub CLI `gh`. When the host supplies a local skill directory, use it as `<skill-path>` and run the commands from the current project.
-- Apply [the shared GitHub CLI routing contract](./standards/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only a repository that `gh repo view` resolves unambiguously from the active project.
 - Use the target repository read to check access. Report its failure directly; a successful read does not establish write access.
 - Create mode requires GitHub Issues write access. Native type, label, and issue-field values require repository push access and may otherwise be silently dropped, so a successful create response is never sufficient verification.
@@ -81,6 +81,7 @@ When running a command copied from the skill reader, use the temporary directory
 - For a Bug, preserve observed and expected behavior plus reporter reproduction or direct evidence. Keep worker-owned verification proportional and use the safest suitable environment; preserve unresolved reproduction gaps and approval boundaries.
 - For a Feature, identify one useful, bounded capability and its consumer-visible acceptance conditions. Keep an oversized or umbrella request unready and recommend decomposition rather than inventing a delivery checklist.
 - Optional canonical metadata: Priority, Work size, Complexity, Impact, Start date, and Target date. Priority and dates require human, policy, or existing provenance; never submit them as agent estimates.
+- When estimating Work size, Complexity, or Impact, use the [estimation rubrics](./references/task-estimation.md).
 - Every accepted metadata value requires an `assessment` entry with `source` equal to `agent`, `human`, `policy`, or `existing`. Agent estimates require a concise evidence-based `rationale`.
 - A GitHub issue-form handoff is intake evidence, not deterministic draft input. Semantically normalize its responses into supported canonical sections and assessment records first; preserve missing evidence as questions.
 - Classify labels using the canonical schema descriptions. Set `signals.blocked` or `relationships.externalBlocker` only for a documented external condition that prevents work; a native dependency alone does not qualify. Preserve an existing label during unrelated edits unless its removal is explicitly supported.
