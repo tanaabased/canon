@@ -65,7 +65,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Classify [evidence per assertion](./verification-boundaries.md#evidence-and-static-checks), including in mixed suites. Lint, schema, build, packaging, and publication checks retain their distinct contracts; they do not require a fourth suite or establish runtime behavior by themselves.
 - When Mocha cases time out or repeatedly run slowly, review their boundary and execution cost. Reduce fixtures, inject incidental dependencies, and consolidate duplicate flows before a justified timeout increase. Elapsed time alone does not classify a test, and filesystem use does not automatically require Leia.
 - Apply the shared [admission and retention gate](./verification-boundaries.md#assertion-strength) when adding, consolidating, or removing coverage. Identify surviving meaningful protection for consequential safety, protocol, and platform contracts; low-consequence detail may deliberately remain untested without a replacement.
-- For JS/TS/Bun units and components, prefer Mocha plus built-in `node:` assertions and appropriate fixture helpers. Preserve [Vue Advisor's Vitest and Vue Test Utils defaults](https://github.com/tanaabased/canon/blob/main/references/code-vue-guide.md#verification) and effective existing suites.
+- For JS/TS/Bun units and components, prefer Mocha plus built-in `node:` assertions and appropriate fixture helpers. Preserve [Vue Advisor's Vitest and Vue Test Utils defaults](https://github.com/tanaabased/canon/blob/main/guides/code-vue-guide.md#verification) and effective existing suites.
 - Add `c8` only when coverage reporting or enforcement is actually needed.
 - Follow [JavaScript Repo Structure](./code-javascript-repo-structure.md#standard-layout-inside-a-scope) for test placement. Keep focused specs beside their source by default. In a larger scope, a local `test/` directory can group suites or substantial fixtures. Reserve root-level coverage for root-owned or cross-scope behavior.
 - Use the module-under-test path without file extension as the `describe` value, relative to the repo root or nearest source root.
@@ -107,6 +107,6 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 
 ## Related Guidance
 
-- Apply [frontend and styling defaults](./code-frontend-preferences.md), [JavaScript linting and formatting](./code-javascript-linting-and-formatting.md), and [README modes](./docs-readme.md) for those surfaces.
+- Apply [frontend and styling defaults](./code-frontend-preferences.md), [JavaScript linting and formatting](./code-javascript-linting-and-formatting.md), and [README modes](../guides/docs-readme-guide.md) for those surfaces.
 - Use [JavaScript repo structure](./code-javascript-repo-structure.md) for code layout and [function data flow](./code-javascript-function-data-flow.md) for implementation.
 - For packaging, consult [release destinations](../references/release-destinations.md) and use `tanaab-npm-release-advisor` for npm deployment. Use `tanaab-github-workflow-advisor` for workflow layout and gate names.

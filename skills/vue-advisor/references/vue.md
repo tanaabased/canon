@@ -1,1 +1,1 @@
-../../../references/code-vue-guide.md
+../../../guides/code-vue-guide.md

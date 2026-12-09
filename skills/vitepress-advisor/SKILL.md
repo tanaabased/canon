@@ -56,6 +56,6 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 - [./standards/code-frontend-preferences.md](./standards/code-frontend-preferences.md): shared VitePress, SCSS, and subtheme defaults
 - [./standards/docs-vitepress-markdown-pages.md](./standards/docs-vitepress-markdown-pages.md): shared VitePress Markdown page UI, global component reuse, and page-local glue rules
-- [./standards/docs-readme.md](./standards/docs-readme.md): boundary between README-only docs and a VitePress docs site
+- [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): boundary between README-only docs and a VitePress docs site
 - [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): shared frontend and docs-stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): surface-owned workflow starter for lint- and build-first pull-request validation

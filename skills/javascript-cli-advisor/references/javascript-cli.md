@@ -1,1 +1,1 @@
-../../../references/code-javascript-cli-guide.md
+../../../guides/code-javascript-cli-guide.md

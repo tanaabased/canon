@@ -48,7 +48,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Bundled Resources
 
 - [./standards/docs-authoring.md](./standards/docs-authoring.md): shared scope and change gate for all documentation
-- [./standards/docs-readme.md](./standards/docs-readme.md): README mode selection, companion-guide boundaries, section expectations, and docs-wrapper escalation rules
+- [./references/readme.md](./references/readme.md): README mode selection, companion-guide boundaries, section expectations, and docs-wrapper escalation rules
 - [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): default VitePress escalation rule when a fuller docs surface is justified
 - [./templates/README.md](./templates/README.md): local index for the README starter templates owned by this skill
 - [./templates/readme-full/README.md](./templates/readme-full/README.md): starter for repositories that keep durable user-facing docs in one README

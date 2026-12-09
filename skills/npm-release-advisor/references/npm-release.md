@@ -1,1 +1,1 @@
-../../../references/release-npm-release-guide.md
+../../../guides/release-npm-release-guide.md

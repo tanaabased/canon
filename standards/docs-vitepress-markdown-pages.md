@@ -3,7 +3,7 @@
 Use this reference for Markdown pages rendered inside VitePress or comparable docs-site surfaces when the task touches page UI, embedded Vue components, demos, layout markup, or page-local styling.
 
 - Pair this reference with [code-frontend-preferences.md](./code-frontend-preferences.md) for Vue, VitePress, SCSS, and subtheme defaults.
-- Pair it with [docs-readme.md](./docs-readme.md) only when deciding whether content belongs in a README or a fuller docs site.
+- Pair it with [the README guide](../guides/docs-readme-guide.md) only when deciding whether content belongs in a README or a fuller docs site.
 - Keep this reference focused on VitePress Markdown implementation, not generic Markdown prose editing.
 - Apply these rules only when the Markdown file is rendered inside a VitePress or comparable docs-site surface. Generic Markdown, README files, and prose-only docs outside that context do not inherit these UI rules.
 

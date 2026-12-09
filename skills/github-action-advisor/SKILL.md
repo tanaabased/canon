@@ -60,7 +60,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-javascript-action-release-workflow-example.yml.md](./references/bun-javascript-action-release-workflow-example.yml.md): starter `release.yml` for action artifact and repository publication
 - [./templates/get-inputs.spec.js](./templates/get-inputs.spec.js): starter Mocha spec for a focused action input helper
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./standards/docs-readme.md](./standards/docs-readme.md): GitHub Action README mode rules
+- [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): GitHub Action README mode rules
 - [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): Bun-first runtime and action repo defaults
 - [./standards/docs-inline-code-and-api.md](./standards/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
 - [./standards/code-javascript-function-data-flow.md](./standards/code-javascript-function-data-flow.md): shared helper-shape defaults when action runtime code is in scope

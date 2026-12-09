@@ -1,1 +1,1 @@
-../../../references/ci-github-workflow-guide.md
+../../../guides/ci-github-workflow-guide.md
