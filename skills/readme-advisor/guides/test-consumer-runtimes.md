@@ -1,1 +1,0 @@
-../../../guides/test-consumer-runtimes.md

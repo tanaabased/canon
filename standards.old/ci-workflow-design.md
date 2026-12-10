@@ -6,7 +6,7 @@ Use these rules when choosing workflow files, jobs, and triggers in GitHub Actio
 
 Prefer one workflow file per independent pull-request gate. Separate checks when they run different commands, need different runners or matrices, have different failure owners, or supply distinct required status checks. Combine checks when they are operationally inseparable and share a runner, matrix, owner, and status identity. Preserve status-check names used by repository rules when reorganizing workflows.
 
-See the [workflow filenames](../guides/ci-github-workflow-guide.md#workflow-files) for each gate.
+See the [workflow filenames](../guides.old/ci-github-workflow-guide.md#workflow-files) for each gate.
 
 ## Manual dispatch
 

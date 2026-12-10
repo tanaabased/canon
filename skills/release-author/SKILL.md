@@ -30,11 +30,11 @@ Use this skill to assess release readiness without changes, or to prepare a rele
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [GitHub CLI Routing](./guides/agents-github-cli-routing.md) and [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Always:** [GitHub CLI Routing](./guides.old/agents-github-cli-routing.md) and [Verification Boundaries](./standards.old/verification-boundaries.md).
 - **Before assessing readiness or preparing a release:** [Release approval](./standards.old/release-composition.md#release-approval).
-- **Before assessing or preparing release text:** [Documentation Standards](./standards.old/docs-authoring.md) and [changelog entry guide](./guides/docs-changelog-guide.md).
+- **Before assessing or preparing release text:** [Documentation Standards](./standards.old/docs-authoring.md) and [changelog entry guide](./guides.old/docs-changelog-guide.md).
 - **Before selecting npm channels:** [Release Destinations — npm Release Channels](./references/release-destinations.md#npm-release-channels).
-- **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subjects.md).
+- **Before authoring issue-backed commits:** [Commit Subjects](./guides.old/work-commit-subjects.md).
 
 ## When to Use
 
@@ -57,7 +57,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Confirm the target repo has `package.json`, `CHANGELOG.md`, and a GitHub remote.
 - For release preparation, confirm the local worktree is clean before checking out the release target branch; pause if unrelated local changes exist.
 - Confirm access by reading the target repository and branch. A successful read does not authorize creating a release.
-- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides.old/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Confirm `.github/workflows/release.yml` is triggered by `release.published` before relying on draft publication as the release gate.
 - Inspect root workspaces and their manifests. When more than one publishable workspace exists, identify the repo's fixed-version or independent-version and tag strategy before deriving a release.
 - Resolve the GitHub default branch and use it as the release target unless the user explicitly specifies another branch.
@@ -111,7 +111,7 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 2. Check `git status --short`, check out and pull the latest target branch, and fetch tags.
 3. Inspect the root package, any workspace manifests, relevant package versions, matching tags, `CHANGELOG.md`, and `.github/workflows/release.yml`.
 4. Use `$tanaab-changelog-advisor` to update the unreleased changelog entries when they are incomplete for the upcoming release.
-5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./guides/work-commit-subjects.md) for issue-backed commits.
+5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./guides.old/work-commit-subjects.md) for issue-backed commits.
 6. Choose the release tag: explicit user version wins; otherwise default to patch, use minor for meaningful user or developer additions, and reserve major for explicit or unusually large incompatible changes.
 7. Confirm the proposed tag does not already exist on the remote before creating the release.
 8. Select GitHub status independently of the tag. Honor an explicit status choice; otherwise default a SemVer prerelease tag such as `v1.0.0-beta.2` to GitHub prerelease and any other tag to regular Latest. Never invent a prerelease suffix automatically, and reject a request to make a GitHub prerelease Latest.

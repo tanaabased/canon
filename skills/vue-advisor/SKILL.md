@@ -59,7 +59,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/component-example.vue.md](./references/component-example.vue.md): fallback generic Vue component SFC for projects without local component precedents
 - [./templates/example-component.md](./templates/example-component.md): fallback VitePress component docs page for projects without local docs page precedents
 - [./standards.old/code-stack-preferences.md#frontend-defaults](./standards.old/code-stack-preferences.md#frontend-defaults): shared Vue 3, and SCSS defaults
-- [./guides/code-vitepress-guide.md](./guides/code-vitepress-guide.md): shared rules for VitePress Markdown page UI and embedded component boundaries
+- [./guides.old/code-vitepress-guide.md](./guides.old/code-vitepress-guide.md): shared rules for VitePress Markdown page UI and embedded component boundaries
 - [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shared frontend stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): lint and production-build workflow
 - [./templates/vitest.config.js](./templates/vitest.config.js): isolated component-test discovery

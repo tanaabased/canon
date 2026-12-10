@@ -28,7 +28,7 @@ Own breadth and prioritization across a project or requested surfaces. Review ch
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Optimization Operations](./references/optimization-operations.md), [Project Management Model](./references/work-project-management-model.md), [repository task-management requirements](./standards.old/task-management-contract.md#repository-task-management-projection), and [Verification Boundaries](./standards.old/verification-boundaries.md).
-- **Always:** [Review Standard](./standards.old/review-standard.md), for criteria loading and completeness, and the [review report guide](./guides/review-reports.md) for presentation. Apply it to the requested scope and every selected owner.
+- **Always:** [Review Standard](./standards.old/review-standard.md), for criteria loading and completeness, and the [review report guide](./guides.old/review-reports.md) for presentation. Apply it to the requested scope and every selected owner.
 - **Before assessing repository surfaces:** Discover and read applicable guidance under [Repository Optimization Guidance](#repository-optimization-guidance).
 - **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./standards.old/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards.old/docs-authoring.md#compatibility-and-links).
 - **Before writing a requested report or auditing documentation:** [Documentation Standards](./standards.old/docs-authoring.md), including style selection for the target repository.
@@ -67,7 +67,7 @@ Read each applicable document in full, or the explicitly named section, before d
 8. Review in-scope documentation through [Documentation Placement Review](./standards.old/docs-authoring.md#documentation-placement-review) and its existing surface owner. Keep that procedure authoritative; name concrete sources and destinations for justified moves.
 9. Apply Finding Disposition across the complete finding set; do not suppress a concrete correction because its impact or effort is small.
 10. Plan every actionable finding in dependency order with proportional, repo-native validation and reviewable commit boundaries. A small-cleanup-only pass still gets a plan; omit implementation stages only when there are no actionable findings.
-11. Deliver in chat using the shared [report format](./guides/review-reports.md#report-format), including its four-bucket coverage summary before findings. Write only explicitly requested Markdown reports at the specified or agreed destination; otherwise create no files. Stop before implementation. A later explicit implementation request may invoke the owning skills against an approved plan.
+11. Deliver in chat using the shared [report format](./guides.old/review-reports.md#report-format), including its four-bucket coverage summary before findings. Write only explicitly requested Markdown reports at the specified or agreed destination; otherwise create no files. Stop before implementation. A later explicit implementation request may invoke the owning skills against an approved plan.
 
 ### Scope Selection
 

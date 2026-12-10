@@ -1,1 +1,1 @@
-../../../guides/code-shell-cli-guide.md
+../../../guides.old/code-shell-cli-guide.md

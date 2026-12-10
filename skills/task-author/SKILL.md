@@ -30,7 +30,7 @@ Existing-issue modes preserve unmanaged labels and earlier comments. Ordinary re
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [task lifecycle guide](./guides/work-task-lifecycle.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [task lifecycle guide](./guides.old/work-task-lifecycle.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides.old/agents-github-cli-routing.md).
 - **Before assessing, drafting, creating, revising, normalizing, or migrating a task:** read [Shared Assertions](./references/work-task-management-fixtures.md#shared-assertions) and the [Fixture Matrix](./references/work-task-management-fixtures.md#fixture-matrix), then read the case sections matching the task kind, repository capabilities, lifecycle operation, and evidence gaps.
 - **When maintaining this skill or reviewing cross-skill convergence:** read the complete [Task Management Fixtures](./references/work-task-management-fixtures.md).
 - **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./standards.old/docs-authoring.md#documentation-change-gate).
@@ -63,7 +63,7 @@ Read each applicable document in full, or the explicitly named section, before d
 ## Prerequisites
 
 - Require `bun` and GitHub CLI `gh`. When the host supplies a local skill directory, use it as `<skill-path>` and run the commands from the current project.
-- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides.old/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only a repository that `gh repo view` resolves unambiguously from the active project.
 - Use the target repository read to check access. Report its failure directly; a successful read does not establish write access.
 - Create mode requires GitHub Issues write access. Native type, label, and issue-field values require repository push access and may otherwise be silently dropped, so a successful create response is never sufficient verification.

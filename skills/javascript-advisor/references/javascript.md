@@ -1,1 +1,1 @@
-../../../guides/code-javascript-guide.md
+../../../guides.old/code-javascript-guide.md

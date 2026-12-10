@@ -1,6 +1,6 @@
 # Review Standard
 
-Use this shared contract for Project Review, Architecture Review, Testing Review, and future review skills. Their specialist procedures determine what to investigate; this standard owns shared criteria loading and completeness. Follow the [review report guide](../guides/review-reports.md) when presenting findings. Authoring skills that use a named assessment section need only that section, not the full review report. Review Criteria section shape remains in [Skill Standard](./skill-standard.md#review-criteria).
+Use this shared contract for Project Review, Architecture Review, Testing Review, and future review skills. Their specialist procedures determine what to investigate; this standard owns shared criteria loading and completeness. Follow the [review report guide](../guides.old/review-reports.md) when presenting findings. Authoring skills that use a named assessment section need only that section, not the full review report. Review Criteria section shape remains in [Skill Standard](./skill-standard.md#review-criteria).
 
 ## Shared Loading Rule
 
@@ -14,7 +14,7 @@ Reviewers use the same sequence: **observed contract → owning skill → applic
 
 ## Review Completeness
 
-- Preserve the requested scope and place the [coverage summary](../guides/review-reports.md#coverage-summary) before findings. A healthy sample does not establish whole-scope alignment; a scoped review does not require unrelated investigation. Keep this accounting lightweight in the review, not a permanent registry.
+- Preserve the requested scope and place the [coverage summary](../guides.old/review-reports.md#coverage-summary) before findings. A healthy sample does not establish whole-scope alignment; a scoped review does not require unrelated investigation. Keep this accounting lightweight in the review, not a permanent registry.
 - Investigate consequential signals through their definitions, callers, consumers, and relevant evidence far enough to support or reject a finding. Missing evidence remains a gap. Choose the smallest worthwhile change after investigation; a small recommendation or concise output must not silently narrow the investigation.
 - When multiple reviews are requested, share inventory and unchanged evidence but answer each review's distinct questions. Reconcile overlaps without substituting one investigation for the others. Report incomplete coverage explicitly rather than presenting it as convergence; no finding count or report-length target applies.
 - When maintaining review instructions, exercise a broad and a smaller scoped case. Inspect actual source traces and results for coverage, consequential reasoning, scope control, and actionable recommendations or justified retention. Reuse prior evidence explicitly; distinguish manual application from fresh independent-model trials and structural validation. Do not grade against exact wording or a fixed finding list.

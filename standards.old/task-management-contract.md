@@ -266,7 +266,7 @@ For existing tasks, distinguish assessed eligibility from missing evidence: pres
 
 ## Task Lifecycle Operations
 
-Use the [task lifecycle guide](../guides/work-task-lifecycle.md) for authoring, decomposition, milestone planning, and fallback migration.
+Use the [task lifecycle guide](../guides.old/work-task-lifecycle.md) for authoring, decomposition, milestone planning, and fallback migration.
 
 ### Completion Pull Request
 
@@ -274,7 +274,7 @@ For work that changes a repository, use [the completion pull-request template](.
 
 - Keep the pull request in draft while work is in progress. Marking it ready for review requests completion assessment.
 - Link it through GitHub's supported closing or development relationship so Task Completion Check can discover it.
-- Apply the shared [commit-subject convention](../guides/work-commit-subjects.md) when authoring commits for the task's delivery.
+- Apply the shared [commit-subject convention](../guides.old/work-commit-subjects.md) when authoring commits for the task's delivery.
 - Map the task's acceptance criteria to safe supporting evidence in the pull-request body. The body may reference code, repository artifacts, external outcomes, checks, or approved private evidence without publishing sensitive material.
 - For a Bug, use the linked draft completion pull request as the red-to-green delivery envelope. Preserve the failing regression run against the affected baseline, add the fix to the same pull request, and show the same reproduction plus relevant surrounding checks passing before marking it ready. When automated reproduction is unsafe or infeasible, document the exception and equivalent evidence in the pull-request body.
 - Surface failing checks on a draft pull request but classify the path as `pending` while it remains work in progress. Once the pull request is ready for review, failing checks are `blocked` completion evidence.

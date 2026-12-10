@@ -6,4 +6,4 @@ A recommendation alone does not require installation, migration, or publication.
 
 ## Host-routed tools
 
-Preserve the host’s binding to the acting identity, workspace, and permissions. Surface a routing or policy denial through the selected tool. Do not bypass it by changing credentials, executables, or transports. For GitHub CLI, follow [GitHub CLI routing](../guides/agents-github-cli-routing.md).
+Preserve the host’s binding to the acting identity, workspace, and permissions. Surface a routing or policy denial through the selected tool. Do not bypass it by changing credentials, executables, or transports. For GitHub CLI, follow [GitHub CLI routing](../guides.old/agents-github-cli-routing.md).

@@ -44,7 +44,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Preferred Tools
 
 - **[@tanaab/merge 1.x](https://github.com/tanaabased/merge/blob/main/README.md):** Prefer for deep object merging that needs explicit array strategies, on supported Bun or Node runtimes. It mutates its target, and `replace` merges arrays by index rather than replacing the whole array; preserve existing semantics and avoid adding a dependency for shallow composition.
-- **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [setup-node](https://github.com/tanaabased/actions/blob/main/setup-node/README.md):** Select runtimes through [Test Runtimes](./guides/test-consumer-runtimes.md). Keep dependency installation and test commands in the caller.
+- **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [setup-node](https://github.com/tanaabased/actions/blob/main/setup-node/README.md):** Select runtimes through [Test Runtimes](./guides.old/test-consumer-runtimes.md). Keep dependency installation and test commands in the caller.
 
 ## Review Criteria
 
@@ -56,8 +56,8 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
 - [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun-first JavaScript and TypeScript runtime defaults
-- [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
-- [./guides/code-javascript-repo-structure.md](./guides/code-javascript-repo-structure.md): owning scopes plus `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
+- [./guides.old/docs-inline-code-and-api.md](./guides.old/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
+- [./guides.old/code-javascript-repo-structure.md](./guides.old/code-javascript-repo-structure.md): owning scopes plus `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
 - [./references/javascript-function-tests.md](./references/javascript-function-tests.md): local direct-test defaults for helper-shaped JavaScript and TypeScript code
 - [./templates/transform-unit.js](./templates/transform-unit.js): starter shape for pure or mostly pure transformation helpers
 - [./templates/async-boundary-unit.js](./templates/async-boundary-unit.js): starter shape for narrow boundary-reading helpers

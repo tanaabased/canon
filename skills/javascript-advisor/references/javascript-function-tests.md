@@ -40,7 +40,7 @@ Apply the shared [Testing Defaults](../standards.old/code-stack-preferences.md#t
 
 - Inject clocks, delays, schedulers, subprocesses, network clients, and similar boundaries when unit-testing orchestration.
 - Avoid fixed sleeps and assertions that nothing happened after an arbitrary number of milliseconds.
-- Use the [shared testing layers](../standards.old/code-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](../guides/test-writing-leia-scenarios.md).
+- Use the [shared testing layers](../standards.old/code-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](../guides.old/test-writing-leia-scenarios.md).
 
 ### Test Adapters Without Re-Testing Dependencies
 

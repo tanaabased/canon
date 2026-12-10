@@ -1,1 +1,1 @@
-../../../guides/code-openclaw-plugin-guide.md
+../../../guides.old/code-openclaw-plugin-guide.md

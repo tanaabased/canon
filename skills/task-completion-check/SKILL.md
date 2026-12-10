@@ -28,7 +28,7 @@ Assess a GitHub-backed task using its issue state, closure reason, and any linke
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [task closure](./standards.old/task-management-contract.md#closure), [Project Management Model](./references/work-project-management-model.md), [GitHub CLI Routing](./guides/agents-github-cli-routing.md), and [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Always:** [task closure](./standards.old/task-management-contract.md#closure), [Project Management Model](./references/work-project-management-model.md), [GitHub CLI Routing](./guides.old/agents-github-cli-routing.md), and [Verification Boundaries](./standards.old/verification-boundaries.md).
 
 ## When to Use
 
@@ -48,7 +48,7 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - Require one explicit task identity as a GitHub issue URL or `OWNER/REPO#NUMBER`; never infer the task from a checkout or current pull request.
 - Read the task first, then inspect the linked pull requests, checks, and Actions logs that the assessment needs.
-- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides.old/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Resolve [the bundled command](./scripts/check-task-completion.js) relative to this `SKILL.md`, then run `bun <resolved-path> OWNER/REPO#NUMBER --json`.
 - Add repeatable `--pr <value>` arguments only to supply missing or disambiguating pull request evidence. Automatic discovery remains the default.
 

@@ -60,7 +60,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-javascript-action-release-workflow-example.yml.md](./references/bun-javascript-action-release-workflow-example.yml.md): starter `release.yml` for action artifact and repository publication
 - [./templates/get-inputs.spec.js](./templates/get-inputs.spec.js): starter Mocha spec for a focused action input helper
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): GitHub Action README mode rules
+- [./guides.old/docs-readme-guide.md](./guides.old/docs-readme-guide.md): GitHub Action README mode rules
 - [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun-first runtime and action repo defaults
-- [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
-- [./guides/code-javascript-guide.md#modules-and-functions](./guides/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope
+- [./guides.old/docs-inline-code-and-api.md](./guides.old/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
+- [./guides.old/code-javascript-guide.md#modules-and-functions](./guides.old/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope

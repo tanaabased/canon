@@ -22,4 +22,4 @@ Try the adoption path on one fresh repo and one with local overrides. On request
 
 ## Place in Canon
 
-If adopted, [Coding](../standards/coding.md) would own the choice to use the package. Its guide would cover installation and local exceptions. The package would own the executable options currently spelled out in the [JavaScript guide](../guides/code-javascript-guide.md). [CI](../standards/ci.md) would own which checks gate a change. The first comparison should establish whether upgrades actually remove duplicated maintenance while preserving existing repo behavior.
+If adopted, [Coding](../standards/coding.md) would own the choice to use the package. Its guide would cover installation and local exceptions. The package would own the executable options currently spelled out in the [JavaScript guide](../guides.old/code-javascript-guide.md). [CI](../standards/ci.md) would own which checks gate a change. The first comparison should establish whether upgrades actually remove duplicated maintenance while preserving existing repo behavior.

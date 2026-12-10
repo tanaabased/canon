@@ -57,6 +57,6 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 ## Bundled Resources
 
 - [./standards.old/code-stack-preferences.md#frontend-defaults](./standards.old/code-stack-preferences.md#frontend-defaults): shared VitePress, and SCSS defaults
-- [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): boundary between README-only docs and a VitePress docs site
+- [./guides.old/docs-readme-guide.md](./guides.old/docs-readme-guide.md): boundary between README-only docs and a VitePress docs site
 - [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shared frontend and docs-stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): surface-owned workflow starter for lint- and build-first pull-request validation

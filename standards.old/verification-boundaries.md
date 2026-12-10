@@ -41,10 +41,10 @@ A successful command is sufficient evidence for the operation its contract promi
 
 ## Recorded evidence
 
-Classify each assertion using the [shared testing layers](./code-stack-preferences.md#testing-defaults) and [verification boundaries](#evidence-and-static-checks). Reading a fixture while executing the production parser is behavioral coverage. Keep strict units deterministic, use bounded components for real subsystem wiring with fake external services, and reserve assembled installed-plugin flows for the [owning Leia scenario](../guides/test-writing-leia-scenarios.md#scope-and-placement).
+Classify each assertion using the [shared testing layers](./code-stack-preferences.md#testing-defaults) and [verification boundaries](#evidence-and-static-checks). Reading a fixture while executing the production parser is behavioral coverage. Keep strict units deterministic, use bounded components for real subsystem wiring with fake external services, and reserve assembled installed-plugin flows for the [owning Leia scenario](../guides.old/test-writing-leia-scenarios.md#scope-and-placement).
 
 Passing replay establishes local handling of recorded contracts. It does not establish current provider compatibility, live model quality or judgment, or installed runtime behavior. A recording does not replace integration proof: keep real host integration in its focused Leia scenario, which may use mocked responses, and require a separately scoped live call only when existing evidence cannot prove the required behavior.
 
 ## Installed product evidence
 
-Exercise the installed public entrypoint when correctness depends on the shipped artifact, installation, or host integration. A component test can establish a bounded filesystem, socket, or process contract. Choose the smallest test that exercises the promised behavior, and require distinct risk to justify two end-to-end harnesses for the same contract. For Leia, follow the [scenario guide](../guides/test-writing-leia-scenarios.md).
+Exercise the installed public entrypoint when correctness depends on the shipped artifact, installation, or host integration. A component test can establish a bounded filesystem, socket, or process contract. Choose the smallest test that exercises the promised behavior, and require distinct risk to justify two end-to-end harnesses for the same contract. For Leia, follow the [scenario guide](../guides.old/test-writing-leia-scenarios.md).

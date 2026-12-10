@@ -28,7 +28,7 @@ Label batch mode discovers an explicit organization's accessible repositories an
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides.old/agents-github-cli-routing.md).
 - **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 
@@ -60,7 +60,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Resolve bundled `scripts/` paths relative to this `SKILL.md` and use the absolute skill directory as `<skill-path>`. Preserve the caller's working directory and environment when invoking commands.
 
 - Require Bun and the GitHub CLI (`gh`).
-- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides.old/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Read the requested repository or account schema through the GitHub CLI.
 - Treat private repositories and organization schema as permission-sensitive. Preserve partial read results and mark inaccessible surfaces unresolved.
 - Organization field-definition changes, including additions, visibility, and pinning, require an organization owner or equivalent organization Issue Fields write permission. Applying a pinning plan also requires a signed-in browser session with that access.

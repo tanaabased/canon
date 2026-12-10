@@ -63,7 +63,9 @@ async function packageSkills(root, tracked) {
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
   const shared = tracked.filter((file) =>
-    /^(definitions|guides|references|standards|standards\.old|templates|values)\//.test(file),
+    /^(definitions|guides|guides\.old|references|standards|standards\.old|templates|values)\//.test(
+      file,
+    ),
   );
   const documents = tracked.filter(
     (file) => path.basename(file) === 'SKILL.md' && isSelected(file, cloudConfig.skills),

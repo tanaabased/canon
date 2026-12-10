@@ -1,1 +1,0 @@
-../../../guides/ci-github-workflow-guide.md
