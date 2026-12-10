@@ -1,1 +1,1 @@
-../../../guides/docs-vitepress-guide.md
+../../../guides/code-vitepress-guide.md

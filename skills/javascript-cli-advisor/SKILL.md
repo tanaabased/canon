@@ -47,7 +47,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory source and shipped entrypoints, their shebangs and runtime contracts, parser, help, version, environment precedence, build output, packaging metadata, scenarios, and observable CLI tests.
 - **Compare:** Compare scenario CI with [Preferred Tools](#preferred-tools), preserving artifact targets, shell, retry, stdin, setup, and cleanup behavior. Reconcile source/build runtime selection, parser behavior, help, version, precedence, package metadata, examples, build output, and tests; identify duplicated option logic, overloaded entrypoints, misplaced internals, stale public claims, and scenario packaging drift.
@@ -61,7 +61,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./guides/code-cli-style.md](./guides/code-cli-style.md): shared CLI help, color, stream, and version rules
 - [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
 - [./guides/code-javascript-repo-structure.md](./guides/code-javascript-repo-structure.md): public `bin/`, internal `scripts/`, `lib/`, `utils/`, scoped `test/`, and hoisting rules
-- [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): Bun development and consumer runtime contracts
+- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun development and consumer runtime contracts
 - [./guides/test-writing-leia-scenarios.md](./guides/test-writing-leia-scenarios.md): shared Leia scenario rules for end-to-end CLI validation
 - [./references/ci-leia-pr-workflow-example.yml.md](./references/ci-leia-pr-workflow-example.yml.md): shared workflow example for running packaged CLI scenarios
 - [./templates/leia-markdown-example-readme.md](./templates/leia-markdown-example-readme.md): shared starter README for one executable Leia scenario

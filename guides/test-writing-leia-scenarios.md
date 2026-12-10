@@ -1,6 +1,6 @@
 # Writing a Leia scenario
 
-Use this pattern for installed end-to-end product flows under the [shared testing layers](../standards/code-stack-preferences.md#testing-defaults). A Leia scenario is both maintained example documentation and runnable contract coverage.
+Use this pattern for installed end-to-end product flows under the [shared testing layers](../standards.old/code-stack-preferences.md#testing-defaults). A Leia scenario is both maintained example documentation and runnable contract coverage.
 
 This guide covers test scope, scenario organization, fixtures, and execution restrictions. Leia owns its syntax, CLI options, and harness behavior. `templates/leia-examples-agents.md` projects this policy into `examples/**`; `templates/leia-markdown-example-readme.md` is a runnable starter.
 
@@ -15,7 +15,7 @@ For scenario authoring, diagnosis, or CI setup, Leia's optional [Codex and OpenC
 - Choose units, bounded components, or installed flows using the shared model; filesystem use and elapsed time alone do not require Leia. Bounded installed integration need not become a multi-system journey. Use deterministic model fixtures when model judgment is not the contract.
 - Do not reproduce the same contract in both Leia and another end-to-end harness without a distinct risk that justifies both.
 
-Apply the [installed product evidence criteria](../standards/verification-boundaries.md#installed-product-evidence) when choosing the test boundary.
+Apply the [installed product evidence criteria](../standards.old/verification-boundaries.md#installed-product-evidence) when choosing the test boundary.
 
 ## Operational Scenario Testing
 
@@ -25,7 +25,7 @@ Apply the [installed product evidence criteria](../standards/verification-bounda
 
 ## Scope and placement
 
-- Before adding coverage, read existing README scopes and choose the narrowest existing example, strict unit, component, or upstream owner under the [shared testing layers](../standards/code-stack-preferences.md#testing-defaults). Convenient installed state, a shared prerequisite, or a related feature name does not establish ownership.
+- Before adding coverage, read existing README scopes and choose the narrowest existing example, strict unit, component, or upstream owner under the [shared testing layers](../standards.old/code-stack-preferences.md#testing-defaults). Convenient installed state, a shared prerequisite, or a related feature name does not establish ownership.
 - Add a check only when it advances the declared path or protects an essential guarantee. Explain a proposed scope change before expanding the example to accommodate it.
 - Before adding an install, restart, model turn, or live provider request, identify the required behavior existing evidence cannot establish and its execution cost. Retain representative convergence or duplicate-prevention checks when they are part of the declared result; route independent recovery cases and permutations to their narrowest owner.
 - Remove confirmed duplication after identifying surviving coverage for distinct safety, protocol, and platform guarantees. Remove unused support only after its consumers are gone; do not mechanically relocate checks that already have sufficient coverage.
@@ -36,7 +36,7 @@ Apply the [installed product evidence criteria](../standards/verification-bounda
 ## Scenario Shape
 
 - Put each user-visible flow in `examples/<scenario>/README.md`.
-- Apply the [documentation change gate](../standards/docs-authoring.md#documentation-change-gate): keep useful fixture rationale, regression context, and scenario limitations beside the relevant setup or assertions in this README. Explain what a maintainer needs to understand the scenario without repeating what its commands already make clear.
+- Apply the [documentation change gate](../standards.old/docs-authoring.md#documentation-change-gate): keep useful fixture rationale, regression context, and scenario limitations beside the relevant setup or assertions in this README. Explain what a maintainer needs to understand the scenario without repeating what its commands already make clear.
 - Link the resolving issue when it explains a non-obvious regression, but keep the example understandable without opening it. Essential user requirements remain in product docs; temporary debugging and validation history stay in the PR.
 - Keep one scenario per README. Add a scenario only for a distinct installed flow, native boundary, safety contract, or incompatible setup; a separate matrix identity alone does not justify another scenario.
 - Prefer broad contract names such as `install`, `options`, `envvars`, `model`, or `agent` unless the scenario truly owns one narrow case.
@@ -95,7 +95,7 @@ Fixtures prepare inputs; they should not bypass the public surface being tested.
 
 ## Assertions and Output
 
-- Apply [verification boundaries](../standards/verification-boundaries.md): assert the scenario's product contract without rechecking setup or publication already guaranteed by successful commands.
+- Apply [verification boundaries](../standards.old/verification-boundaries.md): assert the scenario's product contract without rechecking setup or publication already guaranteed by successful commands.
 - Assert observable user-facing behavior rather than internal implementation details.
 - Prefer filesystem state, installed tools, service status, permissions, generated config, exit status, protocol results, and existing lifecycle logs over assertions about internal argument assembly.
 - For one invocation with one output assertion, prefer a direct pipeline:
@@ -139,7 +139,7 @@ Fixtures prepare inputs; they should not bypass the public surface being tested.
 - For npm products, install the candidate tarball into an isolated consumer and use its installed executable or public exports. Keep product resolution independent of checkout source, development dependencies, and workspace links. Check installed declarations through that same consumer when types are part of the package contract.
 - For standalone executables, run the compiled candidate outside the checkout with its declared release assets. Exclude source and development dependencies; when runtime-independent operation is promised, exercise it without an installed JavaScript runtime.
 - Keep consumer assertions in the existing owning example or a focused package example. Before consolidating, identify surviving coverage for distinct safety, protocol, and platform contracts. Remove the replaced consumer runner, duplicate assertions, and supporting scripts, workflows, fixtures, and docs only when their guarantees remain covered and they no longer have a consumer.
-- Preserve distinct static package validation, registry dry runs, and publication checks under [verification boundaries](../standards/verification-boundaries.md). Passing Leia scenarios establishes the tested consumer behavior, not successful publication.
+- Preserve distinct static package validation, registry dry runs, and publication checks under [verification boundaries](../standards.old/verification-boundaries.md). Passing Leia scenarios establishes the tested consumer behavior, not successful publication.
 - Test the runtime mode the product actually supports. Do not enable unrelated container, VM, sandbox, daemon, channel, or service behavior merely because the dependency offers it.
 - If the safe default target is manageable to clean up, testing that default target directly is acceptable instead of forcing an example-local override.
 - Keep secrets in CI-managed environment variables. A scenario that requires a secret must fail clearly when it is absent and must assert that owned output and logs do not expose it.

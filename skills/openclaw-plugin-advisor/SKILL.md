@@ -47,13 +47,13 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **consolidate/merge**, **split**, **extract**, **move**, **tighten**, and **remove**—only where they fit this plugin surface; do not manufacture changes to satisfy the list.
 
 - **Inspect:** Inventory plugin and package identities, manifest/config contracts, SDK imports and injected runtime calls, plugin trust and installation class, source/runtime entries, registration, plugin-owned commands, runtime modules, documentation, direct tests, operational scenarios, package contents, CI, and npm/ClawHub delivery. Identify external-response assumptions and whether fixtures are observed, deliberately derived, or unsupported.
 - **Compare:** Assess [Preferred Tools](#preferred-tools) against isolated runtime setup, existing fixtures, registry destinations, and exact-tarball validation. Reconcile manifest, package, runtime, command tree, human and machine output, docs, tests, built output, and registry metadata. Check each SDK or runtime surface against the pinned installed contract and current official guidance for stability, intended audience, trust requirements, and lifecycle semantics; type visibility alone is insufficient. Identify protected or private calls, repository-owned duplicates of available host primitives, duplicated registration, overloaded entrypoints, command-placement or output drift, stale compatibility, missing artifact proof, and divergent publication artifacts.
-- **Recommend:** Apply [Plugin Runtime Contracts](./standards/plugin-runtime-contracts.md) to host ownership, bookkeeping gates, and model-supplied binding fields. Keep aligned platform behavior, deduplicate repeated contracts, split overloaded runtime owners, extract testable logic, move misplaced modules or metadata, tighten boundaries, and remove proven stale paths while routing generic baseline work to its owner. Prioritize response captures by consequence, interface-change risk, and expected fidelity gain; adequate coverage is a valid keep finding, without fixtures for every dependency or a new framework.
+- **Recommend:** Apply [Plugin Runtime Contracts](./standards.old/plugin-runtime-contracts.md) to host ownership, bookkeeping gates, and model-supplied binding fields. Keep aligned platform behavior, deduplicate repeated contracts, split overloaded runtime owners, extract testable logic, move misplaced modules or metadata, tighten boundaries, and remove proven stale paths while routing generic baseline work to its owner. Prioritize response captures by consequence, interface-change risk, and expected fidelity gain; adequate coverage is a valid keep finding, without fixtures for every dependency or a new framework.
 
 ## Bundled Resources
 
@@ -63,7 +63,7 @@ Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **co
 - `$tanaab-readme-advisor`: repository entry-surface selection and authoring
 - [Release destinations](./references/release-destinations.md): shared product-surface-to-release-destination routing
 - [JavaScript repo structure](./guides/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
-- [Coding stack preferences](./standards/code-stack-preferences.md): Bun-first runtime and npm identity defaults
+- [Coding stack preferences](./standards.old/code-stack-preferences.md): Bun-first runtime and npm identity defaults
 - [JavaScript function data flow](./guides/code-javascript-guide.md#modules-and-functions): function shape and mutation boundaries
 - [Inline code and API documentation](./guides/docs-inline-code-and-api.md): public-contract and comment guidance
 - [Leia Markdown scenarios](./guides/test-writing-leia-scenarios.md): conditional end-to-end scenario contract

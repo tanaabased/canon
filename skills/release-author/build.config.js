@@ -4,6 +4,7 @@ export default {
     'guides/**',
     'references/**',
     'standards/**',
+    'standards.old/**',
     'templates/**',
     'values/**',
   ],

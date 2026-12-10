@@ -15,7 +15,7 @@
 
 ## Documentation House Style
 
-- All contributors use the shared [documentation style](./standards/docs-authoring.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
+- All contributors use the shared [documentation style](./standards.old/docs-authoring.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
 - This choice governs documentation expression only; contributors retain their own identity, credentials, judgment, permissions, and conversational persona.
 
 ## Project Management Model
@@ -24,12 +24,12 @@
 - In Canon terminology, a project is represented by one GitHub repository, a task by one GitHub issue, a project milestone by one GitHub milestone, a change by a pull request, validation by checks or Actions results, and a release by a tag plus GitHub Release.
 - The task owns its state. For repository changes, merge the linked completion pull request into the default branch and close the issue as completed. For work that needs no repository change, close the issue as completed directly.
 - Refer to an optional planning board explicitly as a GitHub Projects board; it is a view over project work, not the project's identity or source of truth.
-- Use the [GitHub mapping](./references/project-management-model.md) for provider terms and the [task management contract](./standards/task-management-contract.md) for intake and completion. Cross-project strategic goals remain outside this initial model.
+- Use the [GitHub mapping](./references/work-project-management-model.md) for provider terms and the [task management contract](./standards.old/task-management-contract.md) for intake and completion. Cross-project strategic goals remain outside this initial model.
 
 ## Runtime Boundaries
 
 - Keep support material local to the owning skill by default.
-- Apply [`guides/github-cli-routing.md`](./guides/github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
+- Apply [`guides/agents-github-cli-routing.md`](./guides/agents-github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
 - Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.
@@ -57,21 +57,23 @@
 ## Canon Design
 
 - Keep `definitions/`, `guides/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, `templates/`, and `values/` flat by default.
-- Name root `standards/`, `guides/`, and `references/` files `<domain>-<subject>` in kebab-case. Choose one short domain for the question the file answers. Reuse the corresponding skill subject tag when it fits, such as `code`, `docs`, `test`, `release`, or `skill`. Omit skill types such as `advisor`. A name like `release-composition.md` already carries its domain.
+- Name each standard for its domain. Declare its unique, stable `id` in YAML frontmatter and list it first in `tags`. Add topical tags when they help readers find the standard. Topics can appear under several standards. Use the Scope section to decide which standard owns a decision.
+- For files in root `guides/`, `references/`, and `ideas/` with a clear primary standard, use `<id>-<subject>` in kebab-case. Omit skill types such as `advisor`. Use a descriptive name when ownership is shared or still open. Keep required filenames such as `README.md`.
+- When assigning a skill’s primary category tag, use the governing standard’s ID if it has one. Keep the skill’s owner and type tags. Add topical tags as useful.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
-- Shared coding-stack defaults for runtime, frameworks, and tooling live in `standards/code-stack-preferences.md`.
+- Shared coding-stack defaults for runtime, frameworks, and tooling live in `standards.old/code-stack-preferences.md`.
 - Shared JS/TS/Bun repo-structure guidance for code-bearing surfaces lives in `guides/code-javascript-repo-structure.md`.
 - Shared JS/TS function-shape guidance lives in [Modules and functions](./guides/code-javascript-guide.md#modules-and-functions).
-- Apply [Documentation Standards](./standards/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
-- Shared CLI, README, and frontend preference canon lives in `guides/code-cli-style.md`, [the README guide](./guides/docs-readme-guide.md), and [frontend defaults](./standards/code-stack-preferences.md#frontend-defaults).
+- Apply [Documentation Standards](./standards.old/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
+- Shared CLI, README, and frontend preference canon lives in `guides/code-cli-style.md`, [the README guide](./guides/docs-readme-guide.md), and [frontend defaults](./standards.old/code-stack-preferences.md#frontend-defaults).
 - Apply that repo-structure guidance in every code-bearing scope, including individual skills, together with the Canon placement rules here.
 - In Canon, put commands intended for people to invoke in `bin/`, including maintainer commands that CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
 - Keep each scope's `test/` directory flat by default. Put specs, fakes, fixtures, and test-support code directly beneath `test/` with descriptive filenames instead of mirroring source-role folders.
 - Apply the same hoisting test to tests as to source; root `test/` is only for root-owned or intentionally cross-scope coverage.
 - Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
-- Put standing Tanaab decisions in `standards/`. State where each choice applies and when an exception is appropriate. When a guide already owns an exact convention, keep it there unless a separate decision governs other work.
+- Begin each document in `standards/` with a Scope section identifying the decisions it owns. During migration, the previous decisions used by guides and skills remain available in `standards.old/`. State where each choice applies and when an exception is appropriate. When a guide already owns an exact convention, keep it there unless a separate decision governs other work.
 - Put instructions for a recognizable task in `guides/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Put lookup facts, mappings, schemas, and compatibility findings in `references/`. Link to the governing standard when a guide or reference applies a shared decision.
 - When authoring an advisor, maintain one complete, reviewed contributor guide in `guides/` and expose it through a relative symlink in the skill. Draw its conventions from the governing sources and keep instructions for running the advisor in the skill. On adoption, seed the whole guide, record the stable source version, and link it from the repository's `CONTRIBUTING.md` and `AGENTS.md`. Refresh it on request, preserving local decisions.
@@ -79,7 +81,7 @@
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
 - Use skills as workflow entrypoints. Keep skill-specific procedures in the owning `SKILL.md` or its explicitly required resources; root `prompts/` is for reusable request starters with value beyond one skill, not otherwise undiscoverable workflow policy.
-- Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt, including annotated starters with a destination path. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths. Repository `examples/` holds runnable Leia scenarios.
+- Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt. Use the intended filename when practical, or a descriptive starter name with its destination path. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths. Name runnable Leia examples for the scenario and keep their `examples/<scenario>/README.md` entrypoints.
 - Follow [Template Placeholders](./guides/template-placeholders.md) when authoring fill-in templates in Canon.
 - If the reusable artifact is a whole starter repository with committed structure, scripts, examples, and docs, prefer a template repository over a repo-root template file.
 - Keep `bin/` and `scripts/` code-only. Put import-only modules in `lib/` or `utils/` and machine-readable data with its smallest appropriate owner.
@@ -89,7 +91,7 @@
 ## Change Discipline
 
 - When reviewing Canon, trace a disputed instruction to the source that governs it. Cite the conflicting passages and their practical effect. Correct the consumer when the decision still stands. If the difference suggests a better company decision, propose the source change for review first, then carry an adopted change through affected guides and skills.
-- Apply the shared [commit-subject convention](./guides/git-commit-subjects.md) when authoring issue-backed commits.
+- Apply the shared [commit-subject convention](./guides/work-commit-subjects.md) when authoring issue-backed commits.
 - When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
 - Call out ambiguity directly when two skills claim overlapping ownership.
 - Before rolling a new canon release, invoke `tanaab-project-review` for a whole-project, read-only review of this repository and review the resulting staged optimization plan.

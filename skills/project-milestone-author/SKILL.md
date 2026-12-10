@@ -30,8 +30,8 @@ This skill can inspect, create, revise, close, reopen, schedule, and synchronize
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/project-management-model.md), [Project Milestone Contract](./references/project-milestone-contract.md), and [GitHub CLI Routing](./guides/github-cli-routing.md).
-- **Before choosing validation checks:** [Verification Boundaries](./standards/verification-boundaries.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Project Milestone Contract](./references/project-milestone-contract.md), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
+- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 
 ## When to Use
@@ -56,10 +56,10 @@ Read each applicable document in full, or the explicitly named section, before d
 ## Prerequisites
 
 - Require `bun` and GitHub CLI `gh`.
-- Apply [the shared GitHub CLI routing contract](./guides/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and working directory.
+- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and working directory.
 - Require one explicit `OWNER/REPO`, numbered milestone target, milestone URL, or repository plus exact title selector. Never infer the repository from a directory name.
 - Confirm the intended GitHub identity and repository access before writes.
-- Apply [the project-management model](./references/project-management-model.md) and [the milestone contract](./references/project-milestone-contract.md).
+- Apply [the project-management model](./references/work-project-management-model.md) and [the milestone contract](./references/project-milestone-contract.md).
 
 ## Inputs
 
@@ -114,8 +114,8 @@ When running a command copied from the skill reader, use the temporary directory
 
 ## Bundled Resources
 
-- [./references/project-management-model.md](./references/project-management-model.md): project terminology and GitHub representation
-- [./guides/github-cli-routing.md](./guides/github-cli-routing.md): runtime-neutral bare-`gh` transport contract
+- [./references/work-project-management-model.md](./references/work-project-management-model.md): project terminology and GitHub representation
+- [./guides/agents-github-cli-routing.md](./guides/agents-github-cli-routing.md): runtime-neutral bare-`gh` transport contract
 - [./references/project-milestone-contract.md](./references/project-milestone-contract.md): desired-state, membership, authorization, and verification contract
 - [./scripts/project-milestone.js](./scripts/project-milestone.js): single JSON-in inspect, draft, and apply command
 - [./lib/milestone-author.js](./lib/milestone-author.js): transport-neutral desired-state planning and verification

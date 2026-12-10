@@ -46,7 +46,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory Bash or PowerShell entrypoints, wrappers, help, version, logging, streams, precedence rules, safety guards, Leia scenarios, and their packaging.
 - **Compare:** Compare scenario CI with [Preferred Tools](#preferred-tools), preserving artifact targets, shell, retry, stdin, setup, and cleanup behavior. Reconcile implementation, wrappers, help, version, stream behavior, safety claims, and Leia scenarios; identify duplicated branches, overloaded entrypoints, misplaced internals, stale paths, and scenario packaging drift.
@@ -56,7 +56,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 - [./guides/code-cli-style.md](./guides/code-cli-style.md): shared CLI help, color, logging, and `SCRIPT_VERSION` rules
 - [./guides/docs-inline-code-and-api.md](./guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
-- [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): shell-as-exception boundary and Bun-wrapper defaults
+- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shell-as-exception boundary and Bun-wrapper defaults
 - [./references/repo-agents-lines.md](./references/repo-agents-lines.md): optional copyable repo `AGENTS.md` lines for durable shell CLI policy
 - [./references/shell-cli-templates.md](./references/shell-cli-templates.md): local notes for the bundled Bash and PowerShell CLI starters
 - [./templates/bash-cli.sh](./templates/bash-cli.sh): starter for Bash CLI entrypoints

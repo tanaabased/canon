@@ -23,7 +23,7 @@
 
 The handbook’s scope includes our values, brand and design, writing style, engineering standards, and how we organize and deliver work. Today, most of the guidance covers software development and project workflows.
 
-You can read the [values](./values/), [definitions](./definitions/), [standards](./standards/), [guides](./guides/), and [references](./references/) directly in Markdown. With the Codex and OpenClaw skills, you can put them into practice in the following ways.
+You can read the [values](./values/), [definitions](./definitions/), [standards](./standards/), [guides](./guides/), and [references](./references/) directly in Markdown. While the new standards are being drafted, the [previous standards](./standards.old/) supply the detailed rules used by the guides and skills. With the Codex and OpenClaw skills, you can put them into practice in the following ways.
 
 - Draft compact GitHub issues using the authoring agent's voice skill when available.
 - Plan milestones and assess task completion against project evidence.

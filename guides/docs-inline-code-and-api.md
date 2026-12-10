@@ -1,6 +1,6 @@
 # Inline Code and API Docs
 
-Before deciding whether inline comments, API docs, or starter-file comments need to change, apply the [documentation change gate](../standards/docs-authoring.md#documentation-change-gate). Use the rules below only for explanations that pass it.
+Before deciding whether inline comments, API docs, or starter-file comments need to change, apply the [documentation change gate](../standards.old/docs-authoring.md#documentation-change-gate). Use the rules below only for explanations that pass it.
 
 ## Default Rules
 

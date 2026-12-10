@@ -63,7 +63,7 @@ Check each action's supported runners and inputs. Composed actions use `$/` refe
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory workflow-file boundaries, status-check identities, triggers, permissions, action versions, runtime and package-manager freshness, job topology, release checkout refs and destination names, matrices, reusable calls, duplication, validation gates, and tracked-file mutations with their post-mutation checks. For each `workflow_dispatch`, identify its named operator operation, why event triggers or reruns cannot serve it, its inputs and validation, permissions, trusted source/ref handling, and concurrency/cancellation boundaries. For npm publication and channel syncing, identify token inputs, the selected `publish-npm` release and npm CLI version, and the configured trusted-publisher permissions.
 - **Compare:** Compare [Preferred Tools](#preferred-tools) with current steps, required inputs, runners, permissions, and destination-specific recovery; keep compatible adoption or justified exceptions. Reconcile workflow boundaries, triggers, permissions, action versions, jobs, matrices, reusable calls, and validation gates with the workflow contract; identify contradictory paths, duplicated steps, independently owned gates consolidated into one file, overloaded jobs, misplaced responsibilities, stale wiring, implicit Homebrew update behavior or disabled automatic updates without an explicit freshness check, and tracked-file mutations that lack post-mutation formatting or validation. For `workflow_dispatch`, distinguish a named operator operation from convenience or duplicate PR validation, and verify its inputs, permissions, trusted source/ref handling, and concurrency/cancellation boundaries. Treat npm tokens used only for publication or channel syncing as migration candidates only when the released `publish-npm` version and npm CLI support tokenless trusted publishing; unknown registry permissions or settings are unverified prerequisites, not configured facts.
@@ -71,7 +71,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 ## Bundled Resources
 
-- [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): Bun-first tooling, runtime setup, and testing defaults
+- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun-first tooling, runtime setup, and testing defaults
 - [Homebrew Freshness in GitHub Actions](references/homebrew-ci-freshness.md): Homebrew client and metadata freshness when automatic updates are disabled in CI
 
 - [ci-bun-pr-lint-workflow-example.yml.md](./references/ci-bun-pr-lint-workflow-example.yml.md)

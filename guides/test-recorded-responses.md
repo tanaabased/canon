@@ -24,7 +24,7 @@ Ordinary CI tests may replay committed, reviewed fixtures, but must not refresh 
 
 Keep fixtures flat under the nearest owning test or scenario, following existing ownership rules. Retain only the sanitized evidence and provenance needed to understand or refresh them; don't accumulate raw transcripts or a second fixture catalog. [Agent System's recorded CLI workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/DEVELOPMENT.md#recorded-cli-fixtures) demonstrates separate candidate capture, provenance inspection, acceptance, and live comparison while preserving JSON text and paginated nesting. Its repository-specific commands and setup aren't a universal requirement.
 
-Use [verification boundaries](../standards/verification-boundaries.md#recorded-evidence) when reporting what a replay establishes.
+Use [verification boundaries](../standards.old/verification-boundaries.md#recorded-evidence) when reporting what a replay establishes.
 
 ## Example
 

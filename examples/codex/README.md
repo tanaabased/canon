@@ -25,9 +25,9 @@ cached="$TMPDIR/codex/plugins/cache/canon-test/tanaab/$version"
 mkdir -p "$cached/skills/javascript-repo-standardizer" "$cached/node_modules/local-sentinel"
 cp "$cached/skills/project-review/SKILL.md" "$cached/skills/javascript-repo-standardizer/SKILL.md"
 printf '%s\n' 'consumer-owned' > "$cached/node_modules/local-sentinel/marker"
-rm "$cached/standards/plugin-runtime-contracts.md"
+rm "$cached/standards.old/plugin-runtime-contracts.md"
 bun run --cwd ../.. codex-tools cache sync --repo-root "$TMPDIR/package" --codex-home "$TMPDIR/codex" --cache-path "$cached" --missing-target create
-cmp "$TMPDIR/package/standards/plugin-runtime-contracts.md" "$cached/standards/plugin-runtime-contracts.md"
+cmp "$TMPDIR/package/standards.old/plugin-runtime-contracts.md" "$cached/standards.old/plugin-runtime-contracts.md"
 test ! -e "$cached/skills/javascript-repo-standardizer"
 test "$(cat "$cached/node_modules/local-sentinel/marker")" = 'consumer-owned'
 

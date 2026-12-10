@@ -3,7 +3,7 @@
 Use these rules when shaping human or machine-readable CLI output in Tanaab-managed repos.
 
 - Apply these conventions across CLI runtimes. Use the runtime-specific guide for implementation details.
-- Pair this reference with [code-stack-preferences.md](../standards/code-stack-preferences.md) for runtime defaults and with the owning surface skill for implementation details.
+- Pair this reference with [code-stack-preferences.md](../standards.old/code-stack-preferences.md) for runtime defaults and with the owning surface skill for implementation details.
 
 ## Goals
 

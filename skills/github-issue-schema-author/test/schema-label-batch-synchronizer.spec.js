@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import schema from '../../../references/task-management-schema.json' with { type: 'json' };
+import schema from '../../../references/work-task-management-schema.json' with { type: 'json' };
 import { synchronizeGitHubLabelBatch } from '../lib/schema-label-batch-synchronizer.js';
 import { fakeLabelClient } from './fake-issue-field-client.js';
 

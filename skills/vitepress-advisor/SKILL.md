@@ -48,15 +48,15 @@ Keep VitePress page implementation here. Introduce a separate Markdown skill onl
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory page reachability, navigation, VitePress config, theme reuse, Markdown structure, page-local glue, lint, and build health.
-- **Compare:** Check [Preferred Tools](#preferred-tools) against preparation, build, runner, and check-identity requirements. Apply [Documentation Placement Review](./standards/docs-authoring.md#documentation-placement-review) to excessive edge-case detail and useful scenario explanations that belong in existing Leia examples with discovery links. Reconcile pages, navigation, config, theme behavior, and Markdown claims; identify duplicated content or glue, overloaded pages, unreachable routes, and misplaced components against shared canon and local patterns.
+- **Compare:** Check [Preferred Tools](#preferred-tools) against preparation, build, runner, and check-identity requirements. Apply [Documentation Placement Review](./standards.old/docs-authoring.md#documentation-placement-review) to excessive edge-case detail and useful scenario explanations that belong in existing Leia examples with discovery links. Reconcile pages, navigation, config, theme behavior, and Markdown claims; identify duplicated content or glue, overloaded pages, unreachable routes, and misplaced components against shared canon and local patterns.
 - **Recommend:** Keep coherent site structure; remove prose or pages that fail the documentation change gate before splitting or relocating them; deduplicate content; consolidate theme glue; split overloaded pages; extract or move reusable components; tighten navigation; and remove unreachable material without introducing bespoke local systems.
 
 ## Bundled Resources
 
-- [./standards/code-stack-preferences.md#frontend-defaults](./standards/code-stack-preferences.md#frontend-defaults): shared VitePress, and SCSS defaults
+- [./standards.old/code-stack-preferences.md#frontend-defaults](./standards.old/code-stack-preferences.md#frontend-defaults): shared VitePress, and SCSS defaults
 - [./guides/docs-readme-guide.md](./guides/docs-readme-guide.md): boundary between README-only docs and a VitePress docs site
-- [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): shared frontend and docs-stack defaults
+- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shared frontend and docs-stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): surface-owned workflow starter for lint- and build-first pull-request validation

@@ -4,7 +4,7 @@ Use this reference for Bun- or Node-based JavaScript and TypeScript repositories
 
 - This is a JS/TS default, not a cross-language law.
 - It applies to code-bearing surfaces, not to the flat top-level canon buckets in this repo.
-- Pair this reference with [code-stack-preferences.md](../standards/code-stack-preferences.md) for runtime, framework, and tooling defaults.
+- Pair this reference with [code-stack-preferences.md](../standards.old/code-stack-preferences.md) for runtime, framework, and tooling defaults.
 - Pair it with [JavaScript function data flow](./code-javascript-guide.md#modules-and-functions) for function shape, mutation discipline, and import grouping.
 - Use the same layout conventions in skill-owned JavaScript and TypeScript.
 
@@ -58,7 +58,7 @@ scope/
 ## `bin/` Boundary
 
 - When grouping public or directly human-facing commands by role, use `bin/`.
-- Treat command names, help, arguments, options, output, and exit behavior as a public contract governed by the project's [maturity and compatibility commitments](../standards/code-stack-preferences.md#project-maturity-and-compatibility).
+- Treat command names, help, arguments, options, output, and exit behavior as a public contract governed by the project's [maturity and compatibility commitments](../standards.old/code-stack-preferences.md#project-maturity-and-compatibility).
 - Declare package-level CLIs in `package.json` when package metadata is in scope.
 - Keep public entrypoints friendly to `bun build` when built artifacts are part of the product surface.
 - Prefer static imports for repo-authored and package dependencies when the built CLI artifact is the product.

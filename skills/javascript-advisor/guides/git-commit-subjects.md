@@ -1,1 +1,0 @@
-../../../guides/git-commit-subjects.md

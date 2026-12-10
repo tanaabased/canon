@@ -55,4 +55,4 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 - [Single-package release workflow](./references/release-bun-npm-workflow-example.yml.md)
 - [Release destinations](./references/release-destinations.md)
-- [Release composition](./standards/release-composition.md)
+- [Release composition](./standards.old/release-composition.md)

@@ -47,7 +47,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory SFC structure, public API, local conventions, docs or playgrounds, accessibility, style reuse, tests, lint, and build health.
 - **Compare:** Review [Preferred Tools](#preferred-tools) and package exports where applicable. Reconcile props, emits, behavior, docs, playgrounds, accessibility claims, styles, and tests; check asynchronous update and disposal behavior where present, and identify duplicated logic or styling, overloaded SFCs, misplaced shared code, and stale public API against frontend canon and local Vue patterns.
@@ -58,9 +58,9 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/component-documentation-examples.md](./references/component-documentation-examples.md): short guide for fallback component documentation artifacts and canonization filtering
 - [./references/component-example.vue.md](./references/component-example.vue.md): fallback generic Vue component SFC for projects without local component precedents
 - [./templates/example-component.md](./templates/example-component.md): fallback VitePress component docs page for projects without local docs page precedents
-- [./standards/code-stack-preferences.md#frontend-defaults](./standards/code-stack-preferences.md#frontend-defaults): shared Vue 3, and SCSS defaults
-- [./guides/docs-vitepress-guide.md](./guides/docs-vitepress-guide.md): shared rules for VitePress Markdown page UI and embedded component boundaries
-- [./standards/code-stack-preferences.md](./standards/code-stack-preferences.md): shared frontend stack defaults
+- [./standards.old/code-stack-preferences.md#frontend-defaults](./standards.old/code-stack-preferences.md#frontend-defaults): shared Vue 3, and SCSS defaults
+- [./guides/code-vitepress-guide.md](./guides/code-vitepress-guide.md): shared rules for VitePress Markdown page UI and embedded component boundaries
+- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shared frontend stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): lint and production-build workflow
 - [./templates/vitest.config.js](./templates/vitest.config.js): isolated component-test discovery
 - [./templates/example-component.test.js](./templates/example-component.test.js): public props and slots test
