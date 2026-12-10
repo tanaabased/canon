@@ -1,24 +1,30 @@
-# Writing a guide
-
-Copy the [guide template](../templates/guide.md) into this directory. Replace the placeholders, remove the authoring comments, and keep the sections in template order. Start each guide with YAML front matter. For example, a changelog guide named `docs-changelog.md` would begin with:
-
-```yaml
 ---
 standard: docs
 owner: docs
-tags: [docs, changelog]
+tags: [docs]
 version: null
 ---
-```
+
+# Write a Canon guide
+
+**STANDARD:** [Documentation](https://github.com/tanaabased/canon/blob/main/standards/documentation.md)
+
+## Why
+
+A contributor should be able to recognize their task from the title and use the guide in a repository with or without Canon installed.
+
+## Rules
+
+Start each guide with YAML front matter.
 
 - `standard` identifies the standard whose decisions the guide applies. Use its stable ID.
 - `owner` identifies the domain responsible for maintaining the guide. It usually matches the standard and the filename prefix.
-- `tags` holds the guide's topic tags. Select the relevant tags from the governing standard. In this example, the documentation standard also lists `readme`, which doesn't apply to a changelog guide.
+- `tags` holds the guide's topic tags. Select the relevant tags from the governing standard.
 - `version` is reserved for identifying the guide when it travels to another repository. Leave it `null` until Canon adopts a versioning convention.
 
 Omit an unassigned `standard` or `owner`. When neither is clear, use a descriptive filename without a domain prefix. Keep tags in a list and use `[]` when none apply.
 
-Use one sentence-case H1 that names the action and its subject, such as “Write a JavaScript unit test”. Readers should be able to recognize their task from the title in a contributor directory or a skill.
+Use one sentence-case H1 that names the action and its subject, such as “Write a JavaScript unit test”.
 
 When a standard is assigned, put `**STANDARD:**` directly below the H1, followed by the standard's title linked to its document on GitHub. Omit the line for an unassigned guide. Use **Why** for the practical reason behind the guidance and **Rules** for the conventions a contributor should follow.
 
@@ -32,4 +38,24 @@ After **Examples**, include **Verification** when the reader can check the resul
 
 Keep the instructions usable on their own. Use **Related material** for optional further reading. For Canon material, use the full GitHub URL on `main` for now. These links follow the current source as it changes.
 
-The [previous guides](../guides.old/) remain available during migration.
+## Steps
+
+1. Copy the [guide template](https://github.com/tanaabased/canon/blob/main/templates/guide.md) into `guides/`. Name the file for its domain and subject, such as `docs-changelog.md`.
+2. Replace the placeholders, remove the authoring comments, and keep the sections you need in template order.
+
+## Applies to
+
+Use this format when writing or revising a Canon guide for contributors.
+
+## Examples
+
+For `docs-changelog.md`, select the documentation standard and the changelog topic. The documentation standard also lists `readme`, which this guide leaves out.
+
+```yaml
+---
+standard: docs
+owner: docs
+tags: [docs, changelog]
+version: null
+---
+```

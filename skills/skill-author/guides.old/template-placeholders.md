@@ -1,1 +1,0 @@
-../../../guides.old/template-placeholders.md

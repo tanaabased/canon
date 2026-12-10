@@ -54,7 +54,7 @@ Read and apply every applicable document before the dependent work. A summary or
 - **Before changing skill prose or references, or reviewing their style:** [Documentation Standards](./standards.old/docs-authoring.md), including style selection for the target repository.
 - **Before changing skill-owned JavaScript or TypeScript:** [Coding Stack Preferences](./standards.old/code-stack-preferences.md), [JavaScript Repo Structure](./guides.old/code-javascript-repo-structure.md), and [JavaScript Function Data Flow](./guides.old/code-javascript-guide.md#modules-and-functions).
 - **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
-- **Before creating or editing a Canon skill template:** [Template Placeholders](./guides.old/template-placeholders.md).
+- **Before creating or editing a Canon skill template:** [Template Placeholders](./references/template-placeholders.md).
 - **Before scaffolding or reviewing type shape:** the matching [advisor](./templates/advisor.md), [generic](./templates/generic.md), [coding](./templates/coding.md), [integration](./templates/integration.md), [workflow](./templates/workflow.md), or [meta](./templates/meta.md) template; read only the selected type.
 
 ## When to Use
