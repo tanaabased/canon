@@ -1,6 +1,7 @@
 ---
 id: work
 tags: [work, issues, milestones]
+status: todo
 ---
 
 # Work

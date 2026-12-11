@@ -73,6 +73,7 @@
 - Apply the same hoisting test to tests as to source; root `test/` is only for root-owned or intentionally cross-scope coverage.
 - Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
+- Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
 - Begin each document in `standards/` with a Scope section identifying the decisions it owns. During migration, the previous decisions used by guides and skills remain available in `standards.old/`. State where each choice applies and when an exception is appropriate. When a guide already owns an exact convention, keep it there unless a separate decision governs other work.
 - Put instructions for a recognizable task in `guides/`. Use the [guide format](./guides/docs-guide-authoring.md) for new guides. Existing guides remain in `guides.old/` during migration. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Put lookup facts, mappings, schemas, and compatibility findings in `references/`. Link to the governing standard when a guide or reference applies a shared decision.

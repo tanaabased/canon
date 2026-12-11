@@ -1,6 +1,7 @@
 ---
 id: code
 tags: [code, frontend, backend, javascript, typescript]
+status: todo
 ---
 
 # Coding

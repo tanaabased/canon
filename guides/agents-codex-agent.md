@@ -2,6 +2,7 @@
 standard: agents
 owner: agents
 tags: [agents, codex]
+status: todo
 version: null
 ---
 

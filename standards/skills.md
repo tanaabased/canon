@@ -1,6 +1,7 @@
 ---
 id: skill
 tags: [skill, discovery, adoption]
+status: todo
 ---
 
 # Skills

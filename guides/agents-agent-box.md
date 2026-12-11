@@ -2,6 +2,7 @@
 standard: agents
 owner: agents
 tags: [agents, openclaw]
+status: todo
 version: null
 ---
 

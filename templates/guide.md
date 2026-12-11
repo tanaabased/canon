@@ -2,6 +2,7 @@
 standard: '{{ standard_id }}'
 owner: '{{ owner_id }}'
 tags: [] # {{ topic_tags }} — add one YAML list item per relevant tag.
+status: todo
 version: null
 ---
 

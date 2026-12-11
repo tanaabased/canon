@@ -1,6 +1,7 @@
 ---
 id: ci
 tags: [ci, github-actions]
+status: todo
 ---
 
 # CI

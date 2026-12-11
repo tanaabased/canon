@@ -1,6 +1,7 @@
 ---
 id: agents
 tags: [agents, codex, openclaw]
+status: in-progress
 ---
 
 # Agents

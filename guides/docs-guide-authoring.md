@@ -2,6 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
+status: needs-review
 version: null
 ---
 
@@ -20,6 +21,7 @@ Start each guide with YAML front matter.
 - `standard` identifies the standard whose decisions the guide applies. Use its stable ID.
 - `owner` identifies the domain responsible for maintaining the guide. It usually matches the standard and the filename prefix.
 - `tags` holds the guide's topic tags. Select the relevant tags from the governing standard.
+- `status` records the guide's current [editorial status](#editorial-status).
 - `version` is reserved for identifying the guide when it travels to another repository. Leave it `null` until Canon adopts a versioning convention.
 
 Omit an unassigned `standard` or `owner`. When neither is clear, use a descriptive filename without a domain prefix. Keep tags in a list and use `[]` when none apply.
@@ -37,6 +39,17 @@ Use **Applies to** to identify the work a contributor or reviewer should inspect
 After **Examples**, include **Verification** when the reader can check the result. Give a focused command or manual check and the observable outcome. For a regression test, explain how the assertion distinguishes the broken behavior from the fix.
 
 Keep the instructions usable on their own. Use **Related material** for optional further reading. For Canon material, use the full GitHub URL on `main` for now. These links follow the current source as it changes.
+
+### Editorial status
+
+Set `status` in the front matter of every guide and standard. Use one of these values.
+
+- `todo` — The topic and scope are in place. The guidance still needs drafting.
+- `in-progress` — Drafting or revision is underway.
+- `needs-review` — The draft is ready for review, or an existing document needs a fresh review.
+- `complete` — The guidance has been reviewed and accepted for use.
+
+Set a document back to `needs-review` when a convention changes or the guidance needs checking.
 
 ## Steps
 
@@ -56,6 +69,7 @@ For `docs-changelog.md`, select the documentation standard and the changelog top
 standard: docs
 owner: docs
 tags: [docs, changelog]
+status: todo
 version: null
 ---
 ```
