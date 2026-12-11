@@ -16,7 +16,7 @@ function renderUsage(stream = process.stdout) {
     {
       usage: `Usage: ${bold('validate-skill.js', stream)} ${dim('--skill-dir <path> [options]', stream)}`,
       summary:
-        'Validate a canon-shaped skill directory against references/skill-standard.md and the local full templates owned by tanaab-skill-author.',
+        'Validate a canon-shaped skill directory against standards.old/skill-standard.md and the local full templates owned by tanaab-skill-author.',
       options: [
         '  --skill-dir <path>      skill directory to validate',
         '  --type <type>           expected type override',

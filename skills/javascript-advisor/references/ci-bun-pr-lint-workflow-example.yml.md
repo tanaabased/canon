@@ -1,0 +1,1 @@
+../../../references/ci-bun-pr-lint-workflow-example.yml.md

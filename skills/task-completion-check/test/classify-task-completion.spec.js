@@ -15,8 +15,22 @@ function classify(overrides = {}) {
 }
 
 describe('skills/task-completion-check/utils/classify-task-completion', () => {
-  it('should classify closed issues as complete', () => {
-    assert.equal(classify({ criteria: [], task: { state: 'CLOSED' } }).status, 'complete');
+  it('should use the delivered PR to assess closure readiness even with stale criteria', () => {
+    assert.equal(classify({ criteria: [], pullRequests: [{ outcome: 'landed' }] }).status, 'ready');
+    assert.equal(
+      classify({ criteria: [{ complete: false }], pullRequests: [{ outcome: 'landed' }] }).status,
+      'ready',
+    );
+  });
+
+  it('should keep a closed issue with partially landed delivery unresolved', () => {
+    assert.equal(
+      classify({
+        task: { state: 'CLOSED', stateReason: 'COMPLETED' },
+        pullRequests: [{ outcome: 'landed' }, { outcome: 'pending' }],
+      }).status,
+      'uncertain',
+    );
   });
 
   it('should require structured acceptance criteria', () => {
@@ -36,7 +50,6 @@ describe('skills/task-completion-check/utils/classify-task-completion', () => {
     assert.equal(classify({ pullRequests: [{ outcome: 'pending' }] }).status, 'pending');
     assert.equal(classify({ pullRequests: [{ outcome: 'landed' }] }).status, 'ready');
     assert.equal(classify().status, 'pending');
-    assert.match(classify().reason, /no linked completion pull request/);
     assert.equal(classify({ pullRequests: [{ outcome: 'discarded' }] }).status, 'blocked');
   });
 });

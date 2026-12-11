@@ -41,6 +41,7 @@ describe('skills/task-completion-check/lib/github-task-client', () => {
     });
 
     assert.equal(client.fetchTask({ number: '7', slug: 'tanaabased/canon' }).title, 'Task');
+    assert.ok(calls[0].at(-1).split(',').includes('stateReason'));
     assert.deepEqual(calls[0].slice(0, 7), [
       'gh',
       'issue',

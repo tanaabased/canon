@@ -28,8 +28,8 @@ Label batch mode discovers an explicit organization's accessible repositories an
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./references/task-management-contract.md), [Task Management Schema](./references/task-management-schema.json), and [GitHub CLI Routing](./references/github-cli-routing.md).
-- **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides.old/agents-github-cli-routing.md).
+- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 
 ## When to Use
@@ -60,7 +60,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Resolve bundled `scripts/` paths relative to this `SKILL.md` and use the absolute skill directory as `<skill-path>`. Preserve the caller's working directory and environment when invoking commands.
 
 - Require Bun and the GitHub CLI (`gh`).
-- Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
+- Apply [the shared GitHub CLI routing contract](./guides.old/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
 - Read the requested repository or account schema through the GitHub CLI.
 - Treat private repositories and organization schema as permission-sensitive. Preserve partial read results and mark inaccessible surfaces unresolved.
 - Organization field-definition changes, including additions, visibility, and pinning, require an organization owner or equivalent organization Issue Fields write permission. Applying a pinning plan also requires a signed-in browser session with that access.
@@ -80,8 +80,8 @@ Read each applicable document in full, or the explicitly named section, before d
 - Label batch status, planning, and apply: use `scripts/sync-labels-batch.js inspect|plan|apply` with the same explicit selectors. Apply requires the previewed `--approved-digest` for the complete batch.
 - Pinning planning: `bun <skill-path>/scripts/pin-fields.js plan OWNER/REPO --json`.
 - Pinning authorization: rerun with `authorize`, the exact `--approved-organization`, and the previewed `--approved-digest`; then execute only that manifest through GitHub's signed-in organization settings UI.
-- Canonical policy: [`./references/task-management-schema.json`](./references/task-management-schema.json).
-- Human contract: [`./references/task-management-contract.md`](./references/task-management-contract.md).
+- Canonical policy: [`./references/work-task-management-schema.json`](./references/work-task-management-schema.json).
+- Human contract: [`./standards.old/task-management-contract.md`](./standards.old/task-management-contract.md).
 
 ## Outputs
 

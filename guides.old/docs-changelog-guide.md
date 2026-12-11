@@ -1,0 +1,50 @@
+# Writing changelog entries
+
+Use the unreleased section of `CHANGELOG.md` to tell users and developers what changed for them. Preserve the existing section structure. Edit a released section only when correcting history is explicitly part of the task.
+
+## Conventions
+
+### Select the changes
+
+Inspect the existing changelog and use the requested change, pull request, or version range. When the range is open, refresh tags if possible and review the commits from the latest versioned tag through `HEAD`. If the tag or part of the history is unavailable, identify the gap before claiming the entries cover a release.
+
+Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Git log revision ranges](https://git-scm.com/docs/git-log)
+
+### Write the entries
+
+For a changelog stamped by [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), preserve the unreleased heading exactly so the release job can fill it in:
+
+```md
+## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
+```
+
+Use a dash bullet and start with a past-tense verb such as “Added” or “Fixed.” Describe the outcome in one sentence. Aim for under 150 visible characters before trailing issue or PR links. Name affected commands, packages, and versions in backticks. For a skill, use its declared name with a `$` prefix. Use plain language for a project-wide change.
+
+Alphabetize bullets within each section. If the unreleased list is too long to scan, group related entries under short headings such as `### Bug fixes`. Keep bullets alphabetical within each group. Append the relevant issue or PR links on the same line when the change evidence identifies them.
+
+Split a long change into multiple bullets when that reads more cleanly than one overloaded line. When the scope comes from Git history, use the commit messages to find relevant issue and PR links.
+
+## Usage example
+
+Suppose a pull request adds title search for saved reports, fixes CSV export dropping the final row, and refactors the internal query builder. The first two changes affect readers. Add the following entries under the existing unreleased heading:
+
+```md
+- Added title search for saved reports.
+- Fixed `reports export` dropping the final row of CSV output.
+```
+
+## Example Bullets
+
+These examples show the intended shape, including release-action entries from the existing changelog contract.
+
+```md
+- Added component testing guidance to `$tanaab-vue-advisor`.
+- Added `PREPARE_RELEASE_VERSION` and the `resolved-version` action output so later steps can reuse the resolved release version.
+- Fixed `version=dev` to fall back to `package.json.version` or `v0.0.0-unreleased.<sha>` when no matching tags exist.
+- Updated `example-tool` to `1.2.3` and published it on the `edge` channel.
+- Updated sync test workflows to validate unsigned (`sync-test`) and verified (`sync-test-verified`) branch flows. [#6](https://github.com/tanaabased/prepare-release-action/pull/6)
+```
+
+## Verification
+
+Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Read the unreleased block as a whole for omissions and duplicate outcomes. Confirm that previous releases and the machine-readable heading are intact.

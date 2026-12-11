@@ -1,4 +1,4 @@
-import policy from '../../../references/task-management-schema.json' with { type: 'json' };
+import policy from '../../../references/work-task-management-schema.json' with { type: 'json' };
 import { desiredOptionColor } from '../utils/desired-option-color.js';
 
 const TYPE_NAMES = Object.freeze(['Task', 'Bug', 'Feature']);

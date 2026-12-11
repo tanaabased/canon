@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import schema from '../../../references/task-management-schema.json' with { type: 'json' };
+import schema from '../../../references/work-task-management-schema.json' with { type: 'json' };
 
 import { runLabelBatchCli } from '../scripts/sync-labels-batch.js';
 import { parseLabelBatchArgs } from '../utils/parse-label-batch-args.js';

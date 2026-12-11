@@ -1,1 +1,0 @@
-../../../references/documentation-standards.md

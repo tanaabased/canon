@@ -53,11 +53,17 @@
     "assets/",
     "bin/",
     "lib/",
+    "definitions/",
+    "guides/",
+    "guides.old/",
     "references/",
     "skills/",
+    "standards/",
+    "standards.old/",
     "templates/",
     "test/task-management-fixtures.js",
-    "utils/"
+    "utils/",
+    "values/"
   ],
   "openclaw": {
     "extensions": [

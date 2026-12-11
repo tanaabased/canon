@@ -1,0 +1,1 @@
+../../../references/release-bun-npm-workflow-example.yml.md

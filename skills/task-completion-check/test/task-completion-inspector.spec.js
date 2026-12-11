@@ -39,18 +39,44 @@ const options = {
 };
 
 describe('skills/task-completion-check/lib/task-completion-inspector', () => {
-  it('should classify a closed issue as complete without requiring PR evidence', () => {
-    const client = createClient({
-      fetchLinkedPullRequests: () => {
-        throw new Error('should not query links');
-      },
-      fetchTask: () => ({ body: '', comments: [], state: 'CLOSED', title: 'Done' }),
-    });
+  const closedTask = (stateReason) => ({ state: 'CLOSED', stateReason, body: '' });
 
+  it('should accept direct completion only after checking for linked delivery', () => {
+    const client = createClient({ fetchTask: () => closedTask('COMPLETED') });
     assert.equal(inspectTaskCompletion(options, client).status, 'complete');
+    client.fetchLinkedPullRequests = () => {
+      throw new Error('links unavailable');
+    };
+    assert.equal(inspectTaskCompletion(options, client).status, 'uncertain');
   });
 
-  it('should keep a task pending until a completion pull request is linked', () => {
+  it('should distinguish completion from other or unknown closure reasons', () => {
+    for (const [reason, status] of [
+      ['NOT_PLANNED', 'not_completed'],
+      ['DUPLICATE', 'not_completed'],
+      [null, 'uncertain'],
+    ]) {
+      const client = createClient({ fetchTask: () => closedTask(reason) });
+      assert.equal(inspectTaskCompletion(options, client).status, status);
+    }
+  });
+
+  it('should verify linked delivery into the default branch without reassessing closed work', () => {
+    const client = createClient({
+      fetchTask: () => closedTask('COMPLETED'),
+      fetchChecks: () => {
+        throw new Error('irrelevant after closure');
+      },
+    });
+    const withPR = { ...options, prs: ['8'] };
+    assert.equal(inspectTaskCompletion(withPR, client).status, 'complete');
+    client.fetchDefaultBranch = () => 'trunk';
+    assert.equal(inspectTaskCompletion(withPR, client).status, 'uncertain');
+    client.fetchPullRequest = () => ({ state: 'OPEN', baseRefName: 'trunk' });
+    assert.equal(inspectTaskCompletion(withPR, client).status, 'uncertain');
+  });
+
+  it('should keep an open task pending when there is no linked delivery', () => {
     const report = inspectTaskCompletion(options, createClient());
 
     assert.equal(report.status, 'pending');

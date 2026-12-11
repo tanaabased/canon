@@ -104,7 +104,16 @@ export function createGitHubTaskClient({ runner = defaultCommandRunner } = {}) {
   }
 
   function fetchTask(target) {
-    const fields = ['number', 'title', 'state', 'body', 'url', 'comments', 'milestone'];
+    const fields = [
+      'number',
+      'title',
+      'state',
+      'stateReason',
+      'body',
+      'url',
+      'comments',
+      'milestone',
+    ];
     const result = runGh([
       'issue',
       'view',

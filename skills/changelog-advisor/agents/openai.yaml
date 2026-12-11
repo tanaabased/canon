@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Changelog Advisor'
+  short_description: 'Tanaab-based guidance for changelog entries.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-changelog-advisor for writing and verifying unreleased changelog entries against release history.'

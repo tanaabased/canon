@@ -1,0 +1,1 @@
+../../../../templates/vue-eslint-layer.js

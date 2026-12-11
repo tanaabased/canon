@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import advisorTemplateText from '../templates/advisor.md' with { type: 'text' };
 import codingTemplateText from '../templates/coding.md' with { type: 'text' };
 import extractTopLevelSkillHeadings from '../utils/extract-top-level-skill-headings.js';
 import genericTemplateText from '../templates/generic.md' with { type: 'text' };
@@ -25,6 +26,7 @@ const TEMPLATE_TEXT_IMPORTS = [
   integrationTemplateText,
   workflowTemplateText,
   metaTemplateText,
+  advisorTemplateText,
 ];
 
 export const CANON_SKILL_PREFIX = DEFAULT_SKILL_NAMESPACE;

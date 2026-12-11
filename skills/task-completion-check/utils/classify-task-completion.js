@@ -2,11 +2,48 @@
  * Classifies task completion from acceptance, query, and pull request evidence.
  *
  * @param {object} evidence Normalized task evidence.
- * @returns {{reason: string, status: 'blocked'|'complete'|'pending'|'ready'|'uncertain'}} Result.
+ * @returns {{reason: string, status: 'blocked'|'complete'|'not_completed'|'pending'|'ready'|'uncertain'}} Result.
  */
 export default function classifyTaskCompletion({ criteria, errors, pullRequests, task }) {
+  const deliveryLanded =
+    pullRequests.some((pr) => pr.outcome === 'landed') &&
+    pullRequests.every((pr) => ['landed', 'discarded'].includes(pr.outcome));
   if (String(task?.state ?? '').toUpperCase() === 'CLOSED') {
-    return { reason: 'The GitHub issue is already closed.', status: 'complete' };
+    if (['NOT_PLANNED', 'DUPLICATE'].includes(task.stateReason)) {
+      return {
+        reason: `Issue closed as ${task.stateReason.toLowerCase().replace('_', ' ')}.`,
+        status: 'not_completed',
+      };
+    }
+    if (task.stateReason !== 'COMPLETED' || errors.length > 0) {
+      return {
+        reason: 'Could not verify the closure reason or linked delivery.',
+        status: 'uncertain',
+      };
+    }
+    if (pullRequests.length === 0) {
+      return {
+        reason: 'Issue closed as completed without a linked pull request.',
+        status: 'complete',
+      };
+    }
+    if (deliveryLanded) {
+      return {
+        reason: 'Issue closed as completed and linked delivery merged into the default branch.',
+        status: 'complete',
+      };
+    }
+    return {
+      reason:
+        'Issue closed as completed, but linked delivery into the default branch is unresolved.',
+      status: 'uncertain',
+    };
+  }
+  if (deliveryLanded && errors.length === 0) {
+    return {
+      reason: 'Linked delivery merged into the default branch. The issue is still open.',
+      status: 'ready',
+    };
   }
   if (criteria.length === 0) {
     return {
@@ -27,7 +64,8 @@ export default function classifyTaskCompletion({ criteria, errors, pullRequests,
   }
   if (pullRequests.length === 0) {
     return {
-      reason: 'Acceptance criteria are complete, but no linked completion pull request exists.',
+      reason:
+        'The issue is open. Link the delivery PR for repository work or close as completed when the non-repository work is done.',
       status: 'pending',
     };
   }
@@ -45,14 +83,6 @@ export default function classifyTaskCompletion({ criteria, errors, pullRequests,
   const uncertain = pullRequests.filter((pullRequest) => pullRequest.outcome === 'uncertain');
   if (uncertain.length > 0) {
     return { reason: 'Some pull request evidence is ambiguous.', status: 'uncertain' };
-  }
-
-  const landed = pullRequests.some((pullRequest) => pullRequest.outcome === 'landed');
-  if (landed) {
-    return {
-      reason: 'Acceptance criteria are complete and linked delivery has landed.',
-      status: 'ready',
-    };
   }
 
   return {

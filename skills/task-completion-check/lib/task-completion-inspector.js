@@ -117,13 +117,15 @@ export function inspectTaskCompletion(options, client) {
     comments: normalizeComments(rawTask.comments),
     milestone: rawTask.milestone || null,
     state: rawTask.state || '',
+    stateReason: rawTask.stateReason || null,
     title: rawTask.title || '',
     url: rawTask.url || target.url,
   };
   const criteria = extractAcceptanceCriteria(task.body);
   const errors = [];
 
-  if (String(task.state).toUpperCase() === 'CLOSED') {
+  const closed = task.state.toUpperCase() === 'CLOSED';
+  if (closed && task.stateReason !== 'COMPLETED') {
     const classification = classifyTaskCompletion({ criteria, errors, pullRequests: [], task });
     return { criteria, errors, pullRequests: [], target, task, ...classification };
   }
@@ -147,7 +149,7 @@ export function inspectTaskCompletion(options, client) {
       const defaultBranch = client.fetchDefaultBranch(pullRequestTarget.slug);
       let checks = [];
       try {
-        checks = client.fetchChecks(pullRequestTarget);
+        if (!closed) checks = client.fetchChecks(pullRequestTarget);
       } catch (error) {
         errors.push(`${pullRequestTarget.slug}#${pullRequestTarget.number}: ${errorText(error)}`);
       }

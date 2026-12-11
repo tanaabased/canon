@@ -1,4 +1,4 @@
-import taskManagementSchema from '../references/task-management-schema.json' with { type: 'json' };
+import taskManagementSchema from '../references/work-task-management-schema.json' with { type: 'json' };
 
 const CANONICAL_LABEL_NAMES = Object.freeze(taskManagementSchema.labels.map(({ name }) => name));
 
