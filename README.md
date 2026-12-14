@@ -26,7 +26,7 @@ The handbook’s scope includes our values, brand and design, writing style, eng
 You can read the [values](./values/), [definitions](./definitions/), [standards](./standards/), [guides](./guides/), and [references](./references/) directly in Markdown. During migration, the [previous standards](./old/standards/) and [previous guides](./old/guides/) still supply the detailed guidance used by the skills. With the Codex and OpenClaw skills, you can put them into practice in the following ways.
 
 - Draft compact GitHub issues using the authoring agent's voice skill when available.
-- Plan milestones and assess task completion against project evidence.
+- Plan milestones and split large tasks into smaller issues.
 - Apply shared standards to code, documentation, and releases.
 - Audit projects for useful improvements, with permission to leave well enough alone.
 
@@ -59,17 +59,15 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                       | Owns                                                                         |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`tanaab-github-issue-form-author`](./skills/github-issue-form-author/)     | Task, Bug, and Feature issue forms and intake extraction.                    |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels.  |
-| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.              |
-| [`tanaab-project-milestone-author`](./skills/project-milestone-author/)     | Milestone state, due dates, and verified task membership.                    |
-| [`tanaab-project-milestone-planner`](./skills/project-milestone-planner/)   | Milestone coverage, task selection, and owner handoffs.                      |
-| [`tanaab-project-review`](./skills/project-review/)                         | Read-only project audits and staged improvement plans.                       |
-| [`tanaab-task-author`](./skills/task-author/)                               | Compact Task, Bug, and Feature drafting, publication, and normalization.     |
-| [`tanaab-task-completion-check`](./skills/task-completion-check/)           | Read-only task completion assessment against criteria and delivery evidence. |
-| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.    |
+| Skill                                                                       | Owns                                                                        |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels. |
+| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.             |
+| [`tanaab-project-milestone-author`](./skills/project-milestone-author/)     | Milestone state, due dates, and verified task membership.                   |
+| [`tanaab-project-milestone-planner`](./skills/project-milestone-planner/)   | Milestone coverage, task selection, and owner handoffs.                     |
+| [`tanaab-project-review`](./skills/project-review/)                         | Read-only project audits and staged improvement plans.                      |
+| [`tanaab-task-author`](./skills/task-author/)                               | Issue previews, creation, normalization, and optional form setup.           |
+| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.   |
 
 ### Code and interface authoring
 

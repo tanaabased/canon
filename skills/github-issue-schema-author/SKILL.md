@@ -47,7 +47,7 @@ Read each applicable document in full, or the explicitly named section, before d
 ## When Not to Use
 
 - Do not use for authoring or normalizing an individual task; use Task Author.
-- Do not use for task-completion assessment; use Task Completion Check.
+- Do not assess whether an issue is ready to close.
 - Do not rename, migrate, or delete GitHub state.
 - Do not update field or option names, descriptions, types, option order, or option membership; the only update path changes colors while retaining option IDs.
 - Do not change pinning for Effort or any other unmanaged field, pin managed fields to issues without a type, or change pinned-field ordering.

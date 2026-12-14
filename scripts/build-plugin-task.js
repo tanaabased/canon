@@ -76,9 +76,12 @@ async function packageSkills(root, tracked) {
     if (!tracked.includes(configFile)) throw new Error(`${configFile}: required for Canon skills.`);
 
     const { default: config } = await import(pathToFileURL(path.join(root, configFile)).href);
-    const missingCopy = shared.find((file) => !isSelected(file, config.copy));
-    if (missingCopy) {
-      throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
+    // An explicit empty list keeps only the skill's own files and materialized links.
+    if (!Array.isArray(config.copy) || config.copy.length > 0) {
+      const missingCopy = shared.find((file) => !isSelected(file, config.copy));
+      if (missingCopy) {
+        throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
+      }
     }
     const uncovered = tracked.find(
       (file) =>

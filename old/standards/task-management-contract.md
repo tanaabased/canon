@@ -1,6 +1,6 @@
 # Task Management Contract
 
-Status: canonical contract
+Status: canonical contract for the v2 helpers. For individual issues, the script-free Task Author uses the repository form and verifies writes through the host. The fixed body layout and helper digest below apply to scripted consumers. Preserve authorization, privacy, and verification in both paths.
 
 Contract version: `tanaab/task-management/v2`
 
@@ -15,8 +15,6 @@ The initial consumers are:
 - **Task Author**, which owns one task and its directly managed values;
 - **Task Decomposer**, which owns keep-intact, decompose, or reframe-as-milestone review plus one approved shallow child-task and relationship lifecycle or one read-only milestone-authoring handoff;
 - **GitHub Issue Schema Author**, which owns organization issue types and fields plus repository label definitions;
-- **GitHub Issue Form Author**, which owns checked-in Task, Bug, and Feature forms;
-- **Task Completion Check**, which owns read-only assessment of acceptance and completion-pull-request evidence;
 - **Project Milestone Author**, which owns one repository milestone and explicitly selected task membership without changing task semantics; and
 - **Project Milestone Planner**, which compares one bounded milestone outcome with delivery and task evidence, recommends conservative membership, and hands approved work to its owning skills without redefining canonical task semantics.
 
@@ -34,10 +32,10 @@ The task owns its state and acceptance criteria. Repository changes are delivere
 
 ## Repository Task-Management Projection
 
-- Unless checked-in project guidance explicitly declares shared task intake not applicable, every GitHub-backed Tanaab project must keep the repository-local Task, Bug, Feature, and chooser issue forms aligned with the shared task-management contract.
-- The same project must keep its canonical repository-label definitions aligned and expose the applicable organization issue types and managed fields when those capabilities are available. Organization-native metadata and personal-repository fallbacks remain distinct projections of the same task contract.
-- Treat a missing managed issue-form file or canonical repository-label definition as drift rather than silently classifying the surface as not applicable. Preserve unmanaged templates, labels, fields, and other repository-specific additions through their owning skills.
-- GitHub Issue Form Author owns the checked-in form projection. GitHub Issue Schema Author owns the issue-type, field, pinning, visibility, option-color, and repository-label projection. Project Review may discover and assess both surfaces but must not duplicate their contracts or mutation paths.
+- Task Author uses repository issue forms when available. When forms are absent, it can offer to add the Task, Bug, and Feature templates. Preserve existing forms and chooser settings.
+- Each GitHub-backed Tanaab project must keep its canonical repository-label definitions aligned and expose the applicable organization issue types and managed fields when those capabilities are available. Organization-native metadata and personal-repository fallbacks remain distinct projections of the same task contract.
+- Treat a missing canonical repository-label definition as drift rather than silently classifying the surface as not applicable. Preserve unmanaged templates, labels, fields, and other repository-specific additions through their owning skills.
+- GitHub Issue Schema Author owns the issue-type, field, pinning, visibility, option-color, and repository-label projection. Project Review may discover and assess both surfaces but must not duplicate their contracts or mutation paths.
 - Remote issue-schema and label inspection remains optional during a local project audit and requires an explicit or confirmed `OWNER/REPO`; unavailable remote evidence is unresolved, not proof of drift or alignment.
 
 ## Target Resolution and Authorization
@@ -161,9 +159,9 @@ Human intake and canonical task authoring are different representations of the s
 
 - A **submission** is a low-friction evidence package. Its questions use ordinary reporter language and do not need to mirror canonical headings.
 - A **canonical task** is the normalized working artifact. It uses the Task, Bug, or Feature body shape above, accepted metadata, and checkable acceptance criteria.
-- GitHub Issue Form Author extracts submitted responses and the original Markdown without semantic invention. Task Author owns the later evidence assessment and canonical rewrite.
+- Task Author reads the selected form and submitted issue directly. Preserve the reporter’s evidence and local questions.
 
-The initial Task and Feature forms use two required evidence responses plus one optional context response. The Task prompts ask what needs to be done and why, how completion will be observed, and optionally which constraints, inputs, or approvals matter. The human-facing Feature request asks for the problem or opportunity and the useful outcome, with optional examples, mockups, compatibility concerns, constraints, or dependencies; it does not require formal scope, acceptance criteria, or implementation design. The Bug form uses three required evidence responses plus one optional context response. It asks for observed behavior, expected behavior, and safe reproduction or investigation evidence; it does not ask the reporter to write a test or open a pull request. Forms must not ask reporters to estimate Priority, Work size, Complexity, Impact, labels, or scheduling commitments. Organization and personal repositories collect the same evidence; native or fallback metadata is decided only after normalization.
+The initial Task and Feature forms use two required evidence responses plus one optional context response. The Task prompts ask what needs to be done and why, how completion will be observed, and optionally which constraints, inputs, or approvals matter. The human-facing Feature request asks for the problem or opportunity and the useful outcome, with optional examples, mockups, compatibility concerns, constraints, or dependencies; it does not require formal scope, acceptance criteria, or implementation design. The Bug form uses three required evidence responses plus one optional context response. It asks for observed behavior, expected behavior, and safe reproduction or investigation evidence; it does not ask the reporter to write a test or open a pull request. Forms may collect optional Work size and Complexity suggestions. Treat them as reporter evidence, never as native field assignments. Do not ask reporters to set Priority, Impact, labels, or scheduling commitments. Organization and personal repositories collect the same evidence; native or fallback metadata is decided only after normalization.
 
 Required form questions establish minimum useful evidence rather than demanding a fully planned task. A Bug's investigation response may provide reproducible steps or other direct occurrence evidence because intermittent failures can be valuable even when deterministic reproduction is unavailable.
 
@@ -179,7 +177,7 @@ Required form questions establish minimum useful evidence rather than demanding 
 
 ### Assessment Ownership and Collaboration
 
-Task Author performs a semantic assessment before its deterministic helper validates, renders, and gates publication. The helper does not contain an LLM estimator.
+Task Author assesses the evidence before publication. A form submission with a clear, checkable result can keep its wording and headings. Normalize its metadata without duplicating the result in another section.
 
 | Value                                           | Default authority                    | Collaboration rule                                                                                                                       |
 | ----------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -266,14 +264,14 @@ For existing tasks, distinguish assessed eligibility from missing evidence: pres
 
 ## Task Lifecycle Operations
 
-Use the guide for the operation at hand: [Draft or revise a task](../../guides/work-task-authoring.md), [Normalize an incoming task](../../guides/work-task-intake.md), [Decompose a task](../../guides/work-task-decomposition.md), [Plan a project milestone](../../guides/work-milestone-planning.md), [Migrate a fallback task field](../../guides/work-task-field-migration.md).
+Use the guide for the operation at hand: [Create a GitHub issue](../../guides/work-task-authoring.md), [Normalize an incoming task](../../guides/work-task-intake.md), [Decompose a task](../../guides/work-task-decomposition.md), [Plan a project milestone](../../guides/work-milestone-planning.md), [Migrate a fallback task field](../../guides/work-task-field-migration.md).
 
 ### Completion Pull Request
 
 For work that changes a repository, use [the completion pull-request template](../../templates/task-completion-pull-request.md) to show what the change delivers.
 
 - Keep the pull request in draft while work is in progress. Marking it ready for review requests completion assessment.
-- Link it through GitHub's supported closing or development relationship so Task Completion Check can discover it.
+- Link it through GitHub's supported closing or development relationship.
 - Apply the shared [commit-subject convention](../../guides/work-commit-subject.md) when authoring commits for the task's delivery.
 - Map the task's acceptance criteria to safe supporting evidence in the pull-request body. The body may reference code, repository artifacts, external outcomes, checks, or approved private evidence without publishing sensitive material.
 - For a Bug, use the linked draft completion pull request as the red-to-green delivery envelope. Preserve the failing regression run against the affected baseline, add the fix to the same pull request, and show the same reproduction plus relevant surrounding checks passing before marking it ready. When automated reproduction is unsafe or infeasible, document the exception and equivalent evidence in the pull-request body.
@@ -282,7 +280,7 @@ For work that changes a repository, use [the completion pull-request template](.
 
 ### Closure
 
-For repository work, completion means the linked delivery pull request merged into the default branch and the issue closed as completed. Acceptance criteria and checks guide the merge decision. For work that needs no repository change, close the issue as completed directly. Closure as not planned or duplicate records a different outcome. Task Completion Check reports these states read-only.
+For repository work, completion means the linked delivery pull request merged into the default branch and the issue closed as completed. Acceptance criteria and checks guide the merge decision. For work that needs no repository change, close the issue as completed directly. Closure as not planned or duplicate records a different outcome.
 
 ## Remote Mutation and Verification
 
@@ -308,7 +306,7 @@ Schema Author must separate organization type and field authorization from organ
 
 ## Calibration and Change Control
 
-Use [the task-management fixture corpus](../../references/work-task-management-fixtures.md) as the common comparison surface for Task Author, GitHub Issue Form Author, GitHub Issue Schema Author, and the completion rules assessed by Task Completion Check.
+Use [the task-management fixture corpus](../../references/work-task-management-fixtures.md) as the common comparison surface for Task Author and GitHub Issue Schema Author.
 
 The convergence loop may revise:
 
@@ -324,4 +322,3 @@ Additional task types, Severity, Area, Confidence, workflow Status, arbitrary la
 
 - [Machine-readable task management schema](../../references/work-task-management-schema.json)
 - [GitHub-backed project management model](../../references/work-project-management-model.md)
-- `$tanaab-task-completion-check`

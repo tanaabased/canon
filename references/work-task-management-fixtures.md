@@ -6,9 +6,9 @@ Contract version: `tanaab/task-management/v2`
 
 ## Purpose
 
-These fixtures are the shared comparison surface for Task Author, GitHub Issue Form Author, and GitHub Issue Schema Author. Their completion assertions also constrain Task Completion Check. Apply them with [the task management contract](../old/standards/task-management-contract.md).
+These fixtures cover Task Author and GitHub Issue Schema Author. Apply them with [the task management contract](../old/standards/task-management-contract.md).
 
-The cases are descriptive golden fixtures, not live GitHub operations. The shared executable fixture support and cross-skill equivalence spec live in the repository `test/` surface, while effect-specific fake-client coverage remains with each owning skill.
+The cases are descriptive golden fixtures, not live GitHub operations.
 
 Fixture prose is illustrative. The expected task kind, body shape, metadata authority, fallback shape, labels, mutation boundary, and verification result are normative for the convergence loop. Detailed bodies remain compatibility cases; they are not minimum-length templates. Compact drafts must retain substantive evidence and acceptance criteria without acquiring optional sections or new deliverables.
 
@@ -49,7 +49,7 @@ Unless a case states otherwise, its populated Priority and date values are suppl
 | T14 | Task Author   | Task      | Organization    | Human-controlled Priority                     |
 | T16 | Task Author   | Task      | Organization    | Legacy fallback retirement and migration      |
 | S01 | Schema Author | All       | Organization    | Current schema and unmanaged-field inspection |
-| F01 | Form Author   | All       | Both            | Low-friction, lossless intake handoff         |
+| F01 | Task Author   | All       | Both            | Repository issue forms and normalization      |
 | R01 | Task Author   | Feature   | Organization    | Material revision history                     |
 | R02 | Task Author   | Task      | Organization    | Replacement write preserves unmanaged fields  |
 | R03 | Task Author   | Bug       | Organization    | Evidence-based label reassessment             |
@@ -455,32 +455,21 @@ Expected mutation boundary:
 - An organization-default-label synchronization affects future repositories only; existing repositories require an explicit repository-label synchronization.
 - Re-read every changed definition and report remaining unmanaged labels without treating their mere existence as silent failure.
 
-## GitHub Issue Form Author Fixture
+## Issue Form Fixture
 
-### F01: Low-Friction Organization and Personal Intake
+### F01: Repository Issue Forms
 
-Generate Task, Bug, and Feature variants for both repository modes.
+Check Task Author's three bundled templates with and without support for the corresponding native issue types.
 
-Organization form assertions:
-
-- The form sets the matching top-level issue `type`.
+- Set the matching top-level `type` when enabled. Otherwise, omit that key and keep the same questions.
 - Task and Feature each expose two required evidence responses and one optional context response.
 - Task asks what needs to be done and why, how completion will be observed, and optionally which constraints, inputs, or approvals matter.
 - Bug exposes three required evidence responses and one optional context response; reproduction or other investigation evidence satisfies the third response. It does not ask the reporter to write a test, open a pull request, or execute risky or machine-mutating steps.
 - The Feature chooser is named `Feature request`; it asks for the affected problem or opportunity and useful outcome, while optional context may contain examples, mockups, compatibility concerns, constraints, or dependencies.
-- The form does not ask the reporter to classify metadata, labels, dates, or formal acceptance criteria.
+- Work size and Complexity suggestions are optional, with no default. Answers remain reporter evidence even when a native value differs. Never ask for Priority, Impact, labels, dates, or formal acceptance criteria.
 - Native fields pinned to the issue type remain native and are not mirrored into submitted Markdown.
 
-Personal form assertions:
-
-- The form uses the same evidence questions and required-response rules as the organization variant.
-- The selected form identifies Task, Bug, or Feature without asking the reporter to repeat task kind in a dropdown.
-- The form does not expose unavailable issue fields as fallback controls.
-- Task Author assesses supported metadata after normalization and then renders `tanaab/task-metadata/v2` fallback values where native representations are unavailable.
-
-Handoff and convergence assertions:
-
-For each of T01 through T06, the form handoff preserves every submitted response plus the complete original Markdown and marks semantic normalization as required. It must not claim that intake is already canonical or invent metadata, labels, relationships, or missing evidence. After Task Author performs the semantic assessment, agent-authored, form-authored, and externally submitted evidence must converge on the same canonical body and accepted metadata semantics. Native and fallback storage may differ, but meaning may not.
+For T01 through T06, preserve the original responses and reporter estimates when normalizing an issue. Do not invent missing evidence or relationships.
 
 ## Revision Fixture
 

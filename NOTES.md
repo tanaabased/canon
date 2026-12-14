@@ -1,26 +1,37 @@
 
 # CANON NOTES
 
-- issue form templates?
-  - bug
-  - task
-  - feature
+- updated skill/guide stuff
+  - skill
+  - templates
+    - advisor
+    - operation
+    - review
+    - generic
+    - guide
 
-  - template functionality
-    - add labels?
-    - URL fields?
+  - skills
+    - `mode`: `create`, `review` and `normalize`
+    -
 
 - task author
-  - combine with form issue and move assets eg templates as needed
+  - consolidate materials?
+  - examples?
+
+  - how SHUOLD skill injest agent system materials when yaml?
+
+  - review and confirm templates
+     - labels ?
+     - template version?
+
+
   - seedings/templating/etc
-  - remove scripts?
   - best is to invoke manually via URL? (in the guide?)
-  - labels etc
+
   - consolidate/remove needed guidance into issue forms?
 
-  - questions
-
 - task author follow up
+  - create PR skill?
   - markdown card skill first?
   - need markdown card guidance and skill, need github admonitions caveat?
   - move everything to old folder first
@@ -31,6 +42,9 @@
     - which are public
     - do we need them all?
     - do we
+  - version management?
+    - metadata versions?
+    - update versions skill?
 
 - THINGS TO CODIFY
   - canon standard?

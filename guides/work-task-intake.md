@@ -18,8 +18,8 @@ A consistent issue body lets the next person act on the evidence already supplie
 
 - Preserve useful original evidence.
 - Treat form responses and arbitrary external headings as intake evidence rather than a pre-normalized task.
-- Move evidence into the canonical shape without manufacturing missing facts or requiring one-to-one heading correspondence.
-- Propose metadata and labels only when supported.
+- Keep a clear, actionable report intact. Fill missing metadata first. Reshape the body only when doing so clarifies the work or its completion conditions.
+- Treat suggested work size and complexity as input. Check the scope and uncertainty before proposing values. Preserve existing native fields unless a reassessment was requested.
 - Apply `needs triage` when essential classification or actionability remains unresolved.
 - Remove `needs triage` only after the normalized task has a supported kind, actionable scope, and checkable acceptance criteria.
 

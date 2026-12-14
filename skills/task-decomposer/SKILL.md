@@ -26,9 +26,9 @@ Review one canonical Task, Bug, or Feature and recommend keeping it intact, spli
 
 Recommendations are always read-only. Reframing a task as a milestone prepares a handoff for Project Milestone Author and leaves the source task unchanged.
 
-When publishing a split, use Task Author's contracts for child payloads, metadata, labels, fallback storage, safety, and verification. Task Decomposer owns the operation order, sub-issue and dependency graph, parent rollup, and recovery from partial failure.
+When publishing a split, use the decomposition contract for child payloads, metadata, labels, fallback storage, safety, and verification. Task Decomposer owns the operation order, sub-issue and dependency graph, parent rollup, and recovery from partial failure.
 
-Assess each proposed child's labels through Task Author from that child's deliverable and evidence. Do not inherit parent labels or derive `blocked` from a dependency edge. Surface label corrections for reused children as separate Task Author revisions; reuse does not authorize rewriting them.
+Assess each proposed child's labels from that child's deliverable and evidence. Do not inherit parent labels or derive `blocked` from a dependency edge. Surface label corrections for reused children as separate Task Author revisions; reuse does not authorize rewriting them.
 
 ## Required Reading
 
@@ -87,7 +87,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 4. For `reframe_as_milestone`, author the semantic request defined by [the decomposition contract](./references/task-decomposition-contract.md). Supply structured non-size classification evidence plus a proposed title, outcome, bounded scope, completion conditions, preserved constraints, and explicit open questions. Return exact source-task provenance, a still-unapproved source-task disposition, and routing to Project Milestone Author. Stop without children, parent revision, publication approval, digest, task mutation, or Project Milestone Planner invocation.
 
-5. For `decompose`, author the semantic request defined by the decomposition contract. Propose at least two one-level children with canonical Task Author inputs, distinct checkable acceptance criteria, source evidence, exact parent-criterion coverage, and completion-pull-request evidence. Put shared constraints once at the proposal level and retain each one in every child's canonical sections and the parent revision.
+5. For `decompose`, author the semantic request defined by the decomposition contract. Propose at least two one-level children with child task inputs, distinct checkable acceptance criteria, source evidence, exact parent-criterion coverage, and completion-pull-request evidence. Put shared constraints once at the proposal level and retain each one in every child's canonical sections and the parent revision.
 
 6. Distinguish necessary blocked-by ordering from preference. Reject self-links, duplicate edges, cycles, unknown child keys, nested parents, children that already have sub-issues, gaps, overlaps, exact duplicate criteria, and unresolved semantic findings.
 

@@ -6,53 +6,38 @@ status: needs-review
 version: null
 ---
 
-# Draft or revise a task
+# Create a GitHub issue
 
 **STANDARD:** [Work](https://github.com/tanaabased/canon/blob/main/standards/work.md)
 
 ## Why
 
-The issue gives implementers and reviewers one current statement of what the work should deliver.
+A clear issue gives the next person enough information to understand the problem and recognize a successful result.
 
 ## Rules
 
-- Drafting is read-only and does not require a complete GitHub capability set.
-- A creation preview includes the complete task and every planned native, fallback, label, relationship, and comment mutation.
-- If a canonical native field is unavailable, create safely with the corresponding fallback key rather than mutating organization schema.
-- If a requested canonical label definition is absent, report it as unapplied; do not create it opportunistically.
+Open the issue in the GitHub repository that owns the work. Keep it focused on one outcome. Use the project's private reporting channel for security vulnerabilities. Remove secrets and personal information from screenshots and logs.
 
-### Revise a task
+## Steps
 
-Revise the body to represent the current task rather than accumulating an inline changelog. For a material change to outcome, scope, acceptance criteria, constraints, task kind, or execution assumptions:
-
-1. Show the exact semantic diff;
-2. Update the current body after authorization; and
-3. Post a concise comment summarizing what changed and why.
-
-Minor wording, formatting, or typo corrections do not require a history comment. Never erase earlier comments or claim that previously delivered work satisfied newly added criteria without evidence.
+1. Search the repository's **Issues** for the same request. If one exists, add any new evidence there.
+2. Select **New issue** and choose the closest form. Use **Bug report** for unexpected behavior, **Feature request** for a capability you'd like, or **Task** for other work. Follow any more specific choices the repository offers.
+3. Give the issue a short title and follow the prompts. If there's no form, describe the problem, the result you want, and any evidence or constraints.
+4. If you see **Suggested work size** or **Suggested complexity**, share your estimate or leave it blank. These answers help maintainers assess the work. They don't set the issue's tracking fields.
+5. Review the text and submit the issue.
 
 ## Applies to
 
-Use this guide when drafting, creating, or revising a GitHub task.
+Use this guide when opening an issue on GitHub. You don't need Canon installed.
 
 ## Examples
 
-A task to consolidate health checks might start with the following body.
+**CSV export skips the last selected row**
 
-```markdown
-## Context
-
-Maintainers run the same checks separately to learn whether a repository is healthy. Provide one summary of the existing check results.
-
-## Acceptance criteria
-
-- [ ] One summary reports the result of each existing check.
-```
+- **What happened?** Selecting three rows exports only the first two.
+- **What did you expect?** The CSV should contain all three selected rows.
+- **How can we reproduce or investigate it?** In version 2.1, select rows 1–3 and choose **Export selected**. The same selection worked in 2.0.
 
 ## Verification
 
-After an authorized write, re-read the issue and its managed metadata. Check that the current body, fields, and any revision comment match the preview.
-
-## Related material
-
-[Task management contract](https://github.com/tanaabased/canon/blob/main/old/standards/task-management-contract.md) governs task semantics, authorization, publication, and verification.
+Open the submitted issue and check that the repository, title, and answers are correct. If you missed a detail, edit the issue or add a comment.

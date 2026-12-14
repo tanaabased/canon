@@ -2,7 +2,7 @@
 
 Run Canon's bundled commands from the extracted npm tarball on GitHub Actions. The Examples workflow supplies `CANON_TARBALL`, Bun, and Leia's isolated `TMPDIR`.
 
-This scenario exercises skill scaffolding and validation, read-only task inspection against a fixture, and issue-form rendering. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
+This scenario exercises skill scaffolding and validation, read-only task inspection against a fixture, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
@@ -75,7 +75,12 @@ cat "$TMPDIR/metadata.log"
 test "$status" -eq 1
 grep -F "metadata must contain 'openclaw'" "$TMPDIR/metadata.log"
 
-# should render every issue form
-cd "$TMPDIR"
-bun --no-install "$TMPDIR/package/skills/github-issue-form-author/scripts/render-issue-forms.js" render --repository-mode organization --json | bun -e 'import assert from "node:assert/strict"; const r=await Bun.stdin.json(); assert.equal(r.mutatesGitHub,false); assert.deepEqual(r.files.map(f=>f.path).sort(),[".github/ISSUE_TEMPLATE/bug.yml",".github/ISSUE_TEMPLATE/config.yml",".github/ISSUE_TEMPLATE/feature.yml",".github/ISSUE_TEMPLATE/task.yml"]); for(const f of r.files) assert.ok(Bun.YAML.parse(f.content));'
+# should ship each issue form as a regular file with task author
+cd "$TMPDIR/package"
+test ! -d skills/task-author/old || exit 1
+test "$(find skills/task-author/templates -type f | wc -l)" -eq 3 || exit 1
+for kind in bug feature task; do
+  form="skills/task-author/templates/$kind.yml.txt"
+  test -f "$form" && test ! -L "$form" && cmp "templates/$kind.yml" "$form" || exit 1
+done
 ```

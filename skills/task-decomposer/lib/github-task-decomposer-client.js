@@ -2,7 +2,7 @@ import runGitHubCli, {
   flattenGitHubPages,
   GITHUB_API_VERSION_HEADER,
 } from '../../../lib/run-github-cli.js';
-import { GitHubTaskClient } from '../../task-author/lib/github-task-client.js';
+import { GitHubTaskClient } from './github-task-client.js';
 
 const SEARCH_PAGE_SIZE = 100;
 const MAX_SEARCH_RESULTS = 1000;
