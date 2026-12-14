@@ -1,1 +1,1 @@
-../../../references/ci-bun-pr-lint-workflow-example.yml.md
+../../../old/examples/ci-good-bun-pr-lint-workflow.yml.md

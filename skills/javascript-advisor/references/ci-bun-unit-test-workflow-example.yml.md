@@ -1,1 +1,1 @@
-../../../references/ci-bun-unit-test-workflow-example.yml.md
+../../../old/examples/ci-good-bun-unit-test-workflow.yml.md

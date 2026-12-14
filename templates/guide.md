@@ -83,4 +83,4 @@ version: null
 
 - [{{ resource_title }}]({{ resource_url }})
 
-<!-- Optional. Link to a related skill, guide, or upstream source when it helps the reader go further. Use URLs that work when the guide is copied into another repository. -->
+<!-- Optional. Link to supplemental examples, related skills, guides, or upstream sources. Keep essential examples inline. Use URLs that work when the guide is copied into another repository. -->

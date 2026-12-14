@@ -38,7 +38,7 @@ Use **Applies to** to identify the work a contributor or reviewer should inspect
 
 After **Examples**, include **Verification** when the reader can check the result. Give a focused command or manual check and the observable outcome. For a regression test, explain how the assertion distinguishes the broken behavior from the fix.
 
-Keep the instructions usable on their own. Use **Related material** for optional further reading. For Canon material, use the full GitHub URL on `main` for now. These links follow the current source as it changes.
+Keep essential examples and corrections in the guide so a contributor can use it from a clone. Link to supplemental examples in `examples/` under **Related material**. For Canon material, use the full GitHub URL on `main` for now. These links follow the current source as it changes.
 
 ### Editorial status
 
