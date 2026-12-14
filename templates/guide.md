@@ -23,7 +23,7 @@ version: null
 
 - {{ rule }}
 
-<!-- Say what to do and when it applies. Name any tools or dependencies the reader needs and what each provides. -->
+<!-- Say what to do and when it applies. Include the criteria for creating, keeping, or retiring the artifact when that choice matters. Name any tools or dependencies the reader needs and what each provides. -->
 
 ## Setup
 

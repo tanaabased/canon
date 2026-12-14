@@ -30,11 +30,13 @@ Use one sentence-case H1 that names the action and its subject, such as “Write
 
 When a standard is assigned, put `**STANDARD:**` directly below the H1, followed by the standard's title linked to its document on GitHub. Omit the line for an unassigned guide. Use **Why** for the practical reason behind the guidance and **Rules** for the conventions a contributor should follow.
 
-In **Rules**, name the tools and dependencies needed for this task and explain each one's role. For example, in a JavaScript unit-test guide, identify the test runner and the library supplying the assertions. When preparation is needed, include **Setup** before **Steps** and say when to run it.
+Include the judgment behind a convention in **Rules**. When useful, explain when the artifact earns its place, who owns it, and when to combine, split, or retire it. Give readers an observable reason for the choice. For example, give a PR check its own workflow when it needs separate permissions or a distinct required check. That same rule helps a reviewer decide whether two existing workflows can share a file.
+
+Name the tools and dependencies needed for this task and explain each one's role. For example, in a JavaScript unit-test guide, identify the test runner and the library supplying the assertions. When preparation is needed, include **Setup** before **Steps** and say when to run it.
 
 In **Setup** and **Verification**, put runnable commands in fenced code blocks labeled with the shell. Start each command group with a lowercase `# should ...` comment describing one observable outcome. Keep the whole comment lowercase and preserve exact command and identifier casing in the commands themselves.
 
-Use **Applies to** to identify the work a contributor or reviewer should inspect. Under **Examples**, show at least one instance of the rules in practice. Include **Steps** and **Violations** when useful. Use **Exceptions** when a condition changes the rule and **Caveats** when the rule still applies but has a practical limitation. Keep unresolved migration questions in working notes until their place is clear.
+Use **Applies to** to identify the work a contributor or reviewer should inspect. Under **Examples**, show at least one correct result. When a plausible mistake helps explain a rule, show the mistake and its correction under **Violations**. Include **Steps** when order matters. Use **Exceptions** when a condition changes the rule and **Caveats** when the rule still applies but has a practical limitation. Keep unresolved migration questions in working notes until their place is clear.
 
 After **Examples**, include **Verification** when the reader can check the result. Give a focused command or manual check and the observable outcome. For a regression test, explain how the assertion distinguishes the broken behavior from the fix.
 
