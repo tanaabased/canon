@@ -1,24 +1,10 @@
-import {
-  INTAKE_FORMS,
-  REPOSITORY_MODES,
-  TASK_KINDS,
-  issueFormName,
-} from './issue-form-contract.js';
+import { ISSUE_FORMS, REPOSITORY_MODES, TASK_KINDS } from './issue-form-contract.js';
 import { serializeYaml } from '../utils/serialize-yaml.js';
 
 function validateRepositoryMode(repositoryMode) {
   if (!REPOSITORY_MODES.includes(repositoryMode)) {
     throw new Error(`repositoryMode must be one of: ${REPOSITORY_MODES.join(', ')}.`);
   }
-}
-
-function intakeElements(kind) {
-  return INTAKE_FORMS[kind].map(({ id, label, description, required }) => ({
-    type: 'textarea',
-    id,
-    attributes: { label, description },
-    validations: { required },
-  }));
 }
 
 function validateElements(body) {
@@ -43,35 +29,16 @@ function validateElements(body) {
 /** Build one low-friction GitHub intake form without writing files or publishing to GitHub. */
 export function authorIssueForm(kind, repositoryMode, enabledTypes) {
   validateRepositoryMode(repositoryMode);
-  const taskKind = TASK_KINDS[kind];
-  if (!taskKind) throw new Error(`Unsupported task kind: ${kind}`);
+  if (!Object.hasOwn(ISSUE_FORMS, kind)) throw new Error(`Unsupported task kind: ${kind}`);
 
-  const body = [
-    {
-      type: 'markdown',
-      attributes: {
-        value:
-          'Share the evidence you have. A maintainer or agent will normalize the report, estimate task metadata, and ask focused follow-up questions when needed.',
-      },
-    },
-    ...intakeElements(kind),
-  ];
-  validateElements(body);
-
-  const includeType = enabledTypes?.includes(kind) ?? repositoryMode === 'organization';
-  const name = issueFormName(kind);
-  if (name.length <= 3)
+  const form = structuredClone(ISSUE_FORMS[kind]);
+  validateElements(form.body);
+  if (form.name.length <= 3)
     throw new Error('GitHub issue-form names must be longer than 3 characters.');
 
-  return {
-    name,
-    description:
-      kind === 'feature'
-        ? 'Suggest a new or improved capability for triage and normalization.'
-        : `Share a ${taskKind.name.toLowerCase()} for triage and normalization.`,
-    ...(includeType ? { type: kind } : {}),
-    body,
-  };
+  const includeType = enabledTypes?.includes(kind) ?? repositoryMode === 'organization';
+  if (!includeType) delete form.type;
+  return form;
 }
 
 /** Build the complete Task, Bug, Feature, and chooser file set for one repository mode. */
