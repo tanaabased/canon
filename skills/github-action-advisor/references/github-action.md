@@ -1,1 +1,1 @@
-../../../guides.old/code-github-action-guide.md
+../../../old/guides/code-github-action-guide.md

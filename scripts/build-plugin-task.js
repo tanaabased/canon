@@ -63,7 +63,7 @@ async function packageSkills(root, tracked) {
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
   const shared = tracked.filter((file) =>
-    /^(definitions|guides|guides\.old|references|standards|standards\.old|templates|values)\//.test(
+    /^(definitions|guides|old\/(guides|standards)|references|standards|templates|values)\//.test(
       file,
     ),
   );

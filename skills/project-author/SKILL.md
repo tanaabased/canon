@@ -31,8 +31,8 @@ This skill owns one project-container policy surface implemented through GitHub 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [GitHub CLI Routing](./guides/agents-github-cli-routing.md) and [Canonical Repository Settings](./references/canonical-repository-settings.json).
-- **Before proposing repository presentation prose:** [Documentation Standards](./standards.old/docs-authoring.md).
-- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Before proposing repository presentation prose:** [Documentation Standards](./old/standards/docs-authoring.md).
+- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subject.md).
 

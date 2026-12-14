@@ -1,1 +1,0 @@
-../../../standards.old/docs-authoring.md

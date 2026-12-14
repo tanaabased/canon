@@ -1,1 +1,1 @@
-../../../guides.old/code-codex-plugin-guide.md
+../../../old/guides/code-codex-plugin-guide.md

@@ -30,9 +30,9 @@ Use this skill to assess release readiness without changes, or to prepare a rele
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [GitHub CLI Routing](./guides/agents-github-cli-routing.md) and [Verification Boundaries](./standards.old/verification-boundaries.md).
-- **Before assessing readiness or preparing a release:** [Release approval](./standards.old/release-composition.md#release-approval).
-- **Before assessing or preparing release text:** [Documentation Standards](./standards.old/docs-authoring.md) and [changelog entry guide](./guides/docs-changelog.md).
+- **Always:** [GitHub CLI Routing](./guides/agents-github-cli-routing.md) and [Verification Boundaries](./old/standards/verification-boundaries.md).
+- **Before assessing readiness or preparing a release:** [Release approval](./old/standards/release-composition.md#release-approval).
+- **Before assessing or preparing release text:** [Documentation Standards](./old/standards/docs-authoring.md) and [changelog entry guide](./guides/docs-changelog.md).
 - **Before selecting npm channels:** [Release Destinations — npm Release Channels](./references/release-destinations.md#npm-release-channels).
 - **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subject.md).
 
@@ -135,7 +135,7 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 ## Validation
 
 - For readiness review, confirm the assessment identifies its target revision, distinguishes stale or missing evidence, and leaves local and remote state unchanged. The remaining checks apply to release preparation.
-- Apply [verification boundaries](./standards.old/verification-boundaries.md). Retain the draft readback to confirm the publication gate and release target; successful downstream publishers do not need additional registry or installation probes by default.
+- Apply [verification boundaries](./old/standards/verification-boundaries.md). Retain the draft readback to confirm the publication gate and release target; successful downstream publishers do not need additional registry or installation probes by default.
 - Confirm the selected target branch was current before deriving the release tag and notes.
 - Confirm the release workflow uses `release.published` when draft publication is expected to trigger automation.
 - Confirm explicit versions override auto bump selection and are normalized to `v<semver>`.

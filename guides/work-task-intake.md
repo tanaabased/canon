@@ -37,4 +37,4 @@ Compare the original report with the normalized body. Verify that evidence survi
 
 ## Related material
 
-[Task management contract](https://github.com/tanaabased/canon/blob/main/standards.old/task-management-contract.md) governs task semantics, authorization, publication, and verification.
+[Task management contract](https://github.com/tanaabased/canon/blob/main/old/standards/task-management-contract.md) governs task semantics, authorization, publication, and verification.

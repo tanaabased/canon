@@ -4,7 +4,7 @@ Canon 0.20 moves existing guidance into a form that a person can use from a repo
 
 ## 0.20.0-beta.1 — Ready to pilot
 
-Complete all nine [standards](../standards/): Agents, CI, Coding, Documentation, Releases, Reviews, Skills, Testing, and Work. For each domain, a reader should be able to identify the choices Tanaab makes, where they apply, and which guides carry them out. Reconcile the existing decisions in [the archive](../standards.old/) before marking each standard `complete`.
+Complete all nine [standards](../standards/): Agents, CI, Coding, Documentation, Releases, Reviews, Skills, Testing, and Work. For each domain, a reader should be able to identify the choices Tanaab makes, where they apply, and which guides carry them out. Reconcile the existing decisions in [the archive](../old/standards/) before marking each standard `complete`.
 
 Choose the guides and skills by walking through ordinary changes on the critical repositories. Canon and Agent System are useful first pilots. Add a product repository such as devtool to check whether the same guidance works outside plugin maintenance. Confirm the critical repo list before judging coverage. Aim for a usable path on most of that list.
 

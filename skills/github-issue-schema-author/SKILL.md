@@ -28,8 +28,8 @@ Label batch mode discovers an explicit organization's accessible repositories an
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
-- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./old/standards/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
+- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 
 ## When to Use
@@ -81,7 +81,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Pinning planning: `bun <skill-path>/scripts/pin-fields.js plan OWNER/REPO --json`.
 - Pinning authorization: rerun with `authorize`, the exact `--approved-organization`, and the previewed `--approved-digest`; then execute only that manifest through GitHub's signed-in organization settings UI.
 - Canonical policy: [`./references/work-task-management-schema.json`](./references/work-task-management-schema.json).
-- Human contract: [`./standards.old/task-management-contract.md`](./standards.old/task-management-contract.md).
+- Human contract: [`./old/standards/task-management-contract.md`](./old/standards/task-management-contract.md).
 
 ## Outputs
 

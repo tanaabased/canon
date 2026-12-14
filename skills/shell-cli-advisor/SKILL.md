@@ -41,12 +41,12 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Preferred Tools
 
-- **[Leia 2.x](https://github.com/lando/leia/blob/main/README.md):** Prefer for observable CLI scenarios; see [Tanaab's usage policy and optional agent-plugin guidance](./guides.old/test-writing-leia-scenarios.md).
+- **[Leia 2.x](https://github.com/lando/leia/blob/main/README.md):** Prefer for observable CLI scenarios; see [Tanaab's usage policy and optional agent-plugin guidance](./old/guides/test-writing-leia-scenarios.md).
 - **Tanaab Actions 1.x — [run-leia](https://github.com/tanaabased/actions/blob/main/run-leia/README.md):** Prefer in scenario CI after runtime, dependency, and artifact preparation. It owns temporary state and cleanup, not scenario setup or sandboxing; retain caller behavior that its inputs cannot express.
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./old/standards/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory Bash or PowerShell entrypoints, wrappers, help, version, logging, streams, precedence rules, safety guards, Leia scenarios, and their packaging.
 - **Compare:** Compare scenario CI with [Preferred Tools](#preferred-tools), preserving artifact targets, shell, retry, stdin, setup, and cleanup behavior. Reconcile implementation, wrappers, help, version, stream behavior, safety claims, and Leia scenarios; identify duplicated branches, overloaded entrypoints, misplaced internals, stale paths, and scenario packaging drift.
@@ -54,14 +54,14 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 ## Bundled Resources
 
-- [./guides.old/code-cli-style.md](./guides.old/code-cli-style.md): shared CLI help, color, logging, and `SCRIPT_VERSION` rules
-- [./guides.old/docs-inline-code-and-api.md](./guides.old/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
-- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): shell-as-exception boundary and Bun-wrapper defaults
+- [./old/guides/code-cli-style.md](./old/guides/code-cli-style.md): shared CLI help, color, logging, and `SCRIPT_VERSION` rules
+- [./old/guides/docs-inline-code-and-api.md](./old/guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
+- [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): shell-as-exception boundary and Bun-wrapper defaults
 - [./references/repo-agents-lines.md](./references/repo-agents-lines.md): optional copyable repo `AGENTS.md` lines for durable shell CLI policy
 - [./references/shell-cli-templates.md](./references/shell-cli-templates.md): local notes for the bundled Bash and PowerShell CLI starters
 - [./templates/bash-cli.sh](./templates/bash-cli.sh): starter for Bash CLI entrypoints
 - [./references/powershell-cli-example.ps1.md](./references/powershell-cli-example.ps1.md): starter for PowerShell CLI entrypoints
-- [./guides.old/test-writing-leia-scenarios.md](./guides.old/test-writing-leia-scenarios.md): shared Leia scenario rules for end-to-end shell CLI validation
+- [./old/guides/test-writing-leia-scenarios.md](./old/guides/test-writing-leia-scenarios.md): shared Leia scenario rules for end-to-end shell CLI validation
 - [./references/ci-leia-pr-workflow-example.yml.md](./references/ci-leia-pr-workflow-example.yml.md): shared workflow example for running packaged CLI scenarios
 - [./templates/leia-markdown-example-readme.md](./templates/leia-markdown-example-readme.md): shared starter README for one executable Leia scenario
 - [./templates/leia-examples-agents.md](./templates/leia-examples-agents.md): shared starter for examples-level Leia editing policy

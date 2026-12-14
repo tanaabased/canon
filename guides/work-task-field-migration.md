@@ -43,4 +43,4 @@ Read back the native fields and issue body. Each removed key should have its ver
 
 ## Related material
 
-[Task management contract](https://github.com/tanaabased/canon/blob/main/standards.old/task-management-contract.md) governs task semantics, authorization, publication, and verification.
+[Task management contract](https://github.com/tanaabased/canon/blob/main/old/standards/task-management-contract.md) governs task semantics, authorization, publication, and verification.

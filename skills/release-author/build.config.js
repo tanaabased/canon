@@ -2,10 +2,10 @@ export default {
   copy: [
     'definitions/**',
     'guides/**',
-    'guides.old/**',
+    'old/guides/**',
     'references/**',
     'standards/**',
-    'standards.old/**',
+    'old/standards/**',
     'templates/**',
     'values/**',
   ],

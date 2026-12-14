@@ -24,10 +24,10 @@ Generate, inspect, and align low-friction GitHub Task, Bug, and Feature intake f
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md) and [Task Management Schema](./references/work-task-management-schema.json).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./old/standards/task-management-contract.md) and [Task Management Schema](./references/work-task-management-schema.json).
 - **Before invoking GitHub CLI or planning repository changes:** [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
-- **Before changing form prose:** [Documentation Standards](./standards.old/docs-authoring.md).
-- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Before changing form prose:** [Documentation Standards](./old/standards/docs-authoring.md).
+- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 - **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subject.md).
 
@@ -63,7 +63,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Required for normalization: the matching generated form and its submitted Markdown.
 - Pass observed native field values separately when normalizing a submission from either repository mode.
 - Personal forms use their selected Task, Bug, or Feature form as task-kind evidence and ask the same questions as organization forms.
-- Shared sources: [`./standards.old/task-management-contract.md`](./standards.old/task-management-contract.md) and [`./references/work-task-management-schema.json`](./references/work-task-management-schema.json).
+- Shared sources: [`./old/standards/task-management-contract.md`](./old/standards/task-management-contract.md) and [`./references/work-task-management-schema.json`](./references/work-task-management-schema.json).
 
 ## Outputs
 

@@ -30,11 +30,11 @@ Existing-issue modes preserve unmanaged labels and earlier comments. Ordinary re
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./standards.old/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
+- **Always:** [Project Management Model](./references/work-project-management-model.md), [Task Management Contract](./old/standards/task-management-contract.md), [Task Management Schema](./references/work-task-management-schema.json), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
 - **Before assessing, drafting, creating, revising, normalizing, or migrating a task:** read [Shared Assertions](./references/work-task-management-fixtures.md#shared-assertions) and the [Fixture Matrix](./references/work-task-management-fixtures.md#fixture-matrix), then read the case sections matching the task kind, repository capabilities, lifecycle operation, and evidence gaps.
 - **When maintaining this skill or reviewing cross-skill convergence:** read the complete [Task Management Fixtures](./references/work-task-management-fixtures.md).
-- **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./standards.old/docs-authoring.md#documentation-change-gate).
-- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./old/standards/docs-authoring.md#documentation-change-gate).
+- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
 - **For the requested operation:** [Draft or revise a task](./guides/work-task-authoring.md), [Normalize an incoming task](./guides/work-task-intake.md), [Migrate a fallback task field](./guides/work-task-field-migration.md).
 
 ## When to Use
@@ -68,7 +68,7 @@ Read each applicable document in full, or the explicitly named section, before d
 - Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only a repository that `gh repo view` resolves unambiguously from the active project.
 - Use the target repository read to check access. Report its failure directly; a successful read does not establish write access.
 - Create mode requires GitHub Issues write access. Native type, label, and issue-field values require repository push access and may otherwise be silently dropped, so a successful create response is never sufficient verification.
-- Apply [the task management contract](./standards.old/task-management-contract.md) and the applicable cases from its [fixture corpus](./references/work-task-management-fixtures.md), selected under Required Reading. Do not independently redefine task shapes, metadata, or labels.
+- Apply [the task management contract](./old/standards/task-management-contract.md) and the applicable cases from its [fixture corpus](./references/work-task-management-fixtures.md), selected under Required Reading. Do not independently redefine task shapes, metadata, or labels.
 
 When running a command copied from the skill reader, use the temporary directory as `<skill-path>`.
 
@@ -77,8 +77,8 @@ When running a command copied from the skill reader, use the temporary directory
 ## Inputs
 
 - Required for a ready draft: title, Task/Bug/Feature kind, one exact repository target or verified binding, a supported problem or requested outcome, and checkable acceptance criteria. Use the compact body defaults in the shared contract; separate outcome, scope, exclusions, and delivery sections are conditional, not readiness requirements.
-- Apply the shared [title guidance and examples](./standards.old/task-management-contract.md#task-kinds-and-body-shapes) when creating tasks or explicitly revising titles; retain the exact title in the publication preview and approval plan.
-- Apply the shared contract's [scope and proportionality rules](./standards.old/task-management-contract.md#scope-and-proportionality) before drafting obligations. Preserve material evidence, boundaries, and task-specific verification without copying routine PR mechanics or creating speculative deliverables.
+- Apply the shared [title guidance and examples](./old/standards/task-management-contract.md#task-kinds-and-body-shapes) when creating tasks or explicitly revising titles; retain the exact title in the publication preview and approval plan.
+- Apply the shared contract's [scope and proportionality rules](./old/standards/task-management-contract.md#scope-and-proportionality) before drafting obligations. Preserve material evidence, boundaries, and task-specific verification without copying routine PR mechanics or creating speculative deliverables.
 - For a Bug, preserve observed and expected behavior plus reporter reproduction or direct evidence. Keep worker-owned verification proportional and use the safest suitable environment; preserve unresolved reproduction gaps and approval boundaries.
 - For a Feature, identify one useful, bounded capability and its consumer-visible acceptance conditions. Keep an oversized or umbrella request unready and recommend decomposition rather than inventing a delivery checklist.
 - Optional canonical metadata: Priority, Work size, Complexity, Impact, Start date, and Target date. Priority and dates require human, policy, or existing provenance; never submit them as agent estimates.
@@ -121,7 +121,7 @@ When running a command copied from the skill reader, use the temporary directory
 ## Workflow
 
 1. Resolve and display one exact target. Stop if it remains ambiguous. Draft only the supported outcome and necessary obligations under the shared scope rules.
-2. Apply the [task publication guidance](./standards.old/task-management-contract.md#publication-safety) before rendering the preview. Discover and read the authoring agent's applicable voice skill from the available skills; do not select a voice from the assignee or impose a Canon-wide persona. An explicitly requested voice or house style wins; use plain prose when no voice skill is available. Preserve facts, uncertainty, quotations, technical identifiers, acceptance conditions, and permission boundaries; keep sensitive and machine-facing content plain. Trim repetition after styling, then freeze the text for preview and digest approval. A later wording change requires a fresh digest.
+2. Apply the [task publication guidance](./old/standards/task-management-contract.md#publication-safety) before rendering the preview. Discover and read the authoring agent's applicable voice skill from the available skills; do not select a voice from the assignee or impose a Canon-wide persona. An explicitly requested voice or house style wins; use plain prose when no voice skill is available. Preserve facts, uncertainty, quotations, technical identifiers, acceptance conditions, and permission boundaries; keep sensitive and machine-facing content plain. Trim repetition after styling, then freeze the text for preview and digest approval. A later wording change requires a fresh digest.
 3. Run the draft or create command with JSON on standard input. If standard input is unavailable, verify one repository-local ignored scratch path with `git check-ignore` before writing the request there. Both commands check `gh` and inspect repository issue types, issue fields, and labels before any write.
 4. Review missing substantive evidence, task-specific verification, authorization boundaries, and metadata errors. Ask focused questions instead of filling gaps with low values or generic acceptance criteria.
 5. Review assessment provenance and rationales. Keep agent estimates evidence-based and human-controlled values out of agent ownership.
@@ -136,7 +136,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 ## Bundled Resources
 
-- [task-management-contract.md](./standards.old/task-management-contract.md): shared semantic contract
+- [task-management-contract.md](./old/standards/task-management-contract.md): shared semantic contract
 - [work-task-management-fixtures.md](./references/work-task-management-fixtures.md): cross-skill golden cases
 - [draft-task.js](./scripts/draft-task.js): JSON-in/read-only-preview-out Bun entrypoint
 - [create-task.js](./scripts/create-task.js): digest-gated JSON-in/create-and-verify Bun entrypoint

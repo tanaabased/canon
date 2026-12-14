@@ -46,7 +46,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Review Criteria
 
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./standards.old/review-standard.md#preferred-tool-assessment).
+For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./old/standards/review-standard.md#preferred-tool-assessment).
 
 - **Inspect:** Inventory `action.yml`, JavaScript or TypeScript source, generated `dist/`, the action README contract, smoke coverage, and action-local release wiring.
 - **Compare:** Compare runtime setup and repository publication with [Preferred Tools](#preferred-tools), preserving action smoke behavior and moving-tag policy. Reconcile metadata, source, generated `dist/`, documentation, tests, and action-local workflow claims; identify duplicated logic, overloaded entrypoints, misplaced product wiring, and stale artifacts against local action conventions.
@@ -60,7 +60,7 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-javascript-action-release-workflow-example.yml.md](./references/bun-javascript-action-release-workflow-example.yml.md): starter `release.yml` for action artifact and repository publication
 - [./templates/get-inputs.spec.js](./templates/get-inputs.spec.js): starter Mocha spec for a focused action input helper
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./guides.old/docs-readme-guide.md](./guides.old/docs-readme-guide.md): GitHub Action README mode rules
-- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun-first runtime and action repo defaults
-- [./guides.old/docs-inline-code-and-api.md](./guides.old/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
-- [./guides.old/code-javascript-guide.md#modules-and-functions](./guides.old/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope
+- [./old/guides/docs-readme-guide.md](./old/guides/docs-readme-guide.md): GitHub Action README mode rules
+- [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): Bun-first runtime and action repo defaults
+- [./old/guides/docs-inline-code-and-api.md](./old/guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
+- [./old/guides/code-javascript-guide.md#modules-and-functions](./old/guides/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope

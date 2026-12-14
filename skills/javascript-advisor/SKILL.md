@@ -55,9 +55,9 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Bundled Resources
 
 - [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./standards.old/code-stack-preferences.md](./standards.old/code-stack-preferences.md): Bun-first JavaScript and TypeScript runtime defaults
-- [./guides.old/docs-inline-code-and-api.md](./guides.old/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
-- [./guides.old/code-javascript-repo-structure.md](./guides.old/code-javascript-repo-structure.md): owning scopes plus `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
+- [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): Bun-first JavaScript and TypeScript runtime defaults
+- [./old/guides/docs-inline-code-and-api.md](./old/guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
+- [./old/guides/code-javascript-repo-structure.md](./old/guides/code-javascript-repo-structure.md): owning scopes plus `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
 - [./references/javascript-function-tests.md](./references/javascript-function-tests.md): local direct-test defaults for helper-shaped JavaScript and TypeScript code
 - [./templates/transform-unit.js](./templates/transform-unit.js): starter shape for pure or mostly pure transformation helpers
 - [./templates/async-boundary-unit.js](./templates/async-boundary-unit.js): starter shape for narrow boundary-reading helpers

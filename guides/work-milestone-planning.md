@@ -37,4 +37,4 @@ Re-read milestone membership after approved changes. Check each completion condi
 
 ## Related material
 
-[Task management contract](https://github.com/tanaabased/canon/blob/main/standards.old/task-management-contract.md) governs task semantics, authorization, publication, and verification.
+[Task management contract](https://github.com/tanaabased/canon/blob/main/old/standards/task-management-contract.md) governs task semantics, authorization, publication, and verification.

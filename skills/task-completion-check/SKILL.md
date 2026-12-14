@@ -28,7 +28,7 @@ Assess a GitHub-backed task using its issue state, closure reason, and any linke
 
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
-- **Always:** [task closure](./standards.old/task-management-contract.md#closure), [Project Management Model](./references/work-project-management-model.md), [GitHub CLI Routing](./guides/agents-github-cli-routing.md), and [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Always:** [task closure](./old/standards/task-management-contract.md#closure), [Project Management Model](./references/work-project-management-model.md), [GitHub CLI Routing](./guides/agents-github-cli-routing.md), and [Verification Boundaries](./old/standards/verification-boundaries.md).
 
 ## When to Use
 

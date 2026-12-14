@@ -1,1 +1,0 @@
-../../../standards.old/ci-workflow-design.md

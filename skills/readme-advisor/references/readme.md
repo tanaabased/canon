@@ -1,1 +1,1 @@
-../../../guides.old/docs-readme-guide.md
+../../../old/guides/docs-readme-guide.md

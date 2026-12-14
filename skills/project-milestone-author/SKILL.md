@@ -31,7 +31,7 @@ This skill can inspect, create, revise, close, reopen, schedule, and synchronize
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Project Management Model](./references/work-project-management-model.md), [Project Milestone Contract](./references/project-milestone-contract.md), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
-- **Before choosing validation checks:** [Verification Boundaries](./standards.old/verification-boundaries.md).
+- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
 - **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
 
 ## When to Use
