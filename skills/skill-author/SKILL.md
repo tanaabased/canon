@@ -48,7 +48,7 @@ Read and apply every applicable document before the dependent work. A summary or
 - **Always:** [Skill Standard](./standards.old/skill-standard.md), including its required-reading contract.
 - **Before reviewing or optimizing a skill or collection:** [Optimization Operations](./references/optimization-operations.md).
 - **Before choosing a project-management skill name:** [Project-Management Skill Names and Types](./standards.old/skill-standard.md#project-management-skill-names-and-types).
-- **Before authoring issue-backed commits:** [Commit Subjects](./guides.old/work-commit-subjects.md).
+- **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subject.md).
 - **Before maintaining a dedicated review skill:** [Review Standard](./standards.old/review-standard.md).
 - **Before reviewing preferred-tool recommendations:** [Review Standard — Preferred Tool Assessment](./standards.old/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./standards.old/docs-authoring.md#compatibility-and-links).
 - **Before changing skill prose or references, or reviewing their style:** [Documentation Standards](./standards.old/docs-authoring.md), including style selection for the target repository.
@@ -138,7 +138,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 - After explicit authorization, make the smallest contract-aligned individual and portfolio changes, deliberately retain and tailor or remove each Review Criteria facet, and update every affected skill ID, prompt, link, metadata reference, and consumer.
 
-When authoring issue-backed commits, apply the shared [commit-subject convention](./guides.old/work-commit-subjects.md).
+When authoring issue-backed commits, apply the shared [commit-subject convention](./guides/work-commit-subject.md).
 
 1. For a preferred-tool recommendation review, follow [Review Preferred Tools](#review-preferred-tools) and stop at its proposal. Otherwise determine whether the task is create, standardize, validate, or optimize, and whether the target is one skill or a repository-local skill collection. Choose `type` whenever the task changes or asserts skill identity, read any durable project `owner`, `namespace`, or `container` override from the applicable `AGENTS.md`, and challenge whether the surface is really a live skill or would be better owned by a repo template. For project-management surfaces, apply [Project-Management Skill Names and Types](./standards.old/skill-standard.md#project-management-skill-names-and-types) before choosing a domain- or provider-led name.
 

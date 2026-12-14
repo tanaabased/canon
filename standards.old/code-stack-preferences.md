@@ -87,7 +87,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Omit Windows runners unless the user or repository policy explicitly identifies Windows CI as a maintained surface; a PowerShell script, wrapper, or template alone is not sufficient evidence.
 - When Windows CI is explicitly required, use a supported versioned runner label selected for that repository and never `windows-latest`.
 
-For runtime setup and testing the shipped entrypoint, use [Testing consumer runtimes](../guides.old/test-consumer-runtimes.md).
+For runtime setup and testing the shipped entrypoint, use [Testing consumer runtimes](../guides/test-consumer-runtime.md).
 
 Use the [Leia authoring guide](../guides.old/test-writing-leia-scenarios.md) for operational scenarios.
 

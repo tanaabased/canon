@@ -29,7 +29,7 @@
 ## Runtime Boundaries
 
 - Keep support material local to the owning skill by default.
-- Apply [`guides.old/agents-github-cli-routing.md`](./guides.old/agents-github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
+- Apply [`guides/agents-github-cli-routing.md`](./guides/agents-github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
 - Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.
@@ -75,7 +75,7 @@
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
 - Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
 - Begin each document in `standards/` with a Scope section identifying the decisions it owns. During migration, the previous decisions used by guides and skills remain available in `standards.old/`. State where each choice applies and when an exception is appropriate. When a guide already owns an exact convention, keep it there unless a separate decision governs other work.
-- Put instructions for a recognizable task in `guides/`. Use the [guide format](./guides/docs-guide-authoring.md) for new guides. Existing guides remain in `guides.old/` during migration. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
+- Put instructions for a recognizable task in `guides/`. Use the [guide format](./guides/docs-guide-authoring.md) for new guides. During migration, keep unfinished guides in the root `todo/` directory and move them to `guides/` when they reach `needs-review` or `complete`. Remaining source material lives in `guides.old/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Put lookup facts, mappings, schemas, and compatibility findings in `references/`. Link to the governing standard when a guide or reference applies a shared decision.
 - When authoring an advisor, maintain one complete, reviewed contributor guide in `guides/` and expose it through a relative symlink in the skill. Draw its conventions from the governing sources and keep instructions for running the advisor in the skill. On adoption, seed the whole guide, record the stable source version, and link it from the repository's `CONTRIBUTING.md` and `AGENTS.md`. Refresh it on request, preserving local decisions.
 - In `definitions/`, use one file per independently referenced concept. Name it for the term (for example, `task.md`). Keep aliases and qualifications in the same entry. Link to the definition wherever the term needs explaining. Keep provider mappings and workflow instructions with their owners.
@@ -92,7 +92,7 @@
 ## Change Discipline
 
 - When reviewing Canon, trace a disputed instruction to the source that governs it. Cite the conflicting passages and their practical effect. Correct the consumer when the decision still stands. If the difference suggests a better company decision, propose the source change for review first, then carry an adopted change through affected guides and skills.
-- Apply the shared [commit-subject convention](./guides.old/work-commit-subjects.md) when authoring issue-backed commits.
+- Apply the shared [commit-subject convention](./guides/work-commit-subject.md) when authoring issue-backed commits.
 - When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
 - Call out ambiguity directly when two skills claim overlapping ownership.
 - Before rolling a new canon release, invoke `tanaab-project-review` for a whole-project, read-only review of this repository and review the resulting staged optimization plan.

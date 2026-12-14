@@ -1,1 +1,0 @@
-../../../guides.old/agents-github-cli-routing.md

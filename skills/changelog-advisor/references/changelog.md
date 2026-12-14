@@ -1,1 +1,1 @@
-../../../guides.old/docs-changelog-guide.md
+../../../guides/docs-changelog.md

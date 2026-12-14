@@ -21,7 +21,7 @@ Apply the [installed product evidence criteria](../standards.old/verification-bo
 
 - Use direct command assertions when behavior is deterministic. Use a strict mock when the agent/tool loop matters but model judgment does not; reserve live models for interpretation or provider/native behavior that a mock cannot establish. Keep model selection in the owning runtime or repository configuration.
 - Treat machine-mutating Leia suites as CI-first coverage rather than a normal local-default test path.
-- Apply [Leia's artifact testing policy](#real-product-execution): exercise the candidate tarball or standalone executable through its consumer interface, with no checkout-source fallback. Select the declared consumer runtime through [Test Runtimes](./test-consumer-runtimes.md).
+- Apply [Leia's artifact testing policy](#real-product-execution): exercise the candidate tarball or standalone executable through its consumer interface, with no checkout-source fallback. Select the declared consumer runtime through [Test Runtimes](../guides/test-consumer-runtime.md).
 
 ## Scope and placement
 
@@ -173,7 +173,7 @@ By default, expose Leia through the consuming repository's `package.json`:
 
 Invoke scenarios with `bun run leia` by default. In CI, prefer [`tanaabased/actions/run-leia@v1`](https://github.com/tanaabased/actions/blob/main/run-leia/README.md), which invokes that script and owns temporary-state cleanup; runtime installation, dependencies, scenario setup, and assertions remain caller-owned. Follow [Leia's Bun CLI documentation](https://github.com/lando/leia/blob/main/CLI.md#bun) for Leia-owned options instead of copying its command reference here.
 
-The default script runs Leia with Bun; commands inside scenario blocks retain their declared runtimes. Follow [Test Runtimes](./test-consumer-runtimes.md) for CI setup and avoid Bun overrides that could redirect a Node runtime check.
+The default script runs Leia with Bun; commands inside scenario blocks retain their declared runtimes. Follow [Test Runtimes](../guides/test-consumer-runtime.md) for CI setup and avoid Bun overrides that could redirect a Node runtime check.
 
 When the script or wrapper changes `PATH`, executable resolution, or runtime so the scenario exercises a checkout command instead of the intended installed host, invoke the installed Leia CLI directly with a compatible runtime. Explain the exception beside the invocation and verify the selected product executable and runtime from the scenario's environment. Keep testing the candidate distribution; changing launchers is not a substitute for installed acceptance coverage.
 
