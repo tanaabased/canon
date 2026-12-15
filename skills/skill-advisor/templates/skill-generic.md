@@ -1,0 +1,1 @@
+../../../templates/skill-generic.md

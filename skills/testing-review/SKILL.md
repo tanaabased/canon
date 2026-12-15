@@ -81,4 +81,4 @@ Read applicable documents before dependent assessment. Reuse complete reads alre
 
 - Check finding-to-contract attribution, the admission and retention gate, independent expectations, and evidence limits. Explain meaningful retained protection or deliberate noncoverage rather than counting tests or demanding a coverage percentage.
 - Confirm no arbitrary deletion quota, test-quality scoring system, mandatory metadata, or universal mutation-testing rollout was introduced. The shared breadth/depth summary describes review inspection, not test quality.
-- When maintaining this skill, validate discovery and resources through Skill Author and exercise a bounded mixed-contract review including Leia. Distinguish manual review trials, automated structural checks, actual test executions, and unverified model behavior.
+- When maintaining this skill, validate discovery and resources through Skill Advisor and exercise a bounded mixed-contract review including Leia. Distinguish manual review trials, automated structural checks, actual test executions, and unverified model behavior.

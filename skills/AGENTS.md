@@ -1,11 +1,8 @@
-# Canon Skill Contributions
+# Canon skill contributions
 
-Follow the [Skill Standard](../old/standards/skill-standard.md) when creating or editing a skill.
+Use [Write a skill](../guides/skill-authoring.md) and the [Skills standard](../standards/skills.md) for new and migrated skills. Keep the [previous format](../old/standards/skill-standard.md) for skills awaiting migration.
 
-- Link directly to files using skill-relative paths. When a skill directly references a shared file or directory, track a relative symlink at the path the skill uses. Use catalog names when handing off to another skill.
-- Expose the advisor’s root guide at its existing skill-relative `references/<subject>.md` path. Mirror `guides/`, `old/guides/`, and `old/standards/` so links in bundled documents resolve. Link shared definitions, standards, and values at their matching paths under `definitions/`, `standards/`, and `values/`. Put reader-facing references and annotated starters in `references/`, exact inputs for commands and builds in `templates/`, and catalog icons in `assets/`. Keep runnable Leia scenarios in the repo’s `examples/` directory.
-- When editing a skill starter, follow [Canon’s template placeholder style](../references/template-placeholders.md).
-- In `build.config.js`, use `copy: []` when tracked skill-local files and symlinks supply every resource. For skills that need the full shared tree, declare `copy: ['definitions/**', 'guides/**', 'old/guides/**', 'references/**', 'standards/**', 'old/standards/**', 'templates/**', 'values/**']`. Add skill-relative `entrypoints` globs for commands under `scripts/`. For packaged command instructions, put `<!-- packaged-execution -->` in `SKILL.md`.
-- Keep every resource the skill needs inside its directory in the extracted package. Check links inside bundled references and include assets required by commands.
-
-Track new inputs with Git before pushing and check the [PR release rehearsal](../DEVELOPMENT.md#validation) for packaging errors.
+- Canon uses publisher and namespace `tanaab` in a `codex-plugin` layout. Keep template sources in root `templates/` and follow [Templating](../references/templating.md).
+- Track relative symlinks at the paths the skill uses. Link the reviewed guide from root `guides/` as `guides/<subject>.md`. Put lookup material in `references/` and supplementary examples in `examples/`. Link type artwork from root `assets/` as `assets/icon-small.svg` and the shared PNG as `assets/icon-large.png`. Keep Leia scenarios under the repository's `examples/`.
+- In `build.config.js`, use `copy: []` for a self-contained skill. Older skills that copy shared trees must continue covering all shared inputs until migrated. Declare command entrypoints under `scripts/` and add `<!-- packaged-execution -->` to the skill when it ships commands.
+- Validate from the root with `bun skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/<folder> --container codex-plugin`. Track new files and links before pushing. Check the [PR release rehearsal](../DEVELOPMENT.md#validation) for broken links, missing assets and packaged command failures.

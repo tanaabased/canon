@@ -129,7 +129,7 @@ When running a command copied from the skill reader, use the temporary directory
 Run these checks only when changing the skill or its implementation, not during ordinary use.
 
 - Run `bun run --bun mocha "skills/project-milestone-planner/test/*.spec.js"`.
-- Run `bun skills/skill-author/scripts/validate-skill.js --skill-dir skills/project-milestone-planner --container codex-plugin --namespace tanaab`.
+- Run `bun skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/project-milestone-planner --container codex-plugin --namespace tanaab`.
 - Exercise the inspector's bounded task and pull-request reads, milestone membership, task fields and comments, Work size normalization, partial evidence, and read-only behavior through injected fakes.
 - Review semantic coverage, conservative selection, missing-task quality, overlap, uncertainty, and capacity in the separately agreed model-assisted test plan; do not make model-authored prose a brittle unit-test contract.
 - Design and review a separate live test plan before any disposable-repository mutation. Run it only against an explicitly approved `tanaabased/big-test-bucket` milestone and preserve the resulting tasks and relationships as evidence.

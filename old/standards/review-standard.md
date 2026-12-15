@@ -4,6 +4,8 @@ Use this shared contract for Project Review, Architecture Review, Testing Review
 
 ## Shared Loading Rule
 
+For a migrated advisor, use its **Review and normalize** instructions and the complete applicable guide in place of the legacy **Review Criteria** and specialist headings below. Reviewing a skill never authorizes a write.
+
 Reviewers use the same sequence: **observed contract → owning skill → applicable Review Criteria → required sections and references → assessment → cross-owner synthesis**.
 
 1. Select owners from the behavior or contract under review, not its language, filename, runner, or a fixed routing registry. A mixed surface can require several owners; keep one primary owner per finding.

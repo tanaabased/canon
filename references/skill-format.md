@@ -1,5 +1,7 @@
 # Skill files and host metadata
 
+These fields document the legacy format. For new skills and migrations, use `tanaab-skill-advisor`. The current format uses type colors and action-led descriptions.
+
 ## Required Files
 
 ```text

@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Skill Advisor'
+  short_description: 'Write, review and validate agent skills.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-skill-advisor to review the skills in this repository for overlapping triggers and missing guidance.'

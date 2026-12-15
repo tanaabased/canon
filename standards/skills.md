@@ -8,33 +8,48 @@ status: in-progress
 
 ## Scope
 
-Skills governs when to deliver guidance or an operation as a skill, what each skill owns, and how people and agents discover, invoke, or adopt it. It covers the contributor guide an advisor seeds and how that guide is refreshed.
+This standard defines the behavior callers can expect from a skill and the metadata that authors, hosts, reviewers and validators use to identify it. See [Write a skill](../guides/skill-authoring.md) for authoring decisions and examples.
 
-## Notes to organize
+## Types
 
-### Choose a type
+| Type        | What a caller can expect                                                   | Template                                     | Canon color     | OpenClaw emoji |
+| ----------- | -------------------------------------------------------------------------- | -------------------------------------------- | --------------- | -------------- |
+| `advisor`   | Apply one guide to a specific kind of change.                              | [Advisor](../templates/skill-advisor.md)     | Green `#00c88a` | 🦉             |
+| `operation` | Deliver a result for a specific target using its native conventions.       | [Operation](../templates/skill-operation.md) | Pink `#db2777`  | 🤖             |
+| `review`    | Coordinate several concerns or investigate a question with its own method. | [Review](../templates/skill-review.md)       | Amber `#ffb000` | 🔎             |
+| `generic`   | Handle a job outside the other three types.                                | [Generic](../templates/skill-generic.md)     | Slate `#748a81` | 🧩             |
 
-Choose the type by the job someone invokes the skill to do.
+Use the type for Canon's composer icon, Codex brand color and OpenClaw emoji. Preserve a project's declared branding when writing skills for another publisher.
 
-- An `advisor` helps contributors change one kind of artifact. Use the repository’s adopted guide when present. If it’s missing, use the complete bundled guide. During a write, offer to seed the guide and continue the requested work if the user declines. Refresh only on request and preserve local decisions.
-- An `operation` delivers a specific result for a target. Use the target’s native conventions and inputs. Task Author, for example, reads the same issue form a person fills out. A separate guide is useful when people need different instructions. Offer setup separately when a reusable artifact would help future contributors.
-- A `review` coordinates several areas of guidance or performs an investigation with its own method. An advisor or operation can review its own work without a separate reviewer.
-- Use `generic` when none of these jobs fits.
+## Modes
 
-### Name the requested action
+Start each skill with a **Modes** table. List the machine name, effect and link to the instructions for each supported mode. Use these names when they fit. Add a more specific verb such as `publish` when the effect matters to the caller.
 
-| Mode        | What the skill does                                                                                             |
-| ----------- | --------------------------------------------------------------------------------------------------------------- |
-| `write`     | The request specifies what to create or change. Apply the relevant guidance to that work.                       |
-| `review`    | Inspect existing work and recommend corrections. Leave the target unchanged.                                    |
-| `normalize` | The guidance identifies what needs correcting. Apply authorized corrections within scope and verify the result. |
+| Mode        | Effect                                                      |
+| ----------- | ----------------------------------------------------------- |
+| `write`     | Create or update the requested artifact.                    |
+| `review`    | Inspect the target and report findings without changing it. |
+| `normalize` | Review, apply authorized corrections and verify the result. |
 
-Use `preview` with any action that would write. Show the proposed result and its effects without making changes. For example, reviewing an issue identifies a missing field. Previewing normalization shows the proposed value and why it fits.
+`preview` modifies a mode that would make changes. Show the proposed result and effects without writing. Identify which modes support it. If a requested mode is unavailable, say so before proceeding. Never substitute a write for a read-only request.
 
-Advisors support all three modes. Operations support the modes that fit their target. Reviewers can coordinate normalization when the selected skills support it. Add a verb only for a distinct action, such as publishing a release.
+Each [skill template](#types) defines which modes are required and which the author can choose.
 
-### Keep skills discoverable and portable
+## Companion files
 
-- Lead the description with the action, target, and distinguishing trigger. Omit boilerplate such as “Tanaab-based”. Use the governing standard’s ID and relevant topic tags so reviewers can select the skill.
-- Keep the skill self-contained. Include only the instructions and resources it needs. A contributor should be able to use an adopted guide without installing Canon.
-- Use Markdown by default. Add a script when the result needs a repeatable computation or a precise sequence of effects, such as reconciling issue fields without losing existing values. Package each command with its dependencies so it runs outside the source checkout.
+- `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md). Keep its examples consistent with the modes in `SKILL.md`.
+- `agents/openai.yaml` supplies Codex presentation and invocation settings. Use the [Codex template](../templates/openai.yaml). The skill templates include OpenClaw metadata.
+
+## Metadata
+
+Keep the public namespace in `name`. Store the following fields under `metadata` in `SKILL.md`.
+
+| Field      | Shared meaning                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `type`     | One job from the table above.                                                                                           |
+| `org`      | Publisher, independent of the public namespace and the editorial owner.                                                 |
+| `standard` | Primary governing standard's stable ID, when assigned.                                                                  |
+| `owner`    | Domain responsible for maintaining the material, when assigned.                                                         |
+| `tags`     | Unique topic IDs, starting with the standard ID when assigned. Select publisher and type by their own fields.           |
+| `status`   | The skill's [editorial status](../guides/docs-guide-authoring.md#editorial-status), tracked independently of its guide. |
+| `openclaw` | OpenClaw presentation, source and applicable runtime requirements.                                                      |

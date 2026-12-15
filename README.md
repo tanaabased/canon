@@ -100,7 +100,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/) | Direct file-format checks in the Codex Cloud skill reader.    |
 | [`tanaab-plugin-info`](./skills/plugin-info/)                             | Installed Canon version, author, and shipped skill inventory. |
 | [`tanaab-readme-advisor`](./skills/readme-advisor/)                       | Repository READMEs and companion guides.                      |
-| [`tanaab-skill-author`](./skills/skill-author/)                           | Skill scaffolding, validation, and portfolio review.          |
+| [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                | Writing, reviewing, normalizing and validating skills.        |
 
 ## Development
 

@@ -1,7 +1,0 @@
-interface:
-  display_name: 'Skill Author'
-  short_description: 'Tanaab-based skill authoring.'
-  icon_small: './assets/icon-small.svg'
-  icon_large: './assets/icon-large.png'
-  brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-skill-author to create, standardize, optimize, or validate canon skills, or review preferred-tool recommendations for a bounded set of skills.'

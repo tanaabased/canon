@@ -105,4 +105,4 @@ Read and apply each applicable document before dependent work. Reuse complete re
 - Check source references and diagram relationships against the reviewed revision and distinguish inference from observed behavior.
 - Check each finding's consequence, confidence, recommendation, and verification; remove unsupported claims and preference-only churn.
 - Confirm scope and output mode remained independent, planned work was accounted for, and no implementation or unrequested report files were created.
-- For maintenance of this skill, validate discovery, section shape, and resource links with Skill Author. Exercise bounded scoped-chat and explicit-destination Markdown cases; report actual behavioral trials separately from structural checks.
+- For maintenance of this skill, validate discovery, section shape, and resource links with Skill Advisor. Exercise bounded scoped-chat and explicit-destination Markdown cases; report actual behavioral trials separately from structural checks.

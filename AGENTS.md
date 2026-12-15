@@ -44,15 +44,13 @@
 - Avoid umbrella routers and mega-skills as the long-term steady state.
 - Deterministic orchestrators are acceptable only when they call fixed sub-steps and do not act as dynamic routers.
 - Prefer `merge`, `move`, `extract`, or `delete` before `add`.
-- Apply the shared [`references/optimization-operations.md`](./references/optimization-operations.md) lenses to persistent surfaces during optimization, but do not manufacture changes to exercise every operation.
+- When consolidating skills, check their consumers and preserve distinct behavior. Leave aligned material alone.
 - Treat description quality as the highest-leverage part of a skill because discovery depends on name plus description.
 - Choose one primary owner for a multi-surface task and add companions only when the work truly crosses their surfaces.
 - Treat user-facing artifacts such as generated `dist/` outputs and executable example suites as real ownership surfaces during skill design.
-- Treat skill ownership and public skill namespace as separate identities under the shared skill standard. Ownership defaults to `tanaab`; a project may explicitly select `pirog`. The namespace defaults to `tanaab`; a product repository may declare another durable namespace and its `standalone`, `codex-plugin`, or `openclaw-plugin` container here in `AGENTS.md`.
-- When a project declares skill owner, namespace, or container overrides, pass them explicitly to Skill Author's scaffolder and validator; deterministic scripts do not parse `AGENTS.md` prose.
-- In Codex- or OpenClaw-plugin skill trees, retain the configured public namespace in frontmatter and prompts but omit it from the skill folder name under `skills/`.
+- Use the [Skills standard](./standards/skills.md) for skill types, modes and metadata. Apply the [skill contribution instructions](./skills/AGENTS.md) for this repository.
 - If ownership needs a routing matrix to stay understandable, the skills are still too broad.
-- When optimizing a collection of skills, review both each skill and the portfolio as a whole through Skill Author so overlap, contradictions, fragmented variants, and mega-skill behavior are visible.
+- When optimizing a collection of skills, review both each skill and the portfolio as a whole through Skill Advisor so overlap, contradictions, fragmented variants, and mega-skill behavior are visible.
 
 ## Canon Design
 
@@ -60,7 +58,6 @@
 - Keep `definitions/`, `guides/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, `templates/`, and `values/` flat by default.
 - Name each standard for its domain. Declare its unique, stable `id` in YAML frontmatter and list it first in `tags`. Add topical tags when they help readers find the standard. Topics can appear under several standards. Use the Scope section to decide which standard owns a decision.
 - For files in root `guides/`, `references/`, and `ideas/` with a clear primary standard, use `<id>-<subject>` in kebab-case. Omit skill types such as `advisor`. Use a descriptive name when ownership is shared or still open. Keep required filenames such as `README.md`.
-- When assigning a skill’s primary category tag, use the governing standard’s ID if it has one. Keep the skill’s owner and type tags. Add topical tags as useful.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
 - Shared coding-stack defaults for runtime, frameworks, and tooling live in `old/standards/code-stack-preferences.md`.
@@ -75,10 +72,11 @@
 - Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
 - Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
-- Begin each document in `standards/` with a Scope section identifying the decisions it owns. During migration, the previous decisions used by guides and skills remain available in `old/standards/`. State where each choice applies and when an exception is appropriate. When a guide already owns an exact convention, keep it there unless a separate decision governs other work.
+- Put a decision in `standards/` when independent consumers need to agree. Name the consumers and explain what would break if they differed. When one guide or template can serve every use, keep the convention there.
+- Begin each standard with a Scope section identifying the decisions it owns. State where each choice applies and when an exception is appropriate. Keep the decision in one standard. Repeat it where contributors need it to act, especially in portable guides. Review downstream consumers with the [review template](./templates/skill-review.md#method) whenever the decision changes.
 - Put instructions for a recognizable task in `guides/`. Use the [guide format](./guides/docs-guide-authoring.md) for new guides. During migration, keep unfinished guides in the root `todo/` directory and move them to `guides/` when they reach `needs-review` or `complete`. Remaining source material lives in `old/guides/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Use `references/` for information readers look up, such as supported file formats, mappings, and schemas. Use `examples/` to show a concrete result readers can imitate or a mistake they can recognize and correct. Keep examples essential to a task in its guide. Link to the governing standard when a guide or reference applies a shared decision.
-- When authoring an advisor, maintain one complete, reviewed contributor guide in `guides/` and expose it through a relative symlink in the skill. Draw its conventions from the governing sources and keep instructions for running the advisor in the skill. On adoption, seed the whole guide, record the stable source version, and link it from the repository's `CONTRIBUTING.md` and `AGENTS.md`. Refresh it on request, preserving local decisions.
+- When authoring an advisor, maintain one complete guide in `guides/` and expose it through a relative symlink in the skill. Draw its conventions from the governing sources and keep instructions for running the advisor in the skill. Only advisors that offer adoption should look for or seed a repository copy. On acceptance, seed the whole guide, record the stable source version, and link it from the repository's `CONTRIBUTING.md` and `AGENTS.md`. Refresh it on request, preserving local decisions.
 - In `definitions/`, use one file per independently referenced concept. Name it for the term (for example, `task.md`). Keep aliases and qualifications in the same entry. Link to the definition wherever the term needs explaining. Keep provider mappings and workflow instructions with their owners.
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
@@ -86,7 +84,7 @@
 - Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt. Use the intended filename when practical, or a descriptive starter name with its destination path. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths.
 - Keep supplemental examples flat in `examples/`. Name them `<standard-id>-<good|bad>-<short-description>.<extension>`, such as `code-good-function-encapsulation.js`. Use the native extension for source and retain compound suffixes such as `.yml.md` for annotated examples. Reserve `examples/<scenario>/README.md` for runnable Leia scenarios.
 - During migration, check `old/examples/` when drafting the CI and release guides. Move useful examples into the guide or keep them as supplemental examples. Update every consuming skill link before retiring a file.
-- Follow [Template Placeholders](./references/template-placeholders.md) when authoring fill-in templates in Canon.
+- Copy the complete template first. In a model template, resolve `{% if condition %}` through `{% endif %}` before replacing each retained `{% fill instruction %}`. Without directives, keep the copy byte-for-byte intact. Use named placeholders for deterministic renderers. Follow [Templating](./references/templating.md) for syntax and examples. Include the procedure in **Steps** when a guide uses a template.
 - If the reusable artifact is a whole starter repository with committed structure, scripts, examples, and docs, prefer a template repository over a repo-root template file.
 - Keep `bin/` and `scripts/` code-only. Put import-only modules in `lib/` or `utils/` and machine-readable data with its smallest appropriate owner.
 - Keep repo-level scripts support-focused. Do not turn them into accidental product surfaces without intent.

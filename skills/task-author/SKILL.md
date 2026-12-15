@@ -7,7 +7,7 @@ metadata:
   owner: tanaab
   tags: [tanaab, integration, work, issues]
   openclaw:
-    emoji: '📝'
+    emoji: '🤖'
     homepage: 'https://github.com/tanaabased/canon/tree/main/skills/task-author'
 ---
 

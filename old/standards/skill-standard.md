@@ -1,5 +1,7 @@
 # Skill Standard
 
+This is the historical contract for unmigrated skills. Its scaffolder and type templates have retired. Use `tanaab-skill-advisor` for new skills and migrations. The validator checks legacy identity, metadata, links and workflow presence while old section layouts remain under manual review.
+
 ## Validation Contract
 
 Apply this standard together with the [required files and host metadata](../../references/skill-format.md) when validating a Canon skill.

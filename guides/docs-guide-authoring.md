@@ -12,66 +12,86 @@ version: null
 
 ## Why
 
-A contributor should be able to recognize their task from the title and use the guide in a repository with or without Canon installed.
+A contributor should be able to do the work from a clone, even without Canon installed. The same guide gives a reviewer a way to check the result.
+
+## Applies to
+
+Use this format for task guides in Canon’s `todo/` and `guides/` directories, including guides bundled with skills.
+
+## Steps
+
+1. Copy the entire raw [guide template](https://github.com/tanaabased/canon/blob/main/templates/guide.md) into `todo/` for a new guide. For an update, use a separate copy and preserve local decisions.
+2. Compare the task with **Scope** in [Canon’s standards](https://github.com/tanaabased/canon/tree/main/standards). When one standard governs the task, use that file’s front matter `id`, H1 and filename for the ID, link text and link destination. If no single standard governs the task, omit both `standard` and the credit line.
+3. Resolve each `{% if condition %}` through `{% endif %}` in the raw copy. Remove the marker lines. When a condition is false, also remove the contents and one adjoining blank line if present. Replace each remaining `{% fill instruction %}` with its result. Read multiline instructions as a whole. Ask for missing required inputs. Preserve fixed text and check the result with [Verification](#verification).
+4. Move a finished draft to `guides/` and mark it `needs-review`. Mark it `complete` after review and acceptance.
 
 ## Rules
 
-Start each guide with YAML front matter.
+- Name the file for its primary standard ID and subject, such as `docs-changelog.md`. Use a descriptive filename when no standard owns the guide.
+- Begin with YAML front matter. Use the governing ID for `standard` and the maintaining domain ID for `owner`. Omit each unassigned field independently. Choose relevant `tags` from the standard’s front matter and the task. Use `[]` for no tags and keep `version: null` until versioning is defined.
+- Give the task one sentence-case title. When assigned, credit the standard below the title. State every decision the reader needs in the guide itself.
+- Keep the template's section order. Include **Why**, **Applies to**, **Rules** and **Examples**. Keep the other sections only when they add something useful.
+- Keep invocation instructions in the skill’s README. A guide must work without the skill.
 
-- `standard` identifies the standard whose decisions the guide applies. Use its stable ID.
-- `owner` identifies the domain responsible for maintaining the guide. It usually matches the standard and the filename prefix.
-- `tags` holds the guide's topic tags. Select the relevant tags from the governing standard.
-- `status` records the guide's current [editorial status](#editorial-status).
-- `version` is reserved for identifying the guide when it travels to another repository. Leave it `null` until Canon adopts a versioning convention.
+### Sections
 
-Omit an unassigned `standard` or `owner`. When neither is clear, use a descriptive filename without a domain prefix. Keep tags in a list and use `[]` when none apply.
+- **Why** — Give the reader a concrete reason to care.
+- **Applies to** — Identify what to inspect and what falls outside the task.
+- **Steps** — List actions in order, including any setup. For templates, name the source and destination. Start with a full copy. Explain how to process any instructions or run the designated renderer. A model template without blocks is ready as copied. Omit this section when order doesn't matter.
+- **Rules** — State one checkable decision per bullet, regardless of how the work was done. Include conditions for creating, keeping, combining or retiring an artifact where relevant. Name required tools and what each provides.
+- **Examples** — Show a correct result the reader can use. Fence code, configuration and output.
+- **Verification** — Give a command or manual check and the expected result. For a regression, explain how to distinguish the broken case from the fix.
+- **Violations** — Show a likely mistake, the rule it breaks and the correction.
+- **Exceptions** — Name a condition that changes a rule and give the alternative.
+- **Caveats** — Explain what can still go wrong when every rule is followed.
+- **Related material** — Link to optional resources with full URLs. Use GitHub links on `main` for Canon sources.
 
-Use one sentence-case H1 that names the action and its subject, such as “Write a JavaScript unit test”.
+### Commands
 
-When a standard is assigned, put `**STANDARD:**` directly below the H1, followed by the standard's title linked to its document on GitHub. Omit the line for an unassigned guide. Use **Why** for the practical reason behind the guidance and **Rules** for the conventions a contributor should follow.
-
-Include the judgment behind a convention in **Rules**. When useful, explain when the artifact earns its place, who owns it, and when to combine, split, or retire it. Give readers an observable reason for the choice. For example, give a PR check its own workflow when it needs separate permissions or a distinct required check. That same rule helps a reviewer decide whether two existing workflows can share a file.
-
-Name the tools and dependencies needed for this task and explain each one's role. For example, in a JavaScript unit-test guide, identify the test runner and the library supplying the assertions. When preparation is needed, include **Setup** before **Steps** and say when to run it.
-
-In **Setup** and **Verification**, put runnable commands in fenced code blocks labeled with the shell. Start each command group with a lowercase `# should ...` comment describing one observable outcome. Keep the whole comment lowercase and preserve exact command and identifier casing in the commands themselves.
-
-Use **Applies to** to identify the work a contributor or reviewer should inspect. Under **Examples**, show at least one correct result. When a plausible mistake helps explain a rule, show the mistake and its correction under **Violations**. Include **Steps** when order matters. Use **Exceptions** when a condition changes the rule and **Caveats** when the rule still applies but has a practical limitation. Keep unresolved migration questions in working notes until their place is clear.
-
-After **Examples**, include **Verification** when the reader can check the result. Give a focused command or manual check and the observable outcome. For a regression test, explain how the assertion distinguishes the broken behavior from the fix.
-
-Keep essential examples and corrections in the guide so a contributor can use it from a clone. Link to supplemental examples in `examples/` under **Related material**. For Canon material, use the full GitHub URL on `main` for now. These links follow the current source as it changes.
+- In **Steps** and **Verification**, use a fenced block labeled with the command's shell. Begin each group with a lowercase `# should ...` comment describing one observable outcome. Preserve the casing of commands and identifiers.
 
 ### Editorial status
 
-Set `status` in the front matter of every guide and standard. Use one of these values.
-
+- Set `status` in the front matter of every guide and standard. Return a document to `needs-review` when a convention changes or the guidance needs checking.
 - `todo` — The topic and scope are in place. The guidance still needs drafting.
 - `in-progress` — Drafting or revision is underway.
 - `needs-review` — The draft is ready for review, or an existing document needs a fresh review.
 - `complete` — The guidance has been reviewed and accepted for use.
 
-Set a document back to `needs-review` when a convention changes or the guidance needs checking.
-
-## Steps
-
-1. Copy the [guide template](https://github.com/tanaabased/canon/blob/main/templates/guide.md) into `guides/`. Name the file for its domain and subject, such as `docs-changelog.md`.
-2. Replace the placeholders, remove the authoring comments, and keep the sections you need in template order.
-
-## Applies to
-
-Use this format when writing or revising a Canon guide for contributors.
-
 ## Examples
 
-For `docs-changelog.md`, select the documentation standard and the changelog topic. The documentation standard also lists `readme`, which this guide leaves out.
+The [Documentation standard](https://github.com/tanaabased/canon/blob/main/standards/documentation.md) governs how we describe a change to readers. Its ID is `docs`. A changelog guide uses two of its three tags and leaves out `readme`. The guide can be ready for review even while the standard is still a draft.
 
 ```yaml
 ---
 standard: docs
 owner: docs
 tags: [docs, changelog]
-status: todo
+status: needs-review
 version: null
 ---
 ```
+
+Comparing releases comes before writing the entry. A reviewer can check the verb in the finished entry without knowing which steps the writer took.
+
+```markdown
+## Steps
+
+1. Compare the change with the latest release.
+2. Add the user-visible outcome to the unreleased section.
+
+## Rules
+
+- Start each entry with a past-tense verb.
+- Use one bullet per distinct outcome.
+
+## Examples
+
+- Fixed a crash when opening an empty project.
+```
+
+## Verification
+
+Compare the raw draft with the template. Check the opening YAML delimiter, section order, fixed text and links. Check that every instruction was resolved. Keep literal delimiters only where the guide teaches the syntax. Preserve expressions that belong to the example's tools, such as a release workflow's version token.
+
+Follow the guide without loading a skill or looking up the standard. If you have to guess a required input, action or success condition, add it where the reader needs it.

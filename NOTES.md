@@ -1,8 +1,14 @@
-
 # CANON NOTES
 
+- templating
+  - codex tools build templating (reference or link)
+    - guide/skill for this?
+    - canon
+  - model templating?
+
 - updated skill/guide stuff
-  - skill
+  - codex-tools reference and cloud.config.js/build.config.js
+
   - templates
     - advisor
     - operation
@@ -10,20 +16,19 @@
     - generic
     - guide
 
-  - skills
-    - `mode`: `create`, `review` and `normalize`
-    -
+  - complete skill advisor stuff
+    - companion readme.md
 
 - task author
   - consolidate materials?
   - examples?
 
   - how SHUOLD skill injest agent system materials when yaml?
+    - codify .txt workaround
 
   - review and confirm templates
-     - labels ?
-     - template version?
-
+    - labels ?
+    - template version?
 
   - seedings/templating/etc
   - best is to invoke manually via URL? (in the guide?)
@@ -31,6 +36,8 @@
   - consolidate/remove needed guidance into issue forms?
 
 - task author follow up
+  - standards compliance skill?
+    - works like revewier skill
   - create PR skill?
   - markdown card skill first?
   - need markdown card guidance and skill, need github admonitions caveat?
@@ -46,9 +53,10 @@
     - metadata versions?
     - update versions skill?
 
+  - advisor skills for leia tests and reorg
+
 - THINGS TO CODIFY
   - canon standard?
-    - single source of truth (audit skill)
     - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
   - we use github
   - we use google
@@ -57,7 +65,7 @@
 
 - reorganize
   - guidelines around what gets seeded into a repo?
-  - naming things standards?
+  - naming and organizaing things standards?
 
   - CI
   - CODE

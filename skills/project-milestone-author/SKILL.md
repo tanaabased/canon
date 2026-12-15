@@ -131,5 +131,5 @@ When running a command copied from the skill reader, use the temporary directory
 Run these checks only when changing the skill or its implementation, not during ordinary use.
 
 - Run `bun run test:unit -- --grep "project-milestone-author|utils/evaluate-publication"`.
-- Run `bun skills/skill-author/scripts/validate-skill.js --skill-dir skills/project-milestone-author --container codex-plugin --namespace tanaab`.
+- Run `bun skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/project-milestone-author --container codex-plugin --namespace tanaab`.
 - Exercise live writes only against an explicitly approved disposable repository, using a fresh draft and exact authorization. Prove creation or revision, selected task membership, idempotent reinspection, and exact read-back without deleting evidence.
