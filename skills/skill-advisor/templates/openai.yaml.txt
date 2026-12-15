@@ -1,1 +1,1 @@
-../../../templates/openai.yaml
+../../../templates/openai.yaml.txt

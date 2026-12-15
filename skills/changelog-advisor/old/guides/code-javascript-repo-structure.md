@@ -1,1 +1,0 @@
-../../../../old/guides/code-javascript-repo-structure.md

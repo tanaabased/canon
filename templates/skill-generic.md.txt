@@ -1,0 +1,50 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
+license: MIT
+metadata:
+  type: generic
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the governing standard's front matter id. For an advisor, use its guide's standard. %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID. For an advisor, use its guide's owner. %}
+{% endif %}
+  tags: {% fill a YAML list of unique topic IDs. Start with the standard when assigned and include all advisor guide tags. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+  openclaw:
+    emoji: '🧩'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode | Effect | Instructions |
+| --- | --- | --- |
+{% fill one table row per supported mode with its machine name, effect and link to the matching section %}
+
+{% if a mode supports preview %}
+{% fill the modes that support preview and what each shows without writing %}
+{% endif %}
+
+## Workflow
+
+{% fill the trigger, inputs, steps, limits and what the caller receives. Use this type only when the job falls outside advisor, operation and review. %}
+
+{% if the result can be checked %}
+## Verification
+
+{% fill an observable check and the expected result %}
+{% endif %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

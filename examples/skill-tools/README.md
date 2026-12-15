@@ -20,15 +20,19 @@ cd "$TMPDIR/package"
 skill=skills/skill-advisor
 bun --no-install "$skill/scripts/validate-skill.js" --skill-dir "$skill" --container codex-plugin
 test -s "$skill/README.md"
-cmp "$skill/guides/skill.md" guides/skill-authoring.md
 cmp "$skill/assets/icon-small.svg" assets/composer-advisor.svg
 cmp "$skill/assets/icon-large.png" assets/icon-large.png
 
+# should change only the version in the bundled guide
+cd "$TMPDIR/package"
+version=$(bun -p 'require("./package.json").version')
+sed "s/^version: '{{ canon_version }}'$/version: '$version'/" guides/skill-authoring.md | cmp - skills/skill-advisor/guides/skill-authoring.md
+
 # should ship the skill templates and the exact codex companion
 cd "$TMPDIR/package"
-for name in skill-advisor.md skill-operation.md skill-review.md skill-generic.md skill-readme.md openai.yaml.txt; do
+for name in guide.md.txt skill-advisor.md.txt skill-operation.md.txt skill-review.md.txt skill-generic.md.txt skill-readme.md.txt openai.yaml.txt; do
   file="skills/skill-advisor/templates/$name"
-  test -f "$file" && test ! -L "$file" && cmp "templates/${name%.txt}" "$file" || exit 1
+  test -f "$file" && test ! -L "$file" && cmp "templates/$name" "$file" || exit 1
 done
 
 # should inspect a fixture issue with Task Decomposer
@@ -85,6 +89,6 @@ test ! -d skills/task-author/old || exit 1
 test "$(find skills/task-author/templates -type f | wc -l)" -eq 3 || exit 1
 for kind in bug feature task; do
   form="skills/task-author/templates/$kind.yml.txt"
-  test -f "$form" && test ! -L "$form" && cmp "templates/$kind.yml" "$form" || exit 1
+  test -f "$form" && test ! -L "$form" && cmp "templates/$kind.yml.txt" "$form" || exit 1
 done
 ```

@@ -1,12 +1,11 @@
+export const canon = { portableGuides: ['guides/changelog.md'] };
+
 export default {
-  copy: [
-    'definitions/**',
-    'guides/**',
-    'old/guides/**',
-    'references/**',
-    'standards/**',
-    'old/standards/**',
-    'templates/**',
-    'values/**',
-  ],
+  copy: [],
+  render: {
+    'guides/changelog.md': {
+      delimiters: ['{{ }}'],
+      values: { canon_version: ({ version }) => version },
+    },
+  },
 };

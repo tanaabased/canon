@@ -1,1 +1,1 @@
-../../../templates/task.yml
+../../../templates/task.yml.txt

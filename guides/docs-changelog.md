@@ -3,16 +3,20 @@ standard: docs
 owner: docs
 tags: [docs, changelog]
 status: needs-review
-version: null
+version: '{{ canon_version }}'
 ---
 
 # Write a changelog entry
 
-**STANDARD:** [Documentation](https://github.com/tanaabased/canon/blob/main/standards/documentation.md)
+**STANDARD:** [Documentation](../standards/documentation.md)
 
 ## Why
 
 Readers use the unreleased section to see what has changed for them since the last release.
+
+## Applies to
+
+Use this guide for unreleased entries in `CHANGELOG.md`. Preserve the existing sections. Edit a released section only when explicitly correcting history.
 
 ## Rules
 
@@ -36,10 +40,6 @@ Alphabetize bullets within each section. If the unreleased list is too long to s
 
 Split a long change into multiple bullets when that reads more cleanly than one overloaded line. When the scope comes from Git history, use the commit messages to find relevant issue and PR links.
 
-## Applies to
-
-Use this guide for unreleased entries in `CHANGELOG.md`. Preserve the existing sections. Edit a released section only when explicitly correcting history.
-
 ## Examples
 
 Suppose a pull request adds title search for saved reports, fixes CSV export dropping the final row, and refactors the internal query builder. The first two changes affect readers. Add the following entries under the existing unreleased heading:
@@ -61,4 +61,4 @@ These examples show the intended shape, including release-action entries from th
 
 ## Verification
 
-Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Read the unreleased block as a whole for omissions and duplicate outcomes. Confirm that previous releases and the machine-readable heading are intact.
+Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Check the order, formatting and links. Look for omissions and duplicate outcomes. Combine fragmented entries about the same change and remove details that don’t help readers. Confirm that previous releases and the machine-readable heading are intact.

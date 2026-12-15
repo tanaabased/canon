@@ -3,12 +3,12 @@ standard: skill
 owner: skill
 tags: [skill, discovery, adoption]
 status: needs-review
-version: null
+version: '{{ canon_version }}'
 ---
 
 # Write a skill
 
-**STANDARD:** [Skills](https://github.com/tanaabased/canon/blob/main/standards/skills.md)
+**STANDARD:** [Skills](../standards/skills.md)
 
 ## Why
 
@@ -22,17 +22,17 @@ Use this guide for new and existing skills. Include their companion files, linke
 
 Choose the template for the job the agent will do.
 
-| Template                                                                                  | Choose it when the agent should                                         | Canon defaults |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- |
-| [`advisor`](https://github.com/tanaabased/canon/blob/main/templates/skill-advisor.md)     | Apply one guide to writing, reviewing and correcting an artifact.       | 🦉 `#00c88a`   |
-| [`operation`](https://github.com/tanaabased/canon/blob/main/templates/skill-operation.md) | Deliver a result such as filing or summarizing an issue.                | 🤖 `#db2777`   |
-| [`review`](https://github.com/tanaabased/canon/blob/main/templates/skill-review.md)       | Combine several advisors or investigate a question with its own method. | 🔎 `#ffb000`   |
-| [`generic`](https://github.com/tanaabased/canon/blob/main/templates/skill-generic.md)     | Do a job that falls outside those three types.                          | 🧩 `#748a81`   |
+| Template                                           | Choose it when the agent should                                         | Canon defaults |
+| -------------------------------------------------- | ----------------------------------------------------------------------- | -------------- |
+| [`advisor`](../templates/skill-advisor.md.txt)     | Apply one guide to writing, reviewing and correcting an artifact.       | 🦉 `#00c88a`   |
+| [`operation`](../templates/skill-operation.md.txt) | Deliver a result such as filing or summarizing an issue.                | 🤖 `#db2777`   |
+| [`review`](../templates/skill-review.md.txt)       | Combine several advisors or investigate a question with its own method. | 🔎 `#ffb000`   |
+| [`generic`](../templates/skill-generic.md.txt)     | Do a job that falls outside those three types.                          | 🧩 `#748a81`   |
 
-1. Create the skill directory. Copy the selected template to `SKILL.md`, the [README template](https://github.com/tanaabased/canon/blob/main/templates/skill-readme.md) to `README.md` and the [Codex template](https://github.com/tanaabased/canon/blob/main/templates/openai.yaml) to `agents/openai.yaml`. For existing files, compare against the templates and preserve local choices.
-2. Follow the comments in each copy. Fill in the placeholders, remove unused optional sections and author notes, and preserve fixed text and build markers.
+1. Create the skill directory. Copy the selected template to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For existing files, compare against the templates and preserve local choices.
+2. Follow [guided templating](./docs-guided-templating.md). Decide each `if` once, discard excluded blocks and remove all conditional markers. Replace each remaining `fill` with the requested content. Preserve fixed text and build markers. Check the result as Markdown or YAML.
 3. Add the artwork and resources the skill uses. For an advisor, link the full guide at `./guides/<subject>.md` from **Workflow**. Follow the template's instructions for optional adoption.
-4. Check the README example against the supported modes. Update callers if you renamed the skill.
+4. For Canon, add [the build configuration](#packaging). Check the README example against the supported modes. Update callers if you renamed the skill.
 
 ## Rules
 
@@ -56,8 +56,46 @@ Choose the template for the job the agent will do.
 - Add directories only as needed. Use `guides/` for task instructions, `examples/` for additional worked examples, `references/` for lookup material and `templates/` for files to copy.
 - Use the full public name for standalone folders. Inside a plugin, omit the namespace from the folder. Keep it in the public name. Use lowercase words separated by hyphens. End advisor names in `-advisor`.
 - Use project artwork. In Canon, link the repository's `assets/composer-<type>.svg` and `assets/icon-large.png` to the small and large icon paths shown in [Examples](#examples).
-- Link shared files by relative symlink when packaging materializes them. Use skill-local paths. For a reader that can't open YAML, link the exact input as `templates/bug.yml.txt`. Drop only the final `.txt` when copying it. Compare the packaged bytes with the original.
+- Mirror the directory relationships used by each guide. For example, a link from `guides/skill-authoring.md` to `../templates/guide.md.txt` needs a symlink at `templates/guide.md.txt` inside the skill. Add each required resource explicitly, including [guided templating](./docs-guided-templating.md) for skills that use it. Check the links in any additional guides you include. The build never follows Markdown links to collect files.
+- Link shared files by relative symlink when packaging materializes them. Use skill-local paths. Keep the full guided template filename in the skill and every link to it. Compare the packaged bytes with the source.
 - Reserve scripts for repeatable computation or precise sequences of effects. Bundle dependencies. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. Name other skills by their public catalog name.
+
+### Packaging
+
+Canon's root `cloud.config.js` selects every tracked `skills/*/SKILL.md`. Put a `build.config.js` beside each one. Start with `export default { copy: [] };` for a skill that needs only its own files and relative symlinks.
+
+- Track both ends of each symlink. Packaging replaces the link with a regular copy under its skill-local name. Use `copy` for additional repository files. Keep existing shared copy patterns intact until you migrate their readers.
+- List runnable scripts in `entrypoints` and put `<!-- packaged-execution -->` where their instructions belong in `SKILL.md`. Omit both for a skill without commands.
+- Use `render` for values known at build time. Name the exact skill-relative file and limit delimiters to the ones you own. Codex Tools renders the packaged copy after resolving links and bundling commands. Leave guided template instructions intact for the author.
+
+For example, Skill Advisor links `guides/skill-authoring.md` to the shared authoring guide. Its source version field contains the name `canon_version` inside double braces. This configuration stamps only the bundled copy with the plugin version.
+
+```js
+export default {
+  entrypoints: ['scripts/validate-skill.js'],
+  copy: [],
+  render: {
+    'guides/skill-authoring.md': {
+      delimiters: ['{{ }}'],
+      values: { canon_version: ({ version }) => version },
+    },
+  },
+};
+```
+
+Use `version` for both development and release builds. Canon prepares the version before packaging. The development snapshot has no Git history for `getGitVersion()`. See [Codex Tools configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) for supported options and value functions.
+
+### Portable guides
+
+For an advisor that offers adoption, add a named export to its `build.config.js`. List the skill-relative guide path used in **Workflow**. Keep Codex Tools options in the default export.
+
+```js
+export const canon = { portableGuides: ['guides/changelog.md'] };
+```
+
+Codex Tools finishes copying and stamping the bundled guide first. Canon then writes `portable/changelog.md` with the same content and version. It pins relative file and image links to the exact release tag at the source commit, including beta tags. Development links use the full commit SHA. Same-page anchors, external URLs and code examples stay intact. A dirty development build links to the committed source, so use a published build for adoption.
+
+Leave `portable/` out of source control. Use the bundled guide for ordinary work and the portable copy for adoption and refresh. In the README, explain that invoking the skill from GitHub cannot seed or refresh a guide.
 
 ## Examples
 
@@ -67,6 +105,7 @@ A read-only operation can summarize a GitHub issue without changing it. This is 
 skills/issue-summary/
 ├── README.md
 ├── SKILL.md
+├── build.config.js
 ├── agents/
 │   └── openai.yaml
 └── assets/
@@ -161,6 +200,13 @@ With Bun and Canon available, run the optional structural check from Canon's roo
 bun skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/skill-advisor --container codex-plugin
 ```
 
+For a migrated advisor in a trusted Canon checkout, check the guide and its declared resources. Fix reported problems and repeat the check.
+
+```bash
+# should verify the guide and its links inside the skill
+bun run check:guides skills/skill-advisor
+```
+
 For packaged skills, check the extracted files outside the source tree. A structural check alone cannot establish that the host selects the right skill.
 
 ## Violations
@@ -169,4 +215,4 @@ For packaged skills, check the extracted files outside the source tree. A struct
 
 ## Related material
 
-- [Reader format observations](https://github.com/tanaabased/canon/blob/main/references/skill-reader-formats.md)
+- [Reader format observations](../references/skill-reader-formats.md)

@@ -1,49 +1,57 @@
 ---
 name: tanaab-changelog-advisor
-description: Tanaab-based guidance for writing and verifying unreleased changelog entries against release history.
+description: Write, review or normalize unreleased CHANGELOG.md entries against a change, pull request or release history.
 license: MIT
 metadata:
   type: advisor
-  owner: tanaab
-  tags:
-    - tanaab
-    - advisor
-    - docs
+  org: tanaab
+  standard: docs
+  owner: docs
+  tags: [docs, changelog]
+  status: needs-review
   openclaw:
-    emoji: '🗒️'
+    emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/changelog-advisor
 ---
 
 # Changelog Advisor
 
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `write`     | Create or update the requested artifact. | [Workflow](#workflow)   |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `write` or `normalize` to show the proposed changes without applying them. Start every mode with [Workflow](#workflow).
+
 ## Workflow
 
-1. Before making the requested change, read `contributors/changelog.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
-2. If the guide is absent, read the [bundled guide](./references/changelog.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
-3. Apply the selected guide to the requested work. Verify the result as the guide describes and report any check you could not perform.
+If `contributors/changelog.md` exists in the target repository, select it instead of the bundled guide. If absent, offer adoption only during a non-preview write with an installed skill and its built portable copy. Continue if declined. When invoked from GitHub or unbuilt source, use the available guidance without offering, seeding or refreshing a copy.
+
+1. Read the selected guide in full. If none was selected, read [Write a changelog entry](./guides/changelog.md). Stop if the selected guide cannot be read.
+2. For `review` or `normalize`, follow the linked instructions above. For `write`, follow the guide and verify the result. In `preview`, show the proposed changes and stop before writing.
+
+## Review
+
+1. Read the full guidance for each selected concern. Use **Applies to** to find the matching artifacts and anything required but missing. Report what you inspected and any gaps in coverage.
+2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
+3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
+4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.
+
+## Normalize
+
+Run [Review](#review) first. Resolve unclear choices before editing. In `preview`, show the proposed corrections and stop. Otherwise apply only authorized corrections, verify the result and report any remaining findings or checks you couldn't run.
 
 ## Adopt the guide
 
-When the user asks to add the guide or accepts the offer to seed it:
-
-- Copy the entire bundled guide to `contributors/changelog.md` if the path is absent. Treat an existing copy as repository-owned.
-- In `CONTRIBUTING.md`, link directly to the guide for contributors changing changelog entries. Record the bundled guide's Canon release or source commit beside the link. Mention a companion guide when it is present and applies to the same change.
-- In `AGENTS.md`, add a direct instruction to read `contributors/changelog.md` before changing changelog entries. Fit both entries into the existing structure, creating either root file if needed. Reuse an entry that already serves this purpose.
+On request or acceptance, copy the installed skill's complete `portable/changelog.md` into the missing contributor path. If the artifact is unavailable, skip adoption and explain why. Preserve existing content. Link the guide from `CONTRIBUTING.md` with the source release or commit. Add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 
-When the user requests a refresh, compare the adopted guide with the bundled version. Use the recorded source version to distinguish upstream changes from local decisions. If the baseline is unavailable or changes overlap, show the differences that need a decision. Apply the agreed updates, then reuse the adoption steps to reconcile the links and version. An aligned guide and entries need no edits.
+On request, compare the recorded baseline, local guide and installed portable copy. If the portable copy is unavailable, skip the refresh. Preserve local decisions. Surface conflicts or a missing baseline before overwriting changes. Reconcile links and version after applying agreed updates. Leave an aligned repository untouched.
 
 ## Related skills
 
-- `$tanaab-release-author` for checking release readiness and preparing the release draft.
-
-## Review Criteria
-
-- **Inspect:** Inventory the changelog, its leading unreleased block, the relevant tag or commit evidence, and the preserved release history.
-- **Compare:** Reconcile the unreleased heading and bullets with tag or commit evidence, then identify contradictions, duplicate or fragmented entries, weak ordering, missing links, omitted component identities, unformatted machine names or versions, and low-signal content against the changelog canon.
-- **Recommend:** Keep evidence-backed entries; correct contradictions; deduplicate or consolidate related bullets; split overloaded bullets; move entries into justified subsections; and tighten or remove low-signal wording without manufacturing changes.
-
-## Bundled Resources
-
-- [bundled changelog guide](./references/changelog.md#write-the-entries): exact `prepare-release` unreleased heading
+- `$tanaab-release-author` for checking release readiness and preparing a release draft.

@@ -1,6 +1,6 @@
 # Skill reader formats
 
-## Link extensions accepted by Codex Tools 1.1.0
+## Link extensions accepted by Codex Tools 1.2.0
 
 | Content            | Accepted final extensions                       |
 | ------------------ | ----------------------------------------------- |

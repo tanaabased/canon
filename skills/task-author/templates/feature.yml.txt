@@ -1,1 +1,1 @@
-../../../templates/feature.yml
+../../../templates/feature.yml.txt

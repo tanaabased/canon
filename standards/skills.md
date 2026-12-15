@@ -12,12 +12,12 @@ This standard defines the behavior callers can expect from a skill and the metad
 
 ## Types
 
-| Type        | What a caller can expect                                                   | Template                                     | Canon color     | OpenClaw emoji |
-| ----------- | -------------------------------------------------------------------------- | -------------------------------------------- | --------------- | -------------- |
-| `advisor`   | Apply one guide to a specific kind of change.                              | [Advisor](../templates/skill-advisor.md)     | Green `#00c88a` | 🦉             |
-| `operation` | Deliver a result for a specific target using its native conventions.       | [Operation](../templates/skill-operation.md) | Pink `#db2777`  | 🤖             |
-| `review`    | Coordinate several concerns or investigate a question with its own method. | [Review](../templates/skill-review.md)       | Amber `#ffb000` | 🔎             |
-| `generic`   | Handle a job outside the other three types.                                | [Generic](../templates/skill-generic.md)     | Slate `#748a81` | 🧩             |
+| Type        | What a caller can expect                                                   | Template                                         | Canon color     | OpenClaw emoji |
+| ----------- | -------------------------------------------------------------------------- | ------------------------------------------------ | --------------- | -------------- |
+| `advisor`   | Apply one guide to a specific kind of change.                              | [Advisor](../templates/skill-advisor.md.txt)     | Green `#00c88a` | 🦉             |
+| `operation` | Deliver a result for a specific target using its native conventions.       | [Operation](../templates/skill-operation.md.txt) | Pink `#db2777`  | 🤖             |
+| `review`    | Coordinate several concerns or investigate a question with its own method. | [Review](../templates/skill-review.md.txt)       | Amber `#ffb000` | 🔎             |
+| `generic`   | Handle a job outside the other three types.                                | [Generic](../templates/skill-generic.md.txt)     | Slate `#748a81` | 🧩             |
 
 Use the type for Canon's composer icon, Codex brand color and OpenClaw emoji. Preserve a project's declared branding when writing skills for another publisher.
 
@@ -37,8 +37,14 @@ Each [skill template](#types) defines which modes are required and which the aut
 
 ## Companion files
 
-- `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md). Keep its examples consistent with the modes in `SKILL.md`.
-- `agents/openai.yaml` supplies Codex presentation and invocation settings. Use the [Codex template](../templates/openai.yaml). The skill templates include OpenClaw metadata.
+- `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md.txt). Keep its examples consistent with the modes in `SKILL.md`.
+- `agents/openai.yaml` supplies Codex presentation and invocation settings. Use the [Codex template](../templates/openai.yaml.txt). The skill templates include OpenClaw metadata.
+
+## Guide adoption
+
+An advisor reads its bundled guide unless it offers adoption and the target repository already has a local guide. That local copy governs the work. People and agents can follow it through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+
+Only an installed advisor with a built portable copy can seed or refresh a guide. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview. Preserve local decisions during updates.
 
 ## Metadata
 

@@ -1,6 +1,9 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
+import { markdown } from 'bun';
+
+import advisorGuide from '../../../utils/advisor-guide.js';
 import pathExists from '../../../utils/path-exists.js';
 import { skillTypes } from './skill-contract.js';
 import {
@@ -11,9 +14,9 @@ import {
   stripSkillNamespace,
 } from '../utils/skill-identity.js';
 import resolveSkillOrg from '../utils/resolve-skill-org.js';
-import extractTopLevelSkillHeadings from '../utils/extract-top-level-skill-headings.js';
+import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 import extractRelativeMarkdownLinks from '../../../utils/extract-relative-markdown-links.js';
-import hasOrderedSkillSections from '../utils/has-ordered-skill-sections.js';
+import hasOrderedSkillSections from '../../../utils/has-ordered-skill-sections.js';
 import isKebabCaseId from '../utils/is-kebab-case-id.js';
 import normalizeSkillNamespace from '../utils/normalize-skill-namespace.js';
 import parseOpenAiSkillMetadata from '../utils/parse-openai-skill-metadata.js';
@@ -67,7 +70,7 @@ function isLocalResource(root, value) {
 }
 
 function checkPlaceholders(content, file, errors) {
-  const tokens = content.match(/(?<!\$){{\s*[a-z][a-z0-9_]*\s*}}/g);
+  const tokens = content.match(/(?<!\$){{\s*[a-z][a-z0-9_]*\s*}}|\{%\s*(?:fill|if|endif)\b/g);
   if (tokens) errors.push(`Unresolved placeholders in ${file}: ${[...new Set(tokens)].join(', ')}`);
 }
 
@@ -136,23 +139,12 @@ async function checkLinks(root, source, targets, errors) {
 }
 
 async function checkGuide(root, content, metadata, errors) {
-  const workflow = content.split(/^## Workflow\s*$/m)[1]?.split(/^## /m)[0] ?? '';
-  const guides = extractRelativeMarkdownLinks(workflow).filter((link) =>
-    /^\.\/guides\/[a-z0-9-]+\.md$/.test(link),
-  );
-  if (guides.length !== 1) {
-    errors.push('Workflow must link one bundled guide at ./guides/<subject>.md.');
+  let guide;
+  try {
+    guide = advisorGuide(content).file;
+  } catch (error) {
+    errors.push(error.message);
     return;
-  }
-  const [guide] = guides;
-  const sections = extractTopLevelSkillHeadings(content);
-  const adopt = sections.includes('## Adopt the guide');
-  const update = sections.includes('## Update the guide');
-  const local = workflow.match(/`contributors\/([a-z0-9-]+\.md)`/)?.[1];
-  if (adopt !== update || adopt !== Boolean(local) || (local && local !== path.basename(guide))) {
-    errors.push(
-      'Keep Adopt the guide and Update the guide together with a matching contributors/<subject>.md path, or omit all three.',
-    );
   }
   const file = path.join(root, guide);
   if (!(await pathExists(file))) return;
@@ -174,10 +166,14 @@ async function checkGuide(root, content, metadata, errors) {
       errors.push('Include all guide topics in metadata.tags.');
     }
   }
-  checkPlaceholders(guideText, guide, errors);
+  const source =
+    fields?.version === '{{ canon_version }}'
+      ? guideText.replace(/^version: '{{ canon_version }}'$/m, '')
+      : guideText;
+  // Literal examples may teach guided templating or other placeholder syntax.
+  checkPlaceholders(markdown.render(source, { code: () => '', codespan: () => '' }), guide, errors);
   const targets = new Set(extractRelativeMarkdownLinks(guideText));
   await checkLinks(root, file, targets, errors);
-  if (adopt && targets.size) errors.push('A seeded guide must work without skill-local links.');
 }
 
 async function validateSkillMarkdown(root, content, frontmatter, format, errors) {

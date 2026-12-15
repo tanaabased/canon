@@ -1,27 +1,29 @@
 # CANON NOTES
 
-- templating
-  - codex tools build templating (reference or link)
-    - guide/skill for this?
-    - canon
-  - model templating?
-
 - updated skill/guide stuff
-  - codex-tools reference and cloud.config.js/build.config.js
+  - template guide?
+  - guide guide
+  - guide template
 
-  - templates
-    - advisor
-    - operation
-    - review
-    - generic
-    - guide
+  - skill stuff?
+    - templates
+      - advisor
+      - operation
+      - review
+      - generic
+      - guide
+    - codex-tools reference and cloud.config.js/build.config.js
+    - companion readme.md and openai.yaml?
+    - how do we figure out scoping for skill types?
+    - how do we figure out large examples across various types?
 
-  - complete skill advisor stuff
-    - companion readme.md
+  - guide skill?
+  - template skill?
 
 - task author
   - consolidate materials?
   - examples?
+  - changelog entry as acceptance criteria?
 
   - how SHUOLD skill injest agent system materials when yaml?
     - codify .txt workaround

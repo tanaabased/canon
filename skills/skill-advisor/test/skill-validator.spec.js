@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { skillTypes } from '../lib/skill-contract.js';
 import { validateSkillDir } from '../lib/skill-validator.js';
-import extractTopLevelSkillHeadings from '../utils/extract-top-level-skill-headings.js';
-import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
+import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 
 const advisor = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFile(path.join(advisor, file), 'utf8');
@@ -22,7 +21,7 @@ describe('skill advisor validation', () => {
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), 'canon-skills-'));
     dir = path.join(root, 'issue-summary');
-    const guide = await read('guides/skill.md');
+    const guide = await read('guides/skill-authoring.md');
     example = guide.split('```markdown\n')[1].split('```')[0];
     readme = guide.split('```markdown\n')[2].split('```')[0];
     companion = guide.split('```yaml\n')[1].split('```')[0];
@@ -57,7 +56,7 @@ describe('skill advisor validation', () => {
     await writeSkill();
     const file = path.join(dir, 'README.md');
     assert.deepEqual((await validateSkillDir(advisor)).warnings, []);
-    await writeFile(file, await read('templates/skill-readme.md'));
+    await writeFile(file, await read('templates/skill-readme.md.txt'));
     assert.match((await check()).join(), /Unresolved placeholders in README.md/);
     await writeFile(file, '  ');
     assert.match((await check()).join(), /Missing or empty skill README.md/);
@@ -90,9 +89,9 @@ describe('skill advisor validation', () => {
     for (const [type, contract] of skillTypes) {
       const name = type === 'advisor' ? 'issue-summary-advisor' : 'issue-summary';
       dir = path.join(root, name);
-      const template = await read('templates/skill-' + type + '.md');
-      const fields = parseSkillFrontmatter(template);
-      assert.equal(fields.metadata.type, type);
+      assert.ok(
+        (await read('templates/skill-' + type + '.md.txt')).includes('  type: ' + type + '\n'),
+      );
       const required = {
         advisor: ['Modes', 'Workflow', 'Review', 'Normalize'],
         operation: ['Modes', 'Target and inputs', 'Workflow', 'Verification'],
@@ -129,7 +128,7 @@ describe('skill advisor validation', () => {
 
   it('should keep type artwork and emoji consistent with the standard', async () => {
     const standard = await read('../../standards/skills.md');
-    const guide = await read('guides/skill.md');
+    const guide = await read('guides/skill-authoring.md');
     for (const [type, contract] of skillTypes) {
       const row = standard.split('\n').find((line) => line.startsWith('| `' + type + '`'));
       const color = row.match(/#[a-f0-9]{6}/)[0];
@@ -155,6 +154,7 @@ describe('skill advisor validation', () => {
       ['🤖', '🦉', /emoji/],
       ['type: operation', 'type: workflow', /metadata.type/],
       ['Read the issue', '{{ action }} the issue', /placeholders/],
+      ['Read the issue', '{% fill the action %} the issue', /placeholders/],
       ['name: tanaab-issue-summary', 'name: [broken]', /kebab-case/],
     ]) {
       await writeSkill(example.replace(from, to));
@@ -179,21 +179,29 @@ describe('skill advisor validation', () => {
     const file = path.join(dir, 'guides/skill.md');
     await writeFile(file, '');
     assert.match((await check()).join(), /incomplete advisor guide/);
-    const guide = await read('guides/skill.md');
+    const guide =
+      (await read('guides/skill-authoring.md')).split('## Steps')[0] + '## Rules\nUse a guide.\n';
+    await mkdir(path.join(dir, 'standards'));
+    await copyFile(
+      path.join(advisor, 'standards/skills.md'),
+      path.join(dir, 'standards/skills.md'),
+    );
     await writeFile(file, guide + '\n[Missing](./missing.md)');
     assert.match((await check()).join(), /Broken relative link in guides/);
+    await writeFile(file, guide + '\nUnresolved: {{ canon_version }}');
+    assert.match((await check()).join(), /Unresolved placeholders.*canon_version/);
     await writeFile(file, guide.replace('discovery, adoption', 'discovery, adoption, extra'));
     assert.match((await check()).join(), /guide topics/);
   });
 
   it('should keep the fixed advisor sections verbatim in skill advisor and reuse the review method', async () => {
-    const template = await read('templates/skill-advisor.md');
+    const template = await read('templates/skill-advisor.md.txt');
     const skill = await read('SKILL.md');
-    const reviewer = await read('templates/skill-review.md');
+    const reviewer = await read('templates/skill-review.md.txt');
     function section(text, heading) {
       return text
         .split('## ' + heading + '\n')[1]
-        .split('\n## ')[0]
+        .split(/\n(?:## |\{%\s*if\s)/)[0]
         .trim();
     }
     for (const heading of ['Modes', 'Review', 'Normalize']) {
@@ -209,8 +217,14 @@ describe('skill advisor validation', () => {
     const host = await read('agents/openai.yaml');
     await writeSkill(skill, host);
     await mkdir(path.join(dir, 'guides'));
-    const guide = await read('guides/skill.md');
+    const guide =
+      (await read('guides/skill-authoring.md')).split('## Steps')[0] + '## Rules\nUse a guide.\n';
     const file = path.join(dir, 'guides/skill.md');
+    await mkdir(path.join(dir, 'standards'));
+    await copyFile(
+      path.join(advisor, 'standards/skills.md'),
+      path.join(dir, 'standards/skills.md'),
+    );
     await writeFile(file, guide);
     assert.deepEqual(await check(), []);
     const local = skill.replace(
@@ -218,7 +232,8 @@ describe('skill advisor validation', () => {
       'Prefer `contributors/skill.md`. Read [the guide]',
     );
     const adopted =
-      local + '\n## Adopt the guide\n\nCopy it.\n\n## Update the guide\n\nCompare first.\n';
+      local +
+      '\n## Adopt the guide\n\nCopy `portable/skill.md`.\n\n## Update the guide\n\nCompare first.\n';
     for (const invalid of [
       local,
       adopted.split('## Update the guide')[0],
@@ -230,7 +245,9 @@ describe('skill advisor validation', () => {
     await writeSkill(adopted, host);
     assert.deepEqual(await check(), []);
     await writeFile(file, guide + '\n[Skill](../SKILL.md)');
-    assert.match((await check()).join(), /seeded guide/);
+    assert.deepEqual(await check(), []);
+    await writeSkill(adopted.replace('portable/skill.md', 'guides/skill.md'), host);
+    assert.match((await check()).join(), /portable\/skill.md/);
     await writeSkill(skill, host);
     assert.deepEqual(await check(), []);
   });

@@ -12,7 +12,7 @@ const questions = {
 describe('task author issue forms', () => {
   for (const [kind, required] of Object.entries(questions)) {
     it(`should collect ${kind} evidence and leave both estimates optional`, () => {
-      const template = new URL(`../templates/${kind}.yml`, import.meta.url);
+      const template = new URL(`../templates/${kind}.yml.txt`, import.meta.url);
       const bundled = new URL(`../skills/task-author/templates/${kind}.yml.txt`, import.meta.url);
       const source = readFileSync(template, 'utf8');
       assert.equal(readFileSync(bundled, 'utf8'), source);

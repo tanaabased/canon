@@ -1,1 +1,0 @@
-../../../templates/skill-readme.md
