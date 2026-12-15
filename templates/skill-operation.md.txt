@@ -1,0 +1,59 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
+license: MIT
+metadata:
+  type: operation
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the governing standard's front matter id. For an advisor, use its guide's standard. %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID. For an advisor, use its guide's owner. %}
+{% endif %}
+  tags: {% fill a YAML list of unique topic IDs. Start with the standard when assigned and include all advisor guide tags. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+  openclaw:
+    emoji: '🤖'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode | Effect | Instructions |
+| --- | --- | --- |
+{% fill one table row per supported mode with its machine name, effect and link to the matching section %}
+
+{% if a mode supports preview %}
+{% fill the modes that support preview and what each shows without writing %}
+{% endif %}
+
+## Target and inputs
+
+{% fill the result, where it lives and the authoritative inputs. For issue creation, identify the repository and its issue form. %}
+
+## Workflow
+
+1. {% fill how to resolve the target, read its current state and check authorization %}
+2. {% fill the action for each mode, separating read-only checks and previews from writes. Explain recovery after a partial write and what to read back before retrying. %}
+
+{% if the operation offers repository setup %}
+## Setup
+
+{% fill which native files or settings to offer separately and how to preserve local choices during setup and updates %}
+{% endif %}
+
+## Verification
+
+{% fill the observable evidence of success and the output the caller receives. For an issue, return the URL and verify its saved fields. %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

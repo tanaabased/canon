@@ -1,0 +1,1 @@
+../../../old/examples/release-good-bun-npm-workflow.yml.md

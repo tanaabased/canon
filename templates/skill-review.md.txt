@@ -1,0 +1,71 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
+license: MIT
+metadata:
+  type: review
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the governing standard's front matter id. For an advisor, use its guide's standard. %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID. For an advisor, use its guide's owner. %}
+{% endif %}
+  tags: {% fill a YAML list of unique topic IDs. Start with the standard when assigned and include all advisor guide tags. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+  openclaw:
+    emoji: '🔎'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+{% if the review supports normalization %}
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `normalize` to show proposed changes without applying them.
+{% endif %}
+
+Start with [Scope](#scope) and [Method](#method).
+
+## Scope
+
+{% fill the review question, filters and exclusions %}
+
+## Method
+
+{% if the review combines advisors %}
+Select advisors by the requested scope, standard, owner and topics. Read each advisor and follow its guide selection instructions. Report an empty selection as a coverage gap. For one advisor, review its targets. For several, also compare the findings across advisors.
+{% endif %}
+{% if the review investigates a question directly %}
+{% fill the evidence to collect, where to find it and how to assess it %}
+{% endif %}
+
+When reviewing a standard, trace the decision through links and search for the convention itself to catch untagged consumers. If the decision appears wrong, flag it for review before propagating a change.
+
+## Review
+
+1. Read the full guidance for each selected concern. Use **Applies to** to find the matching artifacts and anything required but missing. Report what you inspected and any gaps in coverage.
+2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
+3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
+4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.
+
+{% if the review supports normalization %}
+## Normalize
+
+Run [Review](#review) first. Resolve unclear choices before editing. In `preview`, show the proposed corrections and stop. Otherwise apply only authorized corrections, verify the result and report any remaining findings or checks you couldn't run.
+{% endif %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

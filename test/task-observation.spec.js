@@ -9,7 +9,7 @@ import {
   observedWorkSize,
 } from '../lib/task-observation.js';
 
-describe('skills/task-author/lib/task-observation', () => {
+describe('lib/task-observation', () => {
   it('should normalize issue, label, field, and comment response variants', () => {
     assert.equal(observedIssueTypeName({ type: 'Feature' }), 'Feature');
     assert.equal(observedIssueTypeName({ type: { name: 'Task' } }), 'Task');

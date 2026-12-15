@@ -1,8 +1,8 @@
 import evaluatePublication from '../../../utils/evaluate-publication.js';
 import planDigest from '../../../utils/plan-digest.js';
-import { authorTaskDraft } from '../../task-author/lib/task-draft-author.js';
-import { readTaskState } from '../../task-author/lib/task-state-reader.js';
-import { buildTaskCreatePlan } from '../../task-author/utils/build-task-create-plan.js';
+import { authorTaskDraft } from './task-draft-author.js';
+import { readTaskState } from './task-state-reader.js';
+import { buildTaskCreatePlan } from '../utils/build-task-create-plan.js';
 import buildParentRevisionPlan from '../utils/build-parent-revision-plan.js';
 import validateDecompositionProposal from '../utils/validate-decomposition-proposal.js';
 import verifyReusableChild from '../utils/verify-reusable-child.js';

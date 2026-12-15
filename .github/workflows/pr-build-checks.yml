@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Install Bun
         uses: tanaabased/actions/setup-bun@v1
       - name: Install dependencies
@@ -20,9 +22,13 @@ jobs:
       - name: Verify the development build leaves source links intact
         run: |
           bun run build:plugin
-          companion=skills/javascript-author/references/coding-stack-preferences.md
-          git diff --exit-code -- skills/
+          companion=skills/javascript-advisor/old/standards/code-stack-preferences.md
+          git diff --exit-code -- skills/ guides/ package.json .codex-plugin/plugin.json openclaw.plugin.json
+          version=$(git describe --tags --match 'v[0-9]*' --always --dirty)
+          if [[ "$version" != v* ]]; then version="0.0.0-dev.g$version"; fi
+          test "$(bun -p 'require("./dist/package.json").version')" = "${version#v}"
+          test -L skills/skill-advisor/guides/skill-authoring.md
           test -L "$companion"
           test ! -e dist/.git
           test ! -L "dist/$companion"
-          cmp "references/coding-stack-preferences.md" "dist/$companion"
+          cmp "old/standards/code-stack-preferences.md" "dist/$companion"

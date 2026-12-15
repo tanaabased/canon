@@ -2,7 +2,7 @@
 
 Contract version: `tanaab/task-decomposition/v2`
 
-Use this contract to recommend whether to split one canonical task, prepare a milestone handoff, and publish an approved split through the deterministic helper. The shared [task-management contract](./task-management-contract.md) remains authoritative for every child Task, Bug, or Feature.
+Use this contract to recommend whether to split one canonical task, prepare a milestone handoff, and publish an approved split through the deterministic helper. The shared [task-management contract](../old/standards/task-management-contract.md) remains authoritative for every child Task, Bug, or Feature.
 
 ## Modes and Authority
 
@@ -13,7 +13,7 @@ Use this contract to recommend whether to split one canonical task, prepare a mi
 
 ## Semantic Request
 
-Send the request as JSON through `decompose-task.js --input -`. The model supplies semantic evidence and canonical Task Author inputs; the deterministic planner resolves storage, reuse, relationships, operation order, and digest.
+Send the request as JSON through `decompose-task.js --input -`. The model supplies evidence and child task inputs. The planner resolves storage, reuse, relationships, operation order, and digest.
 
 ```json
 {
@@ -63,7 +63,7 @@ Send the request as JSON through `decompose-task.js --input -`. The model suppli
 }
 ```
 
-`task` accepts the same semantic child input as Task Author, including supported metadata, assessment provenance, and signals. `reuseIssueNumber` may identify one expected existing issue, but the planner still requires it to match the generated canonical child exactly.
+`task` accepts the child issue details shown above. It also accepts supported metadata, assessment provenance, and signals. `reuseIssueNumber` may identify one expected existing issue, but the planner still requires it to match the generated canonical child exactly.
 
 A `keep_intact` request contains the recommendation only. It must not contain children, dependencies, a parent revision, or a milestone handoff.
 
@@ -117,7 +117,7 @@ Send that request to `decompose-task.js --input -`. The result has status `refra
 ## Child and Coverage Invariants
 
 - A decomposition contains at least two children and remains exactly one level deep.
-- Every child has a kebab-case key, one canonical Task Author input, supported source evidence, checkable acceptance criteria, and any task-specific verification requirements under the shared compact body contract. Do not add a separate delivery checklist merely because the task is a child. Every global shared constraint must appear in the canonical rendered body of every child and the parent revision.
+- Every child has a kebab-case key, one child task input, supported source evidence, checkable acceptance criteria, and any task-specific verification requirements under the shared compact body contract. Do not add a separate delivery checklist merely because the task is a child. Every global shared constraint must appear in the canonical rendered body of every child and the parent revision.
 - `covers` values exactly reference the current parent's acceptance-criterion text. Every parent criterion has exactly one child owner.
 - Exact duplicate child acceptance criteria, uncovered parent criteria, multiple owners, and model-declared gaps, overlaps, or duplicate work block publication.
 - The parent must not itself have a parent. A reusable child must have no different parent and no sub-issues. The publication path never sends `replace_parent`.

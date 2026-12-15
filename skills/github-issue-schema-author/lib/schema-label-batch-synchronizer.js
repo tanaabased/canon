@@ -1,4 +1,4 @@
-import taskManagementSchema from '../../../references/task-management-schema.json' with { type: 'json' };
+import taskManagementSchema from '../../../references/work-task-management-schema.json' with { type: 'json' };
 import planDigest from '../../../utils/plan-digest.js';
 import { normalizeSchemaTarget } from '../utils/normalize-schema-target.js';
 import { GitHubLabelClient } from './github-label-client.js';

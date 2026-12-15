@@ -1,8 +1,21 @@
 import assert from 'node:assert/strict';
 
 import extractAcceptanceCriteria from '../utils/extract-acceptance-criteria.js';
+import { renderTaskBody } from '../utils/render-task-body.js';
+import fixtures from './task-management-fixtures.js';
 
-describe('skills/task-completion-check/utils/extract-acceptance-criteria', () => {
+describe('utils/extract-acceptance-criteria', () => {
+  it('should extract the original criteria from a compact feature', () => {
+    const fixture = fixtures.find(({ id }) => id === 'T06');
+    const { body } = renderTaskBody('feature', fixture.input.sections);
+    const criteria = extractAcceptanceCriteria(body);
+    assert.deepEqual(
+      criteria.map(({ text }) => text),
+      fixture.input.sections.acceptanceCriteria,
+    );
+    assert.doesNotMatch(body, /## Scope|## Delivery and verification/);
+  });
+
   it('should extract ordered Markdown task-list criteria', () => {
     const body = [
       '## Acceptance',

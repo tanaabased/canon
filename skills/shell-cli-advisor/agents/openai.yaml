@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Shell CLI Advisor'
+  short_description: 'Tanaab-based guidance for shell CLIs.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-shell-cli-advisor for changing Bash and PowerShell commands, wrappers, argument handling, streams, and shell safety.'

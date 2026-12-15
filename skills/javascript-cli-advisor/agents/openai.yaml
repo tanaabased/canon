@@ -1,0 +1,7 @@
+interface:
+  display_name: 'JavaScript CLI Advisor'
+  short_description: 'Tanaab-based guidance for JavaScript CLIs.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-javascript-cli-advisor for building JavaScript and TypeScript CLI entrypoints, parsers, help, and package artifacts with Bun.'

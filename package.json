@@ -7,7 +7,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@lando/leia": "^2.0.0",
-    "@tanaab/codex-tools": "1.1.0",
+    "@lezer/markdown": "1.8.3",
+    "@tanaab/codex-tools": "1.2.0",
     "clawhub": "^0.27.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
@@ -28,6 +29,7 @@
     "test:unit": "bun run --bun mocha \"test/**/*.spec.js\" \"skills/**/test/**/*.spec.js\"",
     "test": "bun run test:unit",
     "check:package": "bun scripts/check-package-task.js",
+    "check:guides": "bun bin/check-guides.js",
     "leia": "bun ./node_modules/.bin/leia"
   },
   "license": "MIT",
@@ -53,11 +55,17 @@
     "assets/",
     "bin/",
     "lib/",
+    "definitions/",
+    "guides/",
+    "old/guides/",
     "references/",
     "skills/",
+    "standards/",
+    "old/standards/",
     "templates/",
     "test/task-management-fixtures.js",
-    "utils/"
+    "utils/",
+    "values/"
   ],
   "openclaw": {
     "extensions": [

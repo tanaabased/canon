@@ -1,0 +1,7 @@
+interface:
+  display_name: 'README Advisor'
+  short_description: 'Tanaab-based guidance for repository READMEs.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-readme-advisor for writing repository READMEs and companion guides around the primary user journey.'

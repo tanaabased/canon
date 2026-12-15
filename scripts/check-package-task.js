@@ -2,10 +2,15 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { runCLI } from '@tanaab/codex-tools';
+import { Glob } from 'bun';
 
 import { collectPluginInfo } from '../lib/plugin-info.js';
+import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import guideRevision from '../utils/guide-revision.js';
+import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
 
 const [directory, ...extra] = process.argv.slice(2);
 if (!directory || directory.startsWith('-') || extra.length) {
@@ -28,6 +33,27 @@ assert.deepEqual(
 );
 assert.equal(openClaw.id, packedInfo.plugin.id, 'OpenClaw and Codex plugin IDs must match.');
 assert.equal(openClaw.version, packedInfo.package.version, 'OpenClaw and npm versions must match.');
+const source = await realpath('.');
+const plans = [];
+for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source })) {
+  const { canon } = await import(pathToFileURL(path.join(source, file)).href);
+  plans.push(...advisorGuides(source, path.dirname(file), canon, true));
+}
+processGuides(
+  root,
+  plans,
+  process.env.CANON_SOURCE_REVISION ?? guideRevision(source),
+  packedInfo.package.version,
+);
+const guide = await readFile(
+  path.join(root, 'skills/skill-advisor/guides/skill-authoring.md'),
+  'utf8',
+);
+assert.equal(
+  parseSkillFrontmatter(guide)?.version,
+  packedInfo.package.version,
+  'The bundled Skill Advisor guide must identify the packaged Canon version.',
+);
 assert.deepEqual(openClaw.skills, ['./skills'], 'OpenClaw must expose the shared skills.');
 const pluginInfo = execFileSync(
   process.execPath,

@@ -1,1 +1,0 @@
-../../../references/commit-subjects.md

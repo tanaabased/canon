@@ -1,4 +1,4 @@
-import taskManagementSchema from '../../../references/task-management-schema.json' with { type: 'json' };
+import taskManagementSchema from '../../../references/work-task-management-schema.json' with { type: 'json' };
 import { classifySchemaLabels } from '../utils/classify-schema-labels.js';
 import { compareIssueFields } from '../utils/compare-issue-fields.js';
 import { compareIssueTypes } from '../utils/compare-issue-types.js';

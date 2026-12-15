@@ -147,7 +147,7 @@ export default function validateDecompositionProposal(proposal = {}, evidence) {
     keys.push(key);
 
     if (!child.task || typeof child.task !== 'object') {
-      errors.push(`Child ${key || index + 1} requires one canonical Task Author input.`);
+      errors.push(`Child ${key || index + 1} requires one child task input.`);
       continue;
     }
     if (

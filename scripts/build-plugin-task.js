@@ -17,6 +17,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 import { runCLI } from '@tanaab/codex-tools';
+import { file as bunFile } from 'bun';
+
+import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import guideRevision from '../utils/guide-revision.js';
+import stampDevelopmentVersion from '../lib/stamp-development-version.js';
 
 const args = process.argv.slice(2);
 const inPlace = args.length === 1 && args[0] === '--in-place';
@@ -59,10 +64,15 @@ async function trackedFiles(root, label) {
   return [...new Set(files.split('\0').filter(Boolean))];
 }
 
-async function packageSkills(root, tracked) {
+async function packageSkills(root, tracked, revision) {
+  const guides = [];
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
-  const shared = tracked.filter((file) => /^(references|templates)\//.test(file));
+  const shared = tracked.filter((file) =>
+    /^(definitions|guides|old\/(guides|standards)|references|standards|templates|values)\//.test(
+      file,
+    ),
+  );
   const documents = tracked.filter(
     (file) => path.basename(file) === 'SKILL.md' && isSelected(file, cloudConfig.skills),
   );
@@ -71,10 +81,16 @@ async function packageSkills(root, tracked) {
     const configFile = path.join(directory, 'build.config.js');
     if (!tracked.includes(configFile)) throw new Error(`${configFile}: required for Canon skills.`);
 
-    const { default: config } = await import(pathToFileURL(path.join(root, configFile)).href);
-    const missingCopy = shared.find((file) => !isSelected(file, config.copy));
-    if (missingCopy) {
-      throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
+    const { default: config, canon } = await import(
+      pathToFileURL(path.join(root, configFile)).href
+    );
+    guides.push(...advisorGuides(root, directory, canon));
+    // An explicit empty list keeps only the skill's own files and materialized links.
+    if (!Array.isArray(config.copy) || config.copy.length > 0) {
+      const missingCopy = shared.find((file) => !isSelected(file, config.copy));
+      if (missingCopy) {
+        throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
+      }
     }
     const uncovered = tracked.find(
       (file) =>
@@ -88,6 +104,10 @@ async function packageSkills(root, tracked) {
   await step('package skills with Codex Tools', async () => {
     const status = await runCLI(['cloud', 'package', configPath]);
     if (status !== 0) throw new Error(`Skill packaging failed (exit ${status}).`);
+  });
+  await step('prepare portable guides', async () => {
+    const { version } = await bunFile(path.join(root, 'package.json')).json();
+    processGuides(root, guides, revision, version, true);
   });
 }
 
@@ -160,6 +180,15 @@ async function buildDist(root, tracked) {
   let published = false;
   try {
     await step('copy tracked inputs to snapshot', () => snapshotFiles(root, snapshot, tracked));
+    const description = await run(
+      'describe source revision',
+      'git',
+      ['describe', '--tags', '--match', 'v[0-9]*', '--always', '--dirty'],
+      root,
+    );
+    await step('stamp development manifests', () =>
+      stampDevelopmentVersion(snapshot, description.trim()),
+    );
     // CODEX TOOLS needs a GIT index; build one from the snapshot, never from the source checkout.
     await run(
       'initialize snapshot Git repository',
@@ -168,11 +197,19 @@ async function buildDist(root, tracked) {
       snapshot,
     );
     await run('index snapshot files', 'git', ['add', '--force', '--all'], snapshot);
-    await packageSkills(snapshot, await trackedFiles(snapshot, 'list tracked snapshot files'));
+    await packageSkills(
+      snapshot,
+      await trackedFiles(snapshot, 'list tracked snapshot files'),
+      revision,
+    );
     await step('stage built plugin files', () => stagePlugin(snapshot, staged));
     const verifier = fileURLToPath(new URL('./check-package-task.js', import.meta.url));
     await step('verify staged plugin', () =>
-      execFileSync(process.execPath, [verifier, staged], { cwd: snapshot, stdio: 'inherit' }),
+      execFileSync(process.execPath, [verifier, staged], {
+        cwd: snapshot,
+        stdio: 'inherit',
+        env: { ...process.env, CANON_SOURCE_REVISION: revision },
+      }),
     );
     await mkdir(lock);
     try {
@@ -193,6 +230,7 @@ async function buildDist(root, tracked) {
 }
 
 const root = await step('resolve build directory', () => realpath('.'));
+const revision = guideRevision(root);
 const tracked = await trackedFiles(root, 'list tracked source files (git ls-files --cached -z)');
-if (inPlace) await packageSkills(root, tracked);
+if (inPlace) await packageSkills(root, tracked, revision);
 else await buildDist(root, tracked);

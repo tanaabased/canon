@@ -1,0 +1,7 @@
+interface:
+  display_name: 'GitHub Workflow Advisor'
+  short_description: 'Tanaab-based guidance for GitHub Actions workflows.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-github-workflow-advisor for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.'
