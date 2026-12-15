@@ -40,11 +40,24 @@ Each [skill template](#types) defines which modes are required and which the aut
 - `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md.txt). Keep its examples consistent with the modes in `SKILL.md`.
 - `agents/openai.yaml` supplies Codex presentation and invocation settings. Use the [Codex template](../templates/openai.yaml.txt). The skill templates include OpenClaw metadata.
 
+## Guided template processing
+
+Include processing instructions only when the task uses templates. Put them in the guide's **Steps** when the guide owns the procedure, or in `SKILL.md` when the skill uses templates directly. Describe the shared steps once and call out differences between files.
+
+- Identify which templates apply, link each source and name its destination. Default to the filename without the final `.txt`. Keep the native extension when choosing another base name.
+- Start from a complete copy. For updates, compare a separate copy with the existing file and preserve local decisions. A template without directives needs only a byte-for-byte copy.
+- Read multiline instructions as a whole and allow whitespace inside delimiters. Resolve conditions before filling values. Use the same decision for repeated conditions, remove excluded blocks and conditional markers, then replace each retained fill once. Ask for missing required inputs. Preserve fixed text and other tools' placeholders.
+- Check each result in its native format. When reviewing instructions, check that a reader can produce the intended files. The wording and level of detail can vary with the task.
+
 ## Guide adoption
 
 An advisor reads its bundled guide unless it offers adoption and the target repository already has a local guide. That local copy governs the work. People and agents can follow it through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
 
-Only an installed advisor with a built portable copy can seed or refresh a guide. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview. Preserve local decisions during updates.
+Include adoption and refresh instructions only for advisors that offer them. Only an installed advisor with a built portable copy can seed or refresh a guide. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview.
+
+- On request or acceptance, copy the complete portable guide unchanged to the missing contributor path. Preserve its version, links and literal template examples. Skip template processing.
+- Link the guide from `CONTRIBUTING.md` with the source release or commit. Tell agents in `AGENTS.md` when to read it.
+- Refresh only on request. Compare the recorded baseline, local guide and new portable copy. Preserve local decisions and flag conflicts or a missing baseline before overwriting changes. Verify both links and the recorded version.
 
 ## Metadata
 

@@ -42,13 +42,12 @@ Start with any setup and explain when to skip it.
 For commands, label each fence with the actual shell and begin each group
 with a lowercase “# should ...” comment.
 
-Only when the task uses templates, link each source and name its destination.
-Copy each complete file first. For updates, compare a separate copy and
-preserve local decisions. Keep copies without directives byte-for-byte intact.
-For guided templates, link to Canon's guides/docs-guided-templating.md
-and include the procedure once for the whole set. Decide each condition once,
-remove excluded blocks and conditional markers, then replace retained fills.
-Preserve fixed text. Check each result in its destination format. %}
+Only when the task uses templates, explain which ones apply, link each
+source and name its destination. Give the shared procedure once and call
+out any differences. Start from complete copies, dropping only the final
+.txt unless a different name is required. For updates, preserve local choices.
+If there are directives, explain how to resolve conditions before fills.
+Otherwise keep the contents unchanged. Describe how to check each result. %}
 {% endif %}
 
 ## Rules

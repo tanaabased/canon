@@ -15,6 +15,8 @@
     - codex-tools reference and cloud.config.js/build.config.js
     - companion readme.md and openai.yaml?
     - how do we figure out scoping for skill types?
+      - An advisor owns one concern and can select from multiple guides. Skill Advisor should select the guide for the skill type and apply it in the requested mode.
+      - Each guide owns the complete procedure and links directly to the templates and resources it needs. Check that a human can finish the task without reading or invoking the advisor.
     - how do we figure out large examples across various types?
 
   - guide skill?

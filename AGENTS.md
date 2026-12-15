@@ -81,10 +81,10 @@
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
 - Use skills as workflow entrypoints. Keep skill-specific procedures in the owning `SKILL.md` or its explicitly required resources; root `prompts/` is for reusable request starters with value beyond one skill, not otherwise undiscoverable workflow policy.
-- Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt. Name guided templates `<base>.<native-extension>.txt` and document the destination when it differs from the name without the final `.txt`. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths.
+- Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt. Follow [Write a guided template](./guides/docs-template-authoring.md) for naming and directives. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths.
 - Keep supplemental examples flat in `examples/`. Name them `<standard-id>-<good|bad>-<short-description>.<extension>`, such as `code-good-function-encapsulation.js`. Use the native extension for source and retain compound suffixes such as `.yml.md` for annotated examples. Reserve `examples/<scenario>/README.md` for runnable Leia scenarios.
 - During migration, check `old/examples/` when drafting the CI and release guides. Move useful examples into the guide or keep them as supplemental examples. Update every consuming skill link before retiring a file.
-- Follow [guided templating](./guides/docs-guided-templating.md) when copying templates. Copy each complete file, resolve conditions, then replace retained fills. Keep copies without directives byte-for-byte intact.
+- Follow [guided template processing](./standards/skills.md#guided-template-processing) when a guide or skill uses templates.
 - If the reusable artifact is a whole starter repository with committed structure, scripts, examples, and docs, prefer a template repository over a repo-root template file.
 - Keep `bin/` and `scripts/` code-only. Put import-only modules in `lib/` or `utils/` and machine-readable data with its smallest appropriate owner.
 - Keep repo-level scripts support-focused. Do not turn them into accidental product surfaces without intent.

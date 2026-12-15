@@ -22,7 +22,7 @@ Use this guide to draft, revise or review a task guide in Canon's `todo/` or `gu
 
 1. Name the result the reader needs. Check existing guides for the same task. In the Canon checkout, compare the task with **Scope** in `standards/*.md`.
 2. Copy the complete raw [guide template](../templates/guide.md.txt) to `todo/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
-3. Follow [guided templating](./docs-guided-templating.md). Decide each repeated condition once, remove excluded blocks and conditional markers, then replace each remaining fill. Preserve fixed text. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies.
+3. Decide each repeated condition once, remove excluded blocks and conditional markers, then replace each remaining fill. Preserve fixed text. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies.
 4. Check the draft with [Verification](#verification). Move it to `guides/` when it's ready for review.
 
 ## Rules

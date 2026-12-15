@@ -1,1 +1,0 @@
-../../../guides/docs-guided-templating.md

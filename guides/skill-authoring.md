@@ -30,7 +30,7 @@ Choose the template for the job the agent will do.
 | [`generic`](../templates/skill-generic.md.txt)     | Do a job that falls outside those three types.                          | 🧩 `#748a81`   |
 
 1. Create the skill directory. Copy the selected template to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For existing files, compare against the templates and preserve local choices.
-2. Follow [guided templating](./docs-guided-templating.md). Decide each `if` once, discard excluded blocks and remove all conditional markers. Replace each remaining `fill` with the requested content. Preserve fixed text and build markers. Check the result as Markdown or YAML.
+2. Apply the same decision wherever a condition repeats across the three files. Discard excluded blocks and remove all conditional markers. Replace each remaining `fill` with the requested content. Preserve fixed text and build markers. Check the result as Markdown or YAML.
 3. Add the artwork and resources the skill uses. For an advisor, link the full guide at `./guides/<subject>.md` from **Workflow**. Follow the template's instructions for optional adoption.
 4. For Canon, add [the build configuration](#packaging). Check the README example against the supported modes. Update callers if you renamed the skill.
 
@@ -56,7 +56,7 @@ Choose the template for the job the agent will do.
 - Add directories only as needed. Use `guides/` for task instructions, `examples/` for additional worked examples, `references/` for lookup material and `templates/` for files to copy.
 - Use the full public name for standalone folders. Inside a plugin, omit the namespace from the folder. Keep it in the public name. Use lowercase words separated by hyphens. End advisor names in `-advisor`.
 - Use project artwork. In Canon, link the repository's `assets/composer-<type>.svg` and `assets/icon-large.png` to the small and large icon paths shown in [Examples](#examples).
-- Mirror the directory relationships used by each guide. For example, a link from `guides/skill-authoring.md` to `../templates/guide.md.txt` needs a symlink at `templates/guide.md.txt` inside the skill. Add each required resource explicitly, including [guided templating](./docs-guided-templating.md) for skills that use it. Check the links in any additional guides you include. The build never follows Markdown links to collect files.
+- Mirror the directory relationships used by each guide. For example, a link from `guides/skill-authoring.md` to `../templates/guide.md.txt` needs a symlink at `templates/guide.md.txt` inside the skill. Add each required resource explicitly. Check the links in any additional guides you include. The build never follows Markdown links to collect files.
 - Link shared files by relative symlink when packaging materializes them. Use skill-local paths. Keep the full guided template filename in the skill and every link to it. Compare the packaged bytes with the source.
 - Reserve scripts for repeatable computation or precise sequences of effects. Bundle dependencies. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. Name other skills by their public catalog name.
 

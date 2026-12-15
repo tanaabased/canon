@@ -134,7 +134,7 @@ describe('Canon guide distribution', () => {
 
   it('should keep the authoring guides and Skill Advisor source links valid', () => {
     const checkout = realpathSync(path.join(import.meta.dir, '..'));
-    for (const file of ['docs-guide-authoring', 'docs-guided-templating', 'skill-authoring'])
+    for (const file of ['docs-guide-authoring', 'docs-template-authoring', 'skill-authoring'])
       checkSourceGuide(checkout, 'guides/' + file + '.md');
     assert.equal(advisorGuides(checkout, 'skills/skill-advisor')[0].adoption, false);
   });
