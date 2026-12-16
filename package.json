@@ -30,6 +30,7 @@
     "test": "bun run test:unit",
     "check:package": "bun scripts/check-package-task.js",
     "check:guides": "bun bin/check-guides.js",
+    "check:templates": "bun bin/check-templates.js",
     "leia": "bun ./node_modules/.bin/leia"
   },
   "license": "MIT",

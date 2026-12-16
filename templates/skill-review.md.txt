@@ -38,22 +38,22 @@ Start with [Scope](#scope) and [Method](#method).
 
 ## Scope
 
-{% fill the review question, filters and exclusions %}
+{% fill the review question, scope and exclusions %}
 
 ## Method
 
 {% if the review combines advisors %}
-Select advisors by the requested scope, standard, owner and topics. Read each advisor and follow its guide selection instructions. Report an empty selection as a coverage gap. For one advisor, review its targets. For several, also compare the findings across advisors.
+Select advisors by the requested scope, standard, owner and topics. Use each advisor's **Search criteria** and follow its guide selection instructions. Report an empty selection as a coverage gap. For several advisors, also compare their findings.
 {% endif %}
 {% if the review investigates a question directly %}
-{% fill the evidence to collect, where to find it and how to assess it %}
+{% fill the search criteria for this question, the evidence to collect and how to assess it %}
 {% endif %}
 
 When reviewing a standard, trace the decision through links and search for the convention itself to catch untagged consumers. If the decision appears wrong, flag it for review before propagating a change.
 
 ## Review
 
-1. Read the full guidance for each selected concern. Use **Applies to** to find the matching artifacts and anything required but missing. Report what you inspected and any gaps in coverage.
+1. Read the full guidance for each selected concern. Within the requested scope, use the search criteria to find matches and identify required items that are missing. Report what you inspected and any gaps in coverage.
 2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
 3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
 4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.

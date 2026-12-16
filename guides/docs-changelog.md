@@ -12,13 +12,11 @@ version: '{{ canon_version }}'
 
 ## Why
 
-Readers use the unreleased section to see what has changed for them since the last release.
-
-## Applies to
-
-Use this guide for unreleased entries in `CHANGELOG.md`. Preserve the existing sections. Edit a released section only when explicitly correcting history.
+Write a changelog entry so readers can see what changed for them and decide whether to upgrade. Recording the change while the details are fresh also gives the next release author a starting point.
 
 ## Rules
+
+Add entries to the unreleased section of `CHANGELOG.md`. Preserve the existing sections. Edit a released section only when explicitly correcting history.
 
 ### Select the changes
 

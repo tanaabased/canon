@@ -12,11 +12,7 @@ version: '{{ canon_version }}'
 
 ## Why
 
-A skill gives an agent a repeatable way to do a job. A specific description helps the agent pick it when someone asks for that work.
-
-## Applies to
-
-Use this guide for new and existing skills. Include their companion files, linked resources and any callers affected by a rename.
+A skill gives an agent a repeatable way to do a job. Write one when you regularly have to explain the same procedure to an agent. A specific description helps the agent pick it when someone asks for that work.
 
 ## Steps
 
@@ -42,6 +38,7 @@ Choose the template for the job the agent will do.
 - Start with **Modes**. List only supported modes, their effects and links to instructions. Use `write` for creating or updating, `review` for read-only findings and `normalize` for reviewing, applying authorized corrections and verifying the result. Describe what `preview` shows without writing.
 - Give callers a `README.md` with a concrete request, the expected result and any changes the skill can make. Link to the modes in `SKILL.md`. Include a remote prompt only when the agent can follow the instructions from source.
 - Follow the selected template's instructions about required sections, optional behavior and fixed text. Keep the criteria for judging an artifact in its guide.
+- Put the paths, patterns and exclusions for finding review targets in the advisor's **Search criteria**. Keep the search within the scope the caller requested.
 - Use the target's native inputs when available. For example, a skill filing issues can read the repository's issue forms. Explain how to verify a write before retrying it.
 
 ### Identity and discovery
@@ -56,7 +53,7 @@ Choose the template for the job the agent will do.
 - Add directories only as needed. Use `guides/` for task instructions, `examples/` for additional worked examples, `references/` for lookup material and `templates/` for files to copy.
 - Use the full public name for standalone folders. Inside a plugin, omit the namespace from the folder. Keep it in the public name. Use lowercase words separated by hyphens. End advisor names in `-advisor`.
 - Use project artwork. In Canon, link the repository's `assets/composer-<type>.svg` and `assets/icon-large.png` to the small and large icon paths shown in [Examples](#examples).
-- Mirror the directory relationships used by each guide. For example, a link from `guides/skill-authoring.md` to `../templates/guide.md.txt` needs a symlink at `templates/guide.md.txt` inside the skill. Add each required resource explicitly. Check the links in any additional guides you include. The build never follows Markdown links to collect files.
+- Mirror each guide's relative file paths. For example, a link from `guides/skill-authoring.md` to `../templates/guide.md.txt` needs a symlink at `templates/guide.md.txt` inside the skill. Check the links in any additional guides you include. For optional browsing, Canon turns directory links into versioned GitHub URLs before packaging. You don't need to bundle the directory.
 - Link shared files by relative symlink when packaging materializes them. Use skill-local paths. Keep the full guided template filename in the skill and every link to it. Compare the packaged bytes with the source.
 - Reserve scripts for repeatable computation or precise sequences of effects. Bundle dependencies. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. Name other skills by their public catalog name.
 
@@ -187,6 +184,10 @@ Expect the latest decision, its source and any unresolved blockers.
 See [supported modes](./SKILL.md#modes).
 ```
 
+## Violations
+
+“Help with GitHub” could trigger for almost any repository task. “Summarize the current scope and blockers of one GitHub issue” gives callers a specific reason to select this operation. If it also posts comments, disclose that effect and require authorization before posting.
+
 ## Verification
 
 - Match the folder, public name and prompts. Follow each local link and confirm both images exist.
@@ -208,10 +209,6 @@ bun run check:guides skills/skill-advisor
 ```
 
 For packaged skills, check the extracted files outside the source tree. A structural check alone cannot establish that the host selects the right skill.
-
-## Violations
-
-“Help with GitHub” could trigger for almost any repository task. “Summarize the current scope and blockers of one GitHub issue” gives callers a specific reason to select this operation. If it also posts comments, disclose that effect and require authorization before posting.
 
 ## Related material
 

@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import checkTemplate from '../utils/check-template.js';
+
+describe('utils/check-template', () => {
+  it('should allow direct copies and placeholders owned by other tools', () => {
+    checkTemplate('notice.txt.txt', 'Keep {{ canon_version }} and ${{ matrix.os }}.');
+  });
+
+  it('should allow adjacent fills, multiline instructions and repeated conditions', () => {
+    const block = [
+      '  {% if the standard applies %}',
+      '  {% fill the standard ID from',
+      '  the front matter %}{% fill the title %}',
+      '  {% endif %}',
+    ].join('\r\n');
+    checkTemplate('guide.md.txt', block + '\r\n' + block);
+  });
+
+  it('should require a base name, native extension and final txt suffix', () => {
+    for (const file of ['guide.md', 'guide.txt', 'guide..txt', '.md.txt'])
+      assert.throws(() => checkTemplate(file, 'Copy me'), /native-extension/);
+  });
+
+  for (const [reason, input, error] of [
+    ['an unclosed directive', '{% fill a name', /closing delimiter/],
+    ['a stray closing delimiter', 'title %}', /Unexpected closing/],
+    ['a directive inside a fill', '{% fill {% fill a name %} %}', /previous directive/],
+    ['missing delimiter spacing', '{%fill a name%}', /one space/],
+    ['extra delimiter spacing', '{% fill a name  %}', /one space/],
+    ['an unsupported verb', '{% else %}', /Expected fill/],
+    ['an empty fill', '{% fill   %}', /Missing instruction/],
+    ['a missing condition', '{% if %}', /Missing instruction/],
+    ['an inline condition', 'title {% if present %}', /own line/],
+    ['text after endif', '{% if present %}\n{% endif %} trailing', /own line/],
+    ['arguments to endif', '{% if present %}\n{% endif present %}', /after endif/],
+    ['a nested condition', '{% if a %}\n{% if b %}\n{% endif %}\n{% endif %}', /nest/],
+    ['a stray endif', '{% endif %}', /Unmatched endif/],
+    ['an unclosed condition', '{% if present %}\ntext', /Missing endif/],
+  ]) {
+    it('should reject ' + reason, () => {
+      assert.throws(() => checkTemplate('guide.md.txt', input), error);
+    });
+  }
+});
+
+describe('bin/check-templates', () => {
+  const command = path.resolve(import.meta.dir, '../bin/check-templates.js');
+
+  it('should check shared templates and skill links by default', () => {
+    const result = spawnSync(process.execPath, [command], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^templates\/guide\.md\.txt passed$/m);
+    assert.match(result.stdout, /^skills\/task-author\/templates\/bug\.yml\.txt passed$/m);
+  });
+
+  it('should report the failing line and renamed link while checking the remaining inputs', () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
+    try {
+      writeFileSync(path.join(cwd, 'bad.md.txt'), '# Title\n{% if missing %}\ncontent');
+      writeFileSync(path.join(cwd, 'good.md.txt'), '# Title');
+      symlinkSync('good.md.txt', path.join(cwd, 'alias.md.txt'));
+      const result = spawnSync(
+        process.execPath,
+        [command, 'bad.md.txt', 'alias.md.txt', 'good.md.txt'],
+        { cwd, encoding: 'utf8' },
+      );
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /bad\.md\.txt: line 2: .*endif/);
+      assert.match(result.stderr, /alias\.md\.txt: .*good\.md\.txt/);
+      assert.equal(result.stdout.trim(), 'good.md.txt passed');
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+});

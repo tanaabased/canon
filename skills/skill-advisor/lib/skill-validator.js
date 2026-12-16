@@ -151,10 +151,8 @@ async function checkGuide(root, content, metadata, errors) {
   const guideText = await readFile(file, 'utf8');
   const fields = parseSkillFrontmatter(guideText);
   const headings = extractTopLevelSkillHeadings(guideText);
-  if (!fields || !headings.includes('## Rules') || !headings.includes('## Applies to')) {
-    errors.push(
-      `Empty or incomplete advisor guide: ${guide}. Include frontmatter, Rules and Applies to.`,
-    );
+  if (!fields || !headings.includes('## Rules')) {
+    errors.push(`Empty or incomplete advisor guide: ${guide}. Include frontmatter and Rules.`);
   } else {
     for (const key of ['standard', 'owner']) {
       if (fields[key] !== metadata[key]) errors.push(`Guide and advisor disagree on ${key}.`);

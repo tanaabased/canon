@@ -3,7 +3,7 @@ standard: docs
 owner: docs
 tags: [docs]
 status: needs-review
-version: null
+version: '{{ canon_version }}'
 ---
 
 # Write a Canon guide
@@ -12,30 +12,37 @@ version: null
 
 ## Why
 
-A contributor should be able to do the work without installing a skill. The same guide gives a reviewer a way to check the result.
+Write a guide when contributors need to repeat a task and make the same decisions along the way. Putting the steps, examples and checks together lets someone finish the work without installing a skill.
 
-## Applies to
+## Before you start
 
-Use this guide to draft, revise or review a task guide in Canon's `todo/` or `guides/` directory, including guides bundled with skills.
+Skip this setup if you're checking the guide by hand. To run the optional guide checker, use the Bun version in `.bun-version`. If the project's dependencies are missing, install them from the root of your Canon checkout.
+
+```sh
+# should install the dependencies for the guide checker
+bun install --frozen-lockfile --ignore-scripts
+```
 
 ## Steps
 
-1. Name the result the reader needs. Check existing guides for the same task. In the Canon checkout, compare the task with **Scope** in `standards/*.md`.
-2. Copy the complete raw [guide template](../templates/guide.md.txt) to `todo/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
-3. Decide each repeated condition once, remove excluded blocks and conditional markers, then replace each remaining fill. Preserve fixed text. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies.
-4. Check the draft with [Verification](#verification). Move it to `guides/` when it's ready for review.
+1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in `standards/*.md`.
+2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
+3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
+4. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
+5. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
 
 ## Rules
 
-- Keep one outcome per guide. Extend an existing guide when only the inputs differ. Split tasks that readers can perform and verify independently. Combine overlapping guides when the same steps and rules cover both.
-- Name the file `<standard-id>-<subject>.md` in kebab-case. Use a descriptive filename without a prefix when no single standard governs the task. The maintaining domain can differ from the governing standard.
+- Keep one outcome per guide. Split tasks that readers can perform and verify independently. Combine overlapping guides when the same steps and rules cover both.
+- Keep variants together when only the inputs, a few steps or a few rules differ. Split them when readers must repeatedly choose their variant across sections such as setup, steps, examples and verification.
+- Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep decisions, essential examples and checks in the guide. A reader should be able to finish without opening a second guide. Put instructions for invoking a skill in its README.
-- Keep `version: null` unless the skill [stamps its bundled guide](./skill-authoring.md#packaging).
+- Preserve the guide template's `version` placeholder. Codex Tools [stamps the bundled copy](./skill-authoring.md#packaging) when the skill lists it in `render`.
 
 ### Links
 
 - Use relative links for Canon files, including the standard credit and images. Use anchors for sections on the same page and full URLs for external material.
-- Link only what helps the reader do the task. Each relative path must also work from the guide's location inside a skill. The skill author supplies those files.
+- Link required files directly. The skill author supplies them at the same relative paths inside the skill. For optional browsing, link a directory such as `./`. The build points directory links to the matching revision on GitHub.
 - Write a guide intended for adoption so it works on its own. The build pins links in the portable copy to the source revision. Keep essential rules and examples inline.
 
 ### Editorial status
@@ -57,11 +64,9 @@ standard: docs
 owner: docs
 tags: [docs, changelog]
 status: needs-review
-version: null
+version: '{{ canon_version }}'
 ---
 ```
-
-Comparing releases comes before writing the entry. A reviewer can check the verb in the finished entry without knowing which steps the writer took.
 
 ```markdown
 ## Steps
@@ -79,15 +84,50 @@ Comparing releases comes before writing the entry. A reviewer can check the verb
 - Fixed a crash when opening an empty project.
 ```
 
-## Verification
+## Violations
 
-From the Canon root, substitute your guide's filename. Correct any reported problems and rerun the check.
+```markdown
+## Rules
 
-```bash
-# should validate the guide structure and local links
-bun run check:guides guides/docs-guide-authoring.md
+- Compare the change with the latest release.
 ```
 
-Compare the draft with the template for fixed text and resolved instructions. Test links and images from each destination, including a standalone copy if the guide can be seeded.
+Comparing releases is an action the writer takes before drafting the entry, so it belongs in Steps.
+
+**Corrected:**
+
+```markdown
+## Steps
+
+1. Compare the change with the latest release.
+```
+
+## Verification
+
+Compare the draft with the template for fixed text and resolved instructions. Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
 
 Follow the guide without loading a skill or looking up the standard for missing rules. If you have to guess a required input, action or success condition, add it where the reader needs it.
+
+The optional checker accepts guides marked `needs-review` or `complete`. From the Canon root, substitute your guide's filename or use an unquoted wildcard to check several guides.
+
+```sh
+# should validate the guide structure and local links
+bun run check:guides guides/docs-guide-authoring.md
+
+# should check all guides with the docs prefix
+bun run check:guides guides/docs-*.md
+```
+
+Expect a `passed` result for each file. If a check fails, fix the reported problem and rerun the check for that file.
+
+## Exceptions
+
+- If no single standard governs the task, use a descriptive filename without a standard prefix. Omit the `standard` field and the credit below the title. Keep `owner` if you know who maintains the guide.
+
+## Caveats
+
+- The checker verifies that linked files exist. A link to a renamed heading can still pass and leave readers at the top of the page.
+
+## Related material
+
+- Browse the [Canon guide collection](./) to compare how different tasks use steps, rules and examples.

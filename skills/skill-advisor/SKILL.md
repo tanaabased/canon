@@ -42,9 +42,13 @@ bun "$skill_dir/scripts/validate-skill.js" --skill-dir "$target"
 
 <!-- packaged-execution -->
 
+## Search criteria
+
+Start with the requested skill directory or find `SKILL.md` files under the requested roots. Include each skill's README, `agents/openai.yaml`, linked resources and any callers affected by a rename. Check for missing companion files. Skip generated copies and review shared sources once.
+
 ## Review
 
-1. Read the full guidance for each selected concern. Use **Applies to** to find the matching artifacts and anything required but missing. Report what you inspected and any gaps in coverage.
+1. Read the full guidance for each selected concern. Within the requested scope, use the search criteria to find matches and identify required items that are missing. Report what you inspected and any gaps in coverage.
 2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
 3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
 4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.

@@ -33,9 +33,13 @@ If `contributors/changelog.md` exists in the target repository, select it instea
 1. Read the selected guide in full. If none was selected, read [Write a changelog entry](./guides/changelog.md). Stop if the selected guide cannot be read.
 2. For `review` or `normalize`, follow the linked instructions above. For `write`, follow the guide and verify the result. In `preview`, show the proposed changes and stop before writing.
 
+## Search criteria
+
+Find the unreleased section of the target project's `CHANGELOG.md`. Match entries to the requested change, pull request or release range. Check for missing entries and duplicates. Include released entries as review targets only for an explicit correction to history.
+
 ## Review
 
-1. Read the full guidance for each selected concern. Use **Applies to** to find the matching artifacts and anything required but missing. Report what you inspected and any gaps in coverage.
+1. Read the full guidance for each selected concern. Within the requested scope, use the search criteria to find matches and identify required items that are missing. Report what you inspected and any gaps in coverage.
 2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
 3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
 4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.

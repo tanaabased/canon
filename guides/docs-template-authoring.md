@@ -3,7 +3,7 @@ standard: docs
 owner: docs
 tags: [docs, templating]
 status: needs-review
-version: null
+version: '{{ canon_version }}'
 ---
 
 # Write a guided template
@@ -12,30 +12,58 @@ version: null
 
 ## Why
 
-A guided template puts each decision where it changes the file. A person or an agent can see what to keep, what to supply and when a section belongs.
+If you keep explaining the same edits every time someone copies a file, write a guided template. It’s a starter file with instructions that show the next author what to change, what to keep and what they can leave out.
 
-## Applies to
+## Before you start
 
-Use this guide to create or revise a Markdown, YAML or source file that someone will copy and adapt. A template can also be ready to copy as written.
+Find a working example of the file you want people to produce. If you don't have one, draft one and check it in its native format. A second example can help you spot which parts vary.
+
+If you plan to run the optional template checker, compare the output below with Canon's `.bun-version`. The checker uses only Bun and local files, so you can skip `bun install`.
+
+```sh
+# should print the installed runtime version
+bun --version
+```
 
 ## Steps
 
-1. Start with a complete, working example. Compare it with a second example if you have one.
-2. Keep the parts that should stay the same. Mark values that need a decision with `fill`. Wrap optional content in `if` and `endif`.
-3. Save shared templates in Canon's root `templates/` directory. Use a skill's own `templates/` directory for material unique to that skill.
+1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.txt` to the filename.
+2. Identify what stays the same, which values change and which sections are optional. If the whole file can be copied as written, leave its contents unchanged and go straight to [Verification](#verification).
+3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
+4. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
 
 ## Rules
 
-- Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links. The final `.txt` lets Codex Tools accept links to formats such as YAML.
+### File format
+
+- Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links.
+- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Preserve any syntax required by tools that read the unfilled template.
+- Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
+
+### Instructions
+
 - Write one space inside each delimiter. Separate `fill` or `if` from its instruction with whitespace. Instructions can span lines.
-- Put only the variable part inside `{% fill instruction %}`. Name the source of the value, how to choose it and what to write. Explain what to do if the value is optional or ambiguous.
+- Put only the variable part inside `{% fill instruction %}`. Tell the author where to find the value, how to choose it and what format to write.
+- Say what to omit when an optional value is missing. If a required value is missing or ambiguous, tell the author whom to ask or where to confirm it before filling it in.
+
+### Conditions
+
 - Put `{% if condition %}` and `{% endif %}` on separate lines. Include everything that belongs to the condition, such as a heading and its contents. Use the same wording wherever the same decision applies.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
-- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Preserve any syntax required by tools that read the unfilled template.
 
 ## Examples
 
-The [guide template](../templates/guide.md.txt) asks whether one standard governs the task. The first occurrence controls a field in the front matter.
+### A required value
+
+The [guide template](../templates/guide.md.txt) keeps the Markdown heading marker. For a changelog guide, the finished heading could be `# Write a changelog entry`.
+
+```markdown
+# {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
+```
+
+### One decision in two places
+
+When one standard governs the task, include its ID in the front matter.
 
 ```markdown
 {% if one standard governs the task by its Scope in Canon's standards/*.md %}
@@ -58,12 +86,98 @@ For a changelog guide, [Documentation](../standards/documentation.md) supplies `
 **STANDARD:** [Documentation](../standards/documentation.md)
 ```
 
-## Verification
+### A quoted YAML value
 
-Try the template on a separate copy using realistic inputs. For each condition, try a case that includes the block and one that omits it. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain. For a template with no directives, compare the copy byte for byte.
+For a single-line description, put the quotes around the fill and tell the author how to handle apostrophes inside it.
 
-Check the completed example in its native format. Render Markdown, parse YAML or run the project's usual checks for source code.
+```yaml
+short_description: '{% fill a one-line summary of the skill description in SKILL.md, doubling each apostrophe %}'
+```
 
 ## Violations
 
-`{% fill the standard %}` leaves the author guessing whether to use a name, ID or link. The front matter example above asks for the selected standard's `id` and shows where to find it.
+### An ambiguous value
+
+```markdown
+standard: {% fill the standard %}
+```
+
+The author could supply a name or URL where the guide requires the standard's ID.
+
+**Corrected:**
+
+```markdown
+standard: {% fill the id from the selected standard's YAML front matter %}
+```
+
+### A label left behind
+
+```markdown
+**STANDARD:**
+{% if one standard governs the task by its Scope in Canon's standards/*.md %}
+[{% fill the selected standard's H1 text %}](../standards/{% fill the same file's name including .md %})
+{% endif %}
+```
+
+When no single standard applies, the label remains on its own.
+
+**Corrected:**
+
+```markdown
+{% if one standard governs the task by its Scope in Canon's standards/*.md %}
+**STANDARD:** [{% fill the selected standard's H1 text %}](../standards/{% fill the same file's name including .md %})
+{% endif %}
+```
+
+### An unquoted YAML value
+
+```yaml
+short_description: Review issues: bugs and features
+```
+
+The colon followed by a space breaks the unquoted YAML value.
+
+**Corrected:**
+
+```yaml
+short_description: 'Review issues: bugs and features'
+```
+
+## Verification
+
+### Check the template
+
+From the Canon root, run the checker on your file, pass several paths or omit the paths to check shared and skill templates.
+
+```sh
+# should check one template
+bun run check:templates templates/guide.md.txt
+
+# should check all guided templates and their skill links
+bun run check:templates
+```
+
+Expect `passed` for each file. The checker validates filenames, matching symlink names, delimiter spacing, supported directives, nonempty instructions and condition pairing. If a check fails, fix the reported file or line and rerun the check.
+
+### Try the result
+
+If the template has no directives, compare its contents with the working file. They should match byte for byte. Otherwise, try the template on separate copies with realistic inputs.
+
+- For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
+- Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.
+- Try punctuation, quotes and multiline values where allowed. Render Markdown, parse YAML or run the project's usual source checks. Confirm that the result preserves the intended values.
+
+If a check fails, correct the source template and retry the failed case on a fresh copy. For a changed condition, check both outcomes again.
+
+## Caveats
+
+- A vague instruction such as `{% fill the standard %}` can pass the syntax check while leaving the author unsure which ID to use.
+- A template can pass the syntax check and still produce invalid YAML when a value contains punctuation.
+
+## Related material
+
+- [File formats tested in Codex Cloud](../references/skill-reader-formats.md) lists the extensions the skill reader can open.
+
+## Notes
+
+Codex Tools checks the final extension of linked files. The `.txt` suffix lets a skill link to a YAML template such as `openai.yaml.txt`.

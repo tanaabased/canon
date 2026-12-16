@@ -1,11 +1,9 @@
 # CANON NOTES
 
 - updated skill/guide stuff
-  - template guide?
-  - guide guide
-  - guide template
-
   - skill stuff?
+    - split guides 1-to-1 with templates and types?
+      - templates
     - templates
       - advisor
       - operation
@@ -15,8 +13,6 @@
     - codex-tools reference and cloud.config.js/build.config.js
     - companion readme.md and openai.yaml?
     - how do we figure out scoping for skill types?
-      - An advisor owns one concern and can select from multiple guides. Skill Advisor should select the guide for the skill type and apply it in the requested mode.
-      - Each guide owns the complete procedure and links directly to the templates and resources it needs. Check that a human can finish the task without reading or invoking the advisor.
     - how do we figure out large examples across various types?
 
   - guide skill?
@@ -41,7 +37,8 @@
 
 - task author follow up
   - standards compliance skill?
-    - works like revewier skill
+    - works like revewier skill?
+    - global standards docs?
   - create PR skill?
   - markdown card skill first?
   - need markdown card guidance and skill, need github admonitions caveat?
@@ -165,6 +162,8 @@
     - HUMAN READABLE CLI STUFF
 
 - ideas
+  - values:
+    - humans at the top of the loop eg you talk to a human
   - canon review skill?
     - any howto guides based on last month or so
     - any package extractions?

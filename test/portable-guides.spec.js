@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { checkSourceGuide } from '../lib/guide-validation.js';
-import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import { advisorGuides, pinGuideDirectories, processGuides } from '../lib/portable-guides.js';
 
 describe('Canon guide distribution', () => {
   const directory = 'skills/demo-advisor';
@@ -29,8 +29,6 @@ describe('Canon guide distribution', () => {
     '# Write a demo',
     '## Why',
     'Share a result.',
-    '## Applies to',
-    'Demos.',
     '## Rules',
     'Check [the example](./more.md#example).',
     '## Examples',
@@ -45,6 +43,8 @@ describe('Canon guide distribution', () => {
     '# Demo',
     '## Workflow',
     'Read [the guide](./guides/demo.md) or `contributors/demo.md`.',
+    '## Search criteria',
+    'Check demos in examples/*.md.',
     '## Adopt the guide',
     'Copy `portable/demo.md`.',
     '## Update the guide',
@@ -69,6 +69,27 @@ describe('Canon guide distribution', () => {
     symlinkSync('../../../guides/more.md', path.join(local, 'guides/more.md'));
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it('should pin only directory links in primary and supporting guides before packaging', () => {
+    const examples = '\n\nBrowse [all guides](./) or see `[example](./)`.';
+    const original = path.join(root, 'guides/docs-demo.md');
+    const other = path.join(root, 'guides/more.md');
+    writeFileSync(original, guide + examples);
+    const extra = readFileSync(other, 'utf8') + examples;
+    writeFileSync(other, extra);
+    const plans = advisorGuides(root, directory, canon);
+    pinGuideDirectories(root, plans, revision);
+    const url = 'https://github.com/tanaabased/canon/tree/' + revision + '/guides';
+    for (const [name, source] of [
+      ['demo.md', guide + examples],
+      ['more.md', extra],
+    ]) {
+      const copy = readFileSync(path.join(local, 'guides', name), 'utf8');
+      assert.equal(copy, source.replace('](./)', '](' + url + ')'));
+    }
+    assert.equal(readFileSync(original, 'utf8'), guide + examples);
+    assert.equal(readFileSync(other, 'utf8'), extra);
+  });
 
   it('should preserve the stamped input and reject a changed or missing portable file', () => {
     const plans = advisorGuides(root, directory, canon);
@@ -121,6 +142,7 @@ describe('Canon guide distribution', () => {
       ['Share a result.', '{% fill why %}', /instructions/],
       ['needs-review', 'draft', /front matter/],
       ['./more.md', './missing.md', /missing/],
+      ['[the example](./more.md#example)', '![image](./)', /image file/],
       [
         './more.md',
         'https://github.com/tanaabased/canon/blob/main/guides/more.md',

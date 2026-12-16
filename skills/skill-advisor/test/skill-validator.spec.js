@@ -93,7 +93,7 @@ describe('skill advisor validation', () => {
         (await read('templates/skill-' + type + '.md.txt')).includes('  type: ' + type + '\n'),
       );
       const required = {
-        advisor: ['Modes', 'Workflow', 'Review', 'Normalize'],
+        advisor: ['Modes', 'Workflow', 'Search criteria', 'Review', 'Normalize'],
         operation: ['Modes', 'Target and inputs', 'Workflow', 'Verification'],
         review: ['Modes', 'Scope', 'Method', 'Review'],
         generic: ['Modes', 'Workflow'],
@@ -115,12 +115,16 @@ describe('skill advisor validation', () => {
         await mkdir(path.join(dir, 'guides'), { recursive: true });
         await writeFile(
           path.join(dir, 'guides/summary.md'),
-          '---\nstandard: work\nowner: work\ntags: [work, issues]\n---\n# Summarize issues\n## Rules\nCite evidence.\n## Applies to\nIssue summaries.',
+          '---\nstandard: work\nowner: work\ntags: [work, issues]\n---\n# Summarize issues\n## Rules\nCite evidence.',
         );
       }
       const host = companion.replace('tanaab-issue-summary', 'tanaab-' + name);
       await writeSkill(skill, host);
       assert.deepEqual(await check(), [], type);
+      if (type === 'advisor') {
+        await writeSkill(skill.replace('## Search criteria\n\nCheck the issue.\n\n', ''), host);
+        assert.match((await check()).join(), /template order/);
+      }
       await writeSkill(skill.replace(contract.order[1], '## Incorrect'), host);
       assert.match((await check()).join(), /template order/);
     }
@@ -165,8 +169,8 @@ describe('skill advisor validation', () => {
   async function advisorFixture() {
     const skill = await read('SKILL.md');
     return skill.replace(
-      /## Workflow\n[\s\S]*?\n## Review/,
-      '## Workflow\n\nRead [the guide](./guides/skill.md).\n\n## Review',
+      /## Workflow\n[\s\S]*?\n## Search criteria/,
+      '## Workflow\n\nRead [the guide](./guides/skill.md).\n\n## Search criteria',
     );
   }
 

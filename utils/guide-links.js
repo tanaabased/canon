@@ -62,14 +62,22 @@ export function guideTarget(guide, file) {
 }
 
 // Resolve against the canonical guide path even when packaging renamed it.
-export function portableGuide(text, guide, revision, isDirectory) {
+export function portableGuide(
+  text,
+  guide,
+  revision,
+  isDirectory,
+  { directoriesOnly = false } = {},
+) {
   if (!releaseTag.test(revision) && !/^[0-9a-f]{40}$/.test(revision))
     throw new Error('Expected a release tag or full source SHA.');
   let result = '';
   let offset = 0;
   for (const link of guideLinks(text)) {
     const target = guideTarget(guide, link.file);
-    const route = isDirectory(target) ? 'tree' : 'blob';
+    const directory = isDirectory(target);
+    if (directoriesOnly && !directory) continue;
+    const route = directory ? 'tree' : 'blob';
     const base = link.image
       ? 'https://raw.githubusercontent.com/' + repository
       : 'https://github.com/' + repository + '/' + route;
