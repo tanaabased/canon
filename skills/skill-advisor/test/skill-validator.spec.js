@@ -322,6 +322,7 @@ describe('skill advisor validation', () => {
       skill,
       await read('../changelog-advisor/SKILL.md'),
       await read('../guide-advisor/SKILL.md'),
+      await read('../markdown-card-advisor/SKILL.md'),
       await read('../template-advisor/SKILL.md'),
     ];
     const reviewer = await read('templates/skill-review.md.txt');

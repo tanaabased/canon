@@ -168,7 +168,13 @@ describe('Canon guide distribution', () => {
   });
 
   it('should stamp the skill and keep its internal guides unversioned', async () => {
-    for (const id of ['skill-advisor', 'changelog-advisor', 'guide-advisor', 'template-advisor']) {
+    for (const id of [
+      'skill-advisor',
+      'changelog-advisor',
+      'guide-advisor',
+      'markdown-card-advisor',
+      'template-advisor',
+    ]) {
       const skillRoot = path.resolve(import.meta.dir, '../skills', id);
       const { default: config } = await import('../skills/' + id + '/build.config.js');
       assert.deepEqual(Object.keys(config.render), ['SKILL.md']);
