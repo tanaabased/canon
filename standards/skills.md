@@ -1,6 +1,6 @@
 ---
 id: skill
-tags: [skill, discovery, adoption]
+tags: [skill, discovery, adoption, metadata, templating, portability]
 status: in-progress
 ---
 
@@ -8,13 +8,13 @@ status: in-progress
 
 ## Scope
 
-This standard defines the behavior callers can expect from a skill and the metadata that authors, hosts, reviewers and validators use to identify it. See [Write a skill](../guides/skill-authoring.md) for authoring decisions and examples.
+This standard defines the behavior callers can expect from a skill and the metadata that authors, hosts, reviewers and validators use to identify it. Use [Choose a skill type](../guides/skill-authoring.md) to find the authoring guide and template for each type.
 
 ## Types
 
 | Type        | What a caller can expect                                                   | Template                                         | Canon color     | OpenClaw emoji |
 | ----------- | -------------------------------------------------------------------------- | ------------------------------------------------ | --------------- | -------------- |
-| `advisor`   | Apply one guide to a specific kind of change.                              | [Advisor](../templates/skill-advisor.md.txt)     | Green `#00c88a` | 🦉             |
+| `advisor`   | Apply the relevant guidance to one kind of change.                         | [Advisor](../templates/skill-advisor.md.txt)     | Green `#00c88a` | 🦉             |
 | `operation` | Deliver a result for a specific target using its native conventions.       | [Operation](../templates/skill-operation.md.txt) | Pink `#db2777`  | 🤖             |
 | `review`    | Coordinate several concerns or investigate a question with its own method. | [Review](../templates/skill-review.md.txt)       | Amber `#ffb000` | 🔎             |
 | `generic`   | Handle a job outside the other three types.                                | [Generic](../templates/skill-generic.md.txt)     | Slate `#748a81` | 🧩             |
@@ -52,15 +52,30 @@ Include processing instructions only when the task uses templates. Put them in t
 
 Read multiline instructions as a whole and allow whitespace inside delimiters. When reviewing the procedure, check that a reader can produce the intended files. The wording and level of detail can vary with the task.
 
+## Primary guidance
+
+Before writing an advisor, have a primary guide for each target type. Each advisor selects one primary guide per target before acting in any mode. Read it in full. Stop for that target if the selected guide is unreadable. The advisor finds targets, applies the requested mode and supplies the resources needed to follow the guide.
+
+A human must be able to complete and verify the task without opening `SKILL.md`. Put the procedure, criteria, examples and verification in the guide. Keep instructions for filling a template with the fields they govern.
+
+- For one guide, link it directly in **Workflow**. Name the bundled file after the public skill ID without its namespace or final `-advisor`. For example, `tanaab-changelog-advisor` uses `guides/changelog.md`.
+- When the same job has distinct target types, **Types** can link one primary guide per type instead. Choose by the target, independently of the mode. Split skills when triggers, permissions or recovery differ.
+
 ## Guide adoption
 
-An advisor reads its bundled guide unless it offers adoption and the target repository already has a local guide. That local copy governs the work. People and agents can follow it through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+Only a single-guide advisor can offer adoption. For advisors that offer it, the target repository's `contributors/<subject>.md` governs when present, even if no portable copy is available. Otherwise read the skill's `guides/<subject>.md`. The installed skill's `portable/<subject>.md` is the distribution copy. People and agents can follow the adopted guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
 
-Include adoption and refresh instructions only for advisors that offer them. Only an installed advisor with a built portable copy can seed or refresh a guide. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview.
+Only an installed advisor with the matching built portable copy can seed or refresh a guide. Offer adoption only on a non-preview `write` when the repository copy is missing. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview.
 
 - On request or acceptance, copy the complete portable guide unchanged to the missing contributor path. Preserve its version, links and literal template examples. Skip template processing.
 - Link the guide from `CONTRIBUTING.md` with the source release or commit. Tell agents in `AGENTS.md` when to read it.
 - Refresh only on request. Compare the recorded baseline, local guide and new portable copy. Preserve local decisions and flag conflicts or a missing baseline before overwriting changes. Verify both links and the recorded version.
+
+## Versions
+
+The Canon build stamps `metadata.version` in each skill's `SKILL.md` with the package version. Bundled guides, templates and references share that version. Keep their source files free of version stamps.
+
+A contributor guide leaves the skill when adopted. Canon adds `version` to the portable copy's front matter so a maintainer can identify its baseline after adoption. The skill's `canon.portableGuides` declaration selects those copies.
 
 ## Metadata
 
@@ -70,8 +85,15 @@ Keep the public namespace in `name`. Store the following fields under `metadata`
 | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `type`     | One job from the table above.                                                                                           |
 | `org`      | Publisher, independent of the public namespace and the editorial owner.                                                 |
+| `version`  | Canon package version for a distributed skill. See [Versions](#versions).                                               |
 | `standard` | Primary governing standard's stable ID, when assigned.                                                                  |
 | `owner`    | Domain responsible for maintaining the material, when assigned.                                                         |
 | `tags`     | Unique topic IDs, starting with the standard ID when assigned. Select publisher and type by their own fields.           |
 | `status`   | The skill's [editorial status](../guides/docs-guide-authoring.md#editorial-status), tracked independently of its guide. |
 | `openclaw` | OpenClaw presentation, source and applicable runtime requirements.                                                      |
+
+### Tags
+
+An advisor inherits `standard`, `owner` and `tags` from its bundled primary guides. For a single guide, copy those fields. For several guides, require agreement on each of `standard` and `owner`, including whether it is present. Resolve disagreements before combining guides. Use the union of their tags, once each, with the standard ID first when assigned. Supporting guides and other resources contribute no metadata.
+
+To select documentation advisors, filter on `type: advisor` and `standard: docs`. To find JavaScript across domains, filter on the `javascript` tag.

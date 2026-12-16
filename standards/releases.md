@@ -1,6 +1,6 @@
 ---
 id: release
-tags: [release, packaging, publishing]
+tags: [release, packaging, publishing, npm, clawhub, distribution]
 status: todo
 ---
 

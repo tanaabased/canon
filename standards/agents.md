@@ -1,6 +1,6 @@
 ---
 id: agents
-tags: [agents, codex, openclaw]
+tags: [agents, codex, openclaw, codex-cloud, automation, voice]
 status: in-progress
 ---
 

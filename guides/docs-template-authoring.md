@@ -3,7 +3,6 @@ standard: docs
 owner: docs
 tags: [docs, templating]
 status: needs-review
-version: '{{ canon_version }}'
 ---
 
 # Write a guided template
@@ -18,7 +17,7 @@ If you keep explaining the same edits every time someone copies a file, write a 
 
 Find a working example of the file you want people to produce. If you don't have one, draft one and check it in its native format. A second example can help you spot which parts vary.
 
-If you plan to run the optional template checker, compare the output below with Canon's `.bun-version`. The checker uses only Bun and local files, so you can skip `bun install`.
+The template checker uses only Bun and local files, so you can skip `bun install`. In a Canon checkout, compare the output below with `.bun-version`.
 
 ```sh
 # should print the installed runtime version
@@ -147,17 +146,16 @@ short_description: 'Review issues: bugs and features'
 
 ### Check the template
 
-From the Canon root, run the checker on your file, pass several paths or omit the paths to check shared and skill templates.
+Set `guide_root` to the directory containing this guide's `guides/` folder and `target` to the absolute path of the template. Run the checker with Bun from the target project. You can pass several template paths.
 
 ```sh
-# should check one template
-bun run check:templates templates/guide.md.txt
-
-# should check all guided templates and their skill links
-bun run check:templates
+# should check the template filename and directive syntax
+bun "$guide_root/scripts/validate-template.js" "$target"
 ```
 
-Expect `passed` for each file. The checker validates filenames, matching symlink names, delimiter spacing, supported directives, nonempty instructions and condition pairing. If a check fails, fix the reported file or line and rerun the check.
+Expect `passed` for each file. Fix any reported errors and rerun the check before using the template.
+
+If the checker is unavailable, check the filename and any symlink names by hand. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Report that automated verification was skipped.
 
 ### Try the result
 

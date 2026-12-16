@@ -1,6 +1,6 @@
 ---
 id: test
-tags: [test, unit, component, leia]
+tags: [test, unit, component, leia, integration, fixtures, regression]
 status: todo
 ---
 

@@ -37,22 +37,23 @@ const source = await realpath('.');
 const plans = [];
 for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source })) {
   const { canon } = await import(pathToFileURL(path.join(source, file)).href);
-  plans.push(...advisorGuides(source, path.dirname(file), canon, true));
+  const directory = path.dirname(file);
+  const skill = await readFile(path.join(root, directory, 'SKILL.md'), 'utf8');
+  const { metadata } = parseSkillFrontmatter(skill);
+  // Legacy skills still use owner for the publisher.
+  if (metadata?.org === 'tanaab')
+    assert.equal(
+      metadata.version,
+      packedInfo.package.version,
+      directory + ': incorrect skill version.',
+    );
+  plans.push(...advisorGuides(source, directory, canon, true));
 }
 processGuides(
   root,
   plans,
   process.env.CANON_SOURCE_REVISION ?? guideRevision(source),
   packedInfo.package.version,
-);
-const guide = await readFile(
-  path.join(root, 'skills/skill-advisor/guides/skill-authoring.md'),
-  'utf8',
-);
-assert.equal(
-  parseSkillFrontmatter(guide)?.version,
-  packedInfo.package.version,
-  'The bundled Skill Advisor guide must identify the packaged Canon version.',
 );
 assert.deepEqual(openClaw.skills, ['./skills'], 'OpenClaw must expose the shared skills.');
 const pluginInfo = execFileSync(

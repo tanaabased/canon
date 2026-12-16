@@ -1,6 +1,6 @@
 # Skill reader formats
 
-## Link extensions accepted by Codex Tools 1.2.0
+## Link extensions accepted by Codex Tools 1.2.1
 
 | Content            | Accepted final extensions                       |
 | ------------------ | ----------------------------------------------- |
@@ -9,7 +9,7 @@
 | Source and scripts | `.c`, `.h`, `.css`, `.js`, `.mjs`, `.py`, `.sh` |
 | Graphics           | `.svg`                                          |
 
-The package validator checks the final extension. A link ending in `.yml.txt` passes this check. Verify actual reading in each host separately.
+Markdown links can point to directories inside the packaged skill. Images and icons must point to files. For linked files, the package validator checks the final extension. A link ending in `.yml.txt` passes this check. Verify actual reading in each host separately.
 
 ## Observed behavior
 

@@ -1,6 +1,6 @@
 ---
 id: docs
-tags: [docs, readme, changelog]
+tags: [docs, readme, changelog, markdown, vitepress, templating, api]
 status: todo
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: code
-tags: [code, frontend, backend, javascript, typescript]
+tags: [code, frontend, backend, javascript, typescript, vue, bun, cli, shell, powershell, plugins]
 status: todo
 ---
 

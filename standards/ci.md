@@ -1,6 +1,6 @@
 ---
 id: ci
-tags: [ci, github-actions]
+tags: [ci, github-actions, workflows, checks]
 status: todo
 ---
 

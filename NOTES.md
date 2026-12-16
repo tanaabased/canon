@@ -2,20 +2,19 @@
 
 - updated skill/guide stuff
   - skill stuff?
-    - split guides 1-to-1 with templates and types?
-      - templates
+    - decide how operation, review and generic skills get their tags
     - templates
-      - advisor
       - operation
       - review
       - generic
-      - guide
-    - codex-tools reference and cloud.config.js/build.config.js
+    - codex-tools reference and cloud.config.js/build.config.js?
     - companion readme.md and openai.yaml?
+      - check standalone README links, including Skill Advisor's link to the installation guide
+    - once Guide Advisor exists, offer to hand off missing primary guides before writing an advisor
     - how do we figure out scoping for skill types?
     - how do we figure out large examples across various types?
 
-  - guide skill?
+  - Guide Advisor needs relative symlinks to all of `standards/*.md` at the same paths inside the skill. The guide template uses their scopes, IDs and tags. Check linked resources when packaging.
   - template skill?
 
 - task author
@@ -36,6 +35,11 @@
   - consolidate/remove needed guidance into issue forms?
 
 - task author follow up
+  - first pass on rest of guide and skills
+
+  - figure out standards format
+    - introduce global standards?
+
   - standards compliance skill?
     - works like revewier skill?
     - global standards docs?

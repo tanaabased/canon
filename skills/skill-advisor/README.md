@@ -1,6 +1,6 @@
 # Skill Advisor
 
-Write a new skill, review existing skills or correct the problems a review finds. For the manual procedure, see [Write a skill](../../guides/skill-authoring.md).
+Write a new skill, review existing skills or correct the problems a review finds. To do the work manually, [choose a skill type](./guides/skill-authoring.md) and follow its authoring guide.
 
 ## Usage
 
@@ -22,14 +22,13 @@ See [supported modes](./SKILL.md#modes).
 
 ## From GitHub
 
-An agent that can read GitHub files can try a draft without installing Canon. Give it the source instructions and a task that doesn't require local tools.
+An agent that can read GitHub files can try a draft without installing Canon. Reading the source doesn't run the validator. To check the files locally, follow [Verification for this operation](./guides/skill-operation-authoring.md#verification).
 
 ```text
-Read https://github.com/tanaabased/canon/blob/main/skills/skill-advisor/SKILL.md
-and the linked guide and templates. Follow symlinks to their source files.
-If anything is inaccessible, tell me what's missing and stop.
+Read https://github.com/tanaabased/canon/blob/main/skills/skill-advisor/SKILL.md and the linked files needed for this request.
+If you can't read them, tell me what's missing.
+Follow the Types table to the operation guide and its templates.
+Follow symlinks to their source files. Stop if any required file is inaccessible.
 Preview a read-only operation that summarizes one GitHub issue.
 Show the proposed files without writing them.
 ```
-
-Reading the source doesn't install the skill or run the validator. To check the files locally, follow [Verification](../../guides/skill-authoring.md#verification).

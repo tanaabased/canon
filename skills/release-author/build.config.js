@@ -9,10 +9,4 @@ export default {
     'templates/**',
     'values/**',
   ],
-  render: {
-    'guides/docs-changelog.md': {
-      delimiters: ['{{ }}'],
-      values: { canon_version: ({ version }) => version },
-    },
-  },
 };

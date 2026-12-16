@@ -5,13 +5,17 @@ license: MIT
 metadata:
   type: review
   org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
 {% if the skill has a governing standard %}
-  standard: {% fill the governing standard's front matter id. For an advisor, use its guide's standard. %}
+  standard: {% fill the assigned standard ID %}
 {% endif %}
 {% if the skill has an editorial owner %}
-  owner: {% fill the maintaining domain ID. For an advisor, use its guide's owner. %}
+  owner: {% fill the maintaining domain ID %}
 {% endif %}
-  tags: {% fill a YAML list of unique topic IDs. Start with the standard when assigned and include all advisor guide tags. %}
+  tags: {% fill the skill's assigned tags as a YAML list of unique topic
+    IDs. Start with the governing standard ID when assigned. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
   openclaw:
     emoji: '🔎'
@@ -51,17 +55,22 @@ Select advisors by the requested scope, standard, owner and topics. Use each adv
 
 When reviewing a standard, trace the decision through links and search for the convention itself to catch untagged consumers. If the decision appears wrong, flag it for review before propagating a change.
 
+{% if build.config.js declares command entrypoints %}
+<!-- packaged-execution -->
+{% endif %}
+
 ## Review
 
-1. Read the full guidance for each selected concern. Within the requested scope, use the search criteria to find matches and identify required items that are missing. Report what you inspected and any gaps in coverage.
-2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
-3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
-4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.
+1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method.
+2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
+3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
+4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
+5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 {% if the review supports normalization %}
 ## Normalize
 
-Run [Review](#review) first. Resolve unclear choices before editing. In `preview`, show the proposed corrections and stop. Otherwise apply only authorized corrections, verify the result and report any remaining findings or checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 {% endif %}
 
 {% if another skill owns a concrete follow-up %}

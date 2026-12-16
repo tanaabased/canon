@@ -48,8 +48,8 @@ describe('utils/check-template', () => {
   }
 });
 
-describe('bin/check-templates', () => {
-  const command = path.resolve(import.meta.dir, '../bin/check-templates.js');
+describe('scripts/validate-template', () => {
+  const command = path.resolve(import.meta.dir, '../scripts/validate-template.js');
 
   it('should check shared templates and skill links by default', () => {
     const result = spawnSync(process.execPath, [command], { encoding: 'utf8' });

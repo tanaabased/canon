@@ -3,7 +3,6 @@ standard: docs
 owner: docs
 tags: [docs]
 status: needs-review
-version: '{{ canon_version }}'
 ---
 
 # Write a Canon guide
@@ -25,7 +24,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 ## Steps
 
-1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in `standards/*.md`.
+1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in `standards/*.md` and identify who maintains the guide. Use those choices to fill the template’s metadata.
 2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
 3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
 4. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
@@ -38,12 +37,13 @@ bun install --frozen-lockfile --ignore-scripts
 - Explain when the task is worth doing in **Why**. Put prerequisites and inputs in **Before you start**. Use **Rules** for conditions that determine the right outcome and **Exceptions** for cases where a rule changes.
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep decisions, essential examples and checks in the guide. A reader should be able to finish without opening a second guide. Put instructions for invoking a skill in its README.
-- Preserve the guide template's `version` placeholder. Codex Tools [stamps the bundled copy](./skill-authoring.md#packaging) when the skill lists it in `render`.
+- For a command shared with a skill, use the same `scripts/` path in both places. Resolve it from the directory containing the guide's `guides/` folder. Pass the target separately so the command works from another project. Explain how to check a standalone copy without the tool.
+- Omit `version` from the guide. The build adds it only to [portable copies](../standards/skills.md#versions) for adoption.
 
 ### Links
 
 - Use relative links for Canon files, including the standard credit and images. Use anchors for sections on the same page and full URLs for external material.
-- Link required files directly. The skill author supplies them at the same relative paths inside the skill. For optional browsing, link a directory such as `./`. The build points directory links to the matching revision on GitHub.
+- Link required files directly. The skill author supplies them at the same relative paths inside the skill. For optional browsing, link a directory such as `./`. A bundled guide shows only the files available in that skill. Only the standalone contributor copy links to the directory on GitHub.
 - Write a guide intended for adoption so it works on its own. The build pins links in the portable copy to the source revision. Keep essential rules and examples inline.
 
 ### Editorial status
@@ -65,7 +65,6 @@ standard: docs
 owner: docs
 tags: [docs, changelog]
 status: needs-review
-version: '{{ canon_version }}'
 ---
 ```
 
@@ -105,7 +104,9 @@ Comparing releases is an action the writer takes before drafting the entry, so i
 
 ## Verification
 
-Compare the draft with the template for fixed text and resolved instructions. Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
+Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.txt). Decide which conditions apply to this task. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
+
+Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
 
 Follow the guide without loading a skill or looking up the standard for missing rules. If you have to guess a required input, action or success condition, add it where the reader needs it.
 
@@ -131,4 +132,4 @@ Expect a `passed` result for each file. If a check fails, fix the reported probl
 
 ## Related material
 
-- Browse the [Canon guide collection](./) to compare how different tasks use steps, rules and examples.
+- Browse [more guides](./) to compare how different tasks use steps, rules and examples.

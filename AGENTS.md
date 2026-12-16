@@ -41,6 +41,7 @@
 ## Skill Design
 
 - Prefer small atomic skills with one clear owned surface.
+- When writing or reviewing an advisor, check that a human can complete and verify the task using the [primary guide](./standards/skills.md#primary-guidance) and its resources alone. Move any instructions that reader needs out of `SKILL.md` and into the guide or its templates.
 - Avoid umbrella routers and mega-skills as the long-term steady state.
 - Deterministic orchestrators are acceptable only when they call fixed sub-steps and do not act as dynamic routers.
 - Prefer `merge`, `move`, `extract`, or `delete` before `add`.
@@ -66,7 +67,8 @@
 - Apply [Documentation Standards](./old/standards/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
 - Shared CLI, README, and frontend preference canon lives in `old/guides/code-cli-style.md`, [the README guide](./old/guides/docs-readme-guide.md), and [frontend defaults](./old/standards/code-stack-preferences.md#frontend-defaults).
 - Apply that repo-structure guidance in every code-bearing scope, including individual skills, together with the Canon placement rules here.
-- In Canon, put commands intended for people to invoke in `bin/`, including maintainer commands that CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
+- In Canon, put maintainer commands in `bin/`, including those CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
+- Put commands shared by a guide and its skill in root `scripts/`. [Mirror each entrypoint](./guides/skill-advisor-authoring.md#packaging) inside the skill so the guide can show one command for both readers. A Bun script can wrap that same entrypoint.
 - Keep each scope's `test/` directory flat by default. Put specs, fakes, fixtures, and test-support code directly beneath `test/` with descriptive filenames instead of mirroring source-role folders.
 - Apply the same hoisting test to tests as to source; root `test/` is only for root-owned or intentionally cross-scope coverage.
 - Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
@@ -76,7 +78,7 @@
 - Begin each standard with a Scope section identifying the decisions it owns. State where each choice applies and when an exception is appropriate. Keep the decision in one standard. Repeat it where contributors need it to act, especially in portable guides. Review downstream consumers with the [review template](./templates/skill-review.md.txt) whenever the decision changes.
 - Put instructions for a recognizable task in `guides/`. Start new guides there using the [guide format](./guides/docs-guide-authoring.md). The root `todo/` directory holds existing migration stubs. Move those to `guides/` when they reach `needs-review` or `complete`. Remaining source material lives in `old/guides/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Use `references/` for information readers look up, such as supported file formats, mappings, and schemas. Use `examples/` to show a concrete result readers can imitate or a mistake they can recognize and correct. Keep examples essential to a task in its guide. Link to the governing standard when a guide or reference applies a shared decision.
-- Maintain one complete source for each advisor guide in `guides/`. Use [relative links](./guides/docs-guide-authoring.md#links) within Canon and [mirror required resources](./guides/skill-authoring.md#packaging) inside the skill. Follow the [adoption rules](./standards/skills.md#guide-adoption) for repository copies.
+- Maintain one complete source for each advisor guide in `guides/`. Use [relative links](./guides/docs-guide-authoring.md#links) within Canon and [mirror required resources](./guides/skill-advisor-authoring.md#packaging) inside the skill. Follow the [adoption rules](./standards/skills.md#guide-adoption) for repository copies.
 - In `definitions/`, use one file per independently referenced concept. Name it for the term (for example, `task.md`). Keep aliases and qualifications in the same entry. Link to the definition wherever the term needs explaining. Keep provider mappings and workflow instructions with their owners.
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.

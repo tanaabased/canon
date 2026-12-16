@@ -3,7 +3,6 @@ standard: docs
 owner: docs
 tags: [docs, changelog]
 status: needs-review
-version: '{{ canon_version }}'
 ---
 
 # Write a changelog entry

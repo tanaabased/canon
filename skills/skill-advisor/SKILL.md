@@ -1,10 +1,11 @@
 ---
 name: tanaab-skill-advisor
-description: Write, review, or normalize agent skills, their guides and host metadata. Check a skill collection for overlapping triggers and gaps.
+description: Write, review or normalize agent skills and their companion files. Check a skill collection for overlapping triggers and gaps.
 license: MIT
 metadata:
   type: advisor
   org: tanaab
+  version: '{{ canon_version }}'
   standard: skill
   owner: skill
   tags: [skill, discovery, adoption]
@@ -26,19 +27,28 @@ metadata:
 
 Use `preview` with `write` or `normalize` to show the proposed changes without applying them. Start every mode with [Workflow](#workflow).
 
+## Types
+
+| Type        | Choose for                                             | Primary guide                                                     |
+| ----------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| `advisor`   | Applying guidance to one kind of artifact              | [Write an advisor skill](./guides/skill-advisor-authoring.md)     |
+| `operation` | Delivering a result for a specific target              | [Write an operation skill](./guides/skill-operation-authoring.md) |
+| `review`    | Investigating a question or comparing several concerns | [Write a review skill](./guides/skill-review-authoring.md)        |
+| `generic`   | Other reusable behavior, such as adopting a voice      | [Write a generic skill](./guides/skill-generic-authoring.md)      |
+
 ## Workflow
 
-1. Read [Write a skill](./guides/skill-authoring.md) in full. Stop if the guide is unavailable. Inspect the target and its callers. Preserve the project's publisher, namespace, layout, host settings and branding.
-2. Select the template for the skill being authored or reviewed. Use [advisor](./templates/skill-advisor.md.txt), [operation](./templates/skill-operation.md.txt), [review](./templates/skill-review.md.txt) or [generic](./templates/skill-generic.md.txt). Pair it with the [README template](./templates/skill-readme.md.txt) and the [Codex template](./templates/openai.yaml.txt). Check [reader compatibility](./references/skill-reader-formats.md) for unusual formats.
-3. For `review` or `normalize`, follow the linked instructions above. For `write`, start with complete copies for `SKILL.md`, `README.md` and `agents/openai.yaml`. In `preview`, show the proposed files without writing. For existing skills, reconcile the copies with local choices. Resolve each `if` through its `endif` before replacing retained `fill` instructions. Preserve fixed sections verbatim. For Canon, follow the guide's Packaging section.
-4. When migrating, move the legacy publisher to `org` before assigning the editorial `owner`. Check tag consumers before removing legacy tags. Update callers on a rename. Verify the result as the guide describes.
+### Load primary guidance
 
-When Bun is available, check the target with the bundled validator. Set `skill_dir` to this skill's directory and `target` to the absolute target directory. Pass overrides explicitly, for example `--org pirog --namespace piro --container codex-plugin`. Report warnings and any unverified checks.
+Select one row in [Types](#types) for each target based on the job it does, independently of the requested mode. If the choice is ambiguous, resolve it before proceeding. For a collection, read each applicable guide once and apply it only to matching targets.
 
-```bash
-# should check the target skill without editing it
-bun "$skill_dir/scripts/validate-skill.js" --skill-dir "$target"
-```
+**Read the selected primary guide in full before acting in any mode.** If you cannot read it, stop for that target.
+
+Inspect the target and its callers. Flag any mismatch between the job and `metadata.type` before changing it. For an advisor, flag any instructions a human needs to complete or verify the task that appear only in `SKILL.md`. Preserve the project's publisher, namespace, layout, host settings and branding. Stop for that target if required material is unavailable.
+
+### Execute the requested mode
+
+For `write`, follow the primary guide and verify the result. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
 <!-- packaged-execution -->
 
@@ -48,11 +58,12 @@ Start with the requested skill directory or find `SKILL.md` files under the requ
 
 ## Review
 
-1. Read the full guidance for each selected concern. Within the requested scope, use the search criteria to find matches and identify required items that are missing. Report what you inspected and any gaps in coverage.
-2. Check each match against **Why** and **Rules**. Compare it with **Examples** and **Violations**. Account for exceptions, caveats and local decisions. Run only read-only verification.
-3. When several artifacts or concerns are in scope, compare them after reviewing each one. Look for duplication, conflicting guidance, gaps and unclear ownership. Recommend consolidation only when it preserves distinct behavior.
-4. Give evidence, impact and a suggested correction for each finding. Separate demonstrated problems from preferences. Leave the target unchanged.
+1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method.
+2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
+3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
+4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
+5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 ## Normalize
 
-Run [Review](#review) first. Resolve unclear choices before editing. In `preview`, show the proposed corrections and stop. Otherwise apply only authorized corrections, verify the result and report any remaining findings or checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.

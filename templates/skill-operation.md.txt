@@ -5,13 +5,17 @@ license: MIT
 metadata:
   type: operation
   org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
 {% if the skill has a governing standard %}
-  standard: {% fill the governing standard's front matter id. For an advisor, use its guide's standard. %}
+  standard: {% fill the assigned standard ID %}
 {% endif %}
 {% if the skill has an editorial owner %}
-  owner: {% fill the maintaining domain ID. For an advisor, use its guide's owner. %}
+  owner: {% fill the maintaining domain ID %}
 {% endif %}
-  tags: {% fill a YAML list of unique topic IDs. Start with the standard when assigned and include all advisor guide tags. %}
+  tags: {% fill the skill's assigned tags as a YAML list of unique topic
+    IDs. Start with the governing standard ID when assigned. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
   openclaw:
     emoji: '🤖'
@@ -41,6 +45,10 @@ metadata:
 
 1. {% fill how to resolve the target, read its current state and check authorization %}
 2. {% fill the action for each mode, separating read-only checks and previews from writes. Explain recovery after a partial write and what to read back before retrying. %}
+
+{% if build.config.js declares command entrypoints %}
+<!-- packaged-execution -->
+{% endif %}
 
 {% if the operation offers repository setup %}
 ## Setup

@@ -1,21 +1,22 @@
 import assert from 'node:assert/strict';
 
-import parseSkillFrontmatter, {
-  splitLeadingSkillFrontmatter,
-} from '../../../utils/parse-skill-frontmatter.js';
+import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
 
-describe('skills/skill-advisor/utils/parse-skill-frontmatter', () => {
-  it('should reject invalid YAML rather than accepting a second mapping colon', () => {
+describe('utils/parse-skill-frontmatter', () => {
+  it('should return null for missing or non-mapping front matter', () => {
+    assert.equal(parseSkillFrontmatter('# Example'), null);
+    assert.equal(parseSkillFrontmatter('---\n- example\n---\n'), null);
+    assert.equal(parseSkillFrontmatter('---\nexample\n---\n'), null);
+  });
+
+  it('should reject an unquoted second mapping colon', () => {
     assert.equal(
       parseSkillFrontmatter('---\ndescription: Compare fields: show changes.\n---\n'),
       null,
     );
-    assert.throws(() =>
-      splitLeadingSkillFrontmatter('---\ndescription: Compare fields: show changes.\n---\n'),
-    );
   });
 
-  it('should parse nested metadata, lists, and the remaining body', () => {
+  it('should parse nested metadata and lists without the body', () => {
     const content = `---
 name: tanaab-example
 metadata:
@@ -46,6 +47,5 @@ metadata:
       },
       name: 'tanaab-example',
     });
-    assert.equal(splitLeadingSkillFrontmatter(content).body, '# Example\n');
   });
 });

@@ -7,7 +7,7 @@ import checkTemplate from '../utils/check-template.js';
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
   process.stdout.write(
-    'Usage: bun run check:templates [file ...]\nWithout paths, check shared and skill templates.\n',
+    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check templates in this checkout.\n',
   );
   process.exit(0);
 }

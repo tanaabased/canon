@@ -1,6 +1,6 @@
 ---
 id: review
-tags: [review, audit]
+tags: [review, audit, architecture, optimization]
 status: in-progress
 ---
 

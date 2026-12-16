@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { markdown } from 'bun';
@@ -8,6 +8,7 @@ import pathExists from '../../../utils/path-exists.js';
 import { skillTypes } from './skill-contract.js';
 import {
   DEFAULT_SKILL_NAMESPACE,
+  DEFAULT_SKILL_ORG,
   SKILL_ORG_IDS,
   getSkillNamespacePrefix,
   isPluginSkillContainer,
@@ -23,25 +24,7 @@ import parseOpenAiSkillMetadata from '../utils/parse-openai-skill-metadata.js';
 import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
 import resolveSkillContainer from '../utils/resolve-skill-container.js';
 import validateOpenClawMetadata from '../utils/validate-openclaw-metadata.js';
-const AUXILIARY_DOCS = [
-  'CHANGELOG.md',
-  'INSTALLATION.md',
-  'INSTALLATION_GUIDE.md',
-  'QUICK_REFERENCE.md',
-];
-const OPTIONAL_RESOURCE_NAMES = [
-  'assets',
-  'bin',
-  'examples',
-  'guides',
-  'lib',
-  'references',
-  'scripts',
-  'templates',
-  'test',
-  'utils',
-];
-const KEBAB_CASE_HELPER_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*(\.[a-z0-9]+)?$/;
+
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 const REQUIRED_OPENAI_INTERFACE_KEYS = [
   'display_name',
@@ -82,7 +65,7 @@ function validateFrontmatter(frontmatter, { namespace, publisher, expectedType }
   if (typeof description !== 'string' || !description.trim())
     errors.push('Missing skill description.');
   if (license !== 'MIT') errors.push('Frontmatter license must equal MIT.');
-  for (const key of ['type', 'org', 'standard', 'owner', 'status', 'tags', 'openclaw']) {
+  for (const key of ['type', 'org', 'version', 'standard', 'owner', 'status', 'tags', 'openclaw']) {
     if (Object.hasOwn(frontmatter, key)) errors.push(`Use metadata.${key} in SKILL.md.`);
   }
   if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
@@ -138,14 +121,7 @@ async function checkLinks(root, source, targets, errors) {
   }
 }
 
-async function checkGuide(root, content, metadata, errors) {
-  let guide;
-  try {
-    guide = advisorGuide(content).file;
-  } catch (error) {
-    errors.push(error.message);
-    return;
-  }
+async function checkGuide(root, guide, metadata, errors) {
   const file = path.join(root, guide);
   if (!(await pathExists(file))) return;
   const guideText = await readFile(file, 'utf8');
@@ -155,26 +131,24 @@ async function checkGuide(root, content, metadata, errors) {
     errors.push(`Empty or incomplete advisor guide: ${guide}. Include frontmatter and Rules.`);
   } else {
     for (const key of ['standard', 'owner']) {
-      if (fields[key] !== metadata[key]) errors.push(`Guide and advisor disagree on ${key}.`);
+      if (fields[key] !== metadata[key]) errors.push(`${guide} and advisor disagree on ${key}.`);
     }
-    if (
-      !Array.isArray(fields.tags) ||
-      !fields.tags.every((tag) => Array.isArray(metadata.tags) && metadata.tags.includes(tag))
-    ) {
-      errors.push('Include all guide topics in metadata.tags.');
-    }
+    if (!Array.isArray(fields.tags)) errors.push(`Missing or invalid tags in ${guide}.`);
   }
-  const source =
-    fields?.version === '{{ canon_version }}'
-      ? guideText.replace(/^version: '{{ canon_version }}'$/m, '')
-      : guideText;
+  if (fields && Object.hasOwn(fields, 'version'))
+    errors.push(guide + ': only portable guide copies carry a version.');
   // Literal examples may teach guided templating or other placeholder syntax.
-  checkPlaceholders(markdown.render(source, { code: () => '', codespan: () => '' }), guide, errors);
+  checkPlaceholders(
+    markdown.render(guideText, { code: () => '', codespan: () => '' }),
+    guide,
+    errors,
+  );
   const targets = new Set(extractRelativeMarkdownLinks(guideText));
   await checkLinks(root, file, targets, errors);
+  return fields?.tags;
 }
 
-async function validateSkillMarkdown(root, content, frontmatter, format, errors) {
+async function validateSkillMarkdown(root, content, frontmatter, format, namespace, errors) {
   const type = frontmatter?.metadata?.type;
   const links = new Set(extractRelativeMarkdownLinks(content));
   await checkLinks(root, path.join(root, 'SKILL.md'), links, errors);
@@ -187,7 +161,13 @@ async function validateSkillMarkdown(root, content, frontmatter, format, errors)
   const usage = (await pathExists(readme)) ? await readFile(readme, 'utf8') : '';
   if (!usage.trim()) errors.push('Missing or empty skill README.md.');
   checkPlaceholders(usage, 'README.md', errors);
-  checkPlaceholders(content, 'SKILL.md', errors);
+  // Only the Canon build owns this placeholder, and only in metadata.version.
+  const source =
+    frontmatter.metadata?.org === DEFAULT_SKILL_ORG &&
+    frontmatter.metadata.version === '{{ canon_version }}'
+      ? content.replace(/^ {2}version: '{{ canon_version }}'$/m, '')
+      : content;
+  checkPlaceholders(source, 'SKILL.md', errors);
   const contract = skillTypes.get(type);
   if (!contract) return;
   if (!hasOrderedSkillSections(content, contract.order, contract.optional)) {
@@ -196,7 +176,26 @@ async function validateSkillMarkdown(root, content, frontmatter, format, errors)
     );
   }
   if (type === 'advisor') {
-    await checkGuide(root, content, frontmatter.metadata, errors);
+    const id = stripSkillNamespace(frontmatter.name, namespace);
+    let files;
+    try {
+      files = advisorGuide(content, id).files;
+    } catch (error) {
+      errors.push(error.message);
+      return;
+    }
+    const lists = [];
+    for (const guide of files) {
+      lists.push(await checkGuide(root, guide, frontmatter.metadata, errors));
+    }
+    const { tags } = frontmatter.metadata;
+    if (!lists.every(Array.isArray) || !Array.isArray(tags)) return;
+    const inherited = new Set(lists.flat());
+    const missing = [...inherited].filter((tag) => !tags.includes(tag));
+    const extra = tags.filter((tag) => !inherited.has(tag));
+    if (missing.length)
+      errors.push(`Missing primary guide topics in metadata.tags: ${missing.join(', ')}.`);
+    if (extra.length) errors.push(`Unexpected topics in metadata.tags: ${extra.join(', ')}.`);
   }
 }
 
@@ -236,12 +235,11 @@ function validateFolderName({ container, errors, folderName, frontmatterName, na
 }
 
 async function validateOpenAiMetadata({
-  publisher,
+  expectedColor,
   errors,
   frontmatterName,
   openAiContent,
   skillPath,
-  warnings,
 }) {
   checkPlaceholders(openAiContent, 'agents/openai.yaml', errors);
   let parsed;
@@ -265,8 +263,11 @@ async function validateOpenAiMetadata({
     }
   }
 
-  if (interfaceValues.brand_color && !HEX_COLOR_PATTERN.test(interfaceValues.brand_color)) {
+  const color = interfaceValues.brand_color?.toLowerCase();
+  if (color && !HEX_COLOR_PATTERN.test(color)) {
     errors.push('interface.brand_color must be a six-digit hexadecimal color.');
+  } else if (color && expectedColor && color !== expectedColor) {
+    errors.push(`interface.brand_color must match the Canon type color ${expectedColor}.`);
   }
 
   for (const key of ['icon_small', 'icon_large']) {
@@ -286,10 +287,6 @@ async function validateOpenAiMetadata({
     }
   }
 
-  if (publisher && interfaceValues.display_name?.toLowerCase().startsWith(`${publisher} `)) {
-    warnings.push('Prefer a display name without the publisher prefix.');
-  }
-
   if (hasDependencyToolsSection) {
     if (dependencyTools.length === 0) {
       errors.push('dependencies.tools must contain at least one tool entry when present.');
@@ -306,34 +303,6 @@ async function validateOpenAiMetadata({
   }
 }
 
-async function validateOptionalResources(skillPath, warnings) {
-  for (const docName of AUXILIARY_DOCS) {
-    if (await pathExists(path.join(skillPath, docName))) {
-      warnings.push(`Auxiliary repo-style doc present inside the skill: ${docName}`);
-    }
-  }
-
-  for (const resourceName of OPTIONAL_RESOURCE_NAMES) {
-    const resourcePath = path.join(skillPath, resourceName);
-    if (!(await pathExists(resourcePath))) {
-      continue;
-    }
-
-    const entries = await readdir(resourcePath);
-    if (entries.length === 0) {
-      warnings.push(`Empty optional resource directory: ${resourceName}/`);
-    }
-
-    for (const entry of entries) {
-      if (!KEBAB_CASE_HELPER_PATTERN.test(entry) && !entry.includes('.')) {
-        warnings.push(
-          `Repo-authored helper name should prefer kebab-case: ${resourceName}/${entry}`,
-        );
-      }
-    }
-  }
-}
-
 /**
  * Check an authored directory without generating or editing a skill.
  *
@@ -344,7 +313,7 @@ async function validateOptionalResources(skillPath, warnings) {
 export async function validateSkillDir(skillDir, options = {}) {
   const skillPath = path.resolve(skillDir);
   const errors = [];
-  const warnings = [];
+  let branding;
   const publisher = resolveSkillOrg(options.org === undefined ? options.owner : options.org);
   const namespace = normalizeSkillNamespace(options.namespace);
   const container = await resolveSkillContainer(skillPath, options.container);
@@ -362,11 +331,16 @@ export async function validateSkillDir(skillDir, options = {}) {
       { namespace, publisher, expectedType: options.expectedType },
       errors,
     );
-    await validateSkillMarkdown(skillPath, skillContent, frontmatter, format, errors);
-    if (format === 'current' && publisher === 'tanaab' && namespace === DEFAULT_SKILL_NAMESPACE) {
-      const expected = skillTypes.get(frontmatter.metadata.type)?.emoji;
-      if (expected && expected !== frontmatter.metadata.openclaw?.emoji)
-        errors.push(`Expected Canon type emoji ${expected}.`);
+    await validateSkillMarkdown(skillPath, skillContent, frontmatter, format, namespace, errors);
+    if (
+      format === 'current' &&
+      frontmatter.metadata.org === DEFAULT_SKILL_ORG &&
+      publisher === DEFAULT_SKILL_ORG &&
+      namespace === DEFAULT_SKILL_NAMESPACE
+    ) {
+      branding = skillTypes.get(frontmatter.metadata.type);
+      if (branding && branding.emoji !== frontmatter.metadata.openclaw?.emoji)
+        errors.push(`Expected Canon type emoji ${branding.emoji}.`);
     }
   }
   const frontmatterName = typeof frontmatter?.name === 'string' ? frontmatter.name : '';
@@ -379,20 +353,18 @@ export async function validateSkillDir(skillDir, options = {}) {
   });
   if (await pathExists(hostFile)) {
     await validateOpenAiMetadata({
-      publisher,
+      expectedColor: branding?.color,
       errors,
       frontmatterName,
       openAiContent: await readFile(hostFile, 'utf8'),
       skillPath,
-      warnings,
     });
   } else {
     errors.push('Missing agents/openai.yaml.');
   }
-  await validateOptionalResources(skillPath, warnings);
   return {
     errors,
-    warnings,
+    warnings: [],
     skillDir: skillPath,
     manualChecks: [
       'Try a matching request and a near miss. Verify the installed resources and behavior separately.',

@@ -23,10 +23,24 @@ test -s "$skill/README.md"
 cmp "$skill/assets/icon-small.svg" assets/composer-advisor.svg
 cmp "$skill/assets/icon-large.png" assets/icon-large.png
 
-# should change only the version in the bundled guide
+# should keep the bundled guides identical to their sources
 cd "$TMPDIR/package"
-version=$(bun -p 'require("./package.json").version')
-sed "s/^version: '{{ canon_version }}'$/version: '$version'/" guides/skill-authoring.md | cmp - skills/skill-advisor/guides/skill-authoring.md
+for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/docs-guide-authoring.md; do
+  cmp "$guide" "skills/skill-advisor/$guide" || exit 1
+done
+cmp guides/docs-changelog.md skills/changelog-advisor/guides/changelog.md
+
+# should identify the same release in both advisors and the portable changelog guide
+cd "$TMPDIR/package"
+bun -e '
+  import parse from "./utils/parse-skill-frontmatter.js";
+  const version = require("./package.json").version;
+  for (const file of ["skill-advisor/SKILL.md", "changelog-advisor/SKILL.md", "changelog-advisor/portable/changelog.md"]) {
+    const text = await Bun.file("skills/" + file).text();
+    const fields = parse(text);
+    if ((fields.metadata ?? fields).version !== version) throw Error("Wrong version in " + file);
+  }
+'
 
 # should ship the skill templates and the exact codex companion
 cd "$TMPDIR/package"

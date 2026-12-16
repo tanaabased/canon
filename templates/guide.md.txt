@@ -7,13 +7,16 @@ For example, standards/documentation.md declares docs. %}
 owner: {% fill the domain ID assigned in the request or existing guide.
 When the governing domain also maintains the guide, reuse its id. %}
 {% endif %}
-tags: {% fill a YAML list of topics from the request and, when a standard
-applies, its front matter tags. Keep only relevant tags. For a changelog
-guide, use [docs, changelog] and leave out readme. Use [] if none apply. %}
+tags: {% fill a YAML list of unique topic IDs. Match standard and owner
+to the id in the YAML front matter of standards/*.md. Read the tags
+of the matching standards only. Start with the governing standard ID
+when assigned, then select only topics that describe this guide.
+For a changelog guide, use [docs, changelog] and leave out readme.
+Add new topics to the relevant standard before using them here.
+Use [] if no tags apply. %}
 status: {% fill the guide's own editorial status. Use todo for a stub,
 in-progress while drafting, needs-review when ready for review or due
 for another review, and complete only after acceptance. %}
-version: '{{ canon_version }}'
 ---
 
 # {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
@@ -134,14 +137,25 @@ succeeded and how to correct or resume the work safely without repeating
 completed actions. For a regression,
 distinguish the broken case from the fix.
 
+When the task uses templates, compare the finished artifact with the
+applicable conditions, fixed text and fill instructions. Check the result
+against the rules even when an automated check passes.
+
+For each command, say where it runs, what it requires and whether it is
+optional. Explain which failures block success and what readers can check
+by hand if the command is unavailable. For a shared script, give one command
+using the same scripts/ path in Canon and the bundled skill. Define guide_root
+as the directory containing this guide's guides/ folder. Pass the target
+separately. A standalone contributor guide must work without the script.
+
 If verification requires commands, show them in a fenced code block.
 Default to sh unless the commands require another shell. Above each
 instruction, write a lowercase sentence starting with “# should” that
 describes one expected outcome.
 
 ```sh
-# should validate the guide structure and local links
-bun run check:guides guides/docs-guide-authoring.md
+# should validate the skill files and local links
+bun "$guide_root/scripts/validate-skill.js" --skill-dir "$target"
 ```
 
 Replace the example with the actual checks or omit the block when the

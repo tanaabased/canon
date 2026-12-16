@@ -3,19 +3,68 @@ import path from 'node:path';
 import extractRelativeMarkdownLinks from './extract-relative-markdown-links.js';
 import extractHeadings from './extract-top-level-skill-headings.js';
 
-// Both skill validation and the Canon build need to identify the same guide.
-export default function advisorGuide(content) {
-  const workflow = content.split(/^## Workflow\s*$/m)[1]?.split(/^## /m)[0] ?? '';
-  const guides = extractRelativeMarkdownLinks(workflow).filter((link) =>
-    /^\.\/guides\/[a-z0-9-]+\.md$/.test(link),
-  );
-  if (guides.length !== 1)
-    throw new Error('Workflow must link one bundled guide at ./guides/<subject>.md.');
-  const file = guides[0].slice(2);
+function section(content, title) {
+  return content.split(new RegExp('^## ' + title + '\\s*$', 'm'))[1]?.split(/^## /m)[0] ?? '';
+}
+
+function guideLinks(markdown) {
+  return extractRelativeMarkdownLinks(markdown)
+    .filter((link) => /^\.\/guides\/[a-z0-9-]+\.md$/.test(link))
+    .map((link) => link.slice(2));
+}
+
+function typeGuides(table) {
+  const [header, separator, ...rows] = table.trim().split('\n');
+  if (
+    !/^\|\s*Type\s*\|\s*Choose for\s*\|\s*Primary guide\s*\|$/.test(header) ||
+    !/^\|(?:\s*:?-{3,}:?\s*\|){3}$/.test(separator)
+  )
+    throw new Error('Use the Types table from the advisor template.');
+  const ids = new Set();
+  const files = new Set();
+  for (const row of rows) {
+    const cells = row
+      .trim()
+      .split('|')
+      .map((cell) => cell.trim());
+    const id = cells[1]?.match(/^`([a-z0-9]+(?:-[a-z0-9]+)*)`$/)?.[1];
+    const links = guideLinks(cells[3] ?? '');
+    if (
+      cells.length !== 5 ||
+      !id ||
+      ids.has(id) ||
+      !cells[2] ||
+      links.length !== 1 ||
+      files.has(links[0])
+    )
+      throw new Error(
+        'Each Types row needs a unique type ID, a selection rule and a distinct primary guide link.',
+      );
+    ids.add(id);
+    files.add(links[0]);
+  }
+  if (files.size < 2) throw new Error('Types must link at least two primary guides.');
+  return [...files];
+}
+
+// The build and validator must agree on every guide a target can select.
+export default function advisorGuide(content, skillId) {
+  const workflow = section(content, 'Workflow');
+  const files = guideLinks(workflow);
   const sections = extractHeadings(content);
   const adoption = sections.includes('## Adopt the guide');
   const update = sections.includes('## Update the guide');
   const local = workflow.match(/`contributors\/([a-z0-9-]+\.md)`/)?.[1];
+  if (sections.includes('## Types')) {
+    if (files.length || adoption || update || local)
+      throw new Error('Use Types without a single Workflow guide or contributor guide adoption.');
+    if (!workflow.includes('](#types)'))
+      throw new Error('Workflow must direct readers to the Types table.');
+    return { files: typeGuides(section(content, 'Types')), adoption: false };
+  }
+  const file = 'guides/' + skillId.replace(/-advisor$/, '') + '.md';
+  if (files.length !== 1 || files[0] !== file)
+    throw new Error('Workflow must link one bundled guide at ./' + file + '.');
   if (
     adoption !== update ||
     adoption !== Boolean(local) ||
@@ -27,9 +76,9 @@ export default function advisorGuide(content) {
   }
   if (adoption) {
     const artifact = 'portable/' + path.basename(file);
-    const instructions = content.split(/^## Adopt the guide\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+    const instructions = section(content, 'Adopt the guide');
     if (!instructions.includes('`' + artifact + '`'))
       throw new Error('Adopt the guide must use ' + artifact + '.');
   }
-  return { file, adoption };
+  return { files, adoption };
 }

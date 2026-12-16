@@ -19,7 +19,7 @@ import { promisify } from 'node:util';
 import { runCLI } from '@tanaab/codex-tools';
 import { file as bunFile } from 'bun';
 
-import { advisorGuides, pinGuideDirectories, processGuides } from '../lib/portable-guides.js';
+import { advisorGuides, processGuides } from '../lib/portable-guides.js';
 import guideRevision from '../utils/guide-revision.js';
 import stampDevelopmentVersion from '../lib/stamp-development-version.js';
 
@@ -102,7 +102,6 @@ async function packageSkills(root, tracked, revision) {
     }
   }
   await step('package skills with Codex Tools', async () => {
-    pinGuideDirectories(root, guides, revision);
     const status = await runCLI(['cloud', 'package', configPath]);
     if (status !== 0) throw new Error(`Skill packaging failed (exit ${status}).`);
   });

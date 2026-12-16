@@ -1,6 +1,6 @@
 ---
 id: work
-tags: [work, issues, milestones]
+tags: [work, issues, milestones, projects, pull-requests, planning, labels]
 status: in-progress
 ---
 
