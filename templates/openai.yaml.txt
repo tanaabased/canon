@@ -4,7 +4,7 @@ interface:
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '{% fill the project brand color or the skill type's hex color from the guide, including the leading # %}'
-  default_prompt: 'Use ${% fill the complete public name from SKILL.md %} to {% fill a short example request, doubling any single quotes for YAML %}.'
+  default_prompt: 'Use ${% fill the complete public name from SKILL.md %} to {% fill a short example request including its final punctuation, doubling any single quotes for YAML %}'
 {% if the skill requires explicit invocation %}
 policy:
   allow_implicit_invocation: false

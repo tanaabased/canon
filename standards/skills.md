@@ -85,11 +85,11 @@ Keep the public namespace in `name`. Store the following fields under `metadata`
 | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `type`     | One job from the table above.                                                                                           |
 | `org`      | Publisher, independent of the public namespace and the editorial owner.                                                 |
-| `version`  | Canon package version for a distributed skill. See [Versions](#versions).                                               |
 | `standard` | Primary governing standard's stable ID, when assigned.                                                                  |
 | `owner`    | Domain responsible for maintaining the material, when assigned.                                                         |
 | `tags`     | Unique topic IDs, starting with the standard ID when assigned. Select publisher and type by their own fields.           |
 | `status`   | The skill's [editorial status](../guides/docs-guide-authoring.md#editorial-status), tracked independently of its guide. |
+| `version`  | Canon package version for a distributed skill. See [Versions](#versions).                                               |
 | `openclaw` | OpenClaw presentation, source and applicable runtime requirements.                                                      |
 
 ### Tags

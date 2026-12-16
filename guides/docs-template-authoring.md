@@ -146,11 +146,11 @@ short_description: 'Review issues: bugs and features'
 
 ### Check the template
 
-Set `guide_root` to the directory containing this guide's `guides/` folder and `target` to the absolute path of the template. Run the checker with Bun from the target project. You can pass several template paths.
+From the project root, set `target` to the template you're checking, for example, `target="$PWD/templates/guide.md.txt"`. Then run the command from the directory containing this guide. You can pass several template paths.
 
 ```sh
 # should check the template filename and directive syntax
-bun "$guide_root/scripts/validate-template.js" "$target"
+bun ../scripts/validate-template.js "$target"
 ```
 
 Expect `passed` for each file. Fix any reported errors and rerun the check before using the template.

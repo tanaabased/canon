@@ -7,12 +7,12 @@ import checkTemplate from '../utils/check-template.js';
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
   process.stdout.write(
-    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check templates in this checkout.\n',
+    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check templates/ and skills/*/templates/ under the current directory.\n',
   );
   process.exit(0);
 }
 
-const root = path.resolve(import.meta.dir, '..');
+const root = process.cwd();
 const files = inputs.length
   ? inputs
   : globSync(['templates/**/*', 'skills/*/templates/**/*'], {
@@ -20,7 +20,7 @@ const files = inputs.length
       withFileTypes: true,
     })
       .filter((entry) => entry.isFile() || entry.isSymbolicLink())
-      .map((entry) => path.relative(process.cwd(), path.join(entry.parentPath, entry.name)))
+      .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)))
       .sort();
 
 for (const file of files) {

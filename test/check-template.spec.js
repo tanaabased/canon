@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -56,6 +56,20 @@ describe('scripts/validate-template', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /^templates\/guide\.md\.txt passed$/m);
     assert.match(result.stdout, /^skills\/task-author\/templates\/bug\.yml\.txt passed$/m);
+  });
+
+  it('should scan the calling project even when the validator lives elsewhere', () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
+    try {
+      mkdirSync(path.join(cwd, 'templates'));
+      writeFileSync(path.join(cwd, 'templates/local.md.txt'), '{% if missing %}');
+      const result = spawnSync(process.execPath, [command], { cwd, encoding: 'utf8' });
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /local\.md\.txt: line 1: .*endif/);
+      assert.equal(result.stdout, '');
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   });
 
   it('should report the failing line and renamed link while checking the remaining inputs', () => {

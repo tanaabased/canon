@@ -90,11 +90,11 @@ A caller asking for findings has not authorized a change.
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 
-For an optional structural check with Bun, set `guide_root` to the directory containing this guide's `guides/` folder and `target` to the absolute path of the skill to check. Run this from the target project. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 
 ```sh
 # should validate the skill files and local links
-bun "$guide_root/scripts/validate-skill.js" --skill-dir "$target"
+bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
 
 Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.

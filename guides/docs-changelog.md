@@ -19,7 +19,7 @@ Add entries to the unreleased section of `CHANGELOG.md`. Preserve the existing s
 
 ### Select the changes
 
-Inspect the existing changelog and use the requested change, pull request, or version range. When the range is open, refresh tags if possible and review the commits from the latest versioned tag through `HEAD`. If the tag or part of the history is unavailable, identify the gap before claiming the entries cover a release.
+Inspect the existing changelog and use the requested change, pull request, or version range. When the range is open, check the latest versioned tag against the remote if possible and review the commits from that tag through `HEAD`. During review or preview, inspect remote tags without updating local refs. If the tag or part of the history is unavailable, identify the gap before claiming the entries cover a release.
 
 Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Git log revision ranges](https://git-scm.com/docs/git-log)
 

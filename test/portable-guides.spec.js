@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import {
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
+  readlinkSync,
   realpathSync,
   rmSync,
   symlinkSync,
@@ -100,7 +103,7 @@ describe('Canon guide distribution', () => {
     assert.equal(
       readFileSync(output, 'utf8'),
       guide
-        .replace('---\n', '---\nversion: "' + version + '"\n')
+        .replace('tags: [docs]\n---', 'tags: [docs]\nversion: "' + version + '"\n---')
         .replace(
           './more.md',
           'https://github.com/tanaabased/canon/blob/' + revision + '/guides/more.md',
@@ -131,6 +134,20 @@ describe('Canon guide distribution', () => {
     assert.throws(() => advisorGuides(root, directory, canon), /mirror/);
   });
 
+  it('should reject conflicting guide paths after a correct adoption offer', () => {
+    for (const [before, after, error] of [
+      [
+        '## Search criteria',
+        'Load `contributors/other.md`.\n## Search criteria',
+        /Expected contributors\/demo.md/,
+      ],
+      ['Compare.', 'Compare with `portable/other.md`.', /Expected portable\/demo.md/],
+    ]) {
+      writeFileSync(path.join(local, 'SKILL.md'), skill.replace(before, after));
+      assert.throws(() => advisorGuides(root, directory, canon), error);
+    }
+  });
+
   it('should reject malformed guides, stale Canon links and missing files before building', () => {
     for (const [from, to, pattern] of [
       ['## Examples', '## Wrong', /template order/],
@@ -151,7 +168,7 @@ describe('Canon guide distribution', () => {
   });
 
   it('should stamp the skill and keep its internal guides unversioned', async () => {
-    for (const id of ['skill-advisor', 'changelog-advisor']) {
+    for (const id of ['skill-advisor', 'changelog-advisor', 'guide-advisor', 'template-advisor']) {
       const skillRoot = path.resolve(import.meta.dir, '../skills', id);
       const { default: config } = await import('../skills/' + id + '/build.config.js');
       assert.deepEqual(Object.keys(config.render), ['SKILL.md']);
@@ -161,6 +178,69 @@ describe('Canon guide distribution', () => {
       assert.deepEqual(stamp.delimiters, ['{{ }}']);
       for (const value of [version, '0.20.0-beta.1']) {
         assert.equal(stamp.values.canon_version({ version: value }), value);
+      }
+    }
+  });
+
+  it('should check the same project from the source and bundled guide directories', () => {
+    const file = path.join(root, 'guides/docs-demo.md');
+    const check = (directory) =>
+      spawnSync(process.execPath, ['../scripts/validate-guide.js', file], {
+        cwd: path.resolve(import.meta.dir, '..', directory),
+        encoding: 'utf8',
+      });
+    const directories = ['guides', 'skills/guide-advisor/guides'];
+    for (const directory of directories) {
+      const valid = check(directory);
+      assert.equal(valid.status, 0, valid.stderr);
+      assert.equal(valid.stdout.trim(), file + ' passed');
+    }
+    unlinkSync(path.join(root, 'guides/more.md'));
+    for (const directory of directories) {
+      const broken = check(directory);
+      assert.equal(broken.status, 1);
+      assert.match(broken.stderr, /missing or out-of-tree link/);
+    }
+  });
+
+  it('should mirror authoring resources without adopting either guide', () => {
+    const checkout = realpathSync(path.join(import.meta.dir, '..'));
+    for (const kind of ['guide', 'template']) {
+      const directory = 'skills/' + kind + '-advisor';
+      const plans = advisorGuides(checkout, directory);
+      assert.equal(plans.length, 1);
+      assert.equal(plans[0].source, 'guides/docs-' + kind + '-authoring.md');
+      assert.ok(!plans[0].adoption);
+    }
+    for (const name of readdirSync(path.join(checkout, 'standards')).filter((f) =>
+      f.endsWith('.md'),
+    )) {
+      assert.equal(
+        realpathSync(path.join(checkout, 'skills/guide-advisor/standards', name)),
+        path.join(checkout, 'standards', name),
+      );
+    }
+  });
+
+  it('should bundle each shared validator at the path its primary guides use', async () => {
+    const checkout = realpathSync(path.join(import.meta.dir, '..'));
+    for (const kind of ['guide', 'template', 'skill']) {
+      const directory = 'skills/' + kind + '-advisor';
+      const script = 'scripts/validate-' + kind + '.js';
+      const mirror = path.join(checkout, directory, script);
+      assert.ok(!path.isAbsolute(readlinkSync(mirror)));
+      assert.equal(realpathSync(mirror), path.join(checkout, script));
+      const { default: config } = await import('../' + directory + '/build.config.js');
+      assert.ok(config.entrypoints.includes(script), directory);
+      for (const { source, file } of advisorGuides(checkout, directory)) {
+        const guide = readFileSync(path.join(checkout, source), 'utf8');
+        const relative = '../' + script;
+        const command = guide.split('\n').find((line) => line.startsWith('bun ' + relative + ' '));
+        assert.ok(command?.includes('"$target"'), source);
+        for (const location of [source, path.join(directory, file)]) {
+          const entry = path.resolve(checkout, path.dirname(location), relative);
+          assert.equal(realpathSync(entry), path.join(checkout, script));
+        }
       }
     }
   });

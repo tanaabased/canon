@@ -2,7 +2,7 @@
 
 Run Canon's bundled commands from the extracted npm tarball on GitHub Actions. The Examples workflow supplies `CANON_TARBALL`, Bun, and Leia's isolated `TMPDIR`.
 
-This scenario exercises Skill Advisor validation, read-only task inspection against a fixture, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
+This scenario exercises the authoring advisors' verification commands, read-only task inspection against a fixture, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
@@ -14,7 +14,32 @@ tar -xzf "$CANON_TARBALL" -C "$TMPDIR/package" --strip-components=1
 
 ## Testing
 
+Choose the target in its project, then run the verification command from the directory containing the advisor's guide. The same relative path finds the script in Canon and in the installed skill.
+
 ```bash
+# should check a guide against the linked standard in another project
+mkdir -p "$TMPDIR/project/guides" "$TMPDIR/project/standards"
+cd "$TMPDIR/project"
+cp "$TMPDIR/package/guides/docs-changelog.md" guides/
+cp "$TMPDIR/package/standards/documentation.md" standards/
+target="$PWD/guides/docs-changelog.md"
+cd "$TMPDIR/package/skills/guide-advisor/guides"
+bun --no-install ../scripts/validate-guide.js "$target" | grep -Fx "$target passed"
+mv "$TMPDIR/project/standards/documentation.md" "$TMPDIR/project/standards/moved.md"
+if bun --no-install ../scripts/validate-guide.js "$target" > "$TMPDIR/guide.log" 2>&1; then exit 1; fi
+grep -F 'missing or out-of-tree link: ../standards/documentation.md' "$TMPDIR/guide.log"
+
+# should check the requested template and report an unfinished condition
+mkdir -p "$TMPDIR/project/templates"
+cd "$TMPDIR/project"
+target="$PWD/templates/example.md.txt"
+printf '%s\n' '# {% fill the project name from package.json %}' > "$target"
+cd "$TMPDIR/package/skills/template-advisor/guides"
+bun --no-install ../scripts/validate-template.js "$target" | grep -Fx "$target passed"
+printf '%s\n' '{% if the project has a website %}' >> "$target"
+if bun --no-install ../scripts/validate-template.js "$target" > "$TMPDIR/template.log" 2>&1; then exit 1; fi
+grep -F 'Missing endif' "$TMPDIR/template.log"
+
 # should validate the installed advisor and its bundled guide
 cd "$TMPDIR/package"
 skill=skills/skill-advisor
@@ -67,7 +92,10 @@ sed -e 's/tanaab-skill-advisor/piro-example/g' -e 's/skill-advisor/example/g' -e
 printf '## Modes\n\n| Mode | Effect | Instructions |\n| --- | --- | --- |\n| `describe` | Describe a topic. | [Workflow](#workflow) |\n\n## Workflow\n\nDescribe the selected topic.\n' >> "$TMPDIR/custom/example/SKILL.md"
 sed -e 's/tanaab-skill-advisor/piro-example/g' -e 's/#00c88a/#db2777/g' skills/skill-advisor/agents/openai.yaml > "$TMPDIR/custom/example/agents/openai.yaml"
 cp "$TMPDIR/custom/example/agents/openai.yaml" "$TMPDIR/original.yaml"
-bun --no-install skills/skill-advisor/scripts/validate-skill.js --skill-dir "$TMPDIR/custom/example" --org pirog --namespace piro --container openclaw-plugin
+cd "$TMPDIR/custom"
+target="$PWD/example"
+cd "$TMPDIR/package/skills/skill-advisor/guides"
+bun --no-install ../scripts/validate-skill.js --skill-dir "$target" --org pirog --namespace piro --container openclaw-plugin
 cmp "$TMPDIR/custom/example/agents/openai.yaml" "$TMPDIR/original.yaml"
 
 # should reject the same skill under the wrong publisher

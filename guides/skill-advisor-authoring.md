@@ -137,14 +137,14 @@ The reviewer has no boundary for the search or way to spot missing entries.
 - In a test workspace, try the README request and confirm the host selects the right skill.
 - Match the folder to the public name. Follow local links and confirm both images exist. For a packaged skill, compare files with their sources outside the checkout, allowing for declared build changes.
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
-- For a bundled check, try the guide's command against a valid and an invalid target. Compare the results from Canon and a standalone copy of the built skill. Both should report the same findings without modifying either target.
+- Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
 - Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try both an absent guide and a locally edited one. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
-For an optional structural check with Bun, set `guide_root` to the directory containing this guide's `guides/` folder and `target` to the absolute path of the skill to check. Run this from the target project. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 
 ```sh
 # should validate the skill files and local links
-bun "$guide_root/scripts/validate-skill.js" --skill-dir "$target"
+bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
 
 Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.

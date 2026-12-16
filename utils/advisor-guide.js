@@ -75,10 +75,20 @@ export default function advisorGuide(content, skillId) {
     );
   }
   if (adoption) {
-    const artifact = 'portable/' + path.basename(file);
+    const filename = path.basename(file);
+    const artifact = 'portable/' + filename;
     const instructions = section(content, 'Adopt the guide');
     if (!instructions.includes('`' + artifact + '`'))
       throw new Error('Adopt the guide must use ' + artifact + '.');
+    // A single-guide advisor must load the same guide it offers to seed and refresh.
+    for (const text of [workflow, instructions, section(content, 'Update the guide')]) {
+      for (const [, folder, name] of text.matchAll(/`(contributors|portable)\/([^`\n]+\.md)`/g)) {
+        if (name !== filename)
+          throw new Error(
+            'Expected ' + folder + '/' + filename + ', found ' + folder + '/' + name + '.',
+          );
+      }
+    }
   }
   return { files, adoption };
 }

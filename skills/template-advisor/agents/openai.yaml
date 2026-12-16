@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Template Advisor'
+  short_description: 'Write and check guided templates.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-template-advisor to review templates/guide.md.txt for ambiguous fills and incomplete conditions.'

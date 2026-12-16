@@ -143,10 +143,18 @@ against the rules even when an automated check passes.
 
 For each command, say where it runs, what it requires and whether it is
 optional. Explain which failures block success and what readers can check
-by hand if the command is unavailable. For a shared script, give one command
-using the same scripts/ path in Canon and the bundled skill. Define guide_root
-as the directory containing this guide's guides/ folder. Pass the target
-separately. A standalone contributor guide must work without the script.
+by hand if the command is unavailable.
+
+For a verification script supplied by Canon, use ../scripts/ relative
+to the directory containing this guide. The same command must work
+from that directory in Canon and in the skill. Resolve the target
+relative to the project being checked. Show how to set target before
+changing directories, for example, target="$PWD/skills/example".
+Keep Canon's own build and maintenance checks in contributor instructions.
+
+For a tool the target project supplies, show how to run it there. A
+standalone contributor guide must explain how to verify the result
+without access to Canon or the skill.
 
 If verification requires commands, show them in a fenced code block.
 Default to sh unless the commands require another shell. Above each
@@ -155,7 +163,7 @@ describes one expected outcome.
 
 ```sh
 # should validate the skill files and local links
-bun "$guide_root/scripts/validate-skill.js" --skill-dir "$target"
+bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
 
 Replace the example with the actual checks or omit the block when the

@@ -61,6 +61,7 @@
     "guides/",
     "old/guides/",
     "references/",
+    "scripts/validate-guide.js",
     "scripts/validate-skill.js",
     "scripts/validate-template.js",
     "skills/",

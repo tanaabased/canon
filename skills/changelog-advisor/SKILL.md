@@ -5,11 +5,11 @@ license: MIT
 metadata:
   type: advisor
   org: tanaab
-  version: '{{ canon_version }}'
   standard: docs
   owner: docs
   tags: [docs, changelog]
   status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/changelog-advisor
@@ -35,7 +35,7 @@ During a non-preview `write`, check for `contributors/changelog.md` in the targe
 
 ### Load primary guidance
 
-If `contributors/changelog.md` exists in the target repository, use it as the primary guide. Stop if the repository guide cannot be read. If it is absent, use the bundled guide.
+If `contributors/changelog.md` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
 
 The bundled guide is [Write a changelog entry](./guides/changelog.md).
 
@@ -47,7 +47,7 @@ For `write`, follow the primary guide and verify the result. For `review` or `no
 
 ## Search criteria
 
-Find the unreleased section of the target project's `CHANGELOG.md`. Match entries to the requested change, pull request or release range. Check for missing entries and duplicates. Include released entries as review targets only for an explicit correction to history.
+Find the unreleased section of the target project's `CHANGELOG.md`. Flag a missing file or unreleased heading. Match entries to the requested change, pull request or release range. Check for omissions and duplicates, including changes already covered in previous releases. Leave unrelated entries alone. Include released entries as review targets only for an explicit correction to history.
 
 ## Review
 
@@ -55,11 +55,12 @@ Find the unreleased section of the target project's `CHANGELOG.md`. Match entrie
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
-5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 ## Normalize
 
-Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 
 ## Adopt the guide
 

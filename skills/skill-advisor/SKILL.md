@@ -5,11 +5,11 @@ license: MIT
 metadata:
   type: advisor
   org: tanaab
-  version: '{{ canon_version }}'
   standard: skill
   owner: skill
   tags: [skill, discovery, adoption]
   status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/skill-advisor
@@ -62,8 +62,13 @@ Start with the requested skill directory or find `SKILL.md` files under the requ
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
-5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 ## Normalize
 
-Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
+
+## Related skills
+
+- `$tanaab-guide-advisor` to write a missing primary guide. In `write` mode, offer the handoff and wait for the guide before continuing with the advisor.

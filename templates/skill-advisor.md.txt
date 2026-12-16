@@ -5,9 +5,6 @@ license: MIT
 metadata:
   type: advisor
   org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
-{% if the skill ships with Canon %}
-  version: '{{ canon_version }}'
-{% endif %}
 {% if all bundled primary guides declare the same standard %}
   standard: {% fill the primary guides' standard value %}
 {% endif %}
@@ -18,6 +15,9 @@ metadata:
     primary guides, once each. Keep the standard ID first when assigned.
     Exclude supporting guides. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
   openclaw:
     emoji: '🦉'
     homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
@@ -59,7 +59,8 @@ During a non-preview `write`, check for `contributors/{% fill the bundled guide 
 ### Load primary guidance
 
 {% if the advisor offers contributor guide adoption %}
-If `contributors/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. Stop if the repository guide cannot be read. If it is absent, use the bundled guide.
+If `contributors/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
+
 {% endif %}
 {% if the advisor uses one bundled primary guide %}
 The bundled guide is {% fill a direct Markdown link using the guide title and ./guides/<subject>.md from the single-guide naming rule in the authoring guide %}.
@@ -96,11 +97,12 @@ skip generated copies and review shared symlink targets once. %}
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
-5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 ## Normalize
 
-Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 
 {% if the advisor offers contributor guide adoption %}
 ## Adopt the guide

@@ -206,7 +206,7 @@ describe('skill advisor validation', () => {
   });
 
   async function advisorFixture() {
-    const skill = await read('SKILL.md');
+    const [skill] = (await read('SKILL.md')).split('## Related skills');
     return skill.replace(
       /## Types\n[\s\S]*?\n## Search criteria/,
       '## Workflow\n\nRead [the guide](./guides/skill.md).\n\n## Search criteria',
@@ -318,7 +318,12 @@ describe('skill advisor validation', () => {
   it('should keep the fixed advisor sections and shared review and normalization instructions in sync', async () => {
     const template = await read('templates/skill-advisor.md.txt');
     const skill = await read('SKILL.md');
-    const changelog = await read('../changelog-advisor/SKILL.md');
+    const advisors = [
+      skill,
+      await read('../changelog-advisor/SKILL.md'),
+      await read('../guide-advisor/SKILL.md'),
+      await read('../template-advisor/SKILL.md'),
+    ];
     const reviewer = await read('templates/skill-review.md.txt');
     function section(text, heading) {
       return text
@@ -327,8 +332,8 @@ describe('skill advisor validation', () => {
         .trim();
     }
     for (const heading of ['Modes', 'Review', 'Normalize']) {
-      assert.equal(section(skill, heading), section(template, heading));
-      assert.equal(section(changelog, heading), section(template, heading));
+      for (const advisor of advisors)
+        assert.equal(section(advisor, heading), section(template, heading));
       if (heading !== 'Modes') assert.equal(section(reviewer, heading), section(template, heading));
     }
     assert.ok(!skill.includes('contributors/'));

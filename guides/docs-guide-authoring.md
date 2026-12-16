@@ -15,16 +15,16 @@ Write a guide when contributors need to repeat a task and make the same decision
 
 ## Before you start
 
-Skip this setup if you're checking the guide by hand. To run the optional guide checker, use the Bun version in `.bun-version`. If the project's dependencies are missing, install them from the root of your Canon checkout.
+Skip this setup if you're checking the guide by hand. The optional checker requires Bun. In a Canon source checkout, use the version in `.bun-version` and install missing dependencies from the root. The installed skill includes the checker's dependencies.
 
 ```sh
-# should install the dependencies for the guide checker
+# should install the dependencies for the guide checker in a source checkout
 bun install --frozen-lockfile --ignore-scripts
 ```
 
 ## Steps
 
-1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in `standards/*.md` and identify who maintains the guide. Use those choices to fill the template’s metadata.
+1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide. Use the matching files’ front matter to fill the template’s metadata.
 2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
 3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
 4. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
@@ -37,8 +37,8 @@ bun install --frozen-lockfile --ignore-scripts
 - Explain when the task is worth doing in **Why**. Put prerequisites and inputs in **Before you start**. Use **Rules** for conditions that determine the right outcome and **Exceptions** for cases where a rule changes.
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep decisions, essential examples and checks in the guide. A reader should be able to finish without opening a second guide. Put instructions for invoking a skill in its README.
-- For a command shared with a skill, use the same `scripts/` path in both places. Resolve it from the directory containing the guide's `guides/` folder. Pass the target separately so the command works from another project. Explain how to check a standalone copy without the tool.
-- Omit `version` from the guide. The build adds it only to [portable copies](../standards/skills.md#versions) for adoption.
+- Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.
+- Omit `version` from the guide. The build adds it only to portable copies for adoption.
 
 ### Links
 
@@ -110,17 +110,16 @@ Test links and images from each destination, including a standalone copy if the 
 
 Follow the guide without loading a skill or looking up the standard for missing rules. If you have to guess a required input, action or success condition, add it where the reader needs it.
 
-The optional checker accepts guides marked `needs-review` or `complete`. From the Canon root, substitute your guide's filename or use an unquoted wildcard to check several guides.
+For a shared script, try the documented command against a file in a separate project. Check that it inspects the requested target even when the project has no Canon scripts or package shortcuts.
+
+The optional checker accepts guides marked `needs-review` or `complete`. From the project root, set `target` to the guide you're checking, for example, `target="$PWD/guides/docs-changelog.md"`. Then run the command from the directory containing this guide.
 
 ```sh
 # should validate the guide structure and local links
-bun run check:guides guides/docs-guide-authoring.md
-
-# should check all guides with the docs prefix
-bun run check:guides guides/docs-*.md
+bun ../scripts/validate-guide.js "$target"
 ```
 
-Expect a `passed` result for each file. If a check fails, fix the reported problem and rerun the check for that file.
+To check several guides, pass their paths or set `target="$PWD/guides"` at the project root and use `"$target"/docs-*.md` as the argument. Expect a `passed` result for each file. If a check fails, fix the reported problem and rerun the check for that file.
 
 ## Exceptions
 

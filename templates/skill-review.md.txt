@@ -5,9 +5,6 @@ license: MIT
 metadata:
   type: review
   org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
-{% if the skill ships with Canon %}
-  version: '{{ canon_version }}'
-{% endif %}
 {% if the skill has a governing standard %}
   standard: {% fill the assigned standard ID %}
 {% endif %}
@@ -17,6 +14,9 @@ metadata:
   tags: {% fill the skill's assigned tags as a YAML list of unique topic
     IDs. Start with the governing standard ID when assigned. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
   openclaw:
     emoji: '🔎'
     homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
@@ -65,12 +65,13 @@ When reviewing a standard, trace the decision through links and search for the c
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
-5. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
 {% if the review supports normalization %}
 ## Normalize
 
-Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. Apply only authorized corrections, verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 {% endif %}
 
 {% if another skill owns a concrete follow-up %}

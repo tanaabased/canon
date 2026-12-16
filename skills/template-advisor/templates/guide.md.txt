@@ -1,0 +1,1 @@
+../../../templates/guide.md.txt
