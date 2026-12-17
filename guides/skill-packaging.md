@@ -1,0 +1,55 @@
+---
+standard: skill
+owner: skill
+tags: [skill, portability]
+status: needs-review
+---
+
+# Package a Canon skill
+
+**STANDARD:** [Skills](../standards/skills.md)
+
+## Why
+
+An installed skill needs to work without a Canon checkout. Package the resources its readers need and generate a separate copy of each guide that contributors will use outside the skill.
+
+## Steps
+
+1. Put `build.config.js` beside `SKILL.md`. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
+2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill.
+3. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker when the skill has commands.
+4. Import Canon's shared `render` configuration and include it in the default export. Codex Tools bundles commands from their source paths, replaces symlinks at their skill-local paths and then stamps `metadata.version` in `SKILL.md` with the prepared package version.
+5. For [portable guides](#portable-guides), add a named `canon` export. Omit it when every guide stays inside the skill.
+
+## Rules
+
+- Use `copy: []` for skill-local files and symlinks. Keep existing shared copy patterns until their readers migrate.
+- Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve guided template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
+- Reserve scripts for repeatable computation or precise sequences of effects. Keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests.
+
+### Portable guides
+
+List each skill-relative `guides/<subject>.md` once in `canon.portableGuides`. Each must link to a Canon guide that readers can follow on its own. Any skill type can generate copies. The skill's instructions determine [when to offer them](../standards/skills.md#guide-adoption).
+
+Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter.
+
+## Examples
+
+An operation that distributes two guides and keeps a third for internal use lists only the two to distribute. Keep Codex Tools options in the default export.
+
+```js
+import render from '../../lib/skill-render.js';
+
+export default { copy: [], render };
+export const canon = { portableGuides: ['guides/intake.md', 'guides/triage.md'] };
+```
+
+## Verification
+
+- Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
+- Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version.
+- Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
+
+## Related material
+
+- [Codex Tools build configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) covers copy patterns, entrypoints and rendering.

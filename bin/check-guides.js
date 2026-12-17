@@ -4,12 +4,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { checkSourceGuide } from '../lib/guide-validation.js';
-import { advisorGuides } from '../lib/portable-guides.js';
+import { skillGuides } from '../lib/portable-guides.js';
 
 const root = realpathSync(path.join(import.meta.dir, '..'));
 const inputs = process.argv.slice(2);
 if (!inputs.length || inputs.includes('--help')) {
-  process.stdout.write('Usage: bun run check:guides <guides/file.md | skills/advisor> [...]\n');
+  process.stdout.write('Usage: bun run check:guides <guides/file.md | skills/folder> [...]\n');
   if (!inputs.length) process.exitCode = 1;
 } else {
   for (const input of inputs) {
@@ -21,9 +21,9 @@ if (!inputs.length || inputs.includes('--help')) {
         if (realpathSync(config) !== config)
           throw new Error('Expected a regular Canon build config.');
         const { canon } = await import(pathToFileURL(config).href);
-        if (!advisorGuides(root, target, canon).length)
-          throw new Error('Expected a migrated advisor.');
-      } else throw new Error('Expected a Canon guide or advisor directory.');
+        if (!skillGuides(root, target, canon).length)
+          throw new Error('No current or declared guides to check.');
+      } else throw new Error('Expected a Canon guide or skill directory.');
       process.stdout.write(input + ' passed\n');
     } catch (error) {
       process.stderr.write(input + ': ' + error.message + '\n');

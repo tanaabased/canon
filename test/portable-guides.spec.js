@@ -16,7 +16,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { checkSourceGuide } from '../lib/guide-validation.js';
-import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import { skillGuides, processGuides } from '../lib/portable-guides.js';
+import advisorGuide from '../utils/advisor-guide.js';
 import parseFrontmatter from '../utils/parse-skill-frontmatter.js';
 
 describe('Canon guide distribution', () => {
@@ -78,15 +79,15 @@ describe('Canon guide distribution', () => {
     writeFileSync(path.join(root, 'examples/extra.md'), 'Optional example');
     const source = guide + '\n\nBrowse [examples](../examples/).';
     writeFileSync(path.join(root, 'guides/docs-demo.md'), source);
-    assert.throws(() => advisorGuides(root, directory, canon), /missing directory in the skill/);
+    assert.throws(() => skillGuides(root, directory, canon), /missing directory in the skill/);
     mkdirSync(path.join(local, 'examples'));
     writeFileSync(path.join(local, 'examples/local.md'), 'Bundled example');
-    advisorGuides(root, directory, canon);
+    skillGuides(root, directory, canon);
     assert.equal(readFileSync(path.join(local, 'guides/demo.md'), 'utf8'), source);
   });
 
   it('should stamp only the portable copy and reject stale or missing output', () => {
-    const plans = advisorGuides(root, directory, canon);
+    const plans = skillGuides(root, directory, canon);
     assert.equal(plans[0].source, 'guides/docs-demo.md');
     const file = path.join(local, 'guides/demo.md');
     const output = path.join(local, 'portable/demo.md');
@@ -103,15 +104,29 @@ describe('Canon guide distribution', () => {
     assert.equal(
       readFileSync(output, 'utf8'),
       guide
-        .replace('tags: [docs]\n---', 'tags: [docs]\nversion: "' + version + '"\n---')
+        .replace(
+          'tags: [docs]\n---',
+          'tags: [docs]\nmanaged-by: tanaab/canon\nsource: guides/docs-demo.md\nversion: "' +
+            version +
+            '"\n---',
+        )
         .replace(
           './more.md',
           'https://github.com/tanaabased/canon/blob/' + revision + '/guides/more.md',
         )
         .replace('](./)', '](https://github.com/tanaabased/canon/tree/' + revision + '/guides)'),
     );
-    const prepared = advisorGuides(root, directory, canon, true);
+    const prepared = skillGuides(root, directory, canon, true);
+    assert.equal(prepared[0].source, 'guides/docs-demo.md');
     processGuides(root, prepared, revision, version);
+    const portable = readFileSync(output, 'utf8');
+    writeFileSync(output, portable.replace('managed-by: tanaab/canon\n', ''));
+    assert.throws(() => processGuides(root, prepared, revision, version), /differs/);
+    writeFileSync(output, portable.replace('guides/docs-demo.md', 'guides/more.md'));
+    assert.throws(() => skillGuides(root, directory, canon, true), /does not match/);
+    writeFileSync(output, portable.replace('guides/docs-demo.md', '../outside.md'));
+    assert.throws(() => skillGuides(root, directory, canon, true), /invalid Canon guide source/);
+    writeFileSync(output, portable);
     assert.throws(() => processGuides(root, prepared, 'v0.20.0', version), /differs/);
     assert.throws(() => processGuides(root, prepared, revision, '0.20.1'), /differs/);
     assert.throws(() => processGuides(root, prepared, revision, ''), /missing package version/);
@@ -121,17 +136,59 @@ describe('Canon guide distribution', () => {
     assert.throws(() => processGuides(root, prepared, revision, version), /ENOENT/);
   });
 
-  it('should catch adoption mismatches and missing resources without copying them', () => {
+  for (const type of ['advisor', 'operation', 'review', 'generic']) {
+    it('should export only declared guides for a ' + type + ' regardless of its workflow', () => {
+      writeFileSync(
+        path.join(local, 'SKILL.md'),
+        skill.split('## Workflow')[0].replace('type: advisor', 'type: ' + type),
+      );
+      const config = { portableGuides: ['guides/demo.md', 'guides/more.md'] };
+      writeFileSync(path.join(root, 'guides/internal.md'), guide);
+      symlinkSync('../../../guides/internal.md', path.join(local, 'guides/internal.md'));
+      const plans = skillGuides(root, directory, config);
+      for (const { file, source } of plans) {
+        unlinkSync(path.join(local, file));
+        writeFileSync(path.join(local, file), readFileSync(path.join(root, source)));
+      }
+      processGuides(root, plans, 'v0.20.0', '0.20.0', true);
+      const folder = path.join(local, 'portable');
+      assert.deepEqual(readdirSync(folder).sort(), ['demo.md', 'more.md']);
+      const prepared = skillGuides(root, directory, config, true);
+      processGuides(root, prepared, 'v0.20.0', '0.20.0');
+      assert.match(
+        readFileSync(path.join(folder, 'demo.md'), 'utf8'),
+        /blob\/v0.20.0\/guides\/more.md/,
+      );
+      writeFileSync(path.join(folder, 'internal.md'), guide);
+      assert.throws(
+        () => processGuides(root, prepared, 'v0.20.0', '0.20.0'),
+        /unexpected portable/,
+      );
+    });
+  }
+
+  it('should honor explicit exports during migration without scanning legacy copies', () => {
+    writeFileSync(path.join(local, 'SKILL.md'), skill.replace('org: tanaab', 'owner: tanaab'));
+    writeFileSync(path.join(local, 'guides/legacy.md'), '# Old guide');
+    assert.deepEqual(skillGuides(root, directory), []);
+    assert.deepEqual(skillGuides(root, directory, canon), [
+      { directory, file: 'guides/demo.md', source: 'guides/docs-demo.md', portable: true },
+    ]);
+  });
+
+  it('should reject invalid declarations and missing resources without copying them', () => {
+    assert.ok(skillGuides(root, directory).every((plan) => !plan.portable));
     for (const config of [
-      undefined,
+      { portableGuides: 'guides/demo.md' },
+      { portableGuides: ['guides/demo.md', 'guides/demo.md'] },
       { portableGuides: ['guides/other.md'] },
       { portableGuides: ['../other.md'] },
     ])
-      assert.throws(() => advisorGuides(root, directory, config), /portableGuides/);
+      assert.throws(() => skillGuides(root, directory, config), /portableGuides/);
     unlinkSync(path.join(local, 'guides/more.md'));
-    assert.throws(() => advisorGuides(root, directory, canon), /mirror/);
+    assert.throws(() => skillGuides(root, directory, canon), /mirror/);
     writeFileSync(path.join(local, 'guides/more.md'), '# Example');
-    assert.throws(() => advisorGuides(root, directory, canon), /mirror/);
+    assert.throws(() => skillGuides(root, directory, canon), /mirror/);
   });
 
   it('should reject conflicting guide paths after a correct adoption offer', () => {
@@ -143,8 +200,7 @@ describe('Canon guide distribution', () => {
       ],
       ['Compare.', 'Compare with `portable/other.md`.', /Expected portable\/demo.md/],
     ]) {
-      writeFileSync(path.join(local, 'SKILL.md'), skill.replace(before, after));
-      assert.throws(() => advisorGuides(root, directory, canon), error);
+      assert.throws(() => advisorGuide(skill.replace(before, after), 'demo-advisor'), error);
     }
   });
 
@@ -154,6 +210,8 @@ describe('Canon guide distribution', () => {
       ['Share a result.', '{% fill why %}', /instructions/],
       ['needs-review', 'draft', /front matter/],
       ['status: needs-review', 'status: needs-review\nversion: 1', /only portable/],
+      ['status: needs-review', 'status: needs-review\nmanaged-by: tanaab/canon', /only portable/],
+      ['status: needs-review', 'status: needs-review\nsource: guides/demo.md', /only portable/],
       ['./more.md', './missing.md', /missing/],
       ['[the example](./more.md#example)', '![image](./)', /image file/],
       [
@@ -213,10 +271,10 @@ describe('Canon guide distribution', () => {
     const checkout = realpathSync(path.join(import.meta.dir, '..'));
     for (const kind of ['guide', 'template']) {
       const directory = 'skills/' + kind + '-advisor';
-      const plans = advisorGuides(checkout, directory);
+      const plans = skillGuides(checkout, directory);
       assert.equal(plans.length, 1);
       assert.equal(plans[0].source, 'guides/docs-' + kind + '-authoring.md');
-      assert.ok(!plans[0].adoption);
+      assert.ok(!plans[0].portable);
     }
     for (const name of readdirSync(path.join(checkout, 'standards')).filter((f) =>
       f.endsWith('.md'),
@@ -238,7 +296,12 @@ describe('Canon guide distribution', () => {
       assert.equal(realpathSync(mirror), path.join(checkout, script));
       const { default: config } = await import('../' + directory + '/build.config.js');
       assert.ok(config.entrypoints.includes(script), directory);
-      for (const { source, file } of advisorGuides(checkout, directory)) {
+      const { files } = advisorGuide(
+        readFileSync(path.join(checkout, directory, 'SKILL.md'), 'utf8'),
+        kind + '-advisor',
+      );
+      for (const { source, file } of skillGuides(checkout, directory)) {
+        if (!files.includes(file)) continue;
         const guide = readFileSync(path.join(checkout, source), 'utf8');
         const relative = '../' + script;
         const command = guide.split('\n').find((line) => line.startsWith('bun ' + relative + ' '));
@@ -255,17 +318,23 @@ describe('Canon guide distribution', () => {
     const checkout = realpathSync(path.join(import.meta.dir, '..'));
     for (const file of ['docs-guide-authoring', 'docs-template-authoring', 'skill-authoring'])
       checkSourceGuide(checkout, 'guides/' + file + '.md');
-    const plans = advisorGuides(checkout, 'skills/skill-advisor');
+    const plans = skillGuides(checkout, 'skills/skill-advisor');
     assert.deepEqual(plans.map((plan) => plan.file).sort(), [
+      'guides/docs-guide-authoring.md',
       'guides/skill-advisor-authoring.md',
+      'guides/skill-authoring.md',
       'guides/skill-generic-authoring.md',
       'guides/skill-operation-authoring.md',
+      'guides/skill-packaging.md',
       'guides/skill-review-authoring.md',
     ]);
-    assert.ok(plans.every((plan) => !plan.adoption));
-    assert.throws(
-      () => advisorGuides(checkout, 'skills/skill-advisor', { portableGuides: [plans[0].file] }),
-      /portableGuides/,
+    assert.ok(plans.every((plan) => !plan.portable));
+    const selected = skillGuides(checkout, 'skills/skill-advisor', {
+      portableGuides: ['guides/skill-packaging.md'],
+    });
+    assert.deepEqual(
+      selected.filter((plan) => plan.portable).map((plan) => plan.file),
+      ['guides/skill-packaging.md'],
     );
   });
 });

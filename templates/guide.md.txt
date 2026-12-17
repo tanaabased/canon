@@ -16,7 +16,8 @@ Add new topics to the relevant standard before using them here.
 Use [] if no tags apply. %}
 status: {% fill the guide's own editorial status. Use todo for a stub,
 in-progress while drafting, needs-review when ready for review or due
-for another review, and complete only after acceptance. %}
+for another review, and complete only after acceptance. Leave managed-by,
+source and version to the portable guide build. %}
 ---
 
 # {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}

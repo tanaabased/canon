@@ -26,7 +26,7 @@ Decide whether the skill needs bundled commands before processing the templates.
 3. Evaluate each block between `{% if condition %}` and `{% endif %}` before filling values. Decide each repeated condition once across all three files. Keep the contents of matching blocks, discard the others and remove all conditional markers.
 4. Read each remaining `{% fill instruction %}` in full, including any continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 5. Check that **Search criteria** can find missing artifacts as well as existing ones. Match the README example and Codex prompt to a supported mode. Update callers on a rename.
-6. Add [artwork](#artwork) and [package the resources](#packaging). For adoption, also configure the [portable guide](#portable-guides).
+6. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). For adoption, declare the single guide named in **Workflow** as [portable](./skill-packaging.md#portable-guides).
 7. Check the finished Markdown and YAML and [verify the skill](#verification).
 
 ## Rules
@@ -68,36 +68,6 @@ Keep the Codex template's icon paths relative to the skill directory. Use Canon'
 - Give humans and agents the same command. For a standalone contributor guide, provide a way to verify the result without the skill.
 - State when a check must run and which findings block success. A missing required check leaves verification incomplete. An advisory finding calls for judgment. A skipped optional check still leaves the reader responsible for checking the result.
 
-### Packaging
-
-- In Canon, create relative symlinks from the skill to both icons, each primary guide and any shared resources it needs. Track the links and their targets in Git. Codex Tools [replaces each link with its target](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#symlinks) at the skill-local path during packaging.
-- Mirror relative file and image links from each guide, including supporting guides. Keep guided template filenames intact. A directory link must resolve inside the skill. Link required files individually.
-- Add directories only as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Name other skills by their public catalog name.
-- Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files. Put [`build.config.js`](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) beside each one. Use `copy: []` for local files and symlinks. Use `copy` for additional repository files. Keep existing shared copy patterns until their readers migrate.
-- Reserve scripts for repeatable computation or precise sequences of effects. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker for those commands.
-- Keep a skill's private commands in its own `scripts/`. When a guide and a skill share a command, put the source in Canon's root `scripts/` and symlink it at the same path inside the skill. Write imports relative to the source. Track imported project files. Codex Tools bundles from the original paths before replacing the link with the bundled command.
-- Import Canon's shared `render` configuration to stamp `metadata.version` in `SKILL.md` after bundling. Use the prepared package version for development builds and releases. Keep the bundled guides unchanged.
-
-For example, a Canon advisor with no commands can use this `build.config.js`.
-
-```js
-import render from '../../lib/skill-render.js';
-
-export default { copy: [], render };
-```
-
-### Portable guides
-
-For an advisor that offers adoption, add a named export to its `build.config.js`. List the skill-relative guide path used in **Workflow**. Keep Codex Tools options in the default export.
-
-```js
-export const canon = { portableGuides: ['guides/changelog.md'] };
-```
-
-After Codex Tools stamps the skill, Canon copies the bundled guide to `portable/changelog.md` and adds the package version to its front matter. It pins relative file, directory and image links to the exact release tag at the source commit, including beta tags. Development links use the full commit SHA. Same-page anchors, external URLs and code examples stay intact. A dirty development build links to the committed source, so use a published build for adoption.
-
-Leave `portable/` out of source control. The portable copy is only for adoption and refresh.
-
 ## Examples
 
 ### Shared validator
@@ -135,7 +105,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For a packaged skill, compare files with their sources outside the checkout, allowing for declared build changes.
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
 - Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try both an absent guide and a locally edited one. For **Types**, try a mixed collection and confirm each target uses its own guide.

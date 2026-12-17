@@ -4,6 +4,7 @@ import path from 'node:path';
 import { markdown } from 'bun';
 
 import advisorGuide from '../../../utils/advisor-guide.js';
+import { bundledGuides, hasManagementMetadata } from '../../../utils/skill-guides.js';
 import pathExists from '../../../utils/path-exists.js';
 import { skillTypes } from './skill-contract.js';
 import {
@@ -123,20 +124,24 @@ async function checkLinks(root, source, targets, errors) {
 
 async function checkGuide(root, guide, metadata, errors) {
   const file = path.join(root, guide);
-  if (!(await pathExists(file))) return;
+  if (!(await pathExists(file))) {
+    errors.push('Missing bundled guide: ' + guide);
+    return;
+  }
   const guideText = await readFile(file, 'utf8');
   const fields = parseSkillFrontmatter(guideText);
   const headings = extractTopLevelSkillHeadings(guideText);
   if (!fields || !headings.includes('## Rules')) {
-    errors.push(`Empty or incomplete advisor guide: ${guide}. Include frontmatter and Rules.`);
+    errors.push(`Empty or incomplete bundled guide: ${guide}. Include frontmatter and Rules.`);
   } else {
     for (const key of ['standard', 'owner']) {
-      if (fields[key] !== metadata[key]) errors.push(`${guide} and advisor disagree on ${key}.`);
+      if (metadata && fields[key] !== metadata[key])
+        errors.push(`${guide} and advisor disagree on ${key}.`);
     }
     if (!Array.isArray(fields.tags)) errors.push(`Missing or invalid tags in ${guide}.`);
   }
-  if (fields && Object.hasOwn(fields, 'version'))
-    errors.push(guide + ': only portable guide copies carry a version.');
+  if (fields && hasManagementMetadata(fields))
+    errors.push(guide + ': only portable guide copies carry managed-by, source or version.');
   // Literal examples may teach guided templating or other placeholder syntax.
   checkPlaceholders(
     markdown.render(guideText, { code: () => '', codespan: () => '' }),
@@ -175,19 +180,28 @@ async function validateSkillMarkdown(root, content, frontmatter, format, namespa
       `Expected ${type} sections in template order: ${contract.order.slice(1).join(', ')}.`,
     );
   }
+  let files = [];
   if (type === 'advisor') {
     const id = stripSkillNamespace(frontmatter.name, namespace);
-    let files;
     try {
       files = advisorGuide(content, id).files;
     } catch (error) {
       errors.push(error.message);
       return;
     }
-    const lists = [];
-    for (const guide of files) {
-      lists.push(await checkGuide(root, guide, frontmatter.metadata, errors));
-    }
+  }
+  const lists = [];
+  for (const guide of bundledGuides(root)) {
+    const primary = files.includes(guide);
+    const topics = await checkGuide(
+      root,
+      guide,
+      primary ? frontmatter.metadata : undefined,
+      errors,
+    );
+    if (primary) lists.push(topics);
+  }
+  if (type === 'advisor') {
     const { tags } = frontmatter.metadata;
     if (!lists.every(Array.isArray) || !Array.isArray(tags)) return;
     const inherited = new Set(lists.flat());

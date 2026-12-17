@@ -52,6 +52,37 @@ describe('skill advisor validation', () => {
     assert.deepEqual((await validateSkillDir(advisor)).errors, []);
   });
 
+  it('should check links inside an operation guide without inheriting its metadata', async () => {
+    await writeSkill(example + '\nRead [cards](./guides/cards.md).');
+    await mkdir(path.join(dir, 'guides'));
+    await writeFile(
+      path.join(dir, 'guides/cards.md'),
+      '---\nstandard: docs\ntags: [docs]\n---\n# Cards\n## Rules\nUse [the form](../templates/bug.yml.txt).',
+    );
+    assert.match((await check()).join(), /Broken relative link in guides\/cards.md/);
+    await mkdir(path.join(dir, 'templates'));
+    await writeFile(path.join(dir, 'templates/bug.yml.txt'), 'name: Bug');
+    assert.deepEqual(await check(), []);
+  });
+
+  it('should allow independent setup and refresh sections and require operation outcomes', async () => {
+    for (const sections of [
+      ['Seed materials'],
+      ['Update materials'],
+      ['Seed materials', 'Update materials'],
+    ]) {
+      const optional = sections
+        .map((title) => '## ' + title + '\n\nFollow the request.\n\n')
+        .join('');
+      await writeSkill(example.replace('## Verification', optional + '## Verification'));
+      assert.deepEqual(await check(), []);
+    }
+    for (const title of ['Failure handling', 'Output']) {
+      await writeSkill(example.replace('## ' + title, ''));
+      assert.match((await check()).join(), /template order/);
+    }
+  });
+
   it('should require a filled-in readme for a migrated skill', async () => {
     await writeSkill();
     const file = path.join(dir, 'README.md');
@@ -96,7 +127,14 @@ describe('skill advisor validation', () => {
       assert.equal(template.match(/<!-- packaged-execution -->/g)?.length, 1, type);
       const required = {
         advisor: ['Modes', 'Workflow', 'Search criteria', 'Review', 'Normalize'],
-        operation: ['Modes', 'Target and inputs', 'Workflow', 'Verification'],
+        operation: [
+          'Modes',
+          'Target and inputs',
+          'Workflow',
+          'Verification',
+          'Failure handling',
+          'Output',
+        ],
         review: ['Modes', 'Scope', 'Method', 'Review'],
         generic: ['Modes', 'Workflow'],
       };
@@ -277,7 +315,10 @@ describe('skill advisor validation', () => {
       path.join(dir, 'guides/skill.md'),
       '---\ntags: [discovery]\n---\n# Write one\n## Rules\nRead [more](./support.md).',
     );
-    await writeFile(path.join(dir, 'guides/support.md'), '---\ntags: [docs]\n---\n# More');
+    await writeFile(
+      path.join(dir, 'guides/support.md'),
+      '---\ntags: [docs]\n---\n# More\n## Rules\nCheck it.',
+    );
     assert.deepEqual(await check(), []);
     await writeSkill(skill.replace('[discovery]', '[discovery, docs]'), host);
     assert.match((await check()).join(), /Unexpected topics in metadata.tags: docs/);
@@ -297,7 +338,7 @@ describe('skill advisor validation', () => {
     assert.match((await check()).join(), /Workflow must link.*guides\/skill.md/);
     await writeSkill(content, await read('agents/openai.yaml'));
     await writeFile(file, '');
-    assert.match((await check()).join(), /incomplete advisor guide/);
+    assert.match((await check()).join(), /incomplete bundled guide/);
     const guide =
       (await read('guides/skill-authoring.md')).split('## Rules')[0] + '## Rules\nUse a guide.\n';
     await mkdir(path.join(dir, 'standards'));
@@ -307,8 +348,10 @@ describe('skill advisor validation', () => {
     );
     await writeFile(file, guide + '\n[Missing](./missing.md)');
     assert.match((await check()).join(), /Broken relative link in guides/);
-    await writeFile(file, guide.replace('---\n', '---\nversion: 1\n'));
-    assert.match((await check()).join(), /only portable/);
+    for (const field of ['managed-by: tanaab/canon', 'source: guides/example.md', 'version: 1']) {
+      await writeFile(file, guide.replace('---\n', '---\n' + field + '\n'));
+      assert.match((await check()).join(), /only portable/);
+    }
     await writeFile(file, guide + '\nUnresolved: {{ canon_version }}');
     assert.match((await check()).join(), /Unresolved placeholders.*canon_version/);
     await writeFile(file, guide.replace('discovery, adoption', 'discovery, adoption, extra'));

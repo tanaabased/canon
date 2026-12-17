@@ -50,7 +50,7 @@ cmp "$skill/assets/icon-large.png" assets/icon-large.png
 
 # should keep the bundled guides identical to their sources
 cd "$TMPDIR/package"
-for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/docs-guide-authoring.md; do
+for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/skill-packaging.md guides/docs-guide-authoring.md; do
   cmp "$guide" "skills/skill-advisor/$guide" || exit 1
 done
 cmp guides/docs-changelog.md skills/changelog-advisor/guides/changelog.md

@@ -31,34 +31,153 @@ metadata:
 
 | Mode | Effect | Instructions |
 | --- | --- | --- |
-{% fill one table row per supported mode with its machine name, effect and link to the matching section %}
+{% fill one row per supported mode. Use a machine name in backticks, state
+what it reads or changes and link to the instructions. Prefer write for
+creation or revision, review for findings and normalize for corrections.
+Use a more specific verb when it clarifies the effect. %}
 
 {% if a mode supports preview %}
-{% fill the modes that support preview and what each shows without writing %}
+{% fill which modes support preview and what proposed changes and
+side effects to show. A preview makes no changes, including setup. %}
 {% endif %}
 
 ## Target and inputs
 
-{% fill the result, where it lives and the authoritative inputs. For issue creation, identify the repository and its issue form. %}
+{% fill how to identify the exact target and intended result. Name the
+required and optional inputs, where to find them and the access each
+action needs. Distinguish opening an issue from changing a repository's
+forms, or drafting a campaign from sending it to subscribers. %}
 
 ## Workflow
 
-1. {% fill how to resolve the target, read its current state and check authorization %}
-2. {% fill the action for each mode, separating read-only checks and previews from writes. Explain recovery after a partial write and what to read back before retrying. %}
+### {% fill "Resolve inputs" unless a more specific heading such as "Select the issue form" describes the decision better %}
+
+{% fill the ordered checks to run before acting. For each decision, name
+the source that governs it, how to identify the applicable record or
+revision, how to check freshness and what wins if sources disagree.
+For example, take rates from the agreement effective for the billing
+period and hours from approved time entries. Stop on conflicting rates
+unless a stated precedence rule resolves them.
+
+Link required bundled files directly. Require reading the selected form,
+guide or instructions in full. Give self-contained procedures inline.
+Distinguish confirmed absence from denied access, stale data and
+ambiguous matches. Specify when to stop, ask or use a named fallback.
+
+For GitHub issues, inspect the target repository's chooser rules and
+available forms first. Select by the requested outcome, including custom
+forms. An applicable local form governs regardless of who manages it.
+Give the exact fallback for a missing form when setup is unavailable
+or declined and the repository allows it. %}
+
+{% if the operation can act on a batch %}
+### Select the batch
+
+{% fill the selection criteria, exclusions, limits and stable identifier
+for each item. Fix the target list before acting and remove duplicates.
+For example, select eligible CRM contacts once by contact ID, then
+recheck opt-outs before sending. State which failures stop the batch,
+which allow other items to proceed and how to report and resume each
+item without repeating completed or uncertain writes. %}
+{% endif %}
+
+### Execute the requested mode
+
+{% fill the sequence for each mode. Give shared actions once. Check
+authorization before each change, distinguish previews from requests to
+act and keep read-only modes free of writes. For normalization, inspect
+the existing result first and skip changes already satisfied. If the
+operation uses guided templates directly, include the processing steps
+where it produces the files. %}
+
+{% if the operation pauses for approval, a handoff or an external result %}
+### Pause and resume
+
+{% fill where to pause, what has already happened, what must wait and
+which record or decision permits the next action. On resume, read back
+the target and recheck the inputs and authorization. Explain what to
+recompute if they changed. For example, an approved invoice draft
+cannot authorize sending a revised amount. %}
+{% endif %}
 
 {% if build.config.js declares command entrypoints %}
 <!-- packaged-execution -->
 {% endif %}
 
-{% if the operation offers repository setup %}
-## Setup
+{% if the operation offers to seed missing repository materials %}
+## Seed materials
 
-{% fill which native files or settings to offer separately and how to preserve local choices during setup and updates %}
+Offer setup only during a non-preview `write` when the destination is confirmed missing. Obtain agreement separately from the requested operation. Recheck the destination before copying and preserve existing files.
+
+{% fill the source, destination, selection rule and native checks for
+each file. Link bundled templates directly and include processing steps.
+For each guide, name the installed portable/<subject>.md, copy it
+unchanged and link it from CONTRIBUTING.md and AGENTS.md. Skip guide
+setup from GitHub or unbuilt source.
+Preserve management metadata on managed copies. Leave starters unmarked.
+For example, manage GitHub issue forms and offer config.yml as a starter,
+or seed a repository-owned campaign brief. Explain how to continue when
+setup is declined or a distribution copy is unavailable. %}
+{% endif %}
+
+{% if the operation supports refreshing managed repository materials %}
+## Update materials
+
+Refresh only on request. Never prompt during ordinary work. Leave unmarked files and starters alone. Check `managed-by: tanaab/canon`, the expected `source` and the recorded `version` before updating.
+
+{% fill the supported destinations and how to find the recorded
+baseline and new distribution copy. For guides, require the installed
+portable copy. Compare both versions with the local file, merge compatible
+edits and verify the result before advancing the version. Preserve the
+file and report any unresolved conflict or missing baseline. Skip
+unchanged files. %}
 {% endif %}
 
 ## Verification
 
-{% fill the observable evidence of success and the output the caller receives. For an issue, return the URL and verify its saved fields. %}
+{% fill how to verify each result against its authoritative source. For
+writes, read back the exact target and compare intended and saved values.
+For previews, verify the proposed result without writing. Distinguish a
+confirmed result from an accepted request or an unchecked field. %}
+
+## Failure handling
+
+{% fill what to do when inputs, permissions or evidence are missing.
+For a partial or uncertain write, identify completed effects, inspect the
+target before retrying and resume only unresolved authorized work. Never
+repeat a denied action or duplicate a possible success. %}
+
+## Output
+
+{% fill the default format and destination, how to request alternatives
+and which modes support them. Include at least one format below. Name
+the facts the caller needs for each outcome, including partial results
+and any next action. Keep the same evidence and authorization boundaries
+in every format. Separate the caller's report from any published content. %}
+
+{% if the operation returns Markdown cards %}
+### Markdown cards
+
+{% fill a direct link to the bundled Markdown cards guide and an instruction
+to read it before formatting. Specify the title, purpose emoji, fields
+and verified links for each outcome. Leave shared layout rules in the guide. %}
+{% endif %}
+
+{% if the operation returns JSON %}
+### JSON
+
+{% fill the schema inline or link the bundled schema. Define field names,
+types, required and optional values, allowed outcomes and how to represent
+missing evidence, previews and errors where applicable. Return valid JSON
+alone, without a Markdown fence, card or surrounding prose. %}
+{% endif %}
+
+{% if the operation returns another format %}
+### {% fill the name of the other format or a collective heading for several %}
+
+{% fill each remaining format's structure, destination and how the caller
+can recognize success or failure. Include a short example when useful. %}
+{% endif %}
 
 {% if another skill owns a concrete follow-up %}
 ## Related skills

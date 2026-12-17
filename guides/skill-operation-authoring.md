@@ -11,29 +11,33 @@ status: needs-review
 
 ## Why
 
-Write an operation when someone regularly asks an agent to deliver a specific result for a target. Naming the target and the evidence of success helps the caller tell what happened, especially when only part of a request succeeded.
-
-## Before you start
-
-Identify the target, its authoritative inputs and the result the caller can verify. List the permissions each action needs.
-
-Check existing skills for the same trigger. Extend an existing skill when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+Write an operation skill when people repeatedly ask an agent to complete a task on their behalf. For example, Task Author uses a repository's issue form to open a GitHub issue, then checks what GitHub saved. If the issue was created but a field couldn't be set, the caller knows which part still needs attention.
 
 ## Steps
 
-1. Create the skill directory. Copy the [operation template](../templates/skill-operation.md.txt) to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For updates, compare complete copies with the existing files and preserve local choices.
-2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and remove all conditional markers.
-3. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
-4. Fill in **Modes**, **Target and inputs**, **Workflow** and **Verification**. Describe any optional repository setup separately in **Setup**.
-5. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](#packaging). Update callers on a rename.
-6. Check the finished Markdown and YAML and [verify the skill](#verification).
+1. Check existing skills for the same trigger. Identify the target, [authoritative inputs](#authoritative-inputs), permissions and observable result for each mode.
+2. Create the skill directory. Copy the complete [operation template](../templates/skill-operation.md.txt) to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For updates, compare separate copies with the existing files and preserve local choices.
+3. Evaluate each block between `{% if condition %}` and `{% endif %}` before filling values. Decide each repeated condition once across all three files. Keep matching contents, discard the others and remove all conditional markers.
+4. Read each remaining `{% fill instruction %}` in full, including continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
+5. Match the README example and Codex prompt to a supported mode and its expected output. Update callers on a rename.
+6. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
+7. Check the finished Markdown and YAML and [verify the skill](#verification).
 
 ## Rules
 
-- Give each mode a target, effect and observable result. Use `write` for creating or updating, `review` for read-only findings and `normalize` for checking, correcting and verifying. Use a specific verb such as `publish` when it makes the effect clearer.
-- Prefer the target's native inputs. For example, read a repository's issue forms before drafting issues. If the operation processes templates directly, put their selection, copying, conditions, fills and checks in **Workflow**.
-- Check authorization before making changes. Identify which modes support `preview` and show their proposed effects without writing. Offer setup separately and preserve existing repository choices.
-- After a write, read back the saved result. On partial failure, report what succeeded and what remains. Inspect the target again before retrying so a retry cannot create a duplicate.
+- Extend an existing operation when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+- Choose the [modes](../standards/skills.md#modes) the job needs. Keep the action independent of the [output format](../standards/skills.md#output). A JSON preview of a new issue must leave GitHub unchanged.
+- Give each mode a way to verify the result and recover from failure. A caller should know what succeeded, what remains uncertain and which action is safe next.
+
+### Authoritative inputs
+
+Choose the source that a person would trust for each decision. For example, Task Author and a person filing an issue share the repository's form. Only the person needs a walkthrough of GitHub's interface. The operation can use a separate guide to format its reply.
+
+### Repository materials
+
+Declare each guide the operation distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files or refresh [managed files](../standards/skills.md#repository-materials). Keep the instructions for [processing templates](../standards/skills.md#guided-template-processing) with the action that creates the files.
+
+For example, Task Author can offer managed issue forms and a repository-owned `config.yml` starter. If setup is declined and the repository permits intake without a form, use a bundled form to draft the issue without changing the repository. A custom local form still governs when it applies.
 
 ### Identity and discovery
 
@@ -41,17 +45,14 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
 - When migrating, move a legacy publisher from `owner` to `org`. Recheck the scope if several standards seem to govern the job. Check tag consumers before removing legacy tags.
-- Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🤖 `#db2777` for this type.
+- Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Assign [metadata](../standards/skills.md#metadata) for the operation's own job. Using a guide to format output doesn't add its tags.
 - Include a remote prompt only when the agent can work from source.
 
-### Packaging
+### Artwork
 
-- In Canon, link `assets/composer-operation.svg` and `assets/icon-large.png` from the repository to `assets/icon-small.svg` and `assets/icon-large.png` inside the skill.
-- Add directories only as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Name other skills by their public catalog name.
-- Mirror relative links inside the skill, including links from supporting guides. Track both ends of each relative symlink. Keep guided template filenames intact. A directory link must resolve inside the skill. Link required files individually.
-- Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files. Put `build.config.js` beside each one. Use `copy: []` for local files and links. Use `copy` for additional repository files. Keep shared copy patterns until their readers migrate.
-- Reserve scripts for repeatable computation or precise sequences of effects. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. Keep private commands in the skill’s `scripts/`. For a command shared with a guide, mirror the script from Canon’s root `scripts/` with a relative symlink. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker for those commands.
-- Codex Tools bundles commands from their source paths before replacing symlinks and applying `render`. In Canon, add `import render from '../../lib/skill-render.js';` to `build.config.js` and include `render` in the default export. This stamps `metadata.version` in `SKILL.md` with the prepared package version.
+Canon's [operation branding](../standards/skills.md#types) is 🤖 `#db2777`. Set `metadata.openclaw.emoji` in `SKILL.md` and `interface.brand_color` in `agents/openai.yaml` to match. Use the Codex template's skill-relative icon paths. Preserve other projects' branding and host settings.
+
+In Canon, create relative symlinks from `assets/icon-small.svg` and `assets/icon-large.png` inside the skill to the repository's `assets/composer-operation.svg` and `assets/icon-large.png`.
 
 ## Examples
 
@@ -103,12 +104,29 @@ Use one issue URL and the conversation visible to the caller.
 
 ## Workflow
 
-1. Read the issue and its comments with the caller's access. Leave GitHub unchanged.
-2. Summarize the request, latest decision and unresolved blockers. Cite the source of each decision.
+### Read the discussion
+
+Read the issue and its comments with the caller's access. Use the latest confirmed decision when it supersedes an earlier proposal.
+
+### Execute the requested mode
+
+Summarize the request, latest decision and unresolved blockers. Leave GitHub unchanged.
 
 ## Verification
 
-Check each claim against the linked issue. Identify any inaccessible comments.
+Check each claim against the issue or a specific comment.
+
+## Failure handling
+
+If the issue is inaccessible, ask for its text. If only part of the discussion is available, identify the gap and leave unsupported conclusions open.
+
+## Output
+
+Return a short text summary in chat.
+
+### Summary
+
+Lead with the current scope. Cite the source of each decision and list remaining blockers and any gaps in coverage.
 ```
 
 ### agents/openai.yaml
@@ -160,9 +178,11 @@ This description could trigger for almost any repository task.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For a packaged skill, compare files with their sources outside the checkout, allowing for declared build changes.
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
-- Before changing a tool recommendation, check the upstream evidence and the cost of switching.
+- For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
+- Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.
+- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try a requested refresh with compatible local edits and then a conflict. Confirm starters stay untouched.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 
@@ -176,4 +196,3 @@ Expect `status: ok`. Correct errors and rerun the check. Assess warnings separat
 ## Related material
 
 - [Skill reader formats](../references/skill-reader-formats.md) lists the file types tested in Codex Cloud.
-- [Codex Tools configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) describes build options and value functions.

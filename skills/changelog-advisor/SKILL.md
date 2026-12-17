@@ -64,11 +64,13 @@ Run [Review](#review) first. In `preview`, show the proposed corrections and sto
 
 ## Adopt the guide
 
-On request or acceptance, copy this installed skill's complete `portable/changelog.md` unchanged to the target repository's missing `contributors/changelog.md`. If the portable file is unavailable, skip adoption and explain why. Preserve existing content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
+On request or acceptance, copy this installed skill's complete `portable/changelog.md` unchanged to the target repository's missing `contributors/changelog.md`. Before copying, confirm the destination is still missing and the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve existing content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 
-On request, compare the recorded baseline, the target repository's `contributors/changelog.md` and this installed skill's `portable/changelog.md`. If the portable copy is unavailable, skip the refresh. Preserve local decisions. Surface conflicts or a missing baseline before overwriting changes. Reconcile links and version after applying agreed updates. Leave an aligned repository untouched.
+Refresh only on request. Use the target repository's `contributors/changelog.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. A version alone doesn't establish management.
+
+Compare the local guide, its recorded baseline and this installed skill's `portable/changelog.md`. Check that both copies carry the Canon marker, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
 
 ## Related skills
 

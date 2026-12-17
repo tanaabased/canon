@@ -3,41 +3,31 @@ standard: work
 owner: work
 tags: [work, issues]
 status: needs-review
-version: null
 ---
 
 # Create a GitHub issue
 
-**STANDARD:** [Work](https://github.com/tanaabased/canon/blob/main/standards/work.md)
+**STANDARD:** [Work](../standards/work.md)
 
 ## Why
 
-A clear issue gives the next person enough information to understand the problem and recognize a successful result.
-
-## Rules
-
-Open the issue in the GitHub repository that owns the work. Keep it focused on one outcome. Use the project's private reporting channel for security vulnerabilities. Remove secrets and personal information from screenshots and logs.
+Open an issue to give a bug, request or task a place where people can discuss it and track the outcome.
 
 ## Steps
 
-1. Search the repository's **Issues** for the same request. If one exists, add any new evidence there.
-2. Select **New issue** and choose the closest form. Use **Bug report** for unexpected behavior, **Feature request** for a capability you'd like, or **Task** for other work. Follow any more specific choices the repository offers.
-3. Give the issue a short title and follow the prompts. If there's no form, describe the problem, the result you want, and any evidence or constraints.
-4. If you see **Suggested work size** or **Suggested complexity**, share your estimate or leave it blank. These answers help maintainers assess the work. They don't set the issue's tracking fields.
-5. Review the text and submit the issue.
+1. Open the repository that owns the work. Search **Issues** for the same request. If you find it, add any new evidence there.
+2. Otherwise, select **New issue** and choose the form that best fits your request.
+3. Give the issue a short title and follow the form's instructions. For a blank issue, describe the problem, the outcome you want and any evidence that would help.
+4. Review your answers and submit the issue.
 
-## Applies to
+## Rules
 
-Use this guide when opening an issue on GitHub. You don't need Canon installed.
+Keep each issue focused on one outcome. Remove secrets and personal information from text, screenshots and logs. Report security vulnerabilities through the project's private channel.
 
 ## Examples
 
-**CSV export skips the last selected row**
-
-- **What happened?** Selecting three rows exports only the first two.
-- **What did you expect?** The CSV should contain all three selected rows.
-- **How can we reproduce or investigate it?** In version 2.1, select rows 1–3 and choose **Export selected**. The same selection worked in 2.0.
+If exporting three rows saves only two, choose **Bug report** and use a title such as **CSV export skips the last selected row**.
 
 ## Verification
 
-Open the submitted issue and check that the repository, title, and answers are correct. If you missed a detail, edit the issue or add a comment.
+Check that the new issue shows your title and answers in the intended repository.

@@ -38,7 +38,7 @@ bun install --frozen-lockfile --ignore-scripts
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep decisions, essential examples and checks in the guide. A reader should be able to finish without opening a second guide. Put instructions for invoking a skill in its README.
 - Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.
-- Omit `version` from the guide. The build adds it only to portable copies for adoption.
+- Leave `managed-by`, `source` and `version` out of source guides. The build adds [management metadata](../standards/skills.md#management-metadata) only to portable copies for adoption.
 
 ### Links
 

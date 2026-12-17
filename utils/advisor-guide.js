@@ -47,7 +47,7 @@ function typeGuides(table) {
   return [...files];
 }
 
-// The build and validator must agree on every guide a target can select.
+// Check advisor routing and adoption independently of the build configuration.
 export default function advisorGuide(content, skillId) {
   const workflow = section(content, 'Workflow');
   const files = guideLinks(workflow);

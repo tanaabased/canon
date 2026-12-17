@@ -4,7 +4,7 @@
 Link the guide when readers can also do the work manually. %}
 
 {% if the advisor offers contributor guide adoption %}
-Install the skill to add or refresh a contributor guide. Invoking it from GitHub doesn't support those actions. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
+Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. A guide without `managed-by: tanaab/canon` stays under repository control. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
 {% endif %}
 
 ## Usage

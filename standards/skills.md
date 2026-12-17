@@ -35,6 +35,10 @@ Start each skill with a **Modes** table. List the machine name, effect and link 
 
 Each [skill template](#types) defines which modes are required and which the author can choose.
 
+## Output
+
+An operation names its default output format and how to request any alternatives. Format changes how the caller receives the result. It never changes the mode, permissions or effects. A preview stays read-only even when the caller requests JSON.
+
 ## Companion files
 
 - `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md.txt). Keep its examples consistent with the modes in `SKILL.md`.
@@ -61,21 +65,68 @@ A human must be able to complete and verify the task without opening `SKILL.md`.
 - For one guide, link it directly in **Workflow**. Name the bundled file after the public skill ID without its namespace or final `-advisor`. For example, `tanaab-changelog-advisor` uses `guides/changelog.md`.
 - When the same job has distinct target types, **Types** can link one primary guide per type instead. Choose by the target, independently of the mode. Split skills when triggers, permissions or recovery differ.
 
+## Repository materials
+
+A skill can offer to seed files in a target repository when its instructions explicitly support setup. A **starter** belongs to the repository as soon as it lands. A **managed** file records its Canon baseline so the repository can take later updates while keeping local changes.
+
+Use the repository's applicable file even when it differs from Canon. Management determines whether a skill can refresh that file.
+
+| Repository state                              | Behavior                                                                                                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| File confirmed missing                        | During a non-preview `write`, offer to seed it if the skill supports setup. Get agreement before copying. Keep setup separate from the requested work. |
+| File exists without Canon management metadata | Leave it under repository control. Never claim or replace it during setup or refresh.                                                                  |
+| Managed file exists                           | Use it as written. Even when a newer version exists, refresh only on request. Skip routine update prompts.                                             |
+| File can't be inspected                       | Report the access problem. Never treat it as missing.                                                                                                  |
+
+For a requested refresh, compare the recorded baseline, the local file and the new distribution copy. Merge compatible changes, including local additions. If the baseline is unavailable or changes conflict, preserve the affected file and explain what needs a decision. Verify the result before recording the new baseline. Leave aligned files untouched.
+
+### Management metadata
+
+Record the manager, the source path relative to Canon's root and the distributed package version. Use the original source path even when the destination has a different filename. A version alone doesn't establish management. Leave starters unmarked.
+
+For Markdown with front matter, append these fields to the existing mapping.
+
+```yaml
+managed-by: tanaab/canon
+source: guides/docs-changelog.md
+version: '0.20.0'
+```
+
+For YAML, put the same fields in leading comments so the application sees only its own keys.
+
+```yaml
+# managed-by: tanaab/canon
+# source: templates/bug.yml.txt
+# version: 0.20.0
+```
+
+For Markdown without front matter, put the three lines in a leading HTML comment.
+
+```markdown
+<!--
+managed-by: tanaab/canon
+source: templates/example.md.txt
+version: 0.20.0
+-->
+```
+
 ## Guide adoption
 
-Only a single-guide advisor can offer adoption. For advisors that offer it, the target repository's `contributors/<subject>.md` governs when present, even if no portable copy is available. Otherwise read the skill's `guides/<subject>.md`. The installed skill's `portable/<subject>.md` is the distribution copy. People and agents can follow the adopted guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+Any skill can package portable guides. Generating a copy grants no permission to install it. The advisor template supports adoption of one primary guide for a single-guide advisor. An operation can offer several guides. Review and generic skills need explicit instructions for any setup they support.
 
-Only an installed advisor with the matching built portable copy can seed or refresh a guide. Offer adoption only on a non-preview `write` when the repository copy is missing. A request to use a skill from GitHub can still use existing guidance. Never offer adoption during review or preview.
+For advisors that offer adoption, the target repository's `contributors/<subject>.md` governs when present, even if no portable copy is available. Otherwise read the skill's `guides/<subject>.md`. The installed skill's `portable/<subject>.md` is the distribution copy. People and agents can follow the adopted guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
 
-- On request or acceptance, copy the complete portable guide unchanged to the missing contributor path. Preserve its version, links and literal template examples. Skip template processing.
+Only an installed skill with the matching built portable copy can seed or refresh a guide. Follow the [repository material rules](#repository-materials) for each destination. A skill invoked from GitHub can still use an existing repository guide.
+
+- On request or acceptance, copy the complete portable guide unchanged to the missing contributor path. Preserve its [management metadata](#management-metadata), links and literal template examples. Skip template processing.
 - Link the guide from `CONTRIBUTING.md` with the source release or commit. Tell agents in `AGENTS.md` when to read it.
-- Refresh only on request. Compare the recorded baseline, local guide and new portable copy. Preserve local decisions and flag conflicts or a missing baseline before overwriting changes. Verify both links and the recorded version.
+- Treat adopted contributor guides as [managed repository materials](#repository-materials). After a requested refresh, verify both links and the recorded version.
 
 ## Versions
 
 The Canon build stamps `metadata.version` in each skill's `SKILL.md` with the package version. Bundled guides, templates and references share that version. Keep their source files free of version stamps.
 
-A contributor guide leaves the skill when adopted. Canon adds `version` to the portable copy's front matter so a maintainer can identify its baseline after adoption. The skill's `canon.portableGuides` declaration selects those copies.
+Only distribution copies intended for managed installation carry [management metadata](#management-metadata). Use the prepared package version for the baseline. The skill's `canon.portableGuides` declaration selects which bundled guides to export.
 
 ## Metadata
 

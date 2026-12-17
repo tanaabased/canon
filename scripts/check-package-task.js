@@ -8,7 +8,7 @@ import { runCLI } from '@tanaab/codex-tools';
 import { Glob } from 'bun';
 
 import { collectPluginInfo } from '../lib/plugin-info.js';
-import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import { skillGuides, processGuides } from '../lib/portable-guides.js';
 import guideRevision from '../utils/guide-revision.js';
 import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
 
@@ -47,7 +47,7 @@ for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source }
       packedInfo.package.version,
       directory + ': incorrect skill version.',
     );
-  plans.push(...advisorGuides(source, directory, canon, true));
+  plans.push(...skillGuides(source, directory, canon, true));
 }
 processGuides(
   root,

@@ -25,7 +25,7 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and remove all conditional markers.
 3. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 4. Fill in **Scope** and **Method**. Keep **Review** intact. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.
-5. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](#packaging). Update callers on a rename.
+5. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
 6. Check the finished Markdown and YAML and [verify the skill](#verification).
 
 ## Rules
@@ -45,14 +45,7 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🔎 `#ffb000` for this type.
 - Include a remote prompt only when the agent can work from source.
 
-### Packaging
-
-- In Canon, link `assets/composer-review.svg` and `assets/icon-large.png` from the repository to `assets/icon-small.svg` and `assets/icon-large.png` inside the skill.
-- Add directories only as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Name other skills by their public catalog name.
-- Mirror relative links inside the skill, including links from supporting guides. Track both ends of each relative symlink. Keep guided template filenames intact. A directory link must resolve inside the skill. Link required files individually.
-- Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files. Put `build.config.js` beside each one. Use `copy: []` for local files and links. Use `copy` for additional repository files. Keep shared copy patterns until their readers migrate.
-- Reserve scripts for repeatable computation or precise sequences of effects. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests. Keep private commands in the skill’s `scripts/`. For a command shared with a guide, mirror the script from Canon’s root `scripts/` with a relative symlink. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker for those commands.
-- Codex Tools bundles commands from their source paths before replacing symlinks and applying `render`. In Canon, add `import render from '../../lib/skill-render.js';` to `build.config.js` and include `render` in the default export. This stamps `metadata.version` in `SKILL.md` with the prepared package version.
+In Canon, link `assets/composer-review.svg` and `assets/icon-large.png` from the repository to `assets/icon-small.svg` and `assets/icon-large.png` inside the skill.
 
 ## Examples
 
@@ -86,7 +79,7 @@ A caller asking for findings has not authorized a change.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For a packaged skill, compare files with their sources outside the checkout, allowing for declared build changes.
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 
@@ -102,4 +95,3 @@ Expect `status: ok`. Correct errors and rerun the check. Assess warnings separat
 ## Related material
 
 - [Skill reader formats](../references/skill-reader-formats.md) lists the file types tested in Codex Cloud.
-- [Codex Tools configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) describes build options and value functions.

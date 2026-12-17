@@ -19,7 +19,7 @@ import { promisify } from 'node:util';
 import { runCLI } from '@tanaab/codex-tools';
 import { file as bunFile } from 'bun';
 
-import { advisorGuides, processGuides } from '../lib/portable-guides.js';
+import { skillGuides, processGuides } from '../lib/portable-guides.js';
 import guideRevision from '../utils/guide-revision.js';
 import stampDevelopmentVersion from '../lib/stamp-development-version.js';
 
@@ -84,7 +84,7 @@ async function packageSkills(root, tracked, revision) {
     const { default: config, canon } = await import(
       pathToFileURL(path.join(root, configFile)).href
     );
-    guides.push(...advisorGuides(root, directory, canon));
+    guides.push(...skillGuides(root, directory, canon));
     // An explicit empty list keeps only the skill's own files and materialized links.
     if (!Array.isArray(config.copy) || config.copy.length > 0) {
       const missingCopy = shared.find((file) => !isSelected(file, config.copy));
