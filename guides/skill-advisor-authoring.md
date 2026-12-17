@@ -5,6 +5,11 @@ tags: [skill, discovery, adoption]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write an advisor skill
 
 **STANDARD:** [Skills](../standards/skills.md)
@@ -28,7 +33,7 @@ Decide whether the skill needs bundled commands before processing the templates.
 5. Read each remaining `{% fill instruction %}` in full, including any continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 6. Check that **Search criteria** can find missing artifacts as well as existing ones. Match the README example and Codex prompt to a supported mode. Update callers on a rename.
 7. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). For adoption, declare the single guide named in **Workflow** as [portable](./skill-packaging.md#portable-guides).
-8. Check the finished Markdown and YAML and [verify the skill](#verification).
+8. Check each file’s `canon-template` against its source filename and `canon-partials` against the includes selected in order. [Verify the skill](#verification) and both companion files.
 
 ## Rules
 
@@ -109,7 +114,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
-- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, an unmarked guide with adoption declined and a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
+- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, a guide with a template marker but no management metadata and adoption declined and a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

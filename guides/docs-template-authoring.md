@@ -5,6 +5,11 @@ tags: [docs, templating]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write a guided template
 
 **STANDARD:** [Documentation](../standards/documentation.md)
@@ -27,7 +32,7 @@ bun --version
 ## Steps
 
 1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.txt` to the filename.
-2. Identify what stays the same, which values change and which sections are optional. If the whole file can be copied as written, leave its contents unchanged and go straight to [Verification](#verification).
+2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the file is ready to copy, go straight to [Verification](#verification).
 3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
 4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
 5. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
@@ -39,6 +44,33 @@ bun --version
 - Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links.
 - Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Preserve any syntax required by tools that read the unfilled template.
 - Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
+
+### Template markers
+
+Give each template that produces a persistent file one comment identifying the template and its selected partials. Anyone can use it to find the same sources when revising the file. A partial shares its parent's comment. Skip transient output, formats without comments and generated files whose generator can't preserve the comment.
+
+Put the comment first. If front matter, a shebang or another required opening must come first, place the comment immediately after that entire opening. Use the file's own comment syntax. Keep the marker outside front matter and out of application settings.
+
+For example, a repository can rename a copy of this YAML starter without losing its origin.
+
+```yaml
+# canon-template: config.yml.txt
+# canon-partials: []
+blank_issues_enabled: false
+```
+
+Use the source filename including `.txt` for `canon-template`. Use a YAML list for `canon-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
+
+```markdown
+<!--
+canon-template: readme.md.txt
+canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+-->
+```
+
+Record each include that the parent selects, in order, using its literal relative path. Keep repeated selections. Skip excluded branches. An included partial still counts if its own conditions leave it empty.
+
+When rewriting a file from a template, replace the marker with the template and partials used for that rewrite. Preserve it during unrelated edits. The marker describes the current file. It carries no update permissions.
 
 ### Instructions
 
@@ -183,8 +215,9 @@ If the checker is unavailable, check the filename and any symlink names by hand.
 
 ### Try the result
 
-If the template has no directives, compare its contents with the working file. They should match byte for byte. Otherwise, try the template on separate copies with realistic inputs.
+If the template has no directives, check that the destination matches the marked template byte for byte. Otherwise, try the template on separate copies with realistic inputs.
 
+- Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and no partial adds another marker.
 - For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
 - For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary.
 - Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.

@@ -1,3 +1,6 @@
+// canon-template: get-inputs.spec.js.txt
+// canon-partials: []
+
 import assert from 'node:assert/strict';
 
 import core from '@actions/core';

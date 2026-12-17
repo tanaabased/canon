@@ -1,3 +1,5 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
 interface:
   display_name: 'Task Author'
   short_description: 'Draft, open or normalize one GitHub issue using local forms.'

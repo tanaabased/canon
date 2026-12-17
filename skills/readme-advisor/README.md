@@ -1,15 +1,22 @@
-<h1 align="center">README Advisor</h1>
+<!--
+canon-template: readme.md.txt
+canon-partials: [readme-skill.md.txt]
+-->
+
+<h1 align="center">🦉 README Advisor</h1>
 
 <p align="center">
-  <img src="./assets/icon-large.png" alt="Tanaab Canon" width="180" />
+  <img src="./assets/icon-small.svg" alt="README Advisor icon" width="180" />
 </p>
 
 <p align="center">
-  Help readers find the right starting point for your project.
+  Get consistent READMEs and companion guides from your AI agent, even across different projects. Catch stale examples and missing instructions as your project changes.
 </p>
 
 <p align="center">
-  <a href="https://github.com/tanaabased/canon/tree/main"><img src="https://img.shields.io/badge/DEV-main-blue" alt="Canon development branch" /></a>
+  <a href="https://github.com/tanaabased/canon/releases/latest"><img src="https://img.shields.io/github/v/release/tanaabased/canon?label=STABLE&amp;color=blue" alt="Latest stable Canon release" /></a>
+  <a href="https://github.com/tanaabased/canon/releases"><img src="https://img.shields.io/github/v/release/tanaabased/canon?include_prereleases&amp;sort=date&amp;label=EDGE&amp;color=blue" alt="Latest Canon release including prereleases" /></a>
+  <a href="https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml?query=event%3Apull_request"><img src="https://img.shields.io/github/actions/workflow/status/tanaabased/canon/pr-examples-tests.yml?event=pull_request&amp;label=LEIA" alt="Canon installation and discovery checks" /></a>
 </p>
 
 <p align="center">
@@ -19,47 +26,99 @@
 
 ## Overview
 
-README Advisor helps maintainers write and check landing pages for projects and individual components. It compares the page with what readers can install or use.
+Use README Advisor when you’re starting a project, documenting a component or checking whether an existing page still matches the product.
 
-- [Choose a layout](./guides/readme.md#choose-a-type) for a catalog, action, skill or other component.
-- [Review a README](#usage) for missing catalog entries or outdated workflow inputs.
-- [Decide what to move](./guides/readme.md#decide-when-to-move-a-section) into a companion document.
+- [Choose a layout](#layouts) for a single tool or an entire catalog.
+- [Move detailed instructions](#companions) out of the README without losing the path back.
+- [Check examples](#usage) against the commands and options your project actually supports.
 
-## Documentation
+## Modes
 
-- [Usage](#usage)
-- [From GitHub](#from-github)
-- [Write a README](./guides/readme.md)
-- [Canon issues](https://github.com/tanaabased/canon/issues)
-- [Contributing](https://github.com/tanaabased/canon/blob/main/CONTRIBUTING.md)
-- [Changelog](https://github.com/tanaabased/canon/blob/main/CHANGELOG.md)
-- [License](https://github.com/tanaabased/canon/blob/main/LICENSE)
+| Mode        | What it does                                                             |
+| ----------- | ------------------------------------------------------------------------ |
+| `write`     | Create or update a README or a companion page.                           |
+| `review`    | Report gaps, broken links and inaccurate examples without editing files. |
+| `normalize` | Correct discrepancies in the selected pages and check the result.        |
+
+Use `preview` with `write` or `normalize` to see proposed changes without applying them.
+
+## Layouts
+
+| Layout                                           | Choose for                                                   |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| [`standard`](./templates/readme-standard.md.txt) | A project, library or CLI with one main use.                 |
+| [`catalog`](./templates/readme-catalog.md.txt)   | A collection of independently useful items.                  |
+| [`action`](./templates/readme-action.md.txt)     | A GitHub Action and its workflow contract.                   |
+| [`plugin`](./templates/readme-plugin.md.txt)     | An extension installed into a host.                          |
+| [`agent`](./templates/readme-agent.md.txt)       | An agent’s responsibilities and setup.                       |
+| [`tool`](./templates/readme-tool.md.txt)         | A specific command or tool interface.                        |
+| [`skill`](./templates/readme-skill.md.txt)       | Prompts and capabilities for an agent skill.                 |
+| [`site`](./templates/readme-site.md.txt)         | A landing page that directs readers to a documentation site. |
+
+## Companions
+
+| Guide                                                      | Choose for                                            |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| [`install`](./templates/readme-companion-install.md.txt)   | Multiple installation targets or setup steps.         |
+| [`cli`](./templates/readme-companion-cli.md.txt)           | Commands, options and environment variables.          |
+| [`config`](./templates/readme-companion-config.md.txt)     | Configuration keys, defaults and precedence.          |
+| [`api`](./templates/readme-companion-api.md.txt)           | Public interfaces, respecting any existing generator. |
+| [`standard`](./templates/readme-companion-standard.md.txt) | Other tasks such as migration or troubleshooting.     |
 
 ## Usage
 
-Ask for a read-only review, a preview or edits to the selected page. To write it yourself, follow the [README guide](./guides/readme.md).
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
 
-Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. An unmarked guide stays under repository control until you approve its replacement after reviewing the diff. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
+Open the project and give the agent access to the product files, examples and any CLI help or schemas it should check.
 
-In Codex or OpenClaw, identify the repository and the reader’s main task.
+Try one prompt at a time. Review and preview leave files unchanged. Other requests can edit files.
 
 ```text
+# find examples that no longer match the product
 Use $tanaab-readme-advisor to review this README against the published interfaces and examples.
+
+# see a proposed catalog of the actions in this repository
+Use $tanaab-readme-advisor to preview writing a catalog README for our GitHub Actions. Link each action to its own README.
+
+# move the command reference into a linked companion
+Use $tanaab-readme-advisor to extract the detailed CLI reference into docs/cli.md and keep a working first example in README.md.
+
+# see corrections to one companion without changing other pages
+Use $tanaab-readme-advisor to preview normalizing docs/cli.md against the help text and parser. Leave README.md alone.
+
+# request an update to the managed contributor guide
+Use $tanaab-readme-advisor to refresh contributors/readme.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
-Expect findings tied to the files and commands checked, with proposed fixes and any gaps in coverage. Review leaves files unchanged.
+To do the work by hand, follow [Write a README](./guides/readme.md).
 
-See [supported modes](./SKILL.md#modes).
+<a id="repository-setup"></a>
 
-## From GitHub
+## Seeding
 
-Give the agent read access to the skill, its guide and templates, and the relevant project files.
+When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
+
+| File                     | Purpose                                             | Management    |
+| ------------------------ | --------------------------------------------------- | ------------- |
+| `contributors/readme.md` | How to write and check READMEs and companion pages. | Canon-managed |
+
+Contributors can find the guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+
+<a id="from-github"></a>
+
+## Direct invocation
+
+In a compatible [Usage](#usage) prompt, replace only `$tanaab-readme-advisor` with the text below. Keep `Use` and `to` in place.
 
 ```text
-Read https://github.com/tanaabased/canon/blob/main/skills/readme-advisor/SKILL.md and the linked files needed for this request.
-If you can't read them, tell me what's missing.
-Review this repository README against the attached CLI help. Flag stale commands and missing prerequisites.
+the skill at https://github.com/tanaabased/canon/blob/main/skills/readme-advisor/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
 ```
+
+The agent needs read access to the source. If you’re using a branch or release other than `main`, copy the URL of [SKILL.md](./SKILL.md) from that revision instead.
+
+### Limitations
+
+Supply the project files or help output for any claims you want checked. Applying edits requires access to the target files. Adding or refreshing the contributor guide requires an installed copy.
 
 ## Contributors
 

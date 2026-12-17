@@ -5,6 +5,11 @@ tags: [skill, discovery]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write an operation skill
 
 **STANDARD:** [Skills](../standards/skills.md)
@@ -22,7 +27,7 @@ Write an operation skill when people repeatedly ask an agent to complete a task 
 5. Read each remaining `{% fill instruction %}` in full, including continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 6. Match the README example and Codex prompt to a supported mode and its expected output. Update callers on a rename.
 7. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
-8. Check the finished Markdown and YAML and [verify the skill](#verification).
+8. Check each file’s `canon-template` against its source filename and `canon-partials` against the includes selected in order. [Verify the skill](#verification) and both companion files.
 
 ## Rules
 
@@ -146,23 +151,18 @@ interface:
 
 ### README.md
 
-The `skill` body fits between Documentation and Contributors. This excerpt shows the usage section.
+This excerpt shows **Usage** for a skill with one mode.
 
 ````markdown
 ## Usage
 
-Summarize one GitHub issue and its blockers without editing it. The agent needs
-read access to the issue and its comments.
-
-In Codex or OpenClaw, paste the issue URL after this request.
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw.
+Give the agent read access to the issue and its comments. Paste the issue URL after the prompt.
 
 ```text
-Use $tanaab-issue-summary to summarize this issue.
+# show the latest decision, its source and any blockers without editing the issue
+Use $tanaab-issue-summary to summarize this GitHub issue.
 ```
-
-Expect the latest decision, its source and any unresolved blockers.
-
-See [supported modes](./SKILL.md#modes).
 ````
 
 ## Violations
@@ -183,7 +183,7 @@ This description could trigger for almost any repository task.
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
 - For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
 - Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.
-- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try accepting and declining a proposed replacement of an unmarked match. Try a requested refresh with compatible local edits and then a conflict. Confirm starters stay untouched.
+- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try accepting and declining a proposed replacement of a matching file without management metadata. Try a requested refresh with compatible local edits and then a conflict. Confirm starters stay untouched.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

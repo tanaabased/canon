@@ -1,3 +1,5 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
 interface:
   display_name: 'Guide Advisor'
   short_description: 'Write and check Canon how-to guides.'

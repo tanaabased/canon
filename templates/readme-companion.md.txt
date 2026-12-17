@@ -1,33 +1,48 @@
-# {% fill the subject of the requested topical guide or Advanced for mixed secondary tasks %}
+<!--
+canon-template: readme-companion.md.txt
+canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+-->
 
-{% fill who needs this guide and what they can accomplish after the README's main path %}
+# {% fill a short title naming this task or reference. Distinguish multiple commands or configuration sources by name. %}
 
-[Back to the README](../README.md)
-{% if the topic has additional prerequisites %}
+{% fill who needs this page and what it helps them do. Link closely related tasks only where readers need to switch documents. %}
+
+[Back to the README]({% fill the relative path to the owning README from the final document, normally ../README.md or ./README.md for an existing sibling %})
+{% if this is a CLI reference, a configuration reference with multiple sections or delegated keys, or another long guide without its own index %}
+
+{% fill one unordered table of contents in final section order. For a CLI use Usage, Commands, Global options and Environment where applicable. Indent full commands or configuration keys one level under the actual section or filename. Keep peers at the same depth. Use backticks and one link per line. Only combine names that share a destination. Link delegated entries directly to the owning section alongside local entries. Omit invented groups and secondary links. %}
+{% endif %}
+{% if a non-CLI task has shared prerequisites beyond the README %}
 
 ## Requirements
 
-{% fill only the platform, permission and environment requirements specific to this task. Link to shared setup in the README. %}
+{% fill common runtime, platform, permission or environment requirements. Put target-specific requirements beside the relevant procedure. %}
 {% endif %}
-{% if the companion owns a detailed reference %}
 
-## {% fill a descriptive reference title for the configuration, CLI options or installed components %}
-
-{% fill a table or list derived from current help, schemas or defaults. Explain precedence and relationships that affect the reader’s choices. %}
+{% if the companion type is install %}
+{% include readme-companion-install.md.txt %}
 {% endif %}
-{% if the companion covers distinct workflows %}
-
-{% fill task-specific H2 sections for the requested procedures with runnable examples and expected results from the project %}
+{% if the companion type is cli %}
+{% include readme-companion-cli.md.txt %}
 {% endif %}
-{% if the reader needs a separate way to confirm success %}
+{% if the companion type is config %}
+{% include readme-companion-config.md.txt %}
+{% endif %}
+{% if the companion type is api %}
+{% include readme-companion-api.md.txt %}
+{% endif %}
+{% if the companion type is standard %}
+{% include readme-companion-standard.md.txt %}
+{% endif %}
+{% if the reader needs a separate check shared across the procedures %}
 
 ## Verification
 
-{% fill diagnostic commands and the signals to look for in health checks or logs, based on the supported interface %}
+{% fill a safe check and the observable result. Link to the README quickstart when it already demonstrates success. %}
 {% endif %}
-{% if the task has known failures that readers can resolve %}
+{% if the task has known failures that readers can resolve and troubleshooting is not the main task %}
 
 ## Troubleshooting
 
-{% fill symptoms, causes and safe recovery steps supported by the project’s tests or operational guidance %}
+{% fill symptoms, causes and safe recovery steps supported by tests or operational documentation. Explain any risk of repeating a write. %}
 {% endif %}

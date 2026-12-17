@@ -5,6 +5,11 @@ tags: [work, issues]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Create a GitHub issue
 
 **STANDARD:** [Work](../standards/work.md)

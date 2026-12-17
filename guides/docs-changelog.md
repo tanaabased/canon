@@ -5,6 +5,11 @@ tags: [docs, changelog]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write a changelog entry
 
 **STANDARD:** [Documentation](../standards/documentation.md)

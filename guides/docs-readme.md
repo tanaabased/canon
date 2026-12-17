@@ -5,13 +5,18 @@ tags: [docs, readme]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write a README
 
 **STANDARD:** [Documentation](../standards/documentation.md)
 
 ## Why
 
-A README helps someone decide whether a project or component solves their problem and try it for the first time. Someone who lands directly on an action, tool or skill needs the same introduction and support links as someone who starts at the repository root.
+A README helps someone decide whether a project or component solves their problem and try it for the first time. Someone who lands directly on an action, tool or skill needs the same introduction and support links as someone who starts at the repository root. A companion gives readers a place to look up details or finish a longer task without making everyone read through it to get started.
 
 ## Before you start
 
@@ -19,12 +24,12 @@ Identify the primary reader, their first task and what success looks like. Check
 
 ## Steps
 
-1. [Choose one type](#choose-a-type) for this landing page. Check the current README against the reader’s first task. Preserve working examples and local decisions.
-2. Copy the complete [README template](../templates/readme.md.txt) to `README.md` beside the product or component. For updates, work on a separate copy. For a new companion document, copy the [companion template](../templates/readme-companion.md.txt) to a topical file such as `docs/configuration.md` beside this README.
-3. Decide each condition once. Keep exactly one type block. Remove excluded blocks and all conditional markers before opening any partials.
+1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes. Preserve working examples, public anchors and local decisions.
+2. For each requested page, copy the raw contents of the complete [README template](../templates/readme.md.txt) or [companion template](../templates/readme-companion.md.txt) to its destination. Work on a separate copy for updates. For a generated reference, follow the [API generation rules](#generated-api-references) and use the template only to review coverage.
+3. Decide each condition once. Keep exactly one type block per page. Remove excluded blocks and all conditional markers before opening any partials.
 4. For each remaining `{% include part.md.txt %}`, read the named file relative to the original template in the same bundle or revision. Apply the same decisions to its conditions and fills. Replace the entire line with the completed partial. Stop on a missing or invalid file or a nested include.
 5. Replace each remaining fill once using the product and repository evidence. Preserve fixed text and other tools’ expressions. Confirm missing required details with the maintainer. Omit empty optional sections.
-6. Preview the finished page, then [check the reader’s path](#verification).
+6. Check the opening comment against the template filename and the partials you selected in order. Preview the finished page, then [check the reader’s path](#verification).
 
 ## Rules
 
@@ -45,17 +50,23 @@ Choose by the reader’s main task. The last column shows the body that the shar
 
 When several types fit, choose the one that answers the first question a visitor brings. A collection can have shared installation instructions. A project with a documentation site can still be a library, action or plugin.
 
+For an existing page, use `canon-template` and `canon-partials` to identify the previous layout. Confirm it against the tables here and the product as it works today. For example, a page marked as a catalog may now document a single GitHub Action. Check it against the action layout before changing its marker. If the marker is missing, choose by the same criteria.
+
 ### Introduce the product
 
-Use the centered title, artwork, one-sentence pitch and two badge rows in the template. Follow the repository’s artwork conventions. Keep the rest left-aligned. Reserve the critical notice for something readers must know before proceeding.
+Center the title, artwork, pitch and two badge rows. Keep the rest left-aligned. Reserve the critical notice for something readers must know before proceeding.
+
+Give the reader a reason to keep reading in one or two sentences. Lead with the main problem they can solve. For a product with several capabilities, connect them through one outcome. For example, “Keep your agent’s identity, tools and workflows in one repository. Set up a new machine from the same configuration.”
 
 Use **Overview** to explain who the product helps and why they would choose it. List its distinctive capabilities as bullets. Link the action in each bullet to a specific example, setting or procedure whenever possible. Leave it unlinked if the destination would only repeat the claim.
 
-Use a short unordered list in **Documentation**. Start with the first task, then everyday use, reference, help and project policies. Indent narrower topics under their parent. Give **Quickstart** a single link with no children. Keep installation choices under **Installation**.
+Include **Documentation** when it saves readers a search. For skills, usually go straight from **Overview** to **Modes**, the available choices or **Usage**. Add navigation only when essential material would otherwise be hard to find. Several tables alone don’t warrant an index.
+
+When you include **Documentation**, put **Installation** first if applicable. Indent platform choices beneath it. Follow with the first task, everyday use, reference, help and project policies. Give **Quickstart** a single link with no children.
 
 ### Choose truthful badges
 
-Use uppercase labels, the default Shields label background and descriptive alt text. Link each badge to evidence for the specific component or interface. Keep status and interfaces on separate rows.
+Use uppercase labels, the default Shields label background and descriptive alt text. Keep status and interfaces on separate rows. A component with its own releases uses those channels. Otherwise, when it ships with a plugin or repository, inherit that parent’s release badges. Identify whose versions they show. Check which workflows actually exercise the component before adding a test badge.
 
 | Status            | What the reader should see                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -71,19 +82,57 @@ Omit unavailable channels. If only prereleases exist, show `EDGE`. Keep provider
 
 Give readers one safe task they can try and tell them what success looks like. If **Usage** already does this, keep it there. Use **Quickstart** for a shared first run or when readers would otherwise have to piece together instructions. Link to installation first if needed. Keep the examples together without subheadings. After the first check, show two or three useful things readers can try from **Overview** when the product offers them.
 
-An action can show a working workflow. A skill can show a prompt and the expected response. A collection without a shared first run can link each item to its own example. Give prerequisites before the commands and put short comments above the lines they explain.
+An action can show a working workflow. A skill can show prompts with comments describing the expected results. A collection without a shared first run can link each item to its own example. Give prerequisites before the commands and put short comments above the lines they explain.
 
 ### Choose where installation belongs
+
+For a skill distributed with a plugin, start **Usage** with a link to the plugin’s installation instructions. Link to **Direct invocation** alongside it when the skill supports a request from source.
 
 Keep **Installation** in the README when one short code block and a sentence or two cover the entire procedure. Give installation its own guide when readers choose between targets or need several steps, such as installing a plugin and configuring its host. Link to the same destination from **Documentation**, relevant badges and the first example. Keep checkout setup, source installation and local linking in `CONTRIBUTING.md` or the existing contributor documentation.
 
 ### Decide when to move a section
 
-1. Keep the first example and frequent tasks in the README. A command or small example can stay even when a longer reference exists.
-2. For topics beyond installation, split out material when it answers a separate question, readers can skip it on the common path and it needs its own steps or reference. Signs include alternate environments, a growing options table or a recovery procedure with different prerequisites.
-3. Give the detailed answer one home. Use an existing guide or site page where possible. For a new companion, use a lowercase file in the adjacent `docs/` directory. Replace the old section with a link in **Documentation** and update incoming links. Keep a short section only if it still helps someone finish a task on the page.
+Keep the first useful example in the README. A quickstart can show both a minimal configuration and the command that uses it. Link to the full reference for each. Keep a GitHub Action’s complete input and output contract in its own README.
 
-Keep a GitHub Action’s complete input and output contract in its README. Keep repository policies at their established paths. Leave generated API references to the project’s generator.
+- Keep a short answer inline when readers can act on it in a few lines. Follow the [installation rule](#choose-where-installation-belongs) for setup.
+- Extract a reference when readers need to look up individual entries independently. Extract a procedure when it has its own prerequisites, decisions or recovery steps. If command help already answers the question completely, show the help command instead of creating a separate reference.
+- Give each detailed answer one home. Prefer an existing document or site page. Link it from **Documentation** and from the example that needs it. Update incoming links when moving a file. For a companion-only request, flag any missing README links and leave unrelated pages alone.
+
+### Choose a companion type
+
+Use the first matching row for each document. Choose by the question it answers, even when the filename differs. Keep established paths. For new documents use lowercase filenames in the `docs/` directory beside the owning README.
+
+| Type       | Choose it when readers need to                                                 | Suggested names                                     | Body partial                                                 |
+| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------ |
+| `install`  | Choose a target or complete a multi-step installation.                         | `installation.md`, `codex.md`                       | [Installation](../templates/readme-companion-install.md.txt) |
+| `cli`      | Look up commands, arguments, flags and their interactions.                     | `cli.md`, `<command>.md`                            | [CLI](../templates/readme-companion-cli.md.txt)              |
+| `config`   | Look up settings, accepted values, defaults and precedence.                    | `config.md`, `manifest.md`, `<subject>.md`          | [Configuration](../templates/readme-companion-config.md.txt) |
+| `api`      | Use a public programming interface.                                            | `api.md`, `<module>.md`                             | [API](../templates/readme-companion-api.md.txt)              |
+| `standard` | Complete another distinct task, such as migrating data or diagnosing failures. | `advanced.md`, `upgrading.md`, `troubleshooting.md` | [Standard](../templates/readme-companion-standard.md.txt)    |
+
+Several companions can share a type. For example, global operator settings and a workspace manifest can each have a `config` reference. Keep related files together when readers normally use them together. Reserve `advanced.md` for related secondary tasks that don't have a clearer shared name.
+
+### Link commands and settings
+
+Use one table of contents near the top of every CLI reference and any configuration reference with several sections or separately documented keys. Follow the document’s section order and omit sections that don’t apply. For a CLI, use **Usage**, **Commands**, **Global options**, then **Environment**.
+
+- Indent entries one level under **Commands**, **Configuration** or the filename. Keep full names such as `cache sync` and `git.worktrees` on the same level as their peers. A space or dot in a name doesn’t require another level.
+- Use one link per line. Give `setup host` and `setup agent` separate links if they have distinct sections. Combine names only when they share a destination. Keep the names in backticks.
+- Use the actual command or key as the link text, including for entries documented elsewhere. Add a group label only when it links to a real section that helps readers navigate.
+- Link directly to the local heading or the section in the owning document. When several tools use the same key, link to its primary definition. Put secondary links and explanations in the body, including guidance for tools without their own key. Preserve existing anchors.
+- Prefer direct links over a second index. Keep a separate table when it helps readers choose between tools or explains relationships that the contents alone can’t show.
+
+For CLI and configuration tables, use the published spelling and order. Show literal defaults in backticks, describe computed defaults and use `none` for an absent default.
+
+### Document environment effects
+
+- **Option or field.** Include an **Environment variable** column when at least one row has a verified mapping. List both product-specific overrides and common variables that supply a default, highest priority first. Use a dash for unmapped rows. Explain precedence and exceptions below the table.
+- **Whole CLI.** Add **Environment** when shared variables change behavior across commands, such as prompting, color, state discovery or diagnostics. Show the triggering values and interactions. A variable can appear in both places when the section explains a wider effect.
+- Check the help, parser, runtime, configuration loader and tests. Verify the difference between unset, empty and explicitly disabled values when it matters. Never assume support for `CI`, `DEBUG` or other conventions from their names alone.
+
+### Generated API references
+
+Check for generation markers and repository scripts first. Prefer the repository’s generator for public exports. For generated content, use the API partial to assess coverage and let the generator control formatting. Preserve generated regions and markers. Correct source comments or generator inputs when in scope, then regenerate and run the repository’s freshness check. If that work is outside the request or the generator is unavailable, report the gap and leave the generated text alone. Use the template directly for hand-authored content.
 
 ## Examples
 
@@ -104,10 +153,10 @@ A formatter with different installers for macOS and Linux can use the same comma
 ````markdown
 ## Documentation
 
-- [Quickstart](#quickstart)
 - [Installation](./docs/installation.md)
   - [macOS](./docs/installation.md#macos)
   - [Linux](./docs/installation.md#linux)
+- [Quickstart](#quickstart)
 
 ## Quickstart
 
@@ -121,20 +170,38 @@ formatter --check package.json
 The formatter reports whether the file needs changes.
 ````
 
+### Explain an option beyond its help text
+
+A CLI table can list the setting and its default. Put the decision a reader has to make immediately below it.
+
+```markdown
+| Option or argument    | Required | Default    | Environment variable                   | Description                       |
+| --------------------- | -------- | ---------- | -------------------------------------- | --------------------------------- |
+| `--codex-home <path>` | no       | `~/.codex` | `CODEX_TOOLS_CODEX_HOME`, `CODEX_HOME` | Select the Codex state directory. |
+
+An explicit `--codex-home` wins. Otherwise Codex Tools checks `CODEX_TOOLS_CODEX_HOME` before `CODEX_HOME`. Set the first variable to give Codex Tools its own directory while leaving other Codex commands alone.
+```
+
+For a CLI that checks `RUNNER_DEBUG` as a fallback, list it in the `--debug` row. If it changes diagnostics across commands, use **Environment** to explain how to silence those diagnostics in CI. A variable like `NO_COLOR` that affects the whole CLI without a corresponding flag needs only the shared section.
+
 ### Choose columns for the collection
 
 A recipe collection might use **Recipe**, **Time** and **Servings**. An action catalog might use **Action**, **Purpose** and **Supported runners**. Link the recipe or action name to its instructions. Add a separate link column when readers also need a distinct resource, such as a demonstration.
 
 ### Let Usage do the job
 
-An installed skill has one prompt and a recognizable result. **Usage** is enough.
+If a skill has one simple request, keep it in **Usage** and skip a separate quickstart.
 
-```markdown
+````markdown
 ## Usage
 
-Ask `$tanaab-plugin-info` which version of Canon is installed.
-Expect the package name, version and skill count.
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw.
+
+```text
+# show the installed package name, version and skill count
+Use $tanaab-plugin-info to show which version of Canon is installed.
 ```
+````
 
 ## Violations
 
@@ -151,8 +218,8 @@ Readers have to open two links to find out which one gets them started.
 **Corrected:**
 
 ```markdown
-- [Quickstart](#quickstart)
 - [Installation](./docs/installation.md)
+- [Quickstart](#quickstart)
 - [Skills](#skills)
 ```
 
@@ -191,9 +258,11 @@ Expect the package name, version and number of skills.
 
 ## Verification
 
-- Render the README. Check for one type, two centered badge rows, a useful overview, working navigation, contributor credit and no unresolved instructions. Check relative paths from the actual README directory.
+- Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check both badge rows, the overview and contributor credit.
+- For each companion, follow the link from the owning README and the backlink. Follow the contents links, including those to other documents. Compare the listed commands and keys with help and the schema. Count entries documented elsewhere toward coverage. Check public exports or procedures where applicable. Verify names, defaults, direct overrides, environment fallbacks, shared CLI behavior, precedence and examples where applicable. For generated output, use the repository’s check when available.
 - Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. For an action, compare every input and output with metadata and runtime.
-- Where safe, follow the installation link and try the first example. Check that the result matches the description. Confirm each highlighted feature links to a useful next step when one exists. Verify images, anchors, companion backlinks, badge filters and external destinations. Report anything you could only inspect.
+- For a skill, compare the prompts, modes and setup offers with `SKILL.md`. Check each list of choices against its source. If direct invocation is available, try the substitution in a compatible prompt and check that it still asks for the same task.
+- Where safe, try the documented example with its stated prerequisites. Check that the result matches the description. Confirm each highlighted feature links to a useful next step when one exists. Verify applicable images, anchors, badge filters and external destinations. Report anything you could only inspect.
 
 ## Related material
 

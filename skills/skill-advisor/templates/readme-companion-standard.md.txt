@@ -1,0 +1,1 @@
+../../../templates/readme-companion-standard.md.txt

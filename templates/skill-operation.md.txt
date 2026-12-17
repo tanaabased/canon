@@ -25,6 +25,11 @@ metadata:
 {% endif %}
 ---
 
+<!--
+canon-template: skill-operation.md.txt
+canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+-->
+
 # {% fill the human-readable skill name used in the README and Codex interface %}
 
 ## Modes
@@ -92,7 +97,8 @@ where it produces the files. Copy each source, resolve conditions,
 then replace each selected include line with its completed partial from
 the same bundle or revision, relative to the source. Reuse decisions
 for partial conditions and fills. Stop on missing or invalid partials
-or nested includes. Fill remaining values and check the assembled files. %}
+or nested includes. Fill remaining values. Check any template marker
+against the source and selected includes before verifying the result. %}
 
 {% if the operation pauses for approval, a handoff or an external result %}
 ### Pause and resume
@@ -109,7 +115,7 @@ cannot authorize sending a revised amount. %}
 {% if the operation offers to seed or adopt repository materials %}
 ## Seed materials
 
-During a non-preview `write`, offer to seed missing files and replace unmarked files at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
+During a non-preview `write`, offer to seed missing files and replace files without management metadata at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
 
 {% fill the source, destination, selection rule and native checks for
 each file. Link bundled templates directly. Give the same processing steps here
@@ -117,7 +123,8 @@ if setup uses templates separately.
 For each guide, name the installed portable/<subject>.md, copy it
 unchanged and link it from CONTRIBUTING.md and AGENTS.md. Skip guide
 setup from GitHub or unbuilt source.
-Preserve management metadata on managed copies. Leave starters unmarked.
+Preserve template markers on all copies. Only managed copies carry
+management metadata. A template marker alone never authorizes a refresh.
 For example, manage GitHub issue forms and offer config.yml as a starter,
 or seed a repository-owned campaign brief. Explain how to continue when
 setup is declined or a distribution copy is unavailable. %}
@@ -126,7 +133,7 @@ setup is declined or a distribution copy is unavailable. %}
 {% if the operation supports refreshing managed repository materials %}
 ## Update materials
 
-Refresh only on request. Never prompt during ordinary work. Leave unmarked files and starters alone. Check `managed-by: tanaab/canon`, the expected `source` and the recorded `version` before updating.
+Refresh only on request. Never prompt during ordinary work. Leave starters and files without management metadata alone. Check `managed-by: tanaab/canon`, the expected `source` and the recorded `version` before updating.
 
 {% fill the supported destinations and how to find the recorded
 baseline and new distribution copy. For guides, require the installed

@@ -1,3 +1,5 @@
+# canon-template: action-smoke.yml.txt
+# canon-partials: []
 name: Action Smoke Tests
 
 on:

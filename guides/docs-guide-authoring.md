@@ -5,6 +5,11 @@ tags: [docs]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write a Canon guide
 
 **STANDARD:** [Documentation](../standards/documentation.md)
@@ -29,7 +34,7 @@ bun install --frozen-lockfile --ignore-scripts
 3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
 4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 5. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
-6. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
+6. Check that the comment after the front matter names `guide.md.txt` and lists its selected includes in order. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
 
 ## Rules
 

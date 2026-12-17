@@ -1,3 +1,5 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
 interface:
   display_name: 'Changelog Advisor'
   short_description: 'Write and review unreleased changelog entries.'

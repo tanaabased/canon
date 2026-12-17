@@ -1,3 +1,5 @@
+# canon-template: feature.yml.txt
+# canon-partials: []
 # {{ canon_management }}
 name: Feature request
 description: Suggest a new capability or improve an existing one.

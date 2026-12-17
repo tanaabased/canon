@@ -5,6 +5,11 @@ tags: [skill, portability]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Package a Canon skill
 
 **STANDARD:** [Skills](../standards/skills.md)
@@ -47,7 +52,7 @@ export const canon = { portableGuides: ['guides/intake.md', 'guides/triage.md'] 
 ## Verification
 
 - Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Check template includes from the mirrored parent, even when it is a symlink. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
-- Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version.
+- Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version. Confirm the template comment still matches the bundled guide.
 - Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
 
 ## Related material

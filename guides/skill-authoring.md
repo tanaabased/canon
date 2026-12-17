@@ -5,6 +5,11 @@ tags: [skill, discovery, adoption]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Choose a skill type
 
 **STANDARD:** [Skills](../standards/skills.md)

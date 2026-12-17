@@ -1,27 +1,101 @@
-# Changelog Advisor
+<!--
+canon-template: readme.md.txt
+canon-partials: [readme-skill.md.txt]
+-->
 
-Use the [changelog guide](./guides/changelog.md) to write or check unreleased entries against a diff, pull request or commit range. The advisor can edit `CHANGELOG.md` or preview the changes.
+<h1 align="center">🦉 Changelog Advisor</h1>
 
-Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. An unmarked guide stays under repository control until you approve its replacement after reviewing the diff. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
+<p align="center">
+  <img src="./assets/icon-small.svg" alt="Changelog Advisor icon" width="180" />
+</p>
+
+<p align="center">
+  Turn a stack of commits into release notes that tell people what changed for them.
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanaabased/canon/releases/latest"><img src="https://img.shields.io/github/v/release/tanaabased/canon?label=STABLE&amp;color=blue" alt="Latest stable Canon release" /></a>
+  <a href="https://github.com/tanaabased/canon/releases"><img src="https://img.shields.io/github/v/release/tanaabased/canon?include_prereleases&amp;sort=date&amp;label=EDGE&amp;color=blue" alt="Latest Canon release including prereleases" /></a>
+  <a href="https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml?query=event%3Apull_request"><img src="https://img.shields.io/github/actions/workflow/status/tanaabased/canon/pr-examples-tests.yml?event=pull_request&amp;label=LEIA" alt="Canon installation and discovery checks" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanaabased/canon/blob/main/docs/installation.md#codex"><img src="https://img.shields.io/badge/CODEX-skill-6f42c1" alt="Install Canon for Codex" /></a>
+  <a href="https://github.com/tanaabased/canon/blob/main/docs/installation.md#openclaw"><img src="https://img.shields.io/badge/OPENCLAW-skill-6f42c1" alt="Install Canon for OpenClaw" /></a>
+</p>
+
+## Overview
+
+Changelog Advisor compares your unreleased entries with the work that landed since the last release.
+
+- [Find missing changes](./guides/changelog.md#select-the-changes) and catch duplicates from earlier releases.
+- [Write concise entries](./guides/changelog.md#write-the-entries) that name the affected command or feature.
+- [Preview corrections](#usage) while preserving the heading your release workflow fills in.
+
+## Modes
+
+| Mode        | What it does                                                                       |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `write`     | Add or revise entries for the requested changes.                                   |
+| `review`    | Report omissions, duplicates and unsupported claims without editing the changelog. |
+| `normalize` | Correct the selected entries and verify them against the changes.                  |
+
+Use `preview` with `write` or `normalize` to see proposed changes without applying them.
 
 ## Usage
 
-In Codex or OpenClaw, specify the change or range to inspect.
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
+
+Open the repository with its changelog and Git history. Supply a pull request or release range to narrow the review.
+
+Try one prompt at a time. Review and preview leave files unchanged. Other requests can edit files.
 
 ```text
-Use $tanaab-changelog-advisor to preview changelog entries for the changes since the latest release.
+# find missing or duplicate entries since the last release
+Use $tanaab-changelog-advisor to review unreleased changelog entries against the changes since the latest release.
+
+# add a reader-facing entry for one fix
+Use $tanaab-changelog-advisor to write an unreleased entry for the attached CSV export fix. Link the pull request and preserve the release placeholders.
+
+# preview a shorter list without rewriting published history
+Use $tanaab-changelog-advisor to preview normalizing duplicate unreleased entries. Leave released sections untouched.
+
+# request an update to the managed contributor guide
+Use $tanaab-changelog-advisor to refresh contributors/changelog.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
-Expect proposed bullets and a note about any missing history. The preview leaves the file unchanged.
+To do the work by hand, follow [Write a changelog entry](./guides/changelog.md).
 
-See [supported modes](./SKILL.md#modes).
+## Seeding
 
-## From GitHub
+When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
-Give the agent access to the skill, its guide, the changelog and the changes you want it to check.
+| File                        | Purpose                                            | Management    |
+| --------------------------- | -------------------------------------------------- | ------------- |
+| `contributors/changelog.md` | Which changes to include and how to describe them. | Canon-managed |
+
+Contributors can find the guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+
+<a id="from-github"></a>
+
+## Direct invocation
+
+In a compatible [Usage](#usage) prompt, replace only `$tanaab-changelog-advisor` with the text below. Keep `Use` and `to` in place.
 
 ```text
-Read https://github.com/tanaabased/canon/blob/main/skills/changelog-advisor/SKILL.md and the linked files needed for this request.
-If you can't read them, tell me what's missing.
-Review the unreleased section against the attached diff. Report missing or inaccurate entries.
+the skill at https://github.com/tanaabased/canon/blob/main/skills/changelog-advisor/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
 ```
+
+The agent needs read access to the source. If you’re using a branch or release other than `main`, copy the URL of [SKILL.md](./SKILL.md) from that revision instead.
+
+### Limitations
+
+Supply the changelog and relevant diffs if the agent cannot inspect the history. A partial history limits what it can say about release coverage. Adding or refreshing the contributor guide requires an installed copy.
+
+## Contributors
+
+<a href="https://github.com/tanaabased/canon/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=tanaabased/canon" alt="Contributors" />
+</a>
+
+Made with [contrib.rocks](https://contrib.rocks).

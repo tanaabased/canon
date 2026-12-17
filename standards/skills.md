@@ -53,9 +53,11 @@ Include processing instructions only when the task uses templates. Put them in t
 3. Resolve conditions before filling values. Decide each repeated condition once. Remove excluded blocks and all conditional markers.
 4. Replace each surviving `{% include part.md.txt %}` line with the completed partial. Read it relative to the original template in the same bundle or at the same source revision. Apply the same conditions and fill rules to the partial, reusing earlier decisions. Skip excluded includes. Stop on a missing, unreadable or invalid partial. Partials cannot include other files.
 5. Replace each remaining fill once. Use the named source for each required value. If a value is missing or ambiguous, ask before proceeding. Preserve fixed text and other tools' placeholders.
-6. Check the assembled result in its native format. Explain how to run the check and what success looks like.
+6. Check the assembled result in its native format. Verify any [template marker](../guides/docs-template-authoring.md#template-markers) against the source and selected includes. Explain how to run the check and what success looks like.
 
 Read multiline instructions as a whole and allow whitespace inside delimiters. When reviewing the procedure, check that a reader can produce the intended files. The wording and level of detail can vary with the task.
+
+Any skill can use a marker to identify a candidate template. Match it only against known resources for the task. Confirm the choice against the file's purpose and current guidance. If the marker is absent or stale, use the same selection criteria as for a new file. Resolve ambiguity before writing.
 
 ## Primary guidance
 
@@ -75,18 +77,18 @@ Use the repository's applicable file even when it differs from Canon. Management
 | Repository state                                  | Behavior                                                                                                                                               |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | File confirmed missing                            | During a non-preview `write`, offer to seed it if the skill supports setup. Get agreement before copying. Keep setup separate from the requested work. |
-| Unmarked file matches a managed destination       | During a non-preview `write`, offer to replace it with a managed copy. Show the proposed diff and get explicit approval for that replacement.          |
+| No management metadata at a managed destination   | During a non-preview `write`, offer to replace it with a managed copy. Show the proposed diff and get explicit approval for that replacement.          |
 | Existing starter, unrelated file or other manager | Keep the existing file. Never claim or replace it during setup or refresh.                                                                             |
 | Managed file exists                               | Use it as written. Even when a newer version exists, refresh only on request. Skip routine update prompts.                                             |
 | File can't be inspected                           | Report the access problem. Never treat it as missing.                                                                                                  |
 
-Offer the same seed for a missing file and an unmarked file at a managed destination. For a replacement, show which local content the new copy would remove. If the caller declines, leave the file untouched and use it for the requested work. Recheck the destination before copying. Stop if it changed. Never treat an unreadable file or an incomplete management header as an unmarked match.
+For a replacement, show which local content the new copy would remove. If the caller declines, leave the file untouched and use it for the requested work. Recheck the destination before copying. Stop if it changed. Skip unreadable files and incomplete management headers.
 
 For a requested refresh, compare the recorded baseline, the local file and the new distribution copy. Merge compatible changes, including local additions. If the baseline is unavailable or changes conflict, preserve the affected file and explain what needs a decision. Verify the result before recording the new baseline. Leave aligned files untouched.
 
 ### Management metadata
 
-Record the manager, the source path relative to Canon's root and the distributed package version. Use the original source path even when the destination has a different filename. A version alone doesn't establish management. Leave starters unmarked.
+Record the manager, the source path relative to Canon's root and the distributed package version. Use the original source path even when the destination has a different filename. Preserve template markers on both managed files and starters. Neither a template marker nor a version establishes management. Omit management metadata from starters.
 
 For Markdown with front matter, append these fields to the existing mapping.
 
@@ -96,7 +98,7 @@ source: guides/docs-changelog.md
 version: '0.20.0'
 ```
 
-For YAML, put the same fields in leading comments so the application sees only its own keys.
+For YAML, put these comments after any template marker so the application sees only its own keys.
 
 ```yaml
 # managed-by: tanaab/canon
@@ -104,7 +106,7 @@ For YAML, put the same fields in leading comments so the application sees only i
 # version: 0.20.0
 ```
 
-For Markdown without front matter, put the three lines in a leading HTML comment.
+For Markdown without front matter, put the three lines in an HTML comment after any template marker.
 
 ```markdown
 <!--

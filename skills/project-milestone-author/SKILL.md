@@ -17,6 +17,11 @@ metadata:
       bins: [bun, gh]
 ---
 
+<!--
+canon-template: skill-operation.md.txt
+canon-partials: [skill-packaged-execution.md.txt]
+-->
+
 # Project Milestone Author
 
 ## Modes

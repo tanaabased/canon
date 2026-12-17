@@ -1,3 +1,8 @@
+<!--
+canon-template: readme.md.txt
+canon-partials: [readme-catalog.md.txt]
+-->
+
 <h1 align="center">Tanaab Canon</h1>
 
 <p align="center">
@@ -30,10 +35,10 @@ Canon collects Tanaab’s values, standards and working examples. Most of the gu
 
 ## Documentation
 
-- [Quickstart](#quickstart)
 - [Installation](./docs/installation.md)
   - [Codex](./docs/installation.md#codex)
   - [OpenClaw](./docs/installation.md#openclaw)
+- [Quickstart](#quickstart)
 - [Skills and guides](#skills-and-guides)
 - Handbook
   - [Values](./values/) and [definitions](./definitions/)
@@ -116,7 +121,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                 | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)        |
 | [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md) | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)      |
 | [`tanaab-plugin-info`](./skills/plugin-info/)                              | Installed Canon version, author, and shipped skill inventory. | —                                                              |
-| [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)               | Project and component READMEs, navigation and examples.       | [Write a README](./guides/docs-readme.md)                      |
+| [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)               | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                 | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
 | [`tanaab-template-advisor`](./skills/template-advisor/README.md)           | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
 

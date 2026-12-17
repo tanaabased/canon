@@ -1,3 +1,5 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
 interface:
   display_name: {% fill the display name from SKILL.md as a YAML string %}
   short_description: {% fill a short outcome for the skill picker as a YAML string %}

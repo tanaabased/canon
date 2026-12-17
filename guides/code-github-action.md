@@ -5,6 +5,11 @@ tags: [code, javascript, typescript, bun]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Build a GitHub Action
 
 **STANDARD:** [Coding](../standards/coding.md)
@@ -37,7 +42,7 @@ bun install --frozen-lockfile --ignore-scripts
 5. Decide each condition once. Remove excluded blocks and condition markers.
 6. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 7. Fill each remaining instruction once using the metadata, package scripts, supported runners and release policy. Ask the maintainer for missing decisions. Preserve fixed text and GitHub expressions such as `${{ github.sha }}`.
-8. [Verify the action](#verification) from a clean checkout. Commit the runtime and its linked source maps for consumers who load them from a repository ref.
+8. Check each starter’s template comment against its source filename and selected includes. [Verify the action](#verification) from a clean checkout. Commit the runtime and its linked source maps for consumers who load them from a repository ref.
 
 ## Rules
 

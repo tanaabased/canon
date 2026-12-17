@@ -1,3 +1,5 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
 interface:
   display_name: 'GitHub Action Advisor'
   short_description: 'Build and verify a GitHub Action.'

@@ -5,6 +5,11 @@ tags: [docs, markdown]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Format a Markdown card
 
 **STANDARD:** [Documentation](../standards/documentation.md)

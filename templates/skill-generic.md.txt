@@ -25,6 +25,11 @@ metadata:
 {% endif %}
 ---
 
+<!--
+canon-template: skill-generic.md.txt
+canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+-->
+
 # {% fill the human-readable skill name used in the README and Codex interface %}
 
 ## Modes

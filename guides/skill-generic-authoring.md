@@ -5,6 +5,11 @@ tags: [skill, discovery]
 status: needs-review
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # Write a generic skill
 
 **STANDARD:** [Skills](../standards/skills.md)
@@ -27,7 +32,7 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 4. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 5. Fill in **Modes** and **Workflow**. Include **Verification** when the result can be checked. Give the caller a way to recognize when the behavior ends.
 6. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
-7. Check the finished Markdown and YAML and [verify the skill](#verification).
+7. Check each file’s `canon-template` against its source filename and `canon-partials` against the includes selected in order. [Verify the skill](#verification) and both companion files.
 
 ## Rules
 

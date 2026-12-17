@@ -26,6 +26,11 @@ metadata:
 {% endif %}
 ---
 
+<!--
+canon-template: skill-advisor.md.txt
+canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+-->
+
 # {% fill the human-readable skill name used in the README and Codex interface %}
 
 ## Modes
@@ -53,7 +58,7 @@ guide at ./guides/<filename>.md. Use at least two types. %}
 {% if the advisor offers contributor guide adoption %}
 ### Offer guide adoption
 
-During a non-preview `write`, check for `contributors/{% fill the bundled guide filename from Workflow, including .md %}` in the target repository. If this path is missing or contains an unmarked guide, check for `portable/{% fill the bundled guide filename from Workflow, including .md %}` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for `contributors/{% fill the bundled guide filename from Workflow, including .md %}` in the target repository. If this path is missing or contains a guide without management metadata, check for `portable/{% fill the bundled guide filename from Workflow, including .md %}` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
 {% endif %}
 
 ### Load primary guidance
@@ -77,7 +82,7 @@ Select one row in [Types](#types) for each target based on the job it does, inde
 
 ### Execute the requested mode
 
-For `write`, follow the primary guide and verify the result. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
+For `write`, follow the primary guide and verify the result. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
 {% include skill-packaged-execution.md.txt %}
 
@@ -85,6 +90,8 @@ For `write`, follow the primary guide and verify the result. For `review` or `no
 
 {% fill how to find review targets within the requested scope. Give paths,
 patterns or observable traits, exclusions and signs of missing items.
+Where templates apply, include relevant canon-template comments as
+discovery clues alongside paths and content. Cover unmarked files too.
 For example, look for templates/*.*.txt and skills/*/templates/*.*.txt,
 including direct copies. Check for misnamed files with guided directives,
 skip generated copies and review shared symlink targets once. %}
@@ -100,15 +107,15 @@ skip generated copies and review shared symlink targets once. %}
 {% if the advisor offers contributor guide adoption %}
 ## Adopt the guide
 
-For an existing unmarked guide, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
+For an existing guide without management metadata, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
 
 On acceptance, copy this installed skill's complete `portable/{% fill the bundled guide filename from Workflow, including .md %}` unchanged to the target repository's `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 
-Refresh only on request. Use the target repository's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. A version alone doesn't establish management.
+Refresh only on request. Use the target repository's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. Neither a template marker nor a version establishes management.
 
-Compare the local guide, its recorded baseline and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Check that both copies carry the Canon marker, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
+Compare the local guide, its recorded baseline and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Check that both copies carry `managed-by: tanaab/canon`, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
 {% endif %}
 
 {% if another skill owns a concrete follow-up %}

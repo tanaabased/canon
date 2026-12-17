@@ -1,3 +1,5 @@
+# canon-template: action-release.yml.txt
+# canon-partials: []
 name: Release
 
 on:

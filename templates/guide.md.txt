@@ -20,6 +20,11 @@ for another review, and complete only after acceptance. Leave managed-by,
 source and version to the portable guide build. %}
 ---
 
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
 # {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
 
 {% if one standard governs the task by its Scope in Canon's standards/*.md %}
@@ -85,8 +90,9 @@ steps once and call out differences between files.
 5. Replace each remaining fill once. Name the source for each required
    value and whom to ask if it is missing or ambiguous. Preserve fixed
    text and other tools' placeholders.
-6. Check the assembled result in its native format. Show how to run the check and
-   what success looks like. %}
+6. Check any canon-template and canon-partials comment against the source
+   filename and the includes selected in order. Check the assembled result
+   in its native format. Show how to run the check and what success looks like. %}
 {% endif %}
 
 ## Rules
