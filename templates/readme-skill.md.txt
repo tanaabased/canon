@@ -1,4 +1,4 @@
-# {% fill the display name from SKILL.md %}
+## Usage
 
 {% fill what the skill delivers, what it needs and whether it changes anything.
 Link the guide when readers can also do the work manually. %}
@@ -6,8 +6,6 @@ Link the guide when readers can also do the work manually. %}
 {% if the advisor offers contributor guide adoption %}
 Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. An unmarked guide stays under repository control until you approve its replacement after reviewing the diff. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
 {% endif %}
-
-## Usage
 
 {% fill how to invoke the skill in Codex and OpenClaw. Separate the hosts only when the instructions differ. %}
 
@@ -17,7 +15,7 @@ Use ${% fill the complete public name from SKILL.md %} to {% fill a realistic re
 
 {% fill what the caller should expect to see %}
 
-See {% fill a Markdown link labeled “supported modes” pointing to ./SKILL.md#modes beside the completed README %}.
+See [supported modes](./SKILL.md#modes).
 
 {% if a task can run from readable GitHub source %}
 ## From GitHub

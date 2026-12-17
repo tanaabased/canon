@@ -1,6 +1,6 @@
 ---
 name: tanaab-readme-advisor
-description: Write, review or normalize a repository README and its root companion guides against the supported installation and usage paths.
+description: Write, review or normalize a README for a repository or an individual component. Check navigation, badges and examples against the published interfaces.
 license: MIT
 metadata:
   type: advisor
@@ -37,7 +37,7 @@ During a non-preview `write`, check for `contributors/readme.md` in the target r
 
 If `contributors/readme.md` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Write a repository README](./guides/readme.md).
+The bundled guide is [Write a README](./guides/readme.md).
 
 **Read the selected primary guide in full before acting in any mode.** If you cannot read it, stop for that target.
 
@@ -47,7 +47,7 @@ For `write`, follow the primary guide and verify the result. For `review` or `no
 
 ## Search criteria
 
-Find the root `README.md` and its repository-level companions, including unlinked topical guides. Flag a missing entrypoint or a broken handoff. Compare with the supported commands, configuration, package, action metadata, badges, assets, examples and docs site. Treat those sources as evidence. Limit edits to the requested README and its companions. Exclude example READMEs, generated copies and site pages.
+Find the requested `README.md` at the repository root or beside a component such as a package, action, tool or skill. For a repository-wide review, include independently usable components and flag missing landing pages. Skip generated copies, vendored files, fixtures and runnable example scenarios. Check each page against its own directory, published interfaces, inventory, artwork and linked documentation. Use the owning repository for shared support and policy links. Limit edits to the requested pages and explicitly scoped companions. Leave site pages, repository policies and generated API references to their owners.
 
 ## Review
 

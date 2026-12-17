@@ -1,97 +1,70 @@
-<h1 align="center">{% fill the published project name from the repository, escaped for HTML %}</h1>
+<h1 align="center">{% fill the published name of this project or component, escaped for HTML. For a skill, match its display name. %}</h1>
 
-{% if the project has a usable image %}
 <p align="center">
-  {% fill the project image with a repository-relative src, descriptive alt text and width 180. Use picture for separate dark and light assets. %}
+  {% fill an img with a relative src, descriptive alt text and width around 180. Use the component's own artwork or the repository's shared design. For a skill use the local icon_large path in agents/openai.yaml. Use picture for paired light and dark versions. If artwork is missing, create it in the project's style before linking it. %}
 </p>
 
-{% endif %}
 <p align="center">
-  {% fill one HTML-escaped sentence naming the reader and what the product does for them, based on its primary entrypoint %}
+  {% fill one HTML-escaped sentence selling the main benefit to the intended reader. Use a concrete outcome the product supports. %}
 </p>
 
-{% if release, behavioral test or deployment status is available %}
 <p align="center">
-  {% fill linked badge images in README guide status order using verified release, workflow and deployment URLs with descriptive alt text %}
+  {% fill linked status badge images in order. Follow the README guide for channel selection. Use blue release values. Link STABLE to releases/latest, EDGE to releases and DEV to the development branch. Match behavioral checks and production deployment badges to the corresponding runs or history. Use the component's own release stream where one exists. Use a shared release only if it ships this component and identify it in the alt text. %}
 </p>
 
-{% endif %}
-{% if the product has distinct interfaces or compatibility limits worth highlighting %}
 <p align="center">
-  {% fill linked interface badges using the supported hosts and usage destinations from the project %}
+  {% fill linked interface badge images. Use uppercase labels with purple (#6f42c1) values in normal casing, such as CODEX / plugin or GITHUB / Action. Point each at the specific installation, usage or compatibility instructions. Include only interfaces the reader can actually use. %}
 </p>
 
-{% endif %}
-{% if the reader needs a warning or prerequisite before trying the product %}
-> {% fill the relevant compatibility, permission or safety constraint from the supported environment %}
+{% if a critical constraint affects the reader's decision to proceed %}
+> [!IMPORTANT]
+> {% fill the compatibility, permission or safety constraint and what the reader should do before starting %}
 
 {% endif %}
-{% if a supported first run can be shown separately from usage %}
-## Quickstart
+## Overview
 
-{% fill the shortest supported install and first run from the published package or installation instructions, in a language-tagged fence, followed by the expected result %}
-
-{% endif %}
-{% if a separate installation or setup procedure is needed %}
-## Installation
-
-{% fill the supported setup steps, including runtime versions, platforms and required credentials from the project %}
-
-{% endif %}
-## Usage
-
-{% fill the primary workflow and its observable result. Use a runnable example from tests or the released interface. For a GitHub Action show a fenced YAML step using the published ref and required inputs. Include a second example only for a distinct use case. %}
-{% if the GitHub Action declares inputs %}
-
-## Inputs
-
-| Name | Purpose | Required | Default | Example |
-| --- | --- | --- | --- | --- |
-{% fill one Markdown table row per metadata input, matching the header. Escape pipes in values. %}
-{% endif %}
-{% if the GitHub Action declares outputs %}
-
-## Outputs
-
-| Name | Meaning | Example |
-| --- | --- | --- |
-{% fill one Markdown table row per declared output using actual runtime values. Escape pipes in values. %}
-{% endif %}
-{% if the action has permissions, trigger, checkout or runner constraints %}
-
-## Caveats
-
-{% fill the action's requirements and effects from its metadata and smoke workflow. Keep critical prerequisites visible before use. %}
-{% endif %}
-{% if the project exposes user configuration %}
-
-## Configuration
-
-{% fill common choices and defaults from the current schema or help. Link to any companion reference at the choice it explains. %}
-{% endif %}
-{% if less common tasks need a separate explanation or companion %}
-
-## Advanced
-
-{% fill concise secondary instructions for a full README or contextual links to the companion files for longer procedures %}
-{% endif %}
-{% if the project has a documentation site %}
+{% fill a short explanation of what this is, who it helps, why they would choose it and what they can accomplish. List distinctive capabilities in short bullets. Link the action in each bullet to a specific example, setting or procedure when available. Avoid repeating the pitch. %}
 
 ## Documentation
 
-{% fill a short set of task-specific links to live site pages for the relevant audiences %}
-{% endif %}
-{% if contributors need local commands here %}
+{% fill a short unordered list of linked section or document names. Start with the first task, then frequent use, reference, help and project policies. Indent narrower topics below their parent. Give Quickstart one link without children. List Installation separately and group any platform links under it. Keep the links to relevant support, contribution, changelog, release, license and policy documents here. Resolve local links from this README. For standalone bundles, link to the repository for files outside the bundle. %}
 
-## Development
+{% if a standard, catalog or plugin README needs a shared first run or a shorter introduction than Usage %}
+## Quickstart
 
-{% fill supported development, test and build commands from the repository. Distinguish local checks from release-only tasks. %}
-{% endif %}
-{% if support, changelog, releases, maintainers or policy destinations exist %}
+{% fill a single sequence without subheadings. Link to Installation if needed. Show a safe first command or prompt in a fenced block and tell readers what to expect. When useful, follow it with two or three copyable examples drawn from Overview. Put concise comments above the commands or prompts. %}
 
-{% fill short headings and labeled links to the actual destinations readers need, using repository files and published URLs %}
 {% endif %}
-{% if the project credits contributors here %}
+{% if the README owns a single installation path that fits in one short code block %}
+## Installation
+
+{% fill required versions, permissions and the installation command in a commented shell block. Use the published package and supported host. Mention any activation needed before first use. %}
+
+{% endif %}
+{% if the README type is standard %}
+{% include readme-standard.md.txt %}
+{% endif %}
+{% if the README type is catalog %}
+{% include readme-catalog.md.txt %}
+{% endif %}
+{% if the README type is action %}
+{% include readme-action.md.txt %}
+{% endif %}
+{% if the README type is plugin %}
+{% include readme-plugin.md.txt %}
+{% endif %}
+{% if the README type is agent %}
+{% include readme-agent.md.txt %}
+{% endif %}
+{% if the README type is tool %}
+{% include readme-tool.md.txt %}
+{% endif %}
+{% if the README type is skill %}
+{% include readme-skill.md.txt %}
+{% endif %}
+{% if the README type is site %}
+{% include readme-site.md.txt %}
+{% endif %}
 
 ## Contributors
 
@@ -100,4 +73,3 @@
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
-{% endif %}

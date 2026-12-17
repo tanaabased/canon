@@ -15,115 +15,115 @@
 </p>
 
 <p align="center">
-  <a href="./INSTALLATION.md#codex"><img src="https://img.shields.io/badge/CODEX-plugin-6f42c1" alt="Install the Codex plugin" /></a>
-  <a href="./INSTALLATION.md#openclaw"><img src="https://img.shields.io/badge/OPENCLAW-plugin-6f42c1" alt="Install the OpenClaw plugin" /></a>
+  <a href="./docs/installation.md#codex"><img src="https://img.shields.io/badge/CODEX-plugin-6f42c1" alt="Install the Codex plugin" /></a>
+  <a href="./docs/installation.md#openclaw"><img src="https://img.shields.io/badge/OPENCLAW-plugin-6f42c1" alt="Install the OpenClaw plugin" /></a>
 </p>
 
 ## Overview
 
-The handbook’s scope includes our values, brand and design, writing style, engineering standards, and how we organize and deliver work. Today, most of the guidance covers software development and project workflows.
+Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project. During migration, some skills still use the [previous standards](./old/standards/) and [previous guides](./old/guides/).
 
-You can read the [values](./values/), [definitions](./definitions/), [standards](./standards/), [guides](./guides/), and [references](./references/) directly in Markdown. During migration, the [previous standards](./old/standards/) and [previous guides](./old/guides/) still supply the detailed guidance used by the skills. With the Codex and OpenClaw skills, you can put them into practice in the following ways.
+- [Audit a project](./skills/project-review/SKILL.md#overview) for gaps between the README and the code.
+- [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.
+- [Check a milestone change](./skills/project-milestone-author/README.md#usage) before moving issues.
+- [Write a status card](./guides/docs-markdown-cards.md#examples) for a README, issue form or chat.
 
-- Draft compact GitHub issues using the authoring agent's voice skill when available.
-- Plan milestones and split large tasks into smaller issues.
-- Apply shared standards to code, documentation, and releases.
-- Audit projects for useful improvements, with permission to leave well enough alone.
+## Documentation
 
-## Installation
+- [Quickstart](#quickstart)
+- [Installation](./docs/installation.md)
+  - [Codex](./docs/installation.md#codex)
+  - [OpenClaw](./docs/installation.md#openclaw)
+- [Skills and guides](#skills-and-guides)
+- Handbook
+  - [Values](./values/) and [definitions](./definitions/)
+  - [Standards](./standards/), [guides](./guides/) and [references](./references/)
+- [Support and issues](https://github.com/tanaabased/canon/issues) for Canon. Report product bugs in the affected project.
+- [Contributing](./CONTRIBUTING.md)
+- [Changelog](./CHANGELOG.md) and [releases](https://github.com/tanaabased/canon/releases)
+- [License](./LICENSE)
 
-Have Bun available for bundled scripts, and `git` plus an authenticated `gh` CLI for repository work. See [installation](./INSTALLATION.md) for prerequisites, upgrades, local checkouts, and optional OpenClaw guidance.
+## Quickstart
 
-For Codex, install the Node/npm [prerequisites](./INSTALLATION.md#codex), then run:
-
-```sh
-npx --yes --package=@tanaab/codex-tools@1 -- codex-tools install npm:@tanaab/canon
-```
-
-For OpenClaw `2026.11.3` or newer:
-
-```sh
-openclaw plugins install npm:@tanaab/canon --accept-capabilities
-```
-
-## Skills
-
-In a Codex project task or OpenClaw chat, invoke a skill by name. For a read-only first pass:
+[Install Canon](./docs/installation.md) for your host. Start a fresh Codex task or OpenClaw chat and try the first prompt. You should see the installed version and skill count.
 
 ```text
-Use $tanaab-project-review to audit this project's documentation and propose
-only changes worth making. Keep the audit read-only.
+# check the installation
+Use $tanaab-plugin-info to show the installed Canon version and skill count.
 ```
 
-The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) manifests expose the skills below.
+Open a project you work on and try either example. The issue preview needs read access to its GitHub repository.
+
+```text
+# catch stale instructions
+Use $tanaab-project-review to compare this README with the commands in this project. Show any mismatches without editing files.
+```
+
+```text
+# turn a bug report into an issue draft
+Use $tanaab-task-author to preview a bug in this repository. On version 2.1, exporting three selected rows saves only two. Do not publish it.
+```
+
+<a id="skills"></a>
+
+## Skills and guides
+
+Ask for a skill by name in Codex or OpenClaw. To do the work yourself, follow the linked guide where available.
+
+The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) manifests point to this checkout’s skill collection. Installed releases may contain a different set.
 
 ### Project and task management
 
-| Skill                                                                       | Owns                                                                        |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels. |
-| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.             |
-| [`tanaab-project-milestone-author`](./skills/project-milestone-author/)     | Milestone state, due dates, and verified task membership.                   |
-| [`tanaab-project-milestone-planner`](./skills/project-milestone-planner/)   | Milestone coverage, task selection, and owner handoffs.                     |
-| [`tanaab-project-review`](./skills/project-review/)                         | Read-only project audits and staged improvement plans.                      |
-| [`tanaab-task-author`](./skills/task-author/)                               | Issue previews, creation, normalization, and optional form setup.           |
-| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.   |
+| Skill                                                                            | Owns                                                                        | Guide                                                           |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/)      | Personal and organization issue fields, organization pins, and repo labels. | —                                                               |
+| [`tanaab-project-author`](./skills/project-author/)                              | GitHub repository creation, settings, descriptions, and topics.             | —                                                               |
+| [`tanaab-project-milestone-author`](./skills/project-milestone-author/README.md) | Milestone state, due dates, and verified task membership.                   | —                                                               |
+| [`tanaab-project-milestone-planner`](./skills/project-milestone-planner/)        | Milestone coverage, task selection, and owner handoffs.                     | [Plan a project milestone](./guides/work-milestone-planning.md) |
+| [`tanaab-project-review`](./skills/project-review/)                              | Read-only project audits and staged improvement plans.                      | —                                                               |
+| [`tanaab-task-author`](./skills/task-author/README.md)                           | Issue previews, creation, normalization, and optional form setup.           | [Create a GitHub issue](./guides/work-task-authoring.md)        |
+| [`tanaab-task-decomposer`](./skills/task-decomposer/)                            | Task splitting, milestone reframing, and verified child-task publication.   | [Decompose a task](./guides/work-task-decomposition.md)         |
 
 ### Code and interface authoring
 
-| Skill                                                                 | Owns                                                                         |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`tanaab-architecture-review`](./skills/architecture-review/)         | Source-grounded architecture reviews and proportionate refactoring plans.    |
-| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.     |
-| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.       |
-| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning.    |
-| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                               |
-| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety.    |
-| [`tanaab-testing-review`](./skills/testing-review/)                   | Read-only test-value, coverage, reliability, and cost reviews across layers. |
-| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                            |
-| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.          |
+| Skill                                                                 | Owns                                                                         | Guide |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----- |
+| [`tanaab-architecture-review`](./skills/architecture-review/)         | Source-grounded architecture reviews and proportionate refactoring plans.    | —     |
+| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.     | —     |
+| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.       | —     |
+| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning.    | —     |
+| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                               | —     |
+| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety.    | —     |
+| [`tanaab-testing-review`](./skills/testing-review/)                   | Read-only test-value, coverage, reliability, and cost reviews across layers. | —     |
+| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                            | —     |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.          | —     |
 
 ### GitHub and delivery
 
-| Skill                                                                 | Owns                                                                 |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [`tanaab-github-action-advisor`](./skills/github-action-advisor/)     | GitHub Action metadata, runtime artifacts, and documentation.        |
-| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/) | GitHub Actions triggers, permissions, jobs, and reusable workflows.  |
-| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/)         | npm package identity, tarball validation, channels, and publication. |
-| [`tanaab-release-author`](./skills/release-author/)                   | Changelog-backed GitHub Release drafts and readiness checks.         |
+| Skill                                                                      | Owns                                                                 | Guide                                                   |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md) | GitHub Action metadata, runtime artifacts, and documentation.        | [Build a GitHub Action](./guides/code-github-action.md) |
+| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/)      | GitHub Actions triggers, permissions, jobs, and reusable workflows.  | —                                                       |
+| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/)              | npm package identity, tarball validation, channels, and publication. | —                                                       |
+| [`tanaab-release-author`](./skills/release-author/)                        | Changelog-backed GitHub Release drafts and readiness checks.         | —                                                       |
 
 ### Documentation and meta
 
-| Skill                                                                     | Owns                                                          |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`tanaab-changelog-advisor`](./skills/changelog-advisor/)                 | `CHANGELOG.md` authoring and maintenance.                     |
-| [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/) | Direct file-format checks in the Codex Cloud skill reader.    |
-| [`tanaab-plugin-info`](./skills/plugin-info/)                             | Installed Canon version, author, and shipped skill inventory. |
-| [`tanaab-readme-advisor`](./skills/readme-advisor/)                       | Repository READMEs and companion guides.                      |
-| [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                | Writing, reviewing, normalizing and validating skills.        |
-
-## Development
-
-See [Development](./DEVELOPMENT.md) for setup, unit and example tests, package checks, cache maintenance, and release preparation.
-
-## Issues, Questions and Support
-
-- Open a task as a GitHub issue in [tanaabased/canon](https://github.com/tanaabased/canon) when the project has canon drift, broken skill behavior, stale references, or missing guidance.
-- Route implementation work to the owning project or skill surface instead of overloading this repository with unrelated product fixes.
-
-## Changelog
-
-- See [CHANGELOG.md](./CHANGELOG.md) for release history.
-- See the [GitHub releases page](https://github.com/tanaabased/canon/releases) for published release notes.
-
-## License
-
-- [MIT](./LICENSE)
+| Skill                                                                      | Owns                                                          | Guide                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------- |
+| [`tanaab-changelog-advisor`](./skills/changelog-advisor/README.md)         | `CHANGELOG.md` authoring and maintenance.                     | [Write a changelog entry](./guides/docs-changelog.md)          |
+| [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/)  | Direct file-format checks in the Codex Cloud skill reader.    | —                                                              |
+| [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                 | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)        |
+| [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md) | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)      |
+| [`tanaab-plugin-info`](./skills/plugin-info/)                              | Installed Canon version, author, and shipped skill inventory. | —                                                              |
+| [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)               | Project and component READMEs, navigation and examples.       | [Write a README](./guides/docs-readme.md)                      |
+| [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                 | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
+| [`tanaab-template-advisor`](./skills/template-advisor/README.md)           | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
 
 ## Contributors
 
 <a href="https://github.com/tanaabased/canon/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=tanaabased/canon" />
+  <img src="https://contrib.rocks/image?repo=tanaabased/canon" alt="Contributors" />
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).

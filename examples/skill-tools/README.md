@@ -50,7 +50,7 @@ cmp "$skill/assets/icon-large.png" assets/icon-large.png
 
 # should keep the bundled guides identical to their sources
 cd "$TMPDIR/package"
-for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/skill-packaging.md guides/docs-guide-authoring.md; do
+for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/skill-packaging.md guides/docs-guide-authoring.md guides/docs-readme.md; do
   cmp "$guide" "skills/skill-advisor/$guide" || exit 1
 done
 cmp guides/docs-changelog.md skills/changelog-advisor/guides/changelog.md
@@ -69,9 +69,18 @@ bun -e '
 
 # should ship the skill templates and the exact codex companion
 cd "$TMPDIR/package"
-for name in guide.md.txt skill-advisor.md.txt skill-operation.md.txt skill-review.md.txt skill-generic.md.txt skill-readme.md.txt openai.yaml.txt; do
-  file="skills/skill-advisor/templates/$name"
-  test -f "$file" && test ! -L "$file" && cmp "templates/$name" "$file" || exit 1
+for source in templates/guide.md.txt templates/skill-*.md.txt templates/openai.yaml.txt; do
+  file="skills/skill-advisor/$source"
+  test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
+done
+
+# should ship the same readme template and partials in both advisors
+cd "$TMPDIR/package"
+for skill in readme-advisor skill-advisor; do
+  for source in templates/readme*.md.txt; do
+    file="skills/$skill/$source"
+    test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
+  done
 done
 
 # should inspect a fixture issue with Task Decomposer

@@ -4,7 +4,7 @@ Write a new skill, review existing skills or correct the problems a review finds
 
 ## Usage
 
-With [Canon installed](../../INSTALLATION.md), try this in a Codex project or OpenClaw chat.
+With [Canon installed](../../docs/installation.md), try this in a Codex project or OpenClaw chat.
 
 ```text
 Use $tanaab-skill-advisor to review the skills in this repository.

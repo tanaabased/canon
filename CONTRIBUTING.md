@@ -1,0 +1,96 @@
+# Contributing
+
+To use a published version, see [Installation](./docs/installation.md). To work on Canon itself, set up a checkout and run the local checks.
+
+## Setup
+
+Use the Node and Bun versions in [`.node-version`](./.node-version) and [`.bun-version`](./.bun-version).
+
+```sh
+# should create a working copy
+git clone git@github.com:tanaabased/canon.git
+cd canon
+
+# should install the locked dependencies
+bun install --frozen-lockfile --ignore-scripts
+```
+
+## Install from source
+
+After [setup](#setup), use the commands for your host only if you want to run the checkout as a plugin. Use a separate test profile. For Me-managed installations, follow the [cache and installation guidance](#codex-cache).
+
+### Codex
+
+```sh
+# should install the checkout using the project's codex tools dependency
+bun run codex-tools install .
+```
+
+When switching from another source, keep the existing marketplace identity and replace its source to avoid installing a second copy. See [Codex Tools installation options](https://github.com/tanaabased/codex-tools/blob/main/CLI.md).
+
+### OpenClaw
+
+Run this from the checkout and follow the source-trust prompt.
+
+```sh
+# should link the current checkout
+openclaw plugins install --link "$PWD"
+
+# should reload the linked plugin after changes
+openclaw plugins reload tanaab
+```
+
+Start a fresh task or chat to [check the installation](./README.md#quickstart).
+
+## Validation
+
+Run these checks from the repository root.
+
+```sh
+# should pass the local unit and component tests
+bun run test
+
+# should pass lint and formatting checks
+bun run lint
+```
+
+The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball: [skill tools](https://github.com/tanaabased/canon/blob/main/examples/skill-tools/README.md), [CLI starters](https://github.com/tanaabased/canon/blob/main/examples/cli-templates/README.md), [Codex discovery and cache recovery](https://github.com/tanaabased/canon/blob/main/examples/codex/README.md), and [OpenClaw installation](https://github.com/tanaabased/canon/blob/main/examples/openclaw/README.md). Keep platform-dependent and host-mutating scenarios on isolated CI runners; do not run the OpenClaw scenario against your normal profile.
+
+Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](https://github.com/tanaabased/canon/blob/main/.github/workflows/release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
+
+To inspect the built plugin, rebuild after editing tracked inputs.
+
+```sh
+# should build and verify the plugin in dist without modifying the checkout's source
+bun run build:plugin
+```
+
+The build includes working-tree edits to tracked files and preserves the last successful output if packaging fails. Only the [release workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/release.yml) and release rehearsal use `--in-place` to modify tracked skills in disposable CI checkouts.
+
+## Codex cache
+
+Use a temporary Codex home to verify cache synchronization without changing your live installation. Run the block in one shell from the repository root.
+
+```sh
+# should keep the test cache in a separate directory
+cache_test=$(mktemp -d) &&
+cache_path="$cache_test/plugins/cache/canon-test/tanaab/$(bun -p 'require("./.codex-plugin/plugin.json").version')" &&
+
+# should populate the isolated cache from this checkout
+bun run codex:sync --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create &&
+
+# should report no drift
+bun run codex:check --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create
+```
+
+Look for `none` under changed, extra and missing files. This checks synchronization only. It neither installs nor upgrades the published plugin. Drift against a task worktree doesn't require updating the live installation. See [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/CLI.md) for options.
+
+For Me-managed installations, deliberately update the designated source checkouts to merged `main`, then request Agent System Install against the trusted Me binding with unchanged installation inputs. Install checks and repairs the declared plugin caches; the authorized nightly refresh uses the same flow. Do not invoke Install or direct live cache sync as part of routine development validation.
+
+## Release preparation
+
+Use trusted publishing for npm publication and `latest`-to-`edge` channel syncing from `tanaabased/canon` and `.github/workflows/release.yml`, with `npm publish` and `npm dist-tag` permissions. No npm token is required. See the [npm release guidance](./old/guides/release-npm-release-guide.md#deployment).
+
+ClawHub publication is a required release job and uses `TANAAB_LOBSTER_BOAT`, whose actor needs publishing access to owner `tanaab`. Repository synchronization retains `TANAAB_COAXIUM_INJECTOR`. All three jobs stamp the same release version into the package and both plugin manifests.
+
+See [AGENTS.md](./AGENTS.md#canon-design) for directory ownership.

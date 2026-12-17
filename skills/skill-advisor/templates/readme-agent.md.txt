@@ -1,0 +1,1 @@
+../../../templates/readme-agent.md.txt

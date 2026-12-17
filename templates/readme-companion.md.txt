@@ -2,7 +2,7 @@
 
 {% fill who needs this guide and what they can accomplish after the README's main path %}
 
-[Back to the README](./README.md)
+[Back to the README](../README.md)
 {% if the topic has additional prerequisites %}
 
 ## Requirements

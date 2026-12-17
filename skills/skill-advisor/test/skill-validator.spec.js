@@ -99,7 +99,9 @@ describe('skill advisor validation', () => {
     await writeSkill();
     const file = path.join(dir, 'README.md');
     assert.deepEqual((await validateSkillDir(advisor)).warnings, []);
-    await writeFile(file, await read('templates/skill-readme.md.txt'));
+    await writeFile(file, await read('templates/readme.md.txt'));
+    assert.match((await check()).join(), /Unresolved placeholders in README.md/);
+    await writeFile(file, '# Demo\n\n{% include readme-skill.md.txt %}\n');
     assert.match((await check()).join(), /Unresolved placeholders in README.md/);
     await writeFile(file, '  ');
     assert.match((await check()).join(), /Missing or empty skill README.md/);
@@ -221,11 +223,7 @@ describe('skill advisor validation', () => {
         .find((line) => line.startsWith('| `' + type + '`'));
       assert.ok(selection?.includes('](./guides/' + file + ')'), type);
       const guide = await read('guides/' + file);
-      for (const link of [
-        template,
-        '../templates/skill-readme.md.txt',
-        '../templates/openai.yaml.txt',
-      ])
+      for (const link of [template, '../templates/readme.md.txt', '../templates/openai.yaml.txt'])
         assert.ok(guide.includes('](' + link + ')'), file + ': ' + link);
       assert.ok(guide.includes(contract.emoji + ' `' + color + '`'));
       const icon = await read('../../assets/composer-' + type + '.svg');

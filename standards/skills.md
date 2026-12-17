@@ -41,7 +41,7 @@ An operation names its default output format and how to request any alternatives
 
 ## Companion files
 
-- `README.md` shows people when and how to invoke the skill. Use the [skill README template](../templates/skill-readme.md.txt). Keep its examples consistent with the modes in `SKILL.md`.
+- `README.md` shows people when and how to invoke the skill. Choose the `skill` type in the [README template](../templates/readme.md.txt). Keep its examples consistent with the modes in `SKILL.md`.
 - `agents/openai.yaml` supplies Codex presentation and invocation settings. Use the [Codex template](../templates/openai.yaml.txt). The skill templates include OpenClaw metadata.
 
 ## Guided template processing

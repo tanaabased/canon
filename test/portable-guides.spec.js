@@ -208,6 +208,7 @@ describe('Canon guide distribution', () => {
     for (const [from, to, pattern] of [
       ['## Examples', '## Wrong', /template order/],
       ['Share a result.', '{% fill why %}', /instructions/],
+      ['Share a result.', '{% include why.md.txt %}', /instructions/],
       ['needs-review', 'draft', /front matter/],
       ['status: needs-review', 'status: needs-review\nversion: 1', /only portable/],
       ['status: needs-review', 'status: needs-review\nmanaged-by: tanaab/canon', /only portable/],
@@ -324,6 +325,7 @@ describe('Canon guide distribution', () => {
     const plans = skillGuides(checkout, 'skills/skill-advisor');
     assert.deepEqual(plans.map((plan) => plan.file).sort(), [
       'guides/docs-guide-authoring.md',
+      'guides/docs-readme.md',
       'guides/skill-advisor-authoring.md',
       'guides/skill-authoring.md',
       'guides/skill-generic-authoring.md',

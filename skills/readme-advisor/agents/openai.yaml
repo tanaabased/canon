@@ -1,7 +1,7 @@
 interface:
   display_name: 'README Advisor'
-  short_description: 'Write or check a README and companion guides.'
+  short_description: 'Write or check a project or component README.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-readme-advisor to review this README and its companions against the current CLI help and examples.'
+  default_prompt: 'Use $tanaab-readme-advisor to review this README against the published interfaces and examples.'

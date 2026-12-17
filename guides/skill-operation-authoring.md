@@ -16,7 +16,7 @@ Write an operation skill when people repeatedly ask an agent to complete a task 
 ## Steps
 
 1. Check existing skills for the same trigger. Identify the target, [authoritative inputs](#authoritative-inputs), permissions and observable result for each mode.
-2. Create the skill directory. Copy the complete [operation template](../templates/skill-operation.md.txt) to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For updates, compare separate copies with the existing files and preserve local choices.
+2. Create the skill directory. Copy the complete [operation template](../templates/skill-operation.md.txt) to `SKILL.md`, the [README template](../templates/readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. Select only the `skill` body and follow the [README rules](./docs-readme.md#rules) for the shared sections. For updates, compare separate copies with the existing files and preserve local choices.
 3. Evaluate each block between `{% if condition %}` and `{% endif %}` before filling values. Decide each repeated condition once across all three files. Keep matching contents, discard the others and remove all conditional markers.
 4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 5. Read each remaining `{% fill instruction %}` in full, including continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
@@ -146,13 +146,13 @@ interface:
 
 ### README.md
 
+The `skill` body fits between Documentation and Contributors. This excerpt shows the usage section.
+
 ````markdown
-# Issue Summary
+## Usage
 
 Summarize one GitHub issue and its blockers without editing it. The agent needs
 read access to the issue and its comments.
-
-## Usage
 
 In Codex or OpenClaw, paste the issue URL after this request.
 
