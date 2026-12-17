@@ -1,0 +1,1 @@
+../../../templates/skill-guide-links.md.txt

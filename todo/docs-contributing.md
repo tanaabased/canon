@@ -10,4 +10,4 @@ version: null
 
 **STANDARD:** [Documentation](https://github.com/tanaabased/canon/blob/main/standards/documentation.md)
 
-Orient contributors to making a change and, when an advisor seeds a guide, link to it under the task where a contributor would look for it.
+Help contributors install from source, run the project, test a change and submit it for review. Include prerequisites and troubleshooting where needed. When the repository has contributor guides, include the [contributor section](../templates/contributing-guides.md.txt) in the document template with `{% include contributing-guides.md.txt %}`. Use **Guides** to help readers find the right instructions by task or file. Reuse existing entries.

@@ -121,9 +121,10 @@ During a non-preview `write`, offer to seed missing files and replace files with
 {% fill the source, destination, selection rule and native checks for
 each file. Link bundled templates directly. Give the same processing steps here
 if setup uses templates separately.
-For each guide, name the installed portable/<subject>.md, copy it
-unchanged and link it from CONTRIBUTING.md and AGENTS.md. Skip guide
-setup from GitHub or unbuilt source.
+For each guide, name the installed portable/<subject>.md and its
+destination under contributors/. Copy it unchanged, then follow
+[Link contributor guides](#link-contributor-guides). Skip guide setup
+from GitHub or unbuilt source.
 Preserve template markers on all copies. Only managed copies carry
 management metadata. A template marker alone never authorizes a refresh.
 For example, manage GitHub issue forms and offer config.yml as a starter,
@@ -138,10 +139,18 @@ Refresh only on request. Never prompt during ordinary work. Leave starters and f
 
 {% fill the supported destinations and how to find the recorded
 baseline and new distribution copy. For guides, require the installed
-portable copy. Compare both versions with the local file, merge compatible
+portable copy and follow [Link contributor guides](#link-contributor-guides)
+after updating each guide or confirming it is current. Compare both
+versions with the local file, merge compatible
 edits and verify the result before advancing the version. Preserve the
 file and report any unresolved conflict or missing baseline. Skip
 unchanged files. %}
+{% endif %}
+
+{% if the operation adopts or refreshes portable contributor guides %}
+## Link contributor guides
+
+{% include skill-guide-links.md.txt %}
 {% endif %}
 
 ## Verification

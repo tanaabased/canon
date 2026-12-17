@@ -102,7 +102,7 @@ When you ask the installed advisor to write a file, it can offer to add the guid
 | ------------------------ | --------------------------------------------------- | ------------- |
 | `contributors/readme.md` | How to write and check READMEs and companion pages. | Canon-managed |
 
-Contributors can find the guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 
 <a id="from-github"></a>
 

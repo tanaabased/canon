@@ -36,6 +36,8 @@ An installed skill needs to work without a Canon checkout. Package the resources
 
 List each skill-relative `guides/<subject>.md` once in `canon.portableGuides`. Each must link to a Canon guide that readers can follow on its own. Any skill type can generate copies. The skill's instructions determine [when to offer them](../standards/skills.md#guide-adoption).
 
+For skills that adopt or refresh guides, include the [guide linking procedure](../templates/skill-guide-links.md.txt) in `SKILL.md`. Mirror the [agent section](../templates/agents-guides.md.txt) and [contributor section](../templates/contributing-guides.md.txt) under the skill's `templates/`. The skill reads those sections when updating the target repository. Only the procedure belongs in the skill's `canon-partials` list. Skip these resources for skills that only distribute other files.
+
 Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter.
 
 ## Examples
@@ -54,6 +56,7 @@ export const canon = { portableGuides: ['guides/intake.md', 'guides/triage.md'] 
 - Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Check template includes from the mirrored parent, even when it is a symlink. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
 - Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version. Confirm the template comment still matches the bundled guide.
 - Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
+- For guide adoption, try missing files, existing sections and a component whose nearest `AGENTS.md` and `CONTRIBUTING.md` live at different levels. Check each relative path and file pattern from its own document. Follow both entries to the installed guide. Repeat with a second guide and check that refreshing one leaves the other intact. Repeating the same request should produce no diff.
 
 ## Related material
 

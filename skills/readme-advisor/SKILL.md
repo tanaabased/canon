@@ -21,6 +21,7 @@ canon-partials:
   - skill-packaged-execution.md.txt
   - skill-review-procedure.md.txt
   - skill-normalize-procedure.md.txt
+  - skill-guide-links.md.txt
 -->
 
 # README Advisor
@@ -37,13 +38,15 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ## Workflow
 
-### Offer guide adoption
+### Locate the guide
 
-During a non-preview `write`, check for `contributors/readme.md` in the target repository. If this path is missing or contains a guide without management metadata, check for `portable/readme.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+For each target, start at its directory and look for `contributors/readme.md` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
+
+During a non-preview `write`, if the selected path is missing or contains a guide without management metadata, check for `portable/readme.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide) once per destination. Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
 
 ### Load primary guidance
 
-If `contributors/readme.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+If the selected `contributors/readme.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
 The bundled guide is [Write a README](./guides/readme.md).
 
@@ -84,13 +87,24 @@ Verify the result and repeat the review. Stop when no actionable findings remain
 
 For an existing guide without management metadata, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
 
-On acceptance, copy this installed skill's complete `portable/readme.md` unchanged to the target repository's `contributors/readme.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
+On acceptance, copy this installed skill's complete `portable/readme.md` unchanged to the selected project’s `contributors/readme.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. [Link the adopted guide](#link-contributor-guides).
 
 ## Update the guide
 
-Refresh only on request. Use the target repository's `contributors/readme.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. Neither a template marker nor a version establishes management.
+Refresh only on request. Use the selected project’s `contributors/readme.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. Neither a template marker nor a version establishes management.
 
-Compare the local guide, its recorded baseline and this installed skill's `portable/readme.md`. Check that both copies carry `managed-by: tanaab/canon`, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
+Compare the local guide, its recorded baseline and this installed skill's `portable/readme.md`. Check that both copies carry `managed-by: tanaab/canon`, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result before recording the new version. [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
+
+## Link contributor guides
+
+Include the proposed document edits in the adoption offer. Check both documents for each guide successfully adopted or explicitly refreshed, even when the guide is already current. Leave them alone on a decline, preview, failed refresh or ordinary use.
+
+1. Start in the directory containing the seeded guide. Walk up through the repository root, looking independently for the nearest `AGENTS.md` and `CONTRIBUTING.md`. Stop searching for each file as soon as you find it. Never cross the repository boundary or bypass an unreadable file. If a file is missing throughout, create it beside the project's `contributors/` directory. Start a new or empty file with `# Agent instructions` or `# Contributing`, respectively.
+2. Read the selected documents and this skill's [agent section](./templates/agents-guides.md.txt) and [contributor section](./templates/contributing-guides.md.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
+3. For **Files**, apply this skill's **Search criteria** to the full scope of the adopted guide, including targets outside the current edit. If the skill has no search criteria, use its declared targets and the guide's scope. Exclude files inspected only for context. Translate the targets and applicable exclusions into globs relative to `CONTRIBUTING.md` using the project's layout. Inspect links and file contents when needed. List exact paths where a glob would overreach.
+4. For the contributor source comment, use the guide's `source` path and the exact tag or full commit from its pinned Canon links or verified build revision. Never infer a revision from a development version. If uncertain, keep the local link and report the missing source.
+5. Match entries by resolved local path, even under another heading. Update them in place, reuse an equivalent section or add the filled section if missing. Keep one entry per guide and one fallback per section. Preserve local instructions, unrelated entries and file markers. Report conflicts instead of overwriting them.
+6. Compare the glob matches with the targets you found. Check for missed targets and unintended matches, including nested exclusions and neighboring components. Refine the patterns and recheck. Verify each link and the agent instruction for the task. Leave matching content unchanged.
 
 ## Related skills
 

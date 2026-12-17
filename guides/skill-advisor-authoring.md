@@ -89,10 +89,12 @@ skills/skill-advisor/scripts/validate-skill.js -> ../../../scripts/validate-skil
 For `tanaab-changelog-advisor`, the bundled guide is `guides/changelog.md`. Its standard credit links to `../standards/documentation.md`, so the skill needs that file too. These are the relative symlinks under `skills/changelog-advisor/`.
 
 ```text
-assets/icon-small.svg      -> ../../../assets/composer-advisor.svg
-assets/icon-large.png      -> ../../../assets/icon-large.png
-guides/changelog.md        -> ../../../guides/docs-changelog.md
-standards/documentation.md -> ../../../standards/documentation.md
+assets/icon-small.svg                -> ../../../assets/composer-advisor.svg
+assets/icon-large.png                -> ../../../assets/icon-large.png
+guides/changelog.md                  -> ../../../guides/docs-changelog.md
+standards/documentation.md           -> ../../../standards/documentation.md
+templates/agents-guides.md.txt       -> ../../../templates/agents-guides.md.txt
+templates/contributing-guides.md.txt -> ../../../templates/contributing-guides.md.txt
 ```
 
 The build creates `portable/changelog.md` inside the packaged skill. Adoption copies it to `contributors/changelog.md` in the target repository.
@@ -114,7 +116,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
-- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, a guide with a template marker but no management metadata and adoption declined and a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
+- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker, then try refreshing a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

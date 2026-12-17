@@ -35,7 +35,7 @@ Use ${% fill the full public name from SKILL.md %} to {% fill a safe first reque
 
 | File | Purpose | Management |
 | --- | --- | --- |
-{% fill one row per actual destination. Use the repository-relative path in backticks. Distinguish Canon-managed files from repository-owned starters. For adopted guides mention where contributors can find them. %}
+{% fill one row per actual destination. Use the repository-relative path in backticks. Distinguish Canon-managed files from repository-owned starters. For adopted guides mention how to select a component when supported and where contributors can find them. %}
 {% endif %}
 {% if a useful request can run from readable source without installed commands %}
 

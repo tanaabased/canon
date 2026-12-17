@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { globSync } from 'node:fs';
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -406,6 +407,32 @@ describe('skill advisor validation', () => {
       if (heading !== 'Modes') assert.equal(section(reviewer, heading), section(template, heading));
     }
     assert.ok(!skill.includes('contributors/'));
+  });
+
+  it('should share guide linking instructions and ship the two section templates with adopting advisors', async () => {
+    const procedure = await read('templates/skill-guide-links.md.txt');
+    for (const type of ['advisor', 'operation']) {
+      assert.ok(assembledTemplate(type).includes(procedure), type);
+    }
+    for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
+      const skill = await read('../' + file);
+      const marker = skill.split('-->')[0];
+      if (!marker.includes('canon-template: skill-')) continue;
+      const headings = extractTopLevelSkillHeadings(skill);
+      const linksGuides = headings.includes('## Link contributor guides');
+      if (headings.includes('## Adopt the guide')) assert.ok(linksGuides, file);
+      assert.equal(skill.includes(procedure), linksGuides, file);
+      assert.equal(marker.includes('skill-guide-links.md.txt'), linksGuides, file);
+      if (!linksGuides) continue;
+      const name = path.dirname(file);
+      for (const section of [
+        'templates/agents-guides.md.txt',
+        'templates/contributing-guides.md.txt',
+      ]) {
+        assert.ok(procedure.includes('](./' + section + ')'));
+        assert.equal(await read('../' + name + '/' + section), await read(section));
+      }
+    }
   });
 
   it('should support optional adoption only with a matching path and both sections', async () => {

@@ -120,7 +120,7 @@ version: 0.20.0
 
 Any skill can package portable guides. Generating a copy grants no permission to install it. The advisor template supports adoption of one primary guide for a single-guide advisor. An operation can offer several guides. Review and generic skills need explicit instructions for any setup they support.
 
-For advisors that offer adoption, the target repository's `contributors/<subject>.md` governs when present, even if no portable copy is available. Otherwise read the skill's `guides/<subject>.md`. The installed skill's `portable/<subject>.md` is the distribution copy. People and agents can follow the adopted guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
+For advisors that offer adoption, the nearest applicable `contributors/<subject>.md` within the repository governs each target, even if no portable copy is available. Otherwise read the skill's `guides/<subject>.md`. The installed skill's `portable/<subject>.md` is the distribution copy. People and agents can follow the adopted guide through `CONTRIBUTING.md` or `AGENTS.md` without installing Canon.
 
 Only an installed skill with the matching built portable copy can seed or refresh a guide. Follow the [repository material rules](#repository-materials) for each destination. A skill invoked from GitHub can still use an existing repository guide.
 

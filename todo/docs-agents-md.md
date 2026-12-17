@@ -10,4 +10,4 @@ version: null
 
 **STANDARD:** [Documentation](https://github.com/tanaabased/canon/blob/main/standards/documentation.md)
 
-Record the instructions that apply across the repository and, when an advisor seeds a contributor guide, link to it with a short instruction naming the task that calls for it.
+Record the instructions that apply within this directory and its descendants. When the repository has contributor guides, include the [agent section](../templates/agents-guides.md.txt) in the document template with `{% include agents-guides.md.txt %}`. Use **Making changes** to connect each task to its guide and explain what to follow when no guide applies.
