@@ -50,7 +50,7 @@ Include processing instructions only when the task uses templates. Put them in t
 
 1. Choose the templates that apply. Link each source and name its destination. Drop the final `.txt` and keep the native extension. Use the original base name unless the task calls for another one.
 2. Copy each file in full. For updates, compare a separate copy with the existing file and preserve local decisions. If a template has no directives, keep the copy byte-for-byte intact and skip to step 6 for that file.
-3. Resolve conditions before filling values. Decide each repeated condition once. Remove excluded blocks and all conditional markers.
+3. Resolve conditions before filling values. Decide each repeated condition once. Delete excluded blocks and the entire `if` and `endif` lines.
 4. Replace each surviving `{% include part.md.txt %}` line with the completed partial. Read it relative to the original template in the same bundle or at the same source revision. Apply the same conditions and fill rules to the partial, reusing earlier decisions. Skip excluded includes. Stop on a missing, unreadable or invalid partial. Partials cannot include other files.
 5. Replace each remaining fill once. Use the named source for each required value. If a value is missing or ambiguous, ask before proceeding. Preserve fixed text and other tools' placeholders.
 6. Check the assembled result in its native format. Verify any [template marker](../guides/docs-template-authoring.md#template-markers) against the source and selected includes. Explain how to run the check and what success looks like.

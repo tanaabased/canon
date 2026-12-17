@@ -81,7 +81,7 @@ steps once and call out differences between files.
    directives, keep the copy byte-for-byte intact and skip to the check
    for that file.
 3. Resolve conditions before filling values. Decide each repeated condition
-   once. Remove excluded blocks and all conditional markers.
+   once. Delete excluded blocks and the entire `if` and `endif` lines.
 4. For each remaining include, read the partial relative to the original
    template in the same bundle or revision. Resolve its conditions and
    fills using the same decisions. Replace the entire include line with

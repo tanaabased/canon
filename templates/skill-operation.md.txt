@@ -94,6 +94,7 @@ act and keep read-only modes free of writes. For normalization, inspect
 the existing result first and skip changes already satisfied. If the
 operation uses guided templates directly, give the processing steps
 where it produces the files. Copy each source, resolve conditions,
+remove excluded blocks and the entire if and endif lines,
 then replace each selected include line with its completed partial from
 the same bundle or revision, relative to the source. Reuse decisions
 for partial conditions and fills. Stop on missing or invalid partials

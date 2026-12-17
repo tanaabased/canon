@@ -31,7 +31,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide. Use the matching files’ front matter to fill the template’s metadata.
 2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
-3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
+3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Delete excluded blocks and the entire `if` and `endif` lines.
 4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 5. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
 6. Check that the comment after the front matter names `guide.md.txt` and lists its selected includes in order. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.

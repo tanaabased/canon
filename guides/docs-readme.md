@@ -26,7 +26,7 @@ Identify the primary reader, their first task and what success looks like. Check
 
 1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes. Preserve working examples, public anchors and local decisions.
 2. For each requested page, copy the raw contents of the complete [README template](../templates/readme.md.txt) or [companion template](../templates/readme-companion.md.txt) to its destination. Work on a separate copy for updates. For a generated reference, follow the [API generation rules](#generated-api-references) and use the template only to review coverage.
-3. Decide each condition once. Keep exactly one type block per page. Remove excluded blocks and all conditional markers before opening any partials.
+3. Decide each condition once. Keep exactly one type block per page. Delete excluded blocks and the entire `if` and `endif` lines before opening any partials.
 4. For each remaining `{% include part.md.txt %}`, read the named file relative to the original template in the same bundle or revision. Apply the same decisions to its conditions and fills. Replace the entire line with the completed partial. Stop on a missing or invalid file or a nested include.
 5. Replace each remaining fill once using the product and repository evidence. Preserve fixed text and other tools’ expressions. Confirm missing required details with the maintainer. Omit empty optional sections.
 6. Check the opening comment against the template filename and the partials you selected in order. Preview the finished page, then [check the reader’s path](#verification).
@@ -96,7 +96,9 @@ Keep the first useful example in the README. A quickstart can show both a minima
 
 - Keep a short answer inline when readers can act on it in a few lines. Follow the [installation rule](#choose-where-installation-belongs) for setup.
 - Extract a reference when readers need to look up individual entries independently. Extract a procedure when it has its own prerequisites, decisions or recovery steps. If command help already answers the question completely, show the help command instead of creating a separate reference.
-- Give each detailed answer one home. Prefer an existing document or site page. Link it from **Documentation** and from the example that needs it. Update incoming links when moving a file. For a companion-only request, flag any missing README links and leave unrelated pages alone.
+- Give each detailed answer one home. Prefer an existing document or site page. Link it from the relevant example and from **Documentation** when present. Update incoming links when moving a file. For a companion-only request, flag missing README links and leave unrelated pages alone.
+
+A new command alone doesn’t warrant a CLI reference. If a flag overrides a setting and an environment variable, check whether help explains which value wins. When readers need to look up interactions like this across commands, keep the first example in the README and link to a CLI reference.
 
 ### Choose a companion type
 
@@ -258,6 +260,7 @@ Expect the package name, version and number of skills.
 
 ## Verification
 
+- Compare today’s interface with the [companion criteria](#decide-when-to-move-a-section). Identify missing references and details already covered by help or another page.
 - Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check both badge rows, the overview and contributor credit.
 - For each companion, follow the link from the owning README and the backlink. Follow the contents links, including those to other documents. Compare the listed commands and keys with help and the schema. Count entries documented elsewhere toward coverage. Check public exports or procedures where applicable. Verify names, defaults, direct overrides, environment fallbacks, shared CLI behavior, precedence and examples where applicable. For generated output, use the repository’s check when available.
 - Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. For an action, compare every input and output with metadata and runtime.

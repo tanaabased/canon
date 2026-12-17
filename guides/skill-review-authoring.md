@@ -27,7 +27,7 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 ## Steps
 
 1. Create the skill directory. Copy the [review template](../templates/skill-review.md.txt) to `SKILL.md`, the [README template](../templates/readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. Select only the `skill` body and follow the [README rules](./docs-readme.md#rules) for the shared sections. For updates, compare complete copies with the existing files and preserve local choices.
-2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and remove all conditional markers.
+2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and delete the entire `if` and `endif` lines.
 3. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 4. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
 5. Fill in **Scope** and **Method**. Keep **Review** intact. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.

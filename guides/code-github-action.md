@@ -39,7 +39,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 3. Select the relevant starters. Use the [input spec](../templates/get-inputs.spec.js.txt) for `test/get-inputs.spec.js` when testing a Bun input helper, the [smoke workflow](../templates/action-smoke.yml.txt) for `.github/workflows/pr-smoke-tests.yml` and the [release workflow](../templates/action-release.yml.txt) for `.github/workflows/release.yml` when publishing repository changes.
 4. Copy each whole file, dropping `.txt`. For updates, compare a separate copy with existing coverage and preserve repository decisions. Leave files with no directives unchanged.
-5. Decide each condition once. Remove excluded blocks and condition markers.
+5. Decide each condition once. Delete excluded blocks and the entire `if` and `endif` lines.
 6. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
 7. Fill each remaining instruction once using the metadata, package scripts, supported runners and release policy. Ask the maintainer for missing decisions. Preserve fixed text and GitHub expressions such as `${{ github.sha }}`.
 8. Check each starter’s template comment against its source filename and selected includes. [Verify the action](#verification) from a clean checkout. Commit the runtime and its linked source maps for consumers who load them from a repository ref.

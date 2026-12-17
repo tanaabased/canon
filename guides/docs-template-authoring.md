@@ -80,7 +80,7 @@ When rewriting a file from a template, replace the marker with the template and 
 
 ### Conditions
 
-- Put `{% if condition %}` and `{% endif %}` on separate lines. Include everything that belongs to the condition, such as a heading and its contents. Use the same wording wherever the same decision applies.
+- Put `{% if condition %}` and `{% endif %}` on separate lines. Keep the heading, contents and any spacing they need inside the block. Check that removing the directive lines leaves no blank line between a table header and its rows. Use the same wording wherever the same decision applies.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
 
 ### Partials

@@ -64,7 +64,7 @@ During a non-preview `write`, check for `contributors/{% fill the bundled guide 
 ### Load primary guidance
 
 {% if the advisor offers contributor guide adoption %}
-If `contributors/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
+If `contributors/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
 {% endif %}
 {% if the advisor uses one bundled primary guide %}
@@ -74,7 +74,7 @@ The bundled guide is {% fill a direct Markdown link using the guide title and ./
 Select one row in [Types](#types) for each target based on the job it does, independently of the requested mode. If the choice is ambiguous, resolve it before proceeding. For a collection, read each applicable guide once and apply it only to matching targets.
 {% endif %}
 
-**Read the selected primary guide in full before acting in any mode.** If you cannot read it, stop for that target.
+**Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
 {% if this task needs additional steps %}
 {% fill only the steps specific to running the advisor. Keep instructions a human needs in the guide or its templates. %}
