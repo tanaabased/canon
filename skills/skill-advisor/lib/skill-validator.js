@@ -55,7 +55,7 @@ function isLocalResource(root, value) {
 
 function checkPlaceholders(content, file, errors) {
   const tokens = content.match(
-    /(?<!\$){{\s*[a-z][a-z0-9_]*\s*}}|\{%\s*(?:fill|if|endif|include)\b/g,
+    /(?<!\$){{\s*[a-z][a-z0-9_]*\s*}}|\{%\s*(?:fill|if|endif|include|parent)\b/g,
   );
   if (tokens) errors.push(`Unresolved placeholders in ${file}: ${[...new Set(tokens)].join(', ')}`);
 }

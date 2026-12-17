@@ -74,7 +74,7 @@ When rewriting a file from a template, replace the marker with the template and 
 
 ### Instructions
 
-- Write one space inside each delimiter. Separate `fill` or `if` from its instruction with whitespace. Instructions can span lines.
+- Write one space inside each delimiter. Separate `fill`, `if` or `parent` from its instruction with whitespace. Instructions can span lines.
 - Put only the variable part inside `{% fill instruction %}`. Tell the author where to find the value, how to choose it and what format to write.
 - Say what to omit when an optional value is missing. If a required value is missing or ambiguous, tell the author whom to ask or where to confirm it before filling it in.
 
@@ -91,9 +91,46 @@ A partial is a template that supplies part of a file. Keep the same native exten
 - Put optional includes inside a condition. Only the selected blocks need to be read during use. Keep the partial at the same revision as the parent. A missing selected file stops the task.
 - A partial can have its own conditions and fills. Reuse the parent's decisions. Keep each condition entirely within one file. A partial can't include another partial.
 - Use `include` when the block belongs in the file you are producing. If a skill needs the block later to edit another document, link to it from the skill instead. Keep the destination's existing file marker when inserting a section.
-- Write the partial as it should appear in the finished file. The entire include line is replaced, including its indentation. Put required indentation and spacing in the partial.
+- Write the body of the partial as it should appear in the finished file. The entire include line is replaced, including its indentation. Put required indentation and spacing in the partial.
+
+When a guide or operation teaches readers to process templates, use the [shared procedure](../templates/template-processing.md.txt). Keep the task’s choices, destinations and checks outside it. When changing the procedure, find its filename in `canon-partials` and refresh those sections so each copy still works on its own.
+
+### Parent instructions
+
+Keep shared structure and defaults in the parent template. Keep decisions specific to one variant in its partial, even when they affect an earlier heading or a later footer. The guide tells readers which variant to choose and how to check their work. A change to one variant should usually touch only its partial.
+
+- To let a partial customize a value or section, put a unique name such as `[title]` immediately after `fill` or `if`. Start with a lowercase letter. Use lowercase letters, digits and single hyphens between words. Leave other directives unnamed.
+- Start the partial with one `{% parent [name] instruction %}` per change. Each directive stands on its own and can span lines. Keep supporting material such as a palette inside that directive. The body starts after the last one.
+- Match the name exactly in the immediate parent. For a fill, specify how to choose the value. For a condition, say when to keep or omit the block. The partial takes precedence for that choice. Keep the surrounding markup, escaping, fixed text and all other defaults.
+- Keep include selection independent. A named condition can't enclose an include. Different variants can set the same target when only one is selected. If two selected partials set the same target, stop and resolve the conflict. If a name is missing or ambiguous, correct it before rendering. Parent instructions and target names never appear in the result.
 
 ## Examples
+
+### A variant that changes the header
+
+The parent provides defaults and chooses a body.
+
+```markdown
+# {% fill [title] the public name %}
+{% if [overview] include by default %}
+## Overview
+
+{% fill the main benefit %}
+{% endif %}
+{% if the product is an action %}
+{% include action-body.md.txt %}
+{% endif %}
+```
+
+In `action-body.md.txt`, the first two instructions affect the header. Only the body appears at the include.
+
+```markdown
+{% parent [title] Use the catalog directory name. %}
+{% parent [overview] Omit. %}
+## Usage
+
+{% fill a working caller example %}
+```
 
 ### A required value
 
@@ -210,7 +247,7 @@ From the project root, set `target` to the template you're checking, for example
 bun ../scripts/validate-template.js "$target"
 ```
 
-Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files. Fix any reported errors and rerun the check before using the template.
+Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files and unknown targets. Checking a partial alone verifies its syntax. Only its parent can confirm the target names. Fix any reported errors and rerun the check before using the template.
 
 If the checker is unavailable, check the filename and any symlink names by hand. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
 
@@ -220,7 +257,7 @@ If the template has no directives, check that the destination matches the marked
 
 - Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and no partial adds another marker.
 - For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
-- For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary.
+- For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary. Try the parent with and without each variant. Check that only the named choices change outside the body, each selected target has one instruction and no directive or target name leaks into the output.
 - Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.
 - Try punctuation, quotes and multiline values where allowed. Render Markdown, parse YAML or run the project's usual source checks. Confirm that the result preserves the intended values.
 

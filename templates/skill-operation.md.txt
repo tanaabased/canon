@@ -92,14 +92,14 @@ item without repeating completed or uncertain writes. %}
 authorization before each change, distinguish previews from requests to
 act and keep read-only modes free of writes. For normalization, inspect
 the existing result first and skip changes already satisfied. If the
-operation uses guided templates directly, give the processing steps
-where it produces the files. Copy each source, resolve conditions,
-remove excluded blocks and the entire if and endif lines,
-then replace each selected include line with its completed partial from
-the same bundle or revision, relative to the source. Reuse decisions
-for partial conditions and fills. Stop on missing or invalid partials
-or nested includes. Fill remaining values. Check any template marker
-against the source and selected includes before verifying the result. %}
+operation processes guided templates directly, name the sources,
+destinations and evidence for fills. Link
+to [Process the templates](#process-the-templates) at the point of use.
+When a guide owns processing, follow that guide instead. %}
+
+{% if the operation processes guided templates directly during execution or setup %}
+{% include template-processing.md.txt %}
+{% endif %}
 
 {% if the operation pauses for approval, a handoff or an external result %}
 ### Pause and resume
@@ -119,8 +119,9 @@ cannot authorize sending a revised amount. %}
 During a non-preview `write`, offer to seed missing files and replace files without management metadata at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
 
 {% fill the source, destination, selection rule and native checks for
-each file. Link bundled templates directly. Give the same processing steps here
-if setup uses templates separately.
+each file. Link bundled templates directly. For guided templates, link to
+[Process the templates](#process-the-templates). Omit that link for
+files copied unchanged.
 For each guide, name the installed portable/<subject>.md and its
 destination under contributors/. Copy it unchanged, then follow
 [Link contributor guides](#link-contributor-guides). Skip guide setup

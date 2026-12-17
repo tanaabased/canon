@@ -22,7 +22,7 @@ source and version to the portable guide build. %}
 
 <!--
 canon-template: guide.md.txt
-canon-partials: []
+canon-partials: {% fill a YAML list of selected include paths in order, or [] if none %}
 -->
 
 # {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
@@ -70,29 +70,17 @@ Show commands in fenced code blocks. Default to sh unless the commands
 require another shell. Above each instruction, write a lowercase sentence
 starting with “# should” that describes one expected outcome.
 
-When the task uses templates, adapt these steps to the task. Give shared
-steps once and call out differences between files.
+When the reader will process guided templates, use this space for the
+choices and preparation before processing. Link each template to its
+destination, identify the evidence for fills and explain any differences
+between files. Leave the shared procedure to the include below. %}
+{% endif %}
 
-1. Choose the templates that apply. Link each source and name its destination.
-   Drop the final .txt and keep the native extension. Use the original
-   base name unless the task calls for another one.
-2. Copy each file in full. For updates, compare a separate copy with the
-   existing file and preserve local decisions. If a template has no
-   directives, keep the copy byte-for-byte intact and skip to the check
-   for that file.
-3. Resolve conditions before filling values. Decide each repeated condition
-   once. Delete excluded blocks and the entire `if` and `endif` lines.
-4. For each remaining include, read the partial relative to the original
-   template in the same bundle or revision. Resolve its conditions and
-   fills using the same decisions. Replace the entire include line with
-   the completed content. Skip excluded includes. Stop on missing or
-   unreadable files or a partial that includes another file.
-5. Replace each remaining fill once. Name the source for each required
-   value and whom to ask if it is missing or ambiguous. Preserve fixed
-   text and other tools' placeholders.
-6. Check any canon-template and canon-partials comment against the source
-   filename and the includes selected in order. Check the assembled result
-   in its native format. Show how to run the check and what success looks like. %}
+{% if the reader processes guided templates to produce the result %}
+{% include template-processing.md.txt %}
+
+{% fill any task-specific steps after processing, under a descriptive H3.
+Omit this block when Verification covers the remaining work. %}
 {% endif %}
 
 ## Rules
@@ -105,6 +93,9 @@ them easier to find.
 When a rule calls for judgment, say what to look for. For example,
 “Lead with a benefit the intended reader can recognize in their daily work.”
 Include conditions for keeping, combining or retiring work when relevant.
+When a template supplies the result, keep shared structure and defaults
+in the template and variant decisions in the selected partial. Explain
+selection and verification here without repeating those instructions.
 Name a tool here when its use is itself a rule. Keep reasons for the rules in Notes.
 
 “Start each entry with a past-tense verb” is a rule.
@@ -125,10 +116,13 @@ the result.
 
 Use H3 headings only when they help readers find distinct cases. %}
 
-{% if a concrete mistake will help the reader recognize a violation %}
+{% if a common, plausible or costly mistake is easier to recognize beside a corrected example %}
 ## Violations
 
-{% fill each violation in this order. Show the incorrect example and explain
+{% fill choose mistakes a reader might reasonably make even after reading
+the rules. Prioritize silent failures and mistakes that are expensive to
+discover later. Skip cases already clear from the correct example.
+For each violation, show the incorrect example and explain
 in one sentence what goes wrong. Put **Corrected:** on its own line above
 the corrected example. Use the guidance in Examples to choose the format
 and keep both versions inline in that format.

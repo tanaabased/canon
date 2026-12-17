@@ -1,3 +1,9 @@
+{% parent [title] Use metadata.openclaw.emoji from SKILL.md, a space and interface.display_name from agents/openai.yaml. %}
+{% parent [artwork] Use interface.icon_small from agents/openai.yaml relative to the skill directory. %}
+{% parent [pitch] Lead with the concrete problem invoking the skill solves for the caller. %}
+{% parent [documentation] Omit unless essential material would be hard to find through Overview and Usage. Usually go straight from Overview to Modes, choices or Usage. %}
+{% parent [quickstart] Omit. Show the first useful prompts in Usage. %}
+{% parent [installation] Omit the separate section. %}
 {% if SKILL.md offers multiple modes %}
 ## Modes
 
@@ -18,7 +24,7 @@
 
 {% fill open with a link to install the enclosing plugin. Use an absolute repository link for files outside the skill bundle. When Direct invocation applies, offer a link to #direct-invocation in the same sentence. Name supported hosts, inputs, access and any required tools. Explain what must be supplied or replaced in the examples. %}
 
-{% fill introduce the examples as independent prompts. Explain any effects of write requests before the block. %}
+{% fill introduce the examples as independent prompts. Explain any effects of write requests before the block. Check the prompts, modes and setup offers against SKILL.md. %}
 
 ```text
 # {% fill the expected result in lowercase %}
@@ -41,7 +47,7 @@ Use ${% fill the full public name from SKILL.md %} to {% fill a safe first reque
 
 ## Direct invocation
 
-{% fill tell the reader to replace only the exact dollar-prefixed skill name in one compatible Usage prompt with the text below, keeping Use and to. Require an agent with access to the target and source. Explain how to substitute the sibling SKILL.md URL for another revision. %}
+{% fill tell the reader to replace only the exact dollar-prefixed skill name in one compatible Usage prompt with the text below, keeping Use and to. Require an agent with access to the target and source. Try the substitution and confirm the prompt still asks for the same task. Explain how to substitute the sibling SKILL.md URL for another revision. %}
 
 ```text
 the skill at {% fill the public GitHub URL of this SKILL.md %} (follow linked files and symlinks at the same revision and stop if required files are unavailable)

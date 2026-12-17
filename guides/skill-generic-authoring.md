@@ -7,7 +7,7 @@ status: needs-review
 
 <!--
 canon-template: guide.md.txt
-canon-partials: []
+canon-partials: [template-processing.md.txt]
 -->
 
 # Write a generic skill
@@ -26,13 +26,23 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 
 ## Steps
 
-1. Create the skill directory. Copy the [generic template](../templates/skill-generic.md.txt) to `SKILL.md`, the [README template](../templates/readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. Select only the `skill` body and follow the [README rules](./docs-readme.md#rules) for the shared sections. For updates, compare complete copies with the existing files and preserve local choices.
-2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and delete the entire `if` and `endif` lines.
-3. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
-4. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
-5. Fill in **Modes** and **Workflow**. Include **Verification** when the result can be checked. Give the caller a way to recognize when the behavior ends.
-6. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
-7. Check each file’s `canon-template` against its source filename and `canon-partials` against the includes selected in order. [Verify the skill](#verification) and both companion files.
+1. Create the skill directory. Use the [generic template](../templates/skill-generic.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Use the project settings and caller’s request to fill the files.
+2. Include **Verification** when the result can be checked. Describe how the caller can recognize when the workflow ends.
+
+### Process the templates
+
+1. Copy each selected template in full. Drop the final `.txt` and use the specified destination. For updates, compare a separate copy with the existing file and preserve local decisions. If a file has no directives, keep the copy unchanged and go to step 6 for that file.
+2. Decide only which `include` lines apply. Read the selected partials relative to the original template in the same bundle or revision. Skip excluded includes. Stop for that file if a selected partial is missing, unreadable, invalid or includes another file.
+3. Apply each partial’s leading `parent [name]` instructions to the matching `fill [name]` or `if [name]` in the parent, even if it appears earlier. Keep other defaults. Stop for that file if a target is missing, ambiguous or set by two selected partials. Remove the instructions and target names. Replace each selected include line with the partial body.
+4. Decide each remaining `if` once. Reuse the same decisions across related files. Remove excluded blocks and the entire `if` and `endif` lines.
+5. Read each remaining `fill` in full, including continuation lines. Replace it once using the named source. Ask about missing or ambiguous required values. Preserve fixed text, literal examples and other tools’ placeholders.
+6. Check the result in its native format. If it has a template marker, verify that `canon-template` names the source file and `canon-partials` lists the selected includes in order, or `[]` when none apply.
+
+### Finish the skill
+
+1. Check that **Modes** and **Workflow** cover the same requests.
+2. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
+3. [Verify the skill](#verification) and both companion files.
 
 ## Rules
 

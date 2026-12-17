@@ -1,0 +1,36 @@
+# canon-template: action.yaml.txt
+# canon-partials: []
+name: {% fill a YAML string naming the action. For Marketplace, check name availability. %}
+description: {% fill a YAML string describing the result a caller gets from one step %}
+{% if the action has Marketplace branding %}
+branding:
+  icon: {% fill a supported GitHub branding icon matching the action %}
+  color: {% fill a supported GitHub branding color %}
+{% endif %}
+{% if the action exposes any inputs, including debug or dry-run %}
+
+inputs:
+{% endif %}
+{% if the action exposes debug %}
+  debug:
+    description: "Action diagnostics. Use auto to follow RUNNER_DEBUG=1, true to enable or false to disable."
+    default: auto
+{% endif %}
+{% if the action exposes dry-run %}
+  dry-run:
+    description: {% fill a YAML string describing which local checks still run and which external changes are skipped %}
+    default: 'false'
+{% endif %}
+{% if the action has other inputs %}
+  {% fill each remaining public input keyed by its exact ID. Include description, required status and any real default. Quote boolean-like string defaults. Indent further keys two spaces and properties four. %}
+{% endif %}
+{% if the action declares outputs %}
+
+outputs:
+  {% fill each output ID with a description and a value expression referencing the producing step ID and output. Indent further keys two spaces and properties four. %}
+{% endif %}
+
+runs:
+  using: composite
+  steps:
+    {% fill the implementation steps as YAML list items in execution order. Indent subsequent items four spaces and their fields six. Keep GitHub expressions intact. %}

@@ -46,16 +46,7 @@ An operation names its default output format and how to request any alternatives
 
 ## Guided template processing
 
-Include processing instructions only when the task uses templates. Put them in the guide's **Steps** when the guide owns the procedure, or in `SKILL.md` when the skill uses templates directly. Describe the shared steps once and call out differences between files.
-
-1. Choose the templates that apply. Link each source and name its destination. Drop the final `.txt` and keep the native extension. Use the original base name unless the task calls for another one.
-2. Copy each file in full. For updates, compare a separate copy with the existing file and preserve local decisions. If a template has no directives, keep the copy byte-for-byte intact and skip to step 6 for that file.
-3. Resolve conditions before filling values. Decide each repeated condition once. Delete excluded blocks and the entire `if` and `endif` lines.
-4. Replace each surviving `{% include part.md.txt %}` line with the completed partial. Read it relative to the original template in the same bundle or at the same source revision. Apply the same conditions and fill rules to the partial, reusing earlier decisions. Skip excluded includes. Stop on a missing, unreadable or invalid partial. Partials cannot include other files.
-5. Replace each remaining fill once. Use the named source for each required value. If a value is missing or ambiguous, ask before proceeding. Preserve fixed text and other tools' placeholders.
-6. Check the assembled result in its native format. Verify any [template marker](../guides/docs-template-authoring.md#template-markers) against the source and selected includes. Explain how to run the check and what success looks like.
-
-Read multiline instructions as a whole and allow whitespace inside delimiters. When reviewing the procedure, check that a reader can produce the intended files. The wording and level of detail can vary with the task.
+Follow the selected guide when it owns template processing. When the skill itself processes guided templates, include the [shared procedure](../templates/template-processing.md.txt) once in `SKILL.md` and point each applicable mode or setup step to it. Keep template selection, destinations, authorization and verification with the task. Copying a ready-to-use file alone requires no processing section.
 
 Any skill can use a marker to identify a candidate template. Match it only against known resources for the task. Confirm the choice against the file's purpose and current guidance. If the marker is absent or stale, use the same selection criteria as for a new file. Resolve ambiguity before writing.
 

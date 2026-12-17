@@ -42,7 +42,55 @@ describe('utils/check-template', () => {
     }
   });
 
+  it('should match parent instructions to named fills and conditions on either side of an include', () => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'canon-parent-'));
+    try {
+      const parent = path.join(directory, 'parent.md.txt');
+      const child = path.join(directory, 'part.md.txt');
+      const source = [
+        '# {% fill [title] the public name %}',
+        '{% if selected %}',
+        '{% include part.md.txt %}',
+        '{% endif %}',
+        '{% if [show-credit] the credits apply %}',
+        '## Credits',
+        '{% endif %}',
+      ].join('\n');
+      const partial =
+        '{% parent [title] Use the display name\nwith its emoji. %}\n{% parent [show-credit] Omit. %}\nBody';
+      writeFileSync(child, partial);
+      checkTemplate(parent, source);
+      checkTemplate(child, partial);
+      assert.throws(
+        () => checkTemplate(parent, source.replace('[show-credit]', '[footer]')),
+        /part.md.txt: line 3: Unknown parent target/,
+      );
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   for (const [reason, input, error] of [
+    ['a parent instruction without a target', '{% parent omit %}', /target-name/],
+    ['an empty parent instruction', '{% parent [title] %}', /target-name/],
+    ['an invalid target name', '{% fill [Title] name %}', /target-name/],
+    ['a late parent instruction', 'Body\n{% parent [title] name %}', /start of the partial/],
+    ['an inline parent instruction', '{% parent [title] name %} body', /own line/],
+    [
+      'duplicate parent instructions',
+      '{% parent [id] one %}\n{% parent [id] two %}',
+      /Duplicate target/,
+    ],
+    [
+      'a duplicate target',
+      '{% fill [id] one %}\n{% if [id] two %}\n{% endif %}',
+      /Duplicate target/,
+    ],
+    [
+      'a selectable include controlled by a target',
+      '{% if [id] show %}\n{% include part.md.txt %}\n{% endif %}',
+      /cannot select an include/,
+    ],
     ['an unclosed directive', '{% fill a name', /closing delimiter/],
     ['a stray closing delimiter', 'title %}', /Unexpected closing/],
     ['a directive inside a fill', '{% fill {% fill a name %} %}', /previous directive/],

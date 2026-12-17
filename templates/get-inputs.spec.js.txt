@@ -3,74 +3,45 @@
 
 import assert from 'node:assert/strict';
 
-import core from '@actions/core';
-
-import getInputs from '{% fill the test-relative path to the action input helper, escaping single quotes %}';
+import getInputs from '{% fill the test-relative path to the input helper, escaping single quotes %}';
 
 describe('{% fill the helper module name, escaping single quotes %}', () => {
-  const originalGetInput = core.getInput;
-  const originalGetBooleanInput = core.getBooleanInput;
-  const originalGetMultilineInput = core.getMultilineInput;
-  const originalGithubActions = process.env.GITHUB_ACTIONS;
-{% if the helper reads GITHUB_TOKEN %}
-  const originalGithubToken = process.env.GITHUB_TOKEN;
-{% endif %}
-
-  let inputValues;
-  let booleanValues;
-  let multilineValues;
+  const keys = [
+    'GITHUB_ACTIONS',
+    {% fill quoted environment keys the helper reads, including every mapped INPUT_* key and fallback such as GITHUB_TOKEN. Preserve hyphens. Indent additional lines four spaces. %}
+  ];
+  let saved;
 
   beforeEach(() => {
-    inputValues = new Map();
-    booleanValues = new Map();
-    multilineValues = new Map();
-
-    core.getInput = (name) => inputValues.get(name) ?? '';
-    core.getBooleanInput = (name) => booleanValues.get(name) ?? false;
-    core.getMultilineInput = (name) => multilineValues.get(name) ?? [];
+    saved = new Map(keys.map(key => [key, process.env[key]]));
+    for (const key of keys) delete process.env[key];
   });
 
   afterEach(() => {
-    core.getInput = originalGetInput;
-    core.getBooleanInput = originalGetBooleanInput;
-    core.getMultilineInput = originalGetMultilineInput;
-
-    if (originalGithubActions === undefined) {
-      delete process.env.GITHUB_ACTIONS;
-    } else {
-      process.env.GITHUB_ACTIONS = originalGithubActions;
+    for (const [key, value] of saved) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
     }
-
-{% if the helper reads GITHUB_TOKEN %}
-    if (originalGithubToken === undefined) {
-      delete process.env.GITHUB_TOKEN;
-    } else {
-      process.env.GITHUB_TOKEN = originalGithubToken;
-    }
-{% endif %}
   });
 
-  it('should use defaults when not running in GitHub Actions', () => {
-    delete process.env.GITHUB_ACTIONS;
-{% if the helper reads GITHUB_TOKEN %}
-    process.env.GITHUB_TOKEN = 'token-from-env';
-{% endif %}
-
-    {% fill map entries for supported local inputs from the helper. Indent additional lines four spaces. %}
+  it('should use local defaults outside GitHub Actions', () => {
+    {% fill set any mandatory inputs and local fallbacks using synthetic values on process.env. Leave optional inputs unset. Indent additional lines four spaces. %}
     const result = getInputs();
 
-    {% fill assertions on result for local defaults and fallbacks from the helper, including the environment token if used. Indent additional lines four spaces. %}
+    {% fill assertions on local defaults and fallback behavior from the helper. Indent additional lines four spaces. %}
   });
 
   it('should read explicit values in GitHub Actions', () => {
     process.env.GITHUB_ACTIONS = 'true';
-{% if the helper reads GITHUB_TOKEN %}
-    delete process.env.GITHUB_TOKEN;
-{% endif %}
-
-    {% fill map entries for explicit string, boolean and multiline inputs declared in the action metadata. Indent additional lines four spaces. %}
+    {% fill set the exact INPUT_* variables on process.env as strings. Supply defaults normally provided by the runner, all boolean inputs and representative overrides. Use synthetic credentials only. Indent additional lines four spaces. %}
     const result = getInputs();
 
-    {% fill assertions comparing result with the normalized explicit inputs, including their precedence over defaults. Indent additional lines four spaces. %}
+    {% fill assertions on parsed values, including any booleans, multiline values and precedence over fallbacks. Indent additional lines four spaces. %}
   });
+{% if the helper rejects a missing or malformed input %}
+
+  it('should reject {% fill a specific invalid input %}', () => {
+    {% fill set up valid remaining inputs, introduce one bad value and assert the expected error without exposing its value. Indent additional lines four spaces. %}
+  });
+{% endif %}
 });

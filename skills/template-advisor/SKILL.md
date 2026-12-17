@@ -1,6 +1,6 @@
 ---
 name: tanaab-template-advisor
-description: Write, review or normalize Canon guided templates, including copy-only starters and files with fill, if, endif and include directives.
+description: Write, review or normalize Canon guided templates, including copy-only starters and files with fill, if, endif, include and parent directives.
 license: MIT
 metadata:
   type: advisor
@@ -51,14 +51,14 @@ For `write`, follow the primary guide and verify the result. For template-based 
 
 ## Search criteria
 
-Start with the requested files or scan `templates/` and `skills/*/templates/` in the target project. Include direct copies and misnamed starters containing guided directives. Review each source once. Check every declared include from each parent path, including conditional variants and skill mirrors. Follow symlinks and check each link's filename. Flag missing templates referenced by the guides or skills in scope. Skip generated copies, rendered outputs and examples quoted in documentation.
+Start with the requested files or scan `templates/` and `skills/*/templates/` in the target project. Include direct copies and misnamed starters containing guided directives. Review each source once. Check every declared include and its named targets from each parent path, including conditional variants and skill mirrors. Follow symlinks and check each link's filename. Flag missing templates referenced by the guides or skills in scope. Skip generated copies, rendered outputs and examples quoted in documentation.
 
 ## Review
 
 1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks on the same target and elsewhere. Finish the review without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the selected guide calls for a template, choose it by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
-   - Read the chosen template in full. Resolve conditions, then read only selected includes relative to it in the same bundle or revision. Reuse those decisions in the partials. Report ambiguous selections, unavailable or invalid resources and nested includes as coverage gaps.
+   - Read the chosen template in full. Resolve only conditions that select includes. Read only those partials relative to the template in the same bundle or revision. Apply each leading `parent [name]` instruction to the matching named fill or condition before evaluating the rest. Exclude instructions and target names from the result. Report ambiguous selections, unknown or conflicting targets, unavailable or invalid resources and nested includes as coverage gaps.
    - Compare the result with the assembled structure, fixed text and fill instructions. Allow documented variations. Check the source filename and ordered includes on template-produced files. Flag missing or incorrect markers. When a generator owns the format, use the template only to check coverage.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
 5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.

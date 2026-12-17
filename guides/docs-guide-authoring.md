@@ -7,7 +7,7 @@ status: needs-review
 
 <!--
 canon-template: guide.md.txt
-canon-partials: []
+canon-partials: [template-processing.md.txt]
 -->
 
 # Write a Canon guide
@@ -29,12 +29,22 @@ bun install --frozen-lockfile --ignore-scripts
 
 ## Steps
 
-1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide. Use the matching files’ front matter to fill the template’s metadata.
-2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
-3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Delete excluded blocks and the entire `if` and `endif` lines.
-4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
-5. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
-6. Check that the comment after the front matter names `guide.md.txt` and lists its selected includes in order. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
+1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide.
+2. Use the [guide template](../templates/guide.md.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
+3. Include **Process the templates** only when the reader needs to render a template. Give the reader the source and destination for each file before that section and any task-specific follow-up after it.
+
+### Process the templates
+
+1. Copy each selected template in full. Drop the final `.txt` and use the specified destination. For updates, compare a separate copy with the existing file and preserve local decisions. If a file has no directives, keep the copy unchanged and go to step 6 for that file.
+2. Decide only which `include` lines apply. Read the selected partials relative to the original template in the same bundle or revision. Skip excluded includes. Stop for that file if a selected partial is missing, unreadable, invalid or includes another file.
+3. Apply each partial’s leading `parent [name]` instructions to the matching `fill [name]` or `if [name]` in the parent, even if it appears earlier. Keep other defaults. Stop for that file if a target is missing, ambiguous or set by two selected partials. Remove the instructions and target names. Replace each selected include line with the partial body.
+4. Decide each remaining `if` once. Reuse the same decisions across related files. Remove excluded blocks and the entire `if` and `endif` lines.
+5. Read each remaining `fill` in full, including continuation lines. Replace it once using the named source. Ask about missing or ambiguous required values. Preserve fixed text, literal examples and other tools’ placeholders.
+6. Check the result in its native format. If it has a template marker, verify that `canon-template` names the source file and `canon-partials` lists the selected includes in order, or `[]` when none apply.
+
+### Check the draft
+
+[Verify the guide](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
 
 ## Rules
 
@@ -42,7 +52,7 @@ bun install --frozen-lockfile --ignore-scripts
 - Keep variants together when only the inputs, a few steps or a few rules differ. Split them when readers must repeatedly choose their variant across sections such as setup, steps, examples and verification.
 - Explain when the task is worth doing in **Why**. Put prerequisites and inputs in **Before you start**. Use **Rules** for conditions that determine the right outcome and **Exceptions** for cases where a rule changes.
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
-- Keep decisions, essential examples and checks in the guide. A reader should be able to finish without opening a second guide. Put instructions for invoking a skill in its README.
+- Keep selection decisions, essential examples and checks in the guide. Let the template own shared structure and its partials own variant choices. Readers should be able to finish with the guide and its templates. Put instructions for invoking a skill in its README.
 - Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.
 - Leave `managed-by`, `source` and `version` out of source guides. The build adds [management metadata](../standards/skills.md#management-metadata) only to portable copies for adoption.
 

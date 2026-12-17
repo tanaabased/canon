@@ -7,7 +7,7 @@ status: needs-review
 
 <!--
 canon-template: guide.md.txt
-canon-partials: []
+canon-partials: [template-processing.md.txt]
 -->
 
 # Write a README
@@ -24,12 +24,22 @@ Identify the primary reader, their first task and what success looks like. Check
 
 ## Steps
 
-1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes. Preserve working examples, public anchors and local decisions.
-2. For each requested page, copy the raw contents of the complete [README template](../templates/readme.md.txt) or [companion template](../templates/readme-companion.md.txt) to its destination. Work on a separate copy for updates. For a generated reference, follow the [API generation rules](#generated-api-references) and use the template only to review coverage.
-3. Decide each condition once. Keep exactly one type block per page. Delete excluded blocks and the entire `if` and `endif` lines before opening any partials.
-4. For each remaining `{% include part.md.txt %}`, read the named file relative to the original template in the same bundle or revision. Apply the same decisions to its conditions and fills. Replace the entire line with the completed partial. Stop on a missing or invalid file or a nested include.
-5. Replace each remaining fill once using the product and repository evidence. Preserve fixed text and other tools’ expressions. Confirm missing required details with the maintainer. Omit empty optional sections.
-6. Check the opening comment against the template filename and the partials you selected in order. Preview the finished page, then [check the reader’s path](#verification).
+1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes.
+2. Use the [README template](../templates/readme.md.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.txt) for each separate page. Select one type per page. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
+3. For a generated reference, follow the [API generation rules](#generated-api-references) instead of filling a template. Use the template only to review coverage.
+
+### Process the templates
+
+1. Copy each selected template in full. Drop the final `.txt` and use the specified destination. For updates, compare a separate copy with the existing file and preserve local decisions. If a file has no directives, keep the copy unchanged and go to step 6 for that file.
+2. Decide only which `include` lines apply. Read the selected partials relative to the original template in the same bundle or revision. Skip excluded includes. Stop for that file if a selected partial is missing, unreadable, invalid or includes another file.
+3. Apply each partial’s leading `parent [name]` instructions to the matching `fill [name]` or `if [name]` in the parent, even if it appears earlier. Keep other defaults. Stop for that file if a target is missing, ambiguous or set by two selected partials. Remove the instructions and target names. Replace each selected include line with the partial body.
+4. Decide each remaining `if` once. Reuse the same decisions across related files. Remove excluded blocks and the entire `if` and `endif` lines.
+5. Read each remaining `fill` in full, including continuation lines. Replace it once using the named source. Ask about missing or ambiguous required values. Preserve fixed text, literal examples and other tools’ placeholders.
+6. Check the result in its native format. If it has a template marker, verify that `canon-template` names the source file and `canon-partials` lists the selected includes in order, or `[]` when none apply.
+
+### Preview the pages
+
+Omit empty optional sections. Preview each finished page and [check the reader’s path](#verification).
 
 ## Rules
 
@@ -58,9 +68,9 @@ Center the title, artwork, pitch and two badge rows. Keep the rest left-aligned.
 
 Give the reader a reason to keep reading in one or two sentences. Lead with the main problem they can solve. For a product with several capabilities, connect them through one outcome. For example, “Keep your agent’s identity, tools and workflows in one repository. Set up a new machine from the same configuration.”
 
-Use **Overview** to explain who the product helps and why they would choose it. List its distinctive capabilities as bullets. Link the action in each bullet to a specific example, setting or procedure whenever possible. Leave it unlinked if the destination would only repeat the claim.
+When the layout includes **Overview**, use it to explain who the product helps and why they would choose it. List its distinctive capabilities as bullets. Link the action in each bullet to a specific example, setting or procedure whenever possible. Leave it unlinked if the destination would only repeat the claim.
 
-Include **Documentation** when it saves readers a search. For skills, usually go straight from **Overview** to **Modes**, the available choices or **Usage**. Add navigation only when essential material would otherwise be hard to find. Several tables alone don’t warrant an index.
+Include **Documentation** when it saves readers a search. Several tables alone don’t warrant an index.
 
 When you include **Documentation**, put **Installation** first if applicable. Indent platform choices beneath it. Follow with the first task, everyday use, reference, help and project policies. Give **Quickstart** a single link with no children.
 
@@ -86,13 +96,11 @@ An action can show a working workflow. A skill can show prompts with comments de
 
 ### Choose where installation belongs
 
-For a skill distributed with a plugin, start **Usage** with a link to the plugin’s installation instructions. Link to **Direct invocation** alongside it when the skill supports a request from source.
-
-Keep **Installation** in the README when one short code block and a sentence or two cover the entire procedure. Give installation its own guide when readers choose between targets or need several steps, such as installing a plugin and configuring its host. Link to the same destination from **Documentation**, relevant badges and the first example. Keep checkout setup, source installation and local linking in `CONTRIBUTING.md` or the existing contributor documentation.
+When the selected layout includes **Installation**, keep it in the README when one short code block and a sentence or two cover the entire procedure. Give installation its own guide when readers choose between targets or need several steps, such as installing a plugin and configuring its host. Link to the same destination from **Documentation**, relevant badges and the first example. Keep checkout setup, source installation and local linking in `CONTRIBUTING.md` or the existing contributor documentation.
 
 ### Decide when to move a section
 
-Keep the first useful example in the README. A quickstart can show both a minimal configuration and the command that uses it. Link to the full reference for each. Keep a GitHub Action’s complete input and output contract in its own README.
+Keep the first useful example in the README. A quickstart can show both a minimal configuration and the command that uses it. Link to the full reference for each.
 
 - Keep a short answer inline when readers can act on it in a few lines. Follow the [installation rule](#choose-where-installation-belongs) for setup.
 - Extract a reference when readers need to look up individual entries independently. Extract a procedure when it has its own prerequisites, decisions or recovery steps. If command help already answers the question completely, show the help command instead of creating a separate reference.
@@ -261,10 +269,9 @@ Expect the package name, version and number of skills.
 ## Verification
 
 - Compare today’s interface with the [companion criteria](#decide-when-to-move-a-section). Identify missing references and details already covered by help or another page.
-- Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check both badge rows, the overview and contributor credit.
+- Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check the applicable badges, introduction and contributor credit against its layout.
 - For each companion, follow the link from the owning README and the backlink. Follow the contents links, including those to other documents. Compare the listed commands and keys with help and the schema. Count entries documented elsewhere toward coverage. Check public exports or procedures where applicable. Verify names, defaults, direct overrides, environment fallbacks, shared CLI behavior, precedence and examples where applicable. For generated output, use the repository’s check when available.
-- Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. For an action, compare every input and output with metadata and runtime.
-- For a skill, compare the prompts, modes and setup offers with `SKILL.md`. Check each list of choices against its source. If direct invocation is available, try the substitution in a compatible prompt and check that it still asks for the same task.
+- Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. Check each list of choices against its source.
 - Where safe, try the documented example with its stated prerequisites. Check that the result matches the description. Confirm each highlighted feature links to a useful next step when one exists. Verify applicable images, anchors, badge filters and external destinations. Report anything you could only inspect.
 
 ## Related material

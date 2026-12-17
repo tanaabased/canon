@@ -1,6 +1,6 @@
 ---
 name: tanaab-github-action-advisor
-description: Build, review or normalize a GitHub Action, including its metadata, committed runtime, input tests, smoke coverage and release refs.
+description: Build, review or normalize standalone, catalog and repository-local GitHub Actions, including action.yml or action.yaml, implementation, input tests, caller behavior and release refs.
 license: MIT
 metadata:
   type: advisor
@@ -58,14 +58,16 @@ For `write`, follow the primary guide and verify the result. For template-based 
 
 ## Search criteria
 
-Locate `action.yml` or `action.yaml` at each requested action root. Flag missing metadata or referenced files. Follow the declared inputs and outputs into the wrapper, source, helpers, build scripts, committed runtime and tests. Check the action contract in its README and the steps that exercise or publish this action. Exclude vendored actions, fixtures and unrelated workflow or site design. Correct generated output through its source and build.
+Find `action.yml` or `action.yaml` at the repository root, in catalog directories and under `.github/actions/` within scope. Follow local `uses:` paths and catalog links to catch missing or renamed actions. Skip fixtures, vendored actions and build copies of metadata.
+
+Trace each action's inputs and outputs through its wrapper, scripts, helpers, tests and any build sources and shipped artifacts. Include referenced shared helpers once. Use examples and the adjacent README as evidence of what callers expect. Report missing public READMEs and discrepancies with the implementation. Route README changes to README Advisor. Inspect callers, PR tests and releases for evidence. Limit workflow edits to requested action calls and assertions. Leave job design, triggers, gates and publishing automation to their owners. Correct generated files through their source and build.
 
 ## Review
 
 1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks on the same target and elsewhere. Finish the review without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the selected guide calls for a template, choose it by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
-   - Read the chosen template in full. Resolve conditions, then read only selected includes relative to it in the same bundle or revision. Reuse those decisions in the partials. Report ambiguous selections, unavailable or invalid resources and nested includes as coverage gaps.
+   - Read the chosen template in full. Resolve only conditions that select includes. Read only those partials relative to the template in the same bundle or revision. Apply each leading `parent [name]` instruction to the matching named fill or condition before evaluating the rest. Exclude instructions and target names from the result. Report ambiguous selections, unknown or conflicting targets, unavailable or invalid resources and nested includes as coverage gaps.
    - Compare the result with the assembled structure, fixed text and fill instructions. Allow documented variations. Check the source filename and ordered includes on template-produced files. Flag missing or incorrect markers. When a generator owns the format, use the template only to check coverage.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
 5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
@@ -104,6 +106,7 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 ## Related skills
 
-- `$tanaab-github-workflow-advisor` for workflow-wide triggers, job structure, permissions and gates.
+- `$tanaab-github-workflow-advisor` for triggers, job structure, permissions and gates.
+- `$tanaab-release-author` for release preparation and publication.
 - `$tanaab-javascript-advisor` for shared JavaScript or TypeScript conventions and tooling.
-- `$tanaab-readme-advisor` for the surrounding README and companion guides.
+- `$tanaab-readme-advisor` to write, review or normalize action READMEs, artwork, catalog pages and companion documents.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
+  globSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -213,6 +214,7 @@ describe('Canon guide distribution', () => {
       ['## Examples', '## Wrong', /template order/],
       ['Share a result.', '{% fill why %}', /instructions/],
       ['Share a result.', '{% include why.md.txt %}', /instructions/],
+      ['Share a result.', '{% parent [title] Use the public name. %}', /instructions/],
       ['needs-review', 'draft', /front matter/],
       ['status: needs-review', 'status: needs-review\nversion: 1', /only portable/],
       ['status: needs-review', 'status: needs-review\nmanaged-by: tanaab/canon', /only portable/],
@@ -272,6 +274,23 @@ describe('Canon guide distribution', () => {
       const broken = check(directory);
       assert.equal(broken.status, 1);
       assert.match(broken.stderr, /missing or out-of-tree link/);
+    }
+  });
+
+  it('should keep the shared processing steps in sync with marked guides and operations', () => {
+    const checkout = path.join(import.meta.dir, '..');
+    const name = 'template-processing.md.txt';
+    const read = (file) => readFileSync(path.join(checkout, file), 'utf8');
+    const procedure = read('templates/' + name).trim();
+    for (const source of ['guide.md.txt', 'skill-operation.md.txt']) {
+      assert.ok(read('templates/' + source).includes('{% include ' + name + ' %}'), source);
+    }
+    for (const file of globSync(['guides/*.md', 'skills/*/SKILL.md'], { cwd: checkout })) {
+      const content = read(file);
+      const marker = content.split('-->')[0];
+      if (!/canon-template: (?:guide|skill-operation)\.md\.txt/.test(marker)) continue;
+      const count = content.split(procedure).length - 1;
+      assert.equal(count, marker.includes(name) ? 1 : 0, file);
     }
   });
 

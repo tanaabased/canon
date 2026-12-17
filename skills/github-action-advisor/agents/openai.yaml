@@ -6,4 +6,4 @@ interface:
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-github-action-advisor to review this action against its committed runtime and local smoke workflow.'
+  default_prompt: 'Use $tanaab-github-action-advisor to review this action against its implementation, README and caller tests.'

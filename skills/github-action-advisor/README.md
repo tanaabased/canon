@@ -26,17 +26,17 @@ canon-partials: [readme-skill.md.txt]
 
 ## Overview
 
-GitHub Action Advisor follows inputs from the action metadata through the wrapper, implementation and committed runtime.
+GitHub Action Advisor traces a caller’s inputs through a standalone, catalog or repository-local action to its public outputs.
 
-- [Check the action contract](./guides/github-action.md#runtime-and-contract) against its implementation.
-- [Exercise the published entrypoint](./guides/github-action.md#tests-and-distribution) from a caller’s workflow.
-- [Start a smoke test](./templates/action-smoke.yml.txt) for a local action.
+- [Define the action contract](./templates/action.yaml.txt) and map inputs to the implementation.
+- [Test the checkout](./guides/github-action.md#test-through-the-caller) with a real call and an observable result.
+- [Check the documented call](./guides/github-action.md#verification) against the action’s inputs, outputs and side effects.
 
 ## Modes
 
 | Mode        | What it does                                                                        |
 | ----------- | ----------------------------------------------------------------------------------- |
-| `write`     | Create or update action metadata, implementation or tests.                          |
+| `write`     | Create or update the action and its tests.                                          |
 | `review`    | Report mismatches between the contract, runtime and examples without editing files. |
 | `normalize` | Repair confirmed mismatches and check the resulting action.                         |
 
@@ -51,20 +51,20 @@ Open the action directory or name its path. Provide the metadata, implementation
 Try one prompt at a time. Review and preview leave files unchanged. Other requests can edit files.
 
 ```text
-# see where the checked-in runtime differs from the action contract
-Use $tanaab-github-action-advisor to review this action against its committed runtime and local smoke workflow.
+# check the action contract against its implementation and tests
+Use $tanaab-github-action-advisor to review this action against its implementation, README and caller tests.
 
-# draft a smoke test for the action in this directory
-Use $tanaab-github-action-advisor to preview writing a workflow that calls this local action and checks its required inputs and one output.
+# draft steps for an existing PR job
+Use $tanaab-github-action-advisor to preview steps that call this checkout’s action with fixture inputs and verify one output.
 
 # preview a repair for a missing input mapping
-Use $tanaab-github-action-advisor to preview normalizing the wrapper so every declared input reaches the Bun entrypoint. Keep the public input names.
+Use $tanaab-github-action-advisor to preview a fix for the missing input mapping in this composite action. Keep its public input names.
 
 # request an update to the managed contributor guide
 Use $tanaab-github-action-advisor to refresh contributors/github-action.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
-To do the work by hand, follow [Build a GitHub Action](./guides/github-action.md).
+To do the work by hand, follow [Build a GitHub Action](./guides/github-action.md). For README writing, layout or artwork, use `$tanaab-readme-advisor`.
 
 ## Seeding
 

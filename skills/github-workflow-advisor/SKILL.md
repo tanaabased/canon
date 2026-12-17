@@ -36,7 +36,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Related skills
 
-- `$tanaab-github-action-advisor` for building GitHub Actions, their metadata, committed runtime, smoke tests, and release refs.
+- `$tanaab-github-action-advisor` for action metadata, implementation, caller test steps and release refs.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
 
 ## Preferred Tools

@@ -260,6 +260,7 @@ describe('skill advisor validation', () => {
       ['Read the issue', '{{ action }} the issue', /placeholders/],
       ['Read the issue', 'Read {{ canon_version }}', /placeholders/],
       ['Read the issue', '{% fill the action %} the issue', /placeholders/],
+      ['Read the issue', '{% parent [title] Use the issue title. %}', /placeholders/],
       ['name: tanaab-issue-summary', 'name: [broken]', /kebab-case/],
     ]) {
       await writeSkill(example.replace(from, to));

@@ -1,3 +1,5 @@
+{% parent [quickstart] Omit. Show the first request in Working with the agent. %}
+
 ## Working with {% fill the agent's display name %}
 
 {% fill where to reach this agent, what to delegate, an example request and what the agent returns. Explain what needs human approval and when to involve someone else. Use the agent's published responsibilities. %}

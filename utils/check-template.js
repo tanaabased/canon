@@ -11,7 +11,7 @@ export function readTemplate(file) {
   return readFileSync(source, 'utf8');
 }
 
-export default function checkTemplate(file, text, { partial = false } = {}) {
+export default function checkTemplate(file, text, { partial = false, parentTargets } = {}) {
   if (!templateName.test(path.basename(file)))
     throw new Error('Use <base>.<native-extension>.txt, for example guide.md.txt.');
 
@@ -22,6 +22,10 @@ export default function checkTemplate(file, text, { partial = false } = {}) {
 
   let opening;
   let condition;
+  let parentEnd = 0;
+  const targets = new Set();
+  const overrides = new Set();
+  const includes = [];
   for (const { 0: token, index } of text.matchAll(/{%|%}/g)) {
     if (token === '{%') {
       if (opening !== undefined)
@@ -34,19 +38,35 @@ export default function checkTemplate(file, text, { partial = false } = {}) {
     opening = undefined;
     const body = text.slice(start + 2, index);
     const [verb, ...words] = body.trim().split(/\s+/);
-    if (!['fill', 'if', 'endif', 'include'].includes(verb))
-      fail(start, 'Expected fill, if, endif or include.');
+    if (!['fill', 'if', 'endif', 'include', 'parent'].includes(verb))
+      fail(start, 'Expected fill, if, endif, include or parent.');
     if (verb !== 'endif' && !words.length) fail(start, 'Missing instruction after ' + verb + '.');
     if (!/^ \S/.test(body) || !/\S $/.test(body))
       fail(start, 'Use one space inside each delimiter.');
+    const named = (verb === 'fill' || verb === 'if') && words[0].startsWith('[');
+    if (verb === 'parent' || named) {
+      const id = words[0];
+      if (!/^\[[a-z][a-z0-9]*(?:-[a-z0-9]+)*\]$/.test(id) || words.length < 2)
+        fail(start, 'Use [target-name] followed by an instruction.');
+      const names = verb === 'parent' ? overrides : targets;
+      if (names.has(id)) fail(start, 'Duplicate target ' + id + '.');
+      names.add(id);
+      if (verb === 'parent' && parentTargets && !parentTargets.has(id))
+        fail(start, 'Unknown parent target ' + id + '.');
+    }
     if (verb === 'fill') continue;
 
     const before = text.slice(text.lastIndexOf('\n', start) + 1, start);
     const nextLine = text.indexOf('\n', index);
     const after = text.slice(index + 2, nextLine === -1 ? text.length : nextLine);
     if (before.trim() || after.trim()) fail(start, 'Put ' + verb + ' on its own line.');
-    if (verb === 'include') {
+    if (verb === 'parent') {
+      if (text.slice(parentEnd, start).trim())
+        fail(start, 'Put parent instructions at the start of the partial.');
+      parentEnd = index + 2;
+    } else if (verb === 'include') {
       if (partial) fail(start, 'A partial cannot include another template.');
+      if (condition?.named) fail(start, 'A named condition cannot select an include.');
       const name = words[0];
       if (
         words.length !== 1 ||
@@ -57,16 +77,10 @@ export default function checkTemplate(file, text, { partial = false } = {}) {
       )
         fail(start, 'Include one relative <base>.<native-extension>.txt path on this line.');
 
-      // Resolve from the visible copy so a missing skill mirror fails in the checkout.
-      const child = path.join(path.dirname(file), name);
-      try {
-        checkTemplate(child, readTemplate(child), { partial: true });
-      } catch (error) {
-        fail(start, name + ': ' + error.message);
-      }
+      includes.push({ name, start });
     } else if (verb === 'if') {
       if (condition !== undefined) fail(start, 'Do not nest conditions.');
-      condition = start;
+      condition = { start, named };
     } else {
       if (words.length) fail(start, 'Remove the instruction after endif.');
       if (condition === undefined) fail(start, 'Unmatched endif.');
@@ -74,5 +88,16 @@ export default function checkTemplate(file, text, { partial = false } = {}) {
     }
   }
   if (opening !== undefined) fail(opening, 'Missing closing delimiter %}.');
-  if (condition !== undefined) fail(condition, 'Missing endif for this condition.');
+  if (condition) fail(condition.start, 'Missing endif for this condition.');
+
+  // A partial can target a decision after its include, such as a footer.
+  for (const { name, start } of includes) {
+    if (overrides.size) fail(start, 'A partial cannot include another template.');
+    const child = path.join(path.dirname(file), name);
+    try {
+      checkTemplate(child, readTemplate(child), { partial: true, parentTargets: targets });
+    } catch (error) {
+      fail(start, name + ': ' + error.message);
+    }
+  }
 }
