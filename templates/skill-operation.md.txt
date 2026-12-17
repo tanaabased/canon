@@ -104,10 +104,10 @@ cannot authorize sending a revised amount. %}
 <!-- packaged-execution -->
 {% endif %}
 
-{% if the operation offers to seed missing repository materials %}
+{% if the operation offers to seed or adopt repository materials %}
 ## Seed materials
 
-Offer setup only during a non-preview `write` when the destination is confirmed missing. Obtain agreement separately from the requested operation. Recheck the destination before copying and preserve existing files.
+During a non-preview `write`, offer to seed missing files and replace unmarked files at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
 
 {% fill the source, destination, selection rule and native checks for
 each file. Link bundled templates directly and include processing steps.

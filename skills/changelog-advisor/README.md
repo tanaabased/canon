@@ -2,7 +2,7 @@
 
 Use the [changelog guide](./guides/changelog.md) to write or check unreleased entries against a diff, pull request or commit range. The advisor can edit `CHANGELOG.md` or preview the changes.
 
-Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. A guide without `managed-by: tanaab/canon` stays under repository control. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
+Install the skill to add a contributor guide or request a refresh of a Canon-managed copy. An unmarked guide stays under repository control until you approve its replacement after reviewing the diff. Invoking the skill from GitHub doesn't support either action. Anyone can follow an existing guide through the repository's `CONTRIBUTING.md` or `AGENTS.md` without Canon.
 
 ## Usage
 

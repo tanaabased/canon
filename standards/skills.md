@@ -71,12 +71,15 @@ A skill can offer to seed files in a target repository when its instructions exp
 
 Use the repository's applicable file even when it differs from Canon. Management determines whether a skill can refresh that file.
 
-| Repository state                              | Behavior                                                                                                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| File confirmed missing                        | During a non-preview `write`, offer to seed it if the skill supports setup. Get agreement before copying. Keep setup separate from the requested work. |
-| File exists without Canon management metadata | Leave it under repository control. Never claim or replace it during setup or refresh.                                                                  |
-| Managed file exists                           | Use it as written. Even when a newer version exists, refresh only on request. Skip routine update prompts.                                             |
-| File can't be inspected                       | Report the access problem. Never treat it as missing.                                                                                                  |
+| Repository state                                  | Behavior                                                                                                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| File confirmed missing                            | During a non-preview `write`, offer to seed it if the skill supports setup. Get agreement before copying. Keep setup separate from the requested work. |
+| Unmarked file matches a managed destination       | During a non-preview `write`, offer to replace it with a managed copy. Show the proposed diff and get explicit approval for that replacement.          |
+| Existing starter, unrelated file or other manager | Keep the existing file. Never claim or replace it during setup or refresh.                                                                             |
+| Managed file exists                               | Use it as written. Even when a newer version exists, refresh only on request. Skip routine update prompts.                                             |
+| File can't be inspected                           | Report the access problem. Never treat it as missing.                                                                                                  |
+
+Offer the same seed for a missing file and an unmarked file at a managed destination. For a replacement, show which local content the new copy would remove. If the caller declines, leave the file untouched and use it for the requested work. Recheck the destination before copying. Stop if it changed. Never treat an unreadable file or an incomplete management header as an unmarked match.
 
 For a requested refresh, compare the recorded baseline, the local file and the new distribution copy. Merge compatible changes, including local additions. If the baseline is unavailable or changes conflict, preserve the affected file and explain what needs a decision. Verify the result before recording the new baseline. Leave aligned files untouched.
 
@@ -118,7 +121,7 @@ For advisors that offer adoption, the target repository's `contributors/<subject
 
 Only an installed skill with the matching built portable copy can seed or refresh a guide. Follow the [repository material rules](#repository-materials) for each destination. A skill invoked from GitHub can still use an existing repository guide.
 
-- On request or acceptance, copy the complete portable guide unchanged to the missing contributor path. Preserve its [management metadata](#management-metadata), links and literal template examples. Skip template processing.
+- For an approved installation or replacement, copy the complete portable guide unchanged to the agreed contributor path. Preserve its [management metadata](#management-metadata), links and literal template examples. Skip template processing.
 - Link the guide from `CONTRIBUTING.md` with the source release or commit. Tell agents in `AGENTS.md` when to read it.
 - Treat adopted contributor guides as [managed repository materials](#repository-materials). After a requested refresh, verify both links and the recorded version.
 

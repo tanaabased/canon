@@ -1,3 +1,4 @@
+# {{ canon_management }}
 name: Feature request
 description: Suggest a new capability or improve an existing one.
 type: feature

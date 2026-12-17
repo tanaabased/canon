@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 
 import { YAML } from 'bun';
 
+import config from '../skills/task-author/build.config.js';
+import render from '../lib/skill-render.js';
+
 const questions = {
   bug: ['observed', 'expected', 'investigation'],
   feature: ['problem', 'outcome'],
@@ -10,7 +13,31 @@ const questions = {
 };
 
 describe('task author issue forms', () => {
+  it('should leave the chooser starter under repository control', () => {
+    const file = 'templates/config.yml.txt';
+    const starter = readFileSync(new URL('../skills/task-author/' + file, import.meta.url), 'utf8');
+    assert.equal(config.render[file], undefined);
+    assert.equal(starter.trim(), 'blank_issues_enabled: false');
+    assert.equal(config.render['SKILL.md'], render['SKILL.md']);
+  });
+
   for (const [kind, required] of Object.entries(questions)) {
+    it(`should stamp only the distributed ${kind} form without changing its fields`, () => {
+      const file = `templates/${kind}.yml.txt`;
+      const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+      assert.ok(source.startsWith('# {{ canon_management }}\n'));
+      const target = config.render[file];
+      assert.deepEqual(target.delimiters, ['{{ }}']);
+      for (const version of ['0.20.0-beta.1', '0.20.0-3-gabc1234']) {
+        const header = target.values.canon_management({ version });
+        const form = source.replace('{{ canon_management }}', header);
+        assert.ok(
+          form.startsWith(`# managed-by: tanaab/canon\n# source: ${file}\n# version: ${version}\n`),
+        );
+        assert.deepEqual(YAML.parse(form), YAML.parse(source));
+      }
+    });
+
     it(`should collect ${kind} evidence and leave both estimates optional`, () => {
       const template = new URL(`../templates/${kind}.yml.txt`, import.meta.url);
       const bundled = new URL(`../skills/task-author/templates/${kind}.yml.txt`, import.meta.url);

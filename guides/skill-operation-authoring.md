@@ -35,7 +35,7 @@ Choose the source that a person would trust for each decision. For example, Task
 
 ### Repository materials
 
-Declare each guide the operation distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files or refresh [managed files](../standards/skills.md#repository-materials). Keep the instructions for [processing templates](../standards/skills.md#guided-template-processing) with the action that creates the files.
+Declare each guide the operation distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files, adopt existing files or refresh [managed files](../standards/skills.md#repository-materials). Keep the instructions for [processing templates](../standards/skills.md#guided-template-processing) with the action that creates the files.
 
 For example, Task Author can offer managed issue forms and a repository-owned `config.yml` starter. If setup is declined and the repository permits intake without a form, use a bundled form to draft the issue without changing the repository. A custom local form still governs when it applies.
 
@@ -182,7 +182,7 @@ This description could trigger for almost any repository task.
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
 - For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
 - Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.
-- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try a requested refresh with compatible local edits and then a conflict. Confirm starters stay untouched.
+- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try accepting and declining a proposed replacement of an unmarked match. Try a requested refresh with compatible local edits and then a conflict. Confirm starters stay untouched.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

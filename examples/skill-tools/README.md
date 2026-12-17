@@ -55,12 +55,12 @@ for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/skill-
 done
 cmp guides/docs-changelog.md skills/changelog-advisor/guides/changelog.md
 
-# should identify the same release in both advisors and the portable changelog guide
+# should identify the same release in task author, both advisors and the portable changelog guide
 cd "$TMPDIR/package"
 bun -e '
   import parse from "./utils/parse-skill-frontmatter.js";
   const version = require("./package.json").version;
-  for (const file of ["skill-advisor/SKILL.md", "changelog-advisor/SKILL.md", "changelog-advisor/portable/changelog.md"]) {
+  for (const file of ["task-author/SKILL.md", "skill-advisor/SKILL.md", "changelog-advisor/SKILL.md", "changelog-advisor/portable/changelog.md"]) {
     const text = await Bun.file("skills/" + file).text();
     const fields = parse(text);
     if ((fields.metadata ?? fields).version !== version) throw Error("Wrong version in " + file);
@@ -125,12 +125,24 @@ cat "$TMPDIR/metadata.log"
 test "$status" -eq 1
 grep -F "metadata.openclaw must be a mapping" "$TMPDIR/metadata.log"
 
-# should ship each issue form as a regular file with task author
+# should ship three managed forms and a repository-owned chooser with task author
 cd "$TMPDIR/package"
-test ! -d skills/task-author/old || exit 1
-test "$(find skills/task-author/templates -type f | wc -l)" -eq 3 || exit 1
-for kind in bug feature task; do
-  form="skills/task-author/templates/$kind.yml.txt"
-  test -f "$form" && test ! -L "$form" && cmp "templates/$kind.yml.txt" "$form" || exit 1
-done
+bun --no-install skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/task-author --container codex-plugin
+bun -e '
+  import assert from "node:assert/strict";
+  import { lstatSync, readFileSync } from "node:fs";
+  const { version } = require("./package.json");
+  for (const kind of ["bug", "feature", "task", "config"]) {
+    const source = "templates/" + kind + ".yml.txt";
+    const bundled = "skills/task-author/" + source;
+    assert.ok(lstatSync(bundled).isFile(), bundled);
+    const text = readFileSync(bundled, "utf8");
+    if (kind === "config") {
+      assert.equal(text.trim(), "blank_issues_enabled: false");
+      continue;
+    }
+    const header = "# managed-by: tanaab/canon\n# source: " + source + "\n# version: " + version;
+    assert.equal(text, readFileSync(source, "utf8").replace("# {{ canon_management }}", header));
+  }
+'
 ```

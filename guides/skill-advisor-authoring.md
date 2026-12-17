@@ -108,7 +108,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
-- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try both an absent guide and a locally edited one. For **Types**, try a mixed collection and confirm each target uses its own guide.
+- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, an unmarked guide with adoption declined and a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

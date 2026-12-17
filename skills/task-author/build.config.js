@@ -1,1 +1,15 @@
-export default { copy: [] };
+import render from '../../lib/skill-render.js';
+
+const targets = { ...render };
+for (const kind of ['bug', 'feature', 'task']) {
+  const file = `templates/${kind}.yml.txt`;
+  targets[file] = {
+    delimiters: ['{{ }}'],
+    values: {
+      canon_management: ({ version }) =>
+        `managed-by: tanaab/canon\n# source: ${file}\n# version: ${version}`,
+    },
+  };
+}
+
+export default { copy: [], render: targets };

@@ -29,9 +29,9 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ## Workflow
 
-### Adopt missing guidance
+### Offer guide adoption
 
-During a non-preview `write`, check for `contributors/changelog.md` in the target repository. If it is missing and `portable/changelog.md` exists in this installed skill, offer to [adopt the guide](#adopt-the-guide). Continue if declined. Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for `contributors/changelog.md` in the target repository. If this path is missing or contains an unmarked guide, check for `portable/changelog.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
 
 ### Load primary guidance
 
@@ -64,7 +64,9 @@ Run [Review](#review) first. In `preview`, show the proposed corrections and sto
 
 ## Adopt the guide
 
-On request or acceptance, copy this installed skill's complete `portable/changelog.md` unchanged to the target repository's missing `contributors/changelog.md`. Before copying, confirm the destination is still missing and the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve existing content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
+For an existing unmarked guide, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
+
+On acceptance, copy this installed skill's complete `portable/changelog.md` unchanged to the target repository's `contributors/changelog.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 

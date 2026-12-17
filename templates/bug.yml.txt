@@ -1,3 +1,4 @@
+# {{ canon_management }}
 name: Bug report
 description: Report something that doesn't work as expected.
 type: bug
