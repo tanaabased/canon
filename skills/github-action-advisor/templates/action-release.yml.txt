@@ -1,0 +1,1 @@
+../../../templates/action-release.yml.txt

@@ -229,8 +229,11 @@ describe('Canon guide distribution', () => {
     for (const id of [
       'skill-advisor',
       'changelog-advisor',
+      'github-action-advisor',
+      'readme-advisor',
       'guide-advisor',
       'markdown-card-advisor',
+      'project-milestone-author',
       'template-advisor',
     ]) {
       const skillRoot = path.resolve(import.meta.dir, '../skills', id);

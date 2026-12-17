@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish-repo:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+{% if the release uses Bun %}
+      - uses: tanaabased/actions/setup-bun@v1
+      - run: bun install --frozen-lockfile --ignore-scripts
+{% endif %}
+      - name: Validate source
+        run: |
+          {% fill the repository's pre-publication checks from its existing CI. Indent additional lines ten spaces. %}
+      - uses: tanaabased/actions/publish-repo@v1
+        with:
+{% if the repository prepares committed artifacts %}
+          commands: |
+            {% fill commands from the release scripts to stamp version-bearing inputs with PREPARE_RELEASE_VERSION before building, then format and verify prepared files. Indent additional lines twelve spaces. %}
+{% endif %}
+{% if the release maintains a moving major alias %}
+          sync-tags: {% fill the approved major alias matching this release, for example v1 %}
+{% endif %}
+          sync-token: ${{ secrets.{% fill the approved release sync secret's identifier from the repository workflow, never its value %} }}

@@ -1,59 +1,81 @@
 ---
 name: tanaab-readme-advisor
-description: Tanaab-based guidance for writing repository READMEs and companion guides around the primary user journey.
+description: Write, review or normalize a repository README and its root companion guides against the supported installation and usage paths.
 license: MIT
 metadata:
   type: advisor
-  owner: tanaab
-  tags:
-    - tanaab
-    - advisor
-    - docs
+  org: tanaab
+  standard: docs
+  owner: docs
+  tags: [docs, readme]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '📖'
+    emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/readme-advisor
 ---
 
 # README Advisor
 
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `write`     | Create or update the requested artifact. | [Workflow](#workflow)   |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `write` or `normalize` to show the proposed changes without applying them. Start every mode with [Workflow](#workflow).
+
 ## Workflow
 
-1. Before making the requested change, read `contributors/readme.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
-2. If the guide is absent, read the [bundled guide](./references/readme.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
-3. Apply the selected guide to the requested work. Verify the result as the guide describes and report any check you could not perform.
+### Offer guide adoption
+
+During a non-preview `write`, check for `contributors/readme.md` in the target repository. If this path is missing or contains an unmarked guide, check for `portable/readme.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+
+### Load primary guidance
+
+If `contributors/readme.md` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
+
+The bundled guide is [Write a repository README](./guides/readme.md).
+
+**Read the selected primary guide in full before acting in any mode.** If you cannot read it, stop for that target.
+
+### Execute the requested mode
+
+For `write`, follow the primary guide and verify the result. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
+
+## Search criteria
+
+Find the root `README.md` and its repository-level companions, including unlinked topical guides. Flag a missing entrypoint or a broken handoff. Compare with the supported commands, configuration, package, action metadata, badges, assets, examples and docs site. Treat those sources as evidence. Limit edits to the requested README and its companions. Exclude example READMEs, generated copies and site pages.
+
+## Review
+
+1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method.
+2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
+3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
+4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+
+## Normalize
+
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 
 ## Adopt the guide
 
-When the user asks to add the guide or accepts the offer to seed it:
+For an existing unmarked guide, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
 
-- Copy the entire bundled guide to `contributors/readme.md` if the path is absent. Treat an existing copy as repository-owned.
-- In `CONTRIBUTING.md`, link directly to the guide for contributors changing repository READMEs. Record the bundled guide's Canon release or source commit beside the link. Mention a companion guide when it is present and applies to the same change.
-- In `AGENTS.md`, add a direct instruction to read `contributors/readme.md` before changing repository READMEs. Fit both entries into the existing structure, creating either root file if needed. Reuse an entry that already serves this purpose.
+On acceptance, copy this installed skill's complete `portable/readme.md` unchanged to the target repository's `contributors/readme.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 
-When the user requests a refresh, compare the adopted guide with the bundled version. Use the recorded source version to distinguish upstream changes from local decisions. If the baseline is unavailable or changes overlap, show the differences that need a decision. Apply the agreed updates, then reuse the adoption steps to reconcile the links and version. An aligned guide and entries need no edits.
+Refresh only on request. Use the target repository's `contributors/readme.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. A version alone doesn't establish management.
+
+Compare the local guide, its recorded baseline and this installed skill's `portable/readme.md`. Check that both copies carry the Canon marker, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
 
 ## Related skills
 
-- `$tanaab-vitepress-advisor` for editing VitePress pages, navigation, site config, and local subthemes.
-- `$tanaab-changelog-advisor` for writing and verifying unreleased changelog entries against release history.
-
-## Review Criteria
-
-- **Inspect:** Inventory the README, companion guides, docs site, visual assets, badges, current product behavior, primary entrypoints, supported commands, configuration, and other repository evidence that can confirm or contradict documentation claims.
-- **Compare:** Apply the documentation change gate and [Documentation Placement Review](./old/standards/docs-authoring.md#documentation-placement-review), then reconcile README and companion-guide claims with the repository and with one another; identify duplicated content, fragmented journeys, overloaded sections, stale material, misplaced long-tail detail, reference inventories that drift from their executable sources, and useful scenario explanations better placed in existing Leia examples with discovery links. Treat extraction signals as placement guidance for content that remains necessary.
-- **Recommend:** Keep the truthful common path; correct contradictions; deduplicate or consolidate repeated guidance; remove prose that fails the documentation change gate without requiring replacement; split overloaded sections; move short line-specific explanation into language-appropriate comments above the relevant code; extract and move justified long-tail material; tighten prose and ordering; and remove stale claims without fabricating behavior.
-
-## Bundled Resources
-
-- [./old/standards/docs-authoring.md](./old/standards/docs-authoring.md): shared scope and change gate for all documentation
-- [./references/readme.md](./references/readme.md): README mode selection, companion-guide boundaries, section expectations, and docs-wrapper escalation rules
-- [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): default VitePress escalation rule when a fuller docs surface is justified
-- [./templates/README.md](./templates/README.md): local index for the README starter templates owned by this skill
-- [./templates/readme-full/README.md](./templates/readme-full/README.md): starter for repositories that keep durable user-facing docs in one README
-- [./templates/readme-companion-guides/README.md](./templates/readme-companion-guides/README.md): primary entrypoint starter for repositories with root-level companion guides
-- [./templates/readme-companion-guides/ADVANCED.md](./templates/readme-companion-guides/ADVANCED.md): starter for mixed advanced and long-tail reference material
-- [./templates/readme-companion-guides/topic-guide.md](./templates/readme-companion-guides/topic-guide.md): renameable starter for one substantial topical guide
-- [./templates/readme-github-action/README.md](./templates/readme-github-action/README.md): starter for GitHub Action repositories whose README must carry the action contract
-- [./templates/readme-docs-wrapper/README.md](./templates/readme-docs-wrapper/README.md): starter for repositories that keep a strong README entrypoint but move durable docs into VitePress
+- `$tanaab-github-action-advisor` when the action implementation or metadata needs a change.
+- `$tanaab-vitepress-advisor` for site pages, navigation and configuration.
+- `$tanaab-changelog-advisor` for changes to release history.

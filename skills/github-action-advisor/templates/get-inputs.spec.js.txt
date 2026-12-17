@@ -1,0 +1,1 @@
+../../../templates/get-inputs.spec.js.txt

@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+
+import core from '@actions/core';
+
+import getInputs from '{% fill the test-relative path to the action input helper, escaping single quotes %}';
+
+describe('{% fill the helper module name, escaping single quotes %}', () => {
+  const originalGetInput = core.getInput;
+  const originalGetBooleanInput = core.getBooleanInput;
+  const originalGetMultilineInput = core.getMultilineInput;
+  const originalGithubActions = process.env.GITHUB_ACTIONS;
+{% if the helper reads GITHUB_TOKEN %}
+  const originalGithubToken = process.env.GITHUB_TOKEN;
+{% endif %}
+
+  let inputValues;
+  let booleanValues;
+  let multilineValues;
+
+  beforeEach(() => {
+    inputValues = new Map();
+    booleanValues = new Map();
+    multilineValues = new Map();
+
+    core.getInput = (name) => inputValues.get(name) ?? '';
+    core.getBooleanInput = (name) => booleanValues.get(name) ?? false;
+    core.getMultilineInput = (name) => multilineValues.get(name) ?? [];
+  });
+
+  afterEach(() => {
+    core.getInput = originalGetInput;
+    core.getBooleanInput = originalGetBooleanInput;
+    core.getMultilineInput = originalGetMultilineInput;
+
+    if (originalGithubActions === undefined) {
+      delete process.env.GITHUB_ACTIONS;
+    } else {
+      process.env.GITHUB_ACTIONS = originalGithubActions;
+    }
+
+{% if the helper reads GITHUB_TOKEN %}
+    if (originalGithubToken === undefined) {
+      delete process.env.GITHUB_TOKEN;
+    } else {
+      process.env.GITHUB_TOKEN = originalGithubToken;
+    }
+{% endif %}
+  });
+
+  it('should use defaults when not running in GitHub Actions', () => {
+    delete process.env.GITHUB_ACTIONS;
+{% if the helper reads GITHUB_TOKEN %}
+    process.env.GITHUB_TOKEN = 'token-from-env';
+{% endif %}
+
+    {% fill map entries for supported local inputs from the helper. Indent additional lines four spaces. %}
+    const result = getInputs();
+
+    {% fill assertions on result for local defaults and fallbacks from the helper, including the environment token if used. Indent additional lines four spaces. %}
+  });
+
+  it('should read explicit values in GitHub Actions', () => {
+    process.env.GITHUB_ACTIONS = 'true';
+{% if the helper reads GITHUB_TOKEN %}
+    delete process.env.GITHUB_TOKEN;
+{% endif %}
+
+    {% fill map entries for explicit string, boolean and multiline inputs declared in the action metadata. Indent additional lines four spaces. %}
+    const result = getInputs();
+
+    {% fill assertions comparing result with the normalized explicit inputs, including their precedence over defaults. Indent additional lines four spaces. %}
+  });
+});

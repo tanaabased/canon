@@ -1,66 +1,81 @@
 ---
 name: tanaab-github-action-advisor
-description: Tanaab-based guidance for building GitHub Actions, their metadata, committed runtime, smoke tests, and release refs.
+description: Build, review or normalize a GitHub Action, including its metadata, committed runtime, input tests, smoke coverage and release refs.
 license: MIT
 metadata:
   type: advisor
-  owner: tanaab
-  tags:
-    - tanaab
-    - advisor
-    - code
+  org: tanaab
+  standard: code
+  owner: code
+  tags: [code, javascript, typescript, bun]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '⚡'
+    emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/github-action-advisor
 ---
 
 # GitHub Action Advisor
 
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `write`     | Create or update the requested artifact. | [Workflow](#workflow)   |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `write` or `normalize` to show the proposed changes without applying them. Start every mode with [Workflow](#workflow).
+
 ## Workflow
 
-1. Before making the requested change, read `contributors/github-action.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
-2. If the guide is absent, read the [bundled guide](./references/github-action.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
-3. Apply the selected guide to the requested work. Verify the result as the guide describes and report any check you could not perform.
+### Offer guide adoption
+
+During a non-preview `write`, check for `contributors/github-action.md` in the target repository. If this path is missing or contains an unmarked guide, check for `portable/github-action.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide). Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+
+### Load primary guidance
+
+If `contributors/github-action.md` exists in the target repository, use it as the primary guide. If it is empty or unreadable, report the problem and stop for that target. Use the bundled guide only when the repository guide is absent.
+
+The bundled guide is [Build a GitHub Action](./guides/github-action.md).
+
+**Read the selected primary guide in full before acting in any mode.** If you cannot read it, stop for that target.
+
+### Execute the requested mode
+
+For `write`, follow the primary guide and verify the result. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
+
+## Search criteria
+
+Locate `action.yml` or `action.yaml` at each requested action root. Flag missing metadata or referenced files. Follow the declared inputs and outputs into the wrapper, source, helpers, build scripts, committed runtime and tests. Check the action contract in its README and the steps that exercise or publish this action. Exclude vendored actions, fixtures and unrelated workflow or site design. Correct generated output through its source and build.
+
+## Review
+
+1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method.
+2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
+3. When the guide uses templates to produce the target, read each applicable template in full. Resolve its conditions and compare the result with the expected structure, fixed text and fill instructions. Allow documented variations.
+4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected, coverage gaps and checks you couldn't run. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+
+## Normalize
+
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. Resolve unclear choices before editing. On each pass, apply only authorized corrections for unresolved findings from the latest review. Do not reapply earlier fixes. Verify the result and repeat the review. Stop when no actionable findings remain, progress stalls or you need a decision, missing resource or further authorization. Report remaining findings and checks you couldn't run.
 
 ## Adopt the guide
 
-When the user asks to add the guide or accepts the offer to seed it:
+For an existing unmarked guide, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
 
-- Copy the entire bundled guide to `contributors/github-action.md` if the path is absent. Treat an existing copy as repository-owned.
-- In `CONTRIBUTING.md`, link directly to the guide for contributors changing GitHub Actions. Record the bundled guide's Canon release or source commit beside the link. Mention a companion guide when it is present and applies to the same change.
-- In `AGENTS.md`, add a direct instruction to read `contributors/github-action.md` before changing GitHub Actions. Fit both entries into the existing structure, creating either root file if needed. Reuse an entry that already serves this purpose.
+On acceptance, copy this installed skill's complete `portable/github-action.md` unchanged to the target repository's `contributors/github-action.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. In the target repository, link the guide from `CONTRIBUTING.md` with the source release or commit and add a direct read instruction to `AGENTS.md`. Reuse matching entries and create missing root files as needed.
 
 ## Update the guide
 
-When the user requests a refresh, compare the adopted guide with the bundled version. Use the recorded source version to distinguish upstream changes from local decisions. If the baseline is unavailable or changes overlap, show the differences that need a decision. Apply the agreed updates, then reuse the adoption steps to reconcile the links and version. An aligned guide and entries need no edits.
+Refresh only on request. Use the target repository's `contributors/github-action.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. A version alone doesn't establish management.
+
+Compare the local guide, its recorded baseline and this installed skill's `portable/github-action.md`. Check that both copies carry the Canon marker, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result and its links before recording the new version and updating the source reference in `CONTRIBUTING.md`. Leave an aligned repository untouched.
 
 ## Related skills
 
-- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.
-- `$tanaab-javascript-advisor` for implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.
-- `$tanaab-readme-advisor` for writing repository READMEs and companion guides around the primary user journey.
-
-## Preferred Tools
-
-- **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md):** Prefer for smoke-workflow runtime setup and release-time repository publication. Retain action-local `uses: ./` smoke coverage; a repository-tag release does not imply npm publication. Use direct upstream setup when the shared wrapper cannot express required inputs.
-
-## Review Criteria
-
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./old/standards/review-standard.md#preferred-tool-assessment).
-
-- **Inspect:** Inventory `action.yml`, JavaScript or TypeScript source, generated `dist/`, the action README contract, smoke coverage, and action-local release wiring.
-- **Compare:** Compare runtime setup and repository publication with [Preferred Tools](#preferred-tools), preserving action smoke behavior and moving-tag policy. Reconcile metadata, source, generated `dist/`, documentation, tests, and action-local workflow claims; identify duplicated logic, overloaded entrypoints, misplaced product wiring, and stale artifacts against local action conventions.
-- **Recommend:** Keep aligned runtime output; deduplicate or consolidate repeated contracts; extract testable units; move misplaced action-owned material; split only genuinely independent actions; and tighten or remove stale surfaces without creating unrelated workflow work.
-
-## Bundled Resources
-
-- [./references/javascript-action-conventions.md](./references/javascript-action-conventions.md): local product-surface rules for Bun-backed actions authored in JavaScript or TypeScript
-- [./references/action-input-helper-tests.md](./references/action-input-helper-tests.md): local pattern for focused GitHub Action input-helper tests
-- [./references/bun-javascript-action-smoke-workflow-example.yml.md](./references/bun-javascript-action-smoke-workflow-example.yml.md): starter workflow for `uses: ./` smoke coverage
-- [./references/bun-javascript-action-release-workflow-example.yml.md](./references/bun-javascript-action-release-workflow-example.yml.md): starter `release.yml` for action artifact and repository publication
-- [./templates/get-inputs.spec.js](./templates/get-inputs.spec.js): starter Mocha spec for a focused action input helper
-- [./references/release-destinations.md](./references/release-destinations.md): shared product-surface-to-release-destination routing
-- [./old/guides/docs-readme-guide.md](./old/guides/docs-readme-guide.md): GitHub Action README mode rules
-- [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): Bun-first runtime and action repo defaults
-- [./old/guides/docs-inline-code-and-api.md](./old/guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for action runtime code
-- [./old/guides/code-javascript-guide.md#modules-and-functions](./old/guides/code-javascript-guide.md#modules-and-functions): shared helper-shape defaults when action runtime code is in scope
+- `$tanaab-github-workflow-advisor` for workflow-wide triggers, job structure, permissions and gates.
+- `$tanaab-javascript-advisor` for shared JavaScript or TypeScript conventions and tooling.
+- `$tanaab-readme-advisor` for the surrounding README and companion guides.

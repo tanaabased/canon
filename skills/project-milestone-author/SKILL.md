@@ -1,135 +1,100 @@
 ---
 name: tanaab-project-milestone-author
-description: Tanaab-based GitHub project milestone inspection, authoring, state, due-date, and explicit task-membership management. Use when a user wants to inspect, draft, create, revise, close, reopen, schedule, or synchronize one repository milestone through an exact verified plan.
+description: Inspect, create or revise one GitHub milestone, including its due date, state and membership for explicitly selected issues.
 license: MIT
 metadata:
-  type: integration
-  owner: tanaab
-  tags:
-    - tanaab
-    - integration
-    - project-management
+  type: operation
+  org: tanaab
+  standard: work
+  owner: work
+  tags: [work, milestones]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '🎯'
+    emoji: '🤖'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/project-milestone-author
     requires:
-      bins:
-        - bun
-        - gh
+      bins: [bun, gh]
 ---
 
 # Project Milestone Author
 
-## Overview
+## Modes
 
-Use the model to understand and author one GitHub-backed project milestone, then use the bundled command only for the parts that require deterministic safety: exact target resolution, a fresh desired-state plan and digest, structured writes, selected task membership, and read-back verification.
+| Mode      | Effect                                                              | Instructions        |
+| --------- | ------------------------------------------------------------------- | ------------------- |
+| `inspect` | Read one milestone and its current members.                         | [Inspect](#inspect) |
+| `write`   | Create or change a milestone, or change selected issue assignments. | [Write](#write)     |
 
-This skill can inspect, create, revise, close, reopen, schedule, and synchronize explicitly selected task membership. It exposes no deletion path and does not decide which tasks are needed, create or rewrite tasks, or infer milestone completion.
+Use `preview` with `write` for a read-only draft. Default to preview for proposals or uncertain intent. Start both modes by [resolving the milestone](#resolve-the-milestone).
 
-## Required Reading
+## Target and inputs
 
-Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
+Require Bun and the authenticated GitHub CLI. Verify the selected identity and repository access. Preserve the inherited working directory, environment and `PATH` for bare `gh`. Check permission to write milestone details or issue assignments separately.
 
-- **Always:** [Project Management Model](./references/work-project-management-model.md), [Project Milestone Contract](./references/project-milestone-contract.md), and [GitHub CLI Routing](./guides/agents-github-cli-routing.md).
-- **Before choosing validation checks:** [Verification Boundaries](./old/standards/verification-boundaries.md).
-- **Before reviewing or optimizing this surface:** [Optimization Operations](./references/optimization-operations.md).
-
-## When to Use
-
-- Inspect one exact milestone, including its complete description, state, due date, tasks, and pull requests.
-- Draft or apply one desired milestone state using an exact repository or milestone target.
-- Create a milestone with a model-authored title and complete Markdown description.
-- Accept a complete read-only milestone-reframing handoff from Task Decomposer, then independently draft an exact create or revision plan.
-- Revise title, description, state, or due date while preserving omitted values.
-- Add or remove explicitly selected existing tasks without changing unrelated membership.
-- Audit an existing milestone before an authorized alignment.
-
-## When Not to Use
-
-- Do not delete milestones.
-- Do not determine which work a milestone needs; use `$tanaab-project-milestone-planner` for bounded completion arguments, capacity-aware coverage, and explicit task selection. The planner may hand an approved selection to this skill, but this skill independently owns the membership plan, digest, write, and verification boundary.
-- Do not create, normalize, score, revise, decompose, complete, close, or relate tasks through this skill.
-- Do not infer completion or a due date from task state, pull requests, checks, dates, or agent judgment.
-- Do not manage GitHub Projects boards, cross-repository goals, releases, repository settings, issue schema, or labels.
-- Do not select pull requests as tasks; preserve their existing milestone membership.
-
-## Prerequisites
-
-- Require `bun` and GitHub CLI `gh`.
-- Apply [the shared GitHub CLI routing contract](./guides/agents-github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and working directory.
-- Require one explicit `OWNER/REPO`, numbered milestone target, milestone URL, or repository plus exact title selector. Never infer the repository from a directory name.
-- Confirm the intended GitHub identity and repository access before writes.
-- Apply [the project-management model](./references/work-project-management-model.md) and [the milestone contract](./references/project-milestone-contract.md).
-
-## Inputs
-
-- Run `bun <skill-path>/scripts/project-milestone.js <inspect|draft|apply> --input -` and send one JSON request through standard input.
-- `inspect` requires only `target` and is always read-only.
-- A repository-only target means create. Creation requires `desired.title` and the complete `desired.description` string.
-- A numbered, URL, or exact-title target means update. Under `desired`, provide only values meant to change: `title`, complete `description`, `state` (`open` or `closed`), or `dueDate` (`YYYY-MM-DD` or `null` to clear). Omitted values are preserved.
-- Optional `membership.add` and `membership.remove` contain explicit task numbers. Moving a task from another milestone requires `allowMoveFromOtherMilestones: true`.
-- Milestone fields and task membership require separate drafts, digests, and approvals. Never send `desired` and `membership` in the same request, and create the milestone before planning membership.
-- `apply` repeats the draft request with `publication.safetyReviewed: true`, `publication.approvedTarget`, and `publication.approvedDigest` copied from the fresh draft.
-- A Task Decomposer reframe is semantic evidence, not an Author request or mutation approval. Resolve create versus revision, require an exact revision target, author the complete description from the handoff, and preserve the source task unchanged unless its disposition is separately authorized through its owning skill.
-- Prefer `--input -`. If standard input is unavailable, use only a repository-local ignored scratch path after confirming it with `git check-ignore`.
-
-## Outputs
-
-- Inspect returns normalized milestone state plus task and pull-request members with `mutatesGitHub: false`.
-- Draft returns one compact plan containing the exact before state, ordered operations, expected state, publication findings, and SHA-256 digest without writing.
-- Aligned desired state returns zero operations and requires no approval.
-- Apply returns `created` or `updated` only after exact read-back verification.
-- Apply returns `partial` when some effect occurred but a write or verification failed, and `failed` when no effect is known to have succeeded.
-
-## Failure Handling
-
-- Stop without writing on missing tools, inaccessible repositories, invalid or ambiguous targets, conflicting titles, unknown or invalid request fields, combined milestone and membership changes, missing tasks, pull requests selected as tasks, or unapproved moves.
-- Treat descriptions as complete opaque Markdown. Inspect first, let the model preserve any important existing content in the proposed full replacement, and expose the exact before and after strings in the plan.
-- Fail closed when publication safety is not attested, the approved target differs, the digest is stale, or public title or description text resembles a credential.
-- Apply only explicitly selected task membership and never create a missing task.
-- Never treat a Task Decomposer handoff as approval to create or revise a milestone, change membership, or dispose of the source task.
-- Treat successful responses as provisional. Re-read the milestone and every selected task, report silently dropped values, and never compensate or roll back remote state to hide partial success.
-- Keep the desired-state logic behind the injected GitHub client so an Agent System transport can replace that boundary without changing authorization semantics.
-
-When running a command copied from the skill reader, use the temporary directory as `<skill-path>`.
-
-<!-- packaged-execution -->
+Read the [milestone contract](./references/project-milestone-contract.md) in full. Use one explicit repository for creation or one existing milestone for inspection and revision. Never delete a milestone, infer completion or dates, or edit task content.
 
 ## Workflow
 
-- After separate exact target, safety, and digest authorization, mutate only the planned milestone fields or explicitly selected task membership.
+### Resolve the milestone
 
-1. Resolve and display one exact target; stop on ambiguity.
-2. Inspect the current milestone when it exists. Let the model interpret the user's intent and author the complete desired description, preserving important existing text deliberately rather than through a hidden parser.
-3. Run `draft` to obtain the compact before, operations, expected, target, findings, and digest report. If aligned, stop.
-4. Review the exact changed fields or selected tasks. For an explicit imperative with no material surprise, bind the fresh safety attestation, target, and digest; otherwise present the draft without applying it. Draft and authorize milestone fields separately from task membership.
-5. Run `apply`. It rebuilds the plan from fresh remote state, sends only the approved structured operations, and re-reads every requested value.
-6. Report verified, partial, failed, or uncertain state without rollback.
+1. Use `OWNER/REPO` only for creation. For existing milestones, take `OWNER/REPO#NUMBER`, a milestone URL or `{"repository":"OWNER/REPO","title":"Exact title"}`. Resolve conflicts with the requester. Never interpret a missing or inaccessible milestone as permission to create one.
+2. Run `bun <skill-path>/scripts/project-milestone.js <inspect|draft|apply> --input -` with the relevant command. Send one JSON object via standard input. Use the installed skill directory for `<skill-path>` or the temporary directory when running a copied command.
+3. [Inspect](#inspect) before revision. Use current GitHub values for the baseline and the authorized request for intent. Treat Task Decomposer’s `reframe_as_milestone` as background only. Preserve source-task provenance and unresolved questions. Resolve creation versus revision independently and leave the source task unchanged.
 
-## Review Criteria
+### Select the batch
 
-- **Inspect:** Resolve one exact milestone and read its complete description, state, due date, and issue membership without mutation.
-- **Compare:** Reconcile the requested desired state with provider-native values, distinguishing omitted, aligned, selected, and unmanaged state.
-- **Recommend:** Keep aligned and unrelated state; tighten ambiguous identity or authorization; and never manufacture task, completion, deletion, or planning changes.
+For membership changes, fix the explicit issue numbers before drafting. Check both lists against the contract. Show prior assignments and set `membership.allowMoveFromOtherMilestones` to `true` only for authorized moves. A missing issue, pull request, conflicting selection or unapproved move blocks the batch. Create and verify a new milestone before drafting membership against its number.
 
-## Bundled Resources
+### Execute the requested mode
 
-- [./references/work-project-management-model.md](./references/work-project-management-model.md): project terminology and GitHub representation
-- [./guides/agents-github-cli-routing.md](./guides/agents-github-cli-routing.md): runtime-neutral bare-`gh` transport contract
-- [./references/project-milestone-contract.md](./references/project-milestone-contract.md): desired-state, membership, authorization, and verification contract
-- [./scripts/project-milestone.js](./scripts/project-milestone.js): single JSON-in inspect, draft, and apply command
-- [./lib/milestone-author.js](./lib/milestone-author.js): transport-neutral desired-state planning and verification
-- [./lib/github-milestone-client.js](./lib/github-milestone-client.js): narrow injected GitHub REST boundary
-- [./utils/normalize-milestone-target.js](./utils/normalize-milestone-target.js): exact target normalization
+#### Inspect
 
-## Validation
+Run `inspect` with just `{"target":"acme/widgets#4"}`, substituting the actual target. Report the complete milestone and separate issues from pull requests. Stop here for read-only inspection.
 
-- Use the command’s exact read-back to confirm the milestone and selected task membership match the authorized plan; report remaining, unavailable, or partial state without compensating rollback.
+#### Write
 
-### When Maintaining This Skill
+1. Run `draft` with `target` and exactly one of the following. Use separate drafts and authorizations even when the request covers both.
+   - `desired` for milestone fields. For creation, author a title and complete Markdown description. For updates, include only requested fields. Review the full replacement description against the existing text.
+   - `membership` for assignments, for example `{"target":"acme/widgets#4","membership":{"add":[8,12]}}`.
+2. Check `plannedMutation.before`, `operations` and `expected` against the request. Stop on blockers or publication findings. For `aligned`, report no change. For preview, return the proposed changes without applying them.
+3. Review public text for sensitive content. Bind an explicit write request only when it covers the exact target and effects without surprises. Otherwise [pause](#pause-and-resume).
+4. Run `apply` with the same request plus `publication`. Set `safetyReviewed: true` only after review. Copy `approvedTarget` and `approvedDigest` exactly from the approved draft's `publication.target` and `publication.digest`. The command rebuilds the plan against fresh GitHub state.
 
-Run these checks only when changing the skill or its implementation, not during ordinary use.
+### Pause and resume
 
-- Run `bun run test:unit -- --grep "project-milestone-author|utils/evaluate-publication"`.
-- Run `bun skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/project-milestone-author --container codex-plugin --namespace tanaab`.
-- Exercise live writes only against an explicitly approved disposable repository, using a fresh draft and exact authorization. Prove creation or revision, selected task membership, idempotent reinspection, and exact read-back without deleting evidence.
+Show the exact proposed edits, including complete before and after descriptions when changed, issue moves and the plan digest. Wait for the missing decision without writing. On resume, inspect again and draft from current values. If the target, contents or digest changed, discard the old approval and obtain authorization for the revised plan.
+
+<!-- packaged-execution -->
+
+## Verification
+
+- Check the returned identity and scope for every command. Confirm read-only results have `mutatesGitHub: false`. A failed membership read is incomplete evidence, even if the milestone itself loaded.
+- Require `created` or `updated` with `verification.status` equal to `verified` for a successful write. Check every requested value and selected issue against readback. For creation, inspect by exact title to confirm the new number and URL before linking it.
+
+## Failure handling
+
+Stop on missing tools, access errors, ambiguity, invalid requests, unsafe publication or stale authorization. Read the JSON report even on nonzero exit. Never retry a denial. The command can continue independent issue assignments after a failed write. Match `writes` to the ordered operations and inspect each uncertain result before drafting only the outstanding authorized changes. Reconcile an uncertain creation by exact title before considering another create. Never roll back partial success.
+
+## Output
+
+Return a Markdown card in chat by default. On request, return JSON instead. Keep the report separate from the public description. Include verified effects, remaining uncertainties and the next safe action in either format.
+
+### Markdown cards
+
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Link only confirmed targets.
+
+- **🎯 MILESTONE** — Title, description, state, due date, issues and pull requests. For an aligned write, say “Already up to date.”
+- **📝 MILESTONE PREVIEW** — Target, exact changes, digest, pending decisions and confirmation that nothing changed.
+- **✅ MILESTONE UPDATED** or **✅ MILESTONE CREATED** — Verified fields or assignments and the milestone link.
+- **⚠️ MILESTONE INCOMPLETE** or **❌ MILESTONE FAILED** — Confirmed changes, blockers, unchecked values and recovery.
+
+### JSON
+
+Return only a JSON object. Require `mode` (`inspect` or `write`), `preview` (boolean), `target` (canonical string or `null` if unresolved), `status` (`inspected`, `aligned`, `approval_required`, `blocked`, `publication_blocked`, `created`, `updated`, `partial` or `failed`), `report` (the command's JSON object, or `null` if unavailable), `gaps` (array of strings) and `next` (string or `null`). Use `blocked` for unmet prerequisites and `failed` for command errors without a report. Preserve the draft status in preview. Redact sensitive values before returning any report.
+
+## Related skills
+
+- `$tanaab-project-milestone-planner` when the caller needs to decide which work belongs in the milestone.
+- `$tanaab-task-author` to create or revise an issue separately.
+- `$tanaab-task-decomposer` to split oversized tasks.
