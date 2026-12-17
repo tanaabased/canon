@@ -1,28 +1,56 @@
-name: "Feature request"
-description: "Suggest a new or improved capability for triage and normalization."
-type: "feature"
+# managed-by: tanaab/canon
+# source: templates/feature.yml.txt
+# version: 0.16.0-41-g3e3c091
+name: Feature request
+description: Suggest a new capability or improve an existing one.
+type: feature
 body:
-  - type: "markdown"
+  - type: markdown
     attributes:
-      value: "Share the evidence you have. A maintainer or agent will normalize the report, estimate task metadata, and ask focused follow-up questions when needed."
-  - type: "textarea"
-    id: "problem"
+      value: |
+        > ## ✨ REQUEST A FEATURE
+        >
+        > Name the capability in the title. For example, **Export selected rows as CSV**.
+        >
+        > Describe one way you'd use it. Include design details only when they change what would work for you.
+        > Leave out secrets and personal data.
+  - type: textarea
+    id: problem
     attributes:
-      label: "What problem or opportunity are you seeing?"
-      description: "Describe the affected users or workflows, the current experience or workaround, and why it matters."
+      label: What problem or opportunity are you seeing?
+      description: Who runs into this, what do they do today, and why does it matter?
+      placeholder: Every Friday our coordinators export the full table and delete unrelated rows before sharing a report.
     validations:
       required: true
-  - type: "textarea"
-    id: "outcome"
+  - type: textarea
+    id: outcome
     attributes:
-      label: "What outcome would help?"
-      description: "Describe the capability or result you want and an example of how it would be used. Avoid prescribing implementation details unless they are essential."
+      label: What outcome would help?
+      description: Describe the result you want and give an example someone could check.
+      placeholder: If I select three of ten rows and export them, the CSV should contain just those three rows.
     validations:
       required: true
-  - type: "textarea"
-    id: "additional-context"
+  - type: textarea
+    id: additional-context
     attributes:
-      label: "Additional context"
-      description: "Optionally share examples, mockups, comparable behavior, links, compatibility concerns, constraints, or dependencies."
+      label: Additional context
+      description: Include useful examples, mockups, links, dependencies, or compatibility requirements.
+      placeholder: Our importer expects the same column names as the full export.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-size
+    attributes:
+      label: Suggested work size
+      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
+      options: ['1', '2', '3', '5', '8', '13', '21']
+    validations:
+      required: false
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Suggested complexity
+      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
+      options: [Low, Medium, High]
     validations:
       required: false

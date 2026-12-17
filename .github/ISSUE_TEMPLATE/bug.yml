@@ -1,35 +1,64 @@
-name: "Bug report"
-description: "Share a bug for triage and normalization."
-type: "bug"
+# managed-by: tanaab/canon
+# source: templates/bug.yml.txt
+# version: 0.16.0-41-g3e3c091
+name: Bug report
+description: Report something that doesn't work as expected.
+type: bug
 body:
-  - type: "markdown"
+  - type: markdown
     attributes:
-      value: "Share the evidence you have. A maintainer or agent will normalize the report, estimate task metadata, and ask focused follow-up questions when needed."
-  - type: "textarea"
-    id: "observed"
+      value: |
+        > ## 🐛 REPORT A BUG
+        >
+        > Name the problem in the title. For example, **CSV export skips the last selected row**.
+        >
+        > Share what you saw, even if it happened only once. You can leave the diagnosis to us.
+        > Remove secrets and personal data. Use the project's private reporting channel for security vulnerabilities.
+  - type: textarea
+    id: observed
     attributes:
-      label: "What happened?"
-      description: "Describe the behavior you observed, when it occurred, and how it affected you."
+      label: What happened?
+      description: Describe what you saw, how often it happens, and who it affects.
+      placeholder: Every time I export three selected rows, the CSV contains only the first two.
     validations:
       required: true
-  - type: "textarea"
-    id: "expected"
+  - type: textarea
+    id: expected
     attributes:
-      label: "What did you expect?"
-      description: "Describe the behavior that should have occurred instead."
+      label: What did you expect?
+      description: What would the same action do if it worked?
+      placeholder: The CSV should contain all three selected rows.
     validations:
       required: true
-  - type: "textarea"
-    id: "investigation"
+  - type: textarea
+    id: investigation
     attributes:
-      label: "How can we reproduce or investigate it?"
-      description: "Provide steps, inputs, affected versions or environments, logs, or other direct evidence. Do not perform risky or machine-mutating actions solely to complete this report."
+      label: How can we reproduce or investigate it?
+      description: Share safe steps or evidence you already have, such as logs, versions, or screenshots. Skip any step that could damage data or change a live system.
+      placeholder: In version 2.1, select rows 1–3 and choose Export selected. The same selection worked in 2.0.
     validations:
       required: true
-  - type: "textarea"
-    id: "additional-context"
+  - type: textarea
+    id: additional-context
     attributes:
-      label: "Additional context"
-      description: "Share relevant constraints, dependencies, deadlines, logs, screenshots, or other evidence."
+      label: Additional context
+      description: Include workarounds, related issues, constraints, or links that might help.
+      placeholder: Exporting the entire table still works.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-size
+    attributes:
+      label: Suggested work size
+      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
+      options: ['1', '2', '3', '5', '8', '13', '21']
+    validations:
+      required: false
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Suggested complexity
+      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
+      options: [Low, Medium, High]
     validations:
       required: false
