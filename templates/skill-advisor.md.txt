@@ -1,3 +1,30 @@
+--- BEGIN INSTRUCTIONS ---
+1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
+   For a file, use the requested destination and drop the final `.txt`.
+   For a partial, work in the including template. For updates, work on
+   a copy and preserve local edits.
+
+2. If there are no directives, you're done. Otherwise, look for these:
+
+   - `include` inserts a partial from a path relative to this template.
+   - `parent` overrides a named choice in the main template.
+   - `if` and `endif` surround text to keep when the condition holds.
+   - `fill` tells you what value to put in its place.
+
+3. Choose the includes first. Read only those partials at the same revision.
+   Use only the body after each partial's END INSTRUCTIONS. Apply its
+   parent instructions, even above the include, then insert the remaining
+   body. Stop on missing, invalid, nested or conflicting includes or
+   unclear targets.
+
+4. Resolve conditions consistently, then replace each entire fill. Ask for
+   missing values. Keep fixed text, examples and other tools' placeholders.
+
+5. Remove directives and target labels. Keep paired comments around nonempty
+   partials. Check the source marker and list selected includes in order,
+   even empty ones. Verify the result in its native format.
+--- END INSTRUCTIONS ---
+
 ---
 name: {% fill the full kebab-case skill ID including the project's public namespace, ending in -advisor %}
 description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
@@ -60,7 +87,7 @@ guide at ./guides/<filename>.md. Use at least two types. %}
 
 For each target, start at its directory and look for `contributors/{% fill the bundled guide filename from Workflow, including .md %}` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
 
-During a non-preview `write`, if the selected path is missing or contains a guide without management metadata, check for `portable/{% fill the bundled guide filename from Workflow, including .md %}` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide) once per destination. Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Never seed or refresh from GitHub or unbuilt source.
 {% endif %}
 
 ### Load primary guidance
@@ -109,15 +136,19 @@ skip generated copies and review shared symlink targets once. %}
 {% if the advisor offers contributor guide adoption %}
 ## Adopt the guide
 
-For an existing guide without management metadata, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
+Use this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}` as the managed source for the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Include the [guide links](#link-contributor-guides) in the offer.
 
-On acceptance, copy this installed skill's complete `portable/{% fill the bundled guide filename from Workflow, including .md %}` unchanged to the selected project’s `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. [Link the adopted guide](#link-contributor-guides).
+{% include skill-seed-materials.md.txt %}
+
+After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Refresh only on request. Use the selected project’s `contributors/{% fill the bundled guide filename from Workflow, including .md %}` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. Neither a template marker nor a version establishes management.
+Use the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
-Compare the local guide, its recorded baseline and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Check that both copies carry `managed-by: tanaab/canon`, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result before recording the new version. [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
+{% include skill-update-materials.md.txt %}
+
+[Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 
 ## Link contributor guides
 

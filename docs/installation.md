@@ -13,6 +13,8 @@ Choose Codex or OpenClaw to install a published version of Canon.
 
 Have Bun available for bundled scripts, including the installation check. For GitHub work, have `git` and an authenticated `gh` available.
 
+<!-- canon-partial: readme-companion-install.md.txt -->
+
 ## Codex
 
 Use npm and a version of Node.js supported by [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/CLI.md#invocation). Codex Tools provides its own verified Codex CLI.
@@ -57,3 +59,5 @@ For either npm installation, append `@edge` or `@<version>` to `npm:@tanaab/cano
 ## Install from source
 
 To work from a checkout, follow [Install from source in the contributor guide](../CONTRIBUTING.md#install-from-source).
+
+<!-- /canon-partial -->

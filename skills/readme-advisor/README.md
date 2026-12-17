@@ -32,6 +32,8 @@ Use README Advisor when you’re starting a project, documenting a component or 
 - [Move detailed instructions](#companions) out of the README without losing the path back.
 - [Check examples](#usage) against the commands and options your project actually supports.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                             |
@@ -119,6 +121,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 Supply the project files or help output for any claims you want checked. Applying edits requires access to the target files. Adding or refreshing the contributor guide requires an installed copy.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

@@ -36,7 +36,7 @@ An installed skill needs to work without a Canon checkout. Package the resources
 
 List each skill-relative `guides/<subject>.md` once in `canon.portableGuides`. Each must link to a Canon guide that readers can follow on its own. Any skill type can generate copies. The skill's instructions determine [when to offer them](../standards/skills.md#guide-adoption).
 
-For skills that adopt or refresh guides, include the [guide linking procedure](../templates/skill-guide-links.md.txt) in `SKILL.md`. Mirror the [agent section](../templates/agents-guides.md.txt) and [contributor section](../templates/contributing-guides.md.txt) under the skill's `templates/`. The skill reads those sections when updating the target repository. Only the procedure belongs in the skill's `canon-partials` list. Skip these resources for skills that only distribute other files.
+For skills that adopt or refresh guides, include the [guide linking procedure](../templates/skill-guide-links.md.txt) in `SKILL.md`. Mirror the [agent section](../templates/agents-guides.md.txt) and [contributor section](../templates/contributing-guides.md.txt) under the skill's `templates/`. The skill reads those sections when updating the target repository. List the linking procedure alongside the applicable setup and refresh procedures in `canon-partials`. Omit the two section templates from that list. Skip these resources for skills that only distribute other files.
 
 Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter.
 

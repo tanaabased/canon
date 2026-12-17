@@ -7,7 +7,7 @@ status: needs-review
 
 <!--
 canon-template: guide.md.txt
-canon-partials: [template-processing.md.txt]
+canon-partials: []
 -->
 
 # Write an advisor skill
@@ -27,16 +27,7 @@ Decide whether the skill needs bundled commands before processing the templates.
 ## Steps
 
 1. Check existing skills for the same trigger. Identify the artifacts a reviewer should find and [choose the primary guidance](#primary-guidance).
-2. Create the skill directory. Use the [advisor template](../templates/skill-advisor.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Use the project settings and caller’s request to fill the files.
-
-### Process the templates
-
-1. Copy each selected template in full. Drop the final `.txt` and use the specified destination. For updates, compare a separate copy with the existing file and preserve local decisions. If a file has no directives, keep the copy unchanged and go to step 6 for that file.
-2. Decide only which `include` lines apply. Read the selected partials relative to the original template in the same bundle or revision. Skip excluded includes. Stop for that file if a selected partial is missing, unreadable, invalid or includes another file.
-3. Apply each partial’s leading `parent [name]` instructions to the matching `fill [name]` or `if [name]` in the parent, even if it appears earlier. Keep other defaults. Stop for that file if a target is missing, ambiguous or set by two selected partials. Remove the instructions and target names. Replace each selected include line with the partial body.
-4. Decide each remaining `if` once. Reuse the same decisions across related files. Remove excluded blocks and the entire `if` and `endif` lines.
-5. Read each remaining `fill` in full, including continuation lines. Replace it once using the named source. Ask about missing or ambiguous required values. Preserve fixed text, literal examples and other tools’ placeholders.
-6. Check the result in its native format. If it has a template marker, verify that `canon-template` names the source file and `canon-partials` lists the selected includes in order, or `[]` when none apply.
+2. Create the skill directory. Use the [advisor template](../templates/skill-advisor.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
 
 ### Finish the skill
 

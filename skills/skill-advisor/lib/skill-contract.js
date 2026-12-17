@@ -1,3 +1,4 @@
+import { templateBody } from '../../../utils/template-format.js';
 import standard from '../standards/skills.md' with { type: 'text' };
 import advisor from '../templates/skill-advisor.md.txt' with { type: 'text' };
 import generic from '../templates/skill-generic.md.txt' with { type: 'text' };
@@ -8,7 +9,7 @@ import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
 
 // A heading is optional when it disappears with its conditional block.
 function sectionContract(text) {
-  const skeleton = text.replace(/\{%\s*fill\s+[\s\S]*?%\}/g, 'placeholder');
+  const skeleton = templateBody(text).replace(/\{%\s*fill\s+[\s\S]*?%\}/g, 'placeholder');
   const fixed = skeleton.replace(/\{%\s*if\s+[\s\S]*?\{%\s*endif\s*%\}/g, '');
   const { type, openclaw } = parseSkillFrontmatter(fixed).metadata;
   const row = standard.split('\n').find((line) => line.startsWith('| `' + type + '`'));

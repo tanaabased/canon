@@ -32,6 +32,8 @@ Skill Advisor checks how an agent discovers a skill and what it can do once it g
 - [Review a collection](#usage) for overlapping descriptions and missing guidance.
 - [Check packaging](./guides/skill-packaging.md) so the skill can still reach its guides and scripts after installation.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                            |
@@ -90,6 +92,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 A source review covers the files you provide. Checking the packaged skill and running the optional structural validator require local tools and files. Ask which checks were skipped.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

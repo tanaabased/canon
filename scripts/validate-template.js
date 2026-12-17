@@ -2,8 +2,11 @@
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
+import processing from '../templates/template-instructions.md' with { type: 'text' };
+import { instructionHeader } from '../utils/template-format.js';
 import checkTemplate, { readTemplate } from '../utils/check-template.js';
 
+const instructions = instructionHeader(processing);
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
   process.stdout.write(
@@ -27,7 +30,7 @@ for (const file of files) {
   try {
     const text = readTemplate(file);
     if (!inputs.length && !file.endsWith('.txt') && !/{%|%}/.test(text)) continue;
-    checkTemplate(file, text);
+    checkTemplate(file, text, { instructions });
     process.stdout.write(file + ' passed\n');
   } catch (error) {
     process.stderr.write(file + ': ' + error.message + '\n');

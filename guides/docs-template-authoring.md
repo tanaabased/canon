@@ -32,22 +32,23 @@ bun --version
 ## Steps
 
 1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.txt` to the filename.
-2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the file is ready to copy, go straight to [Verification](#verification).
+2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the body needs no edits, skip to step 6.
 3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
 4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
 5. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
+6. Add the [shared instructions](#shared-instructions) to every template, including partials and files that need no edits.
 
 ## Rules
 
 ### File format
 
 - Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links.
-- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Preserve any syntax required by tools that read the unfilled template.
+- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Keep required syntax in the body. Tools that expect the native format must read the body alone.
 - Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
 
 ### Template markers
 
-Give each template that produces a persistent file one comment identifying the template and its selected partials. Anyone can use it to find the same sources when revising the file. A partial shares its parent's comment. Skip transient output, formats without comments and generated files whose generator can't preserve the comment.
+Give each template that produces a persistent file one comment identifying the template and its selected partials. Anyone can use it to find the same sources when revising the file. List partials in the parent’s comment and mark their bodies separately. Skip transient output, formats without comments and generated files whose generator can't preserve the comment.
 
 Put the comment first. If front matter, a shebang or another required opening must come first, place the comment immediately after that entire opening. Use the file's own comment syntax. Keep the marker outside front matter and out of application settings.
 
@@ -72,6 +73,24 @@ Record each include that the parent selects, in order, using its literal relativ
 
 When rewriting a file from a template, replace the marker with the template and partials used for that rewrite. Preserve it during unrelated edits. The marker describes the current file. It carries no update permissions.
 
+### Shared instructions
+
+Use the [shared checklist](../templates/template-instructions.md) unchanged. The instructions belong above the template body, outside the destination format. Put specific choices in fills and conditions. Never customize the shared block.
+
+In Canon, run these commands at the repository root. Review the reported consumers before committing the synchronized source templates with the change.
+
+```sh
+# should refresh shared instructions and unchanged copies of fixed sections
+bun run sync:templates
+
+# should report stale copies, broken boundaries and invalid directives
+bun run check:templates
+```
+
+To add the block by hand, put `--- BEGIN INSTRUCTIONS ---` on the first line, copy the checklist, then put `--- END INSTRUCTIONS ---` on its own line. Leave one blank line before the body. Keep the checklist wrapped at 80 characters.
+
+The first nonblank line after the block starts the template body. Preserve its indentation and any required opening, such as front matter or a shebang. Keep the shared instructions out of the result, including at each `include`.
+
 ### Instructions
 
 - Write one space inside each delimiter. Separate `fill`, `if` or `parent` from its instruction with whitespace. Instructions can span lines.
@@ -85,7 +104,7 @@ When rewriting a file from a template, replace the marker with the template and 
 
 ### Partials
 
-A partial is a template that supplies part of a file. Keep the same native extension and `.txt` suffix as the parent when they share a format.
+A partial supplies part of a file. A parent is any template that includes a partial. Keep the same native extension and `.txt` suffix as the parent when they share a format.
 
 - Put `{% include part.md.txt %}` on its own line. Give a literal path relative to the template, using forward slashes. Use letters, digits, dots, underscores and hyphens. Keep the file in the same directory or a subdirectory. Avoid URLs, absolute paths, parent traversal and computed names.
 - Put optional includes inside a condition. Only the selected blocks need to be read during use. Keep the partial at the same revision as the parent. A missing selected file stops the task.
@@ -93,14 +112,18 @@ A partial is a template that supplies part of a file. Keep the same native exten
 - Use `include` when the block belongs in the file you are producing. If a skill needs the block later to edit another document, link to it from the skill instead. Keep the destination's existing file marker when inserting a section.
 - Write the body of the partial as it should appear in the finished file. The entire include line is replaced, including its indentation. Put required indentation and spacing in the partial.
 
-When a guide or operation teaches readers to process templates, use the [shared procedure](../templates/template-processing.md.txt). Keep the task’s choices, destinations and checks outside it. When changing the procedure, find its filename in `canon-partials` and refresh those sections so each copy still works on its own.
+### Partial boundaries
+
+Put `<!-- canon-partial: name.md.txt -->` and `<!-- /canon-partial -->` on separate lines around a Markdown partial's body. Use the source filename. Keep leading parent instructions outside the pair. Leave a blank line inside each boundary so the comments don't hide rendered Markdown. Keep the pair in the finished file unless the body disappears. Use native comments where supported. Keep the file-level list even when inline comments aren't possible.
+
+When a partial changes, find consumers through `canon-partials`. In Canon, sync updates fixed sections in marked Markdown files only when they still match the partial at `HEAD`. Run it before committing the changed partial. Review conflicts by hand. For a partial with directives, review the bounded result and any parent targets against the new instructions. Preserve local values that still satisfy them.
 
 ### Parent instructions
 
 Keep shared structure and defaults in the parent template. Keep decisions specific to one variant in its partial, even when they affect an earlier heading or a later footer. The guide tells readers which variant to choose and how to check their work. A change to one variant should usually touch only its partial.
 
 - To let a partial customize a value or section, put a unique name such as `[title]` immediately after `fill` or `if`. Start with a lowercase letter. Use lowercase letters, digits and single hyphens between words. Leave other directives unnamed.
-- Start the partial with one `{% parent [name] instruction %}` per change. Each directive stands on its own and can span lines. Keep supporting material such as a palette inside that directive. The body starts after the last one.
+- After the shared instructions, put one `{% parent [name] instruction %}` per change. Each directive stands on its own and can span lines. Keep supporting material such as a palette inside that directive. The paired comments follow the last directive.
 - Match the name exactly in the immediate parent. For a fill, specify how to choose the value. For a condition, say when to keep or omit the block. The partial takes precedence for that choice. Keep the surrounding markup, escaping, fixed text and all other defaults.
 - Keep include selection independent. A named condition can't enclose an include. Different variants can set the same target when only one is selected. If two selected partials set the same target, stop and resolve the conflict. If a name is missing or ambiguous, correct it before rendering. Parent instructions and target names never appear in the result.
 
@@ -127,9 +150,13 @@ In `action-body.md.txt`, the first two instructions affect the header. Only the 
 ```markdown
 {% parent [title] Use the catalog directory name. %}
 {% parent [overview] Omit. %}
+<!-- canon-partial: action-body.md.txt -->
+
 ## Usage
 
 {% fill a working caller example %}
+
+<!-- /canon-partial -->
 ```
 
 ### A required value
@@ -249,13 +276,13 @@ bun ../scripts/validate-template.js "$target"
 
 Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files and unknown targets. Checking a partial alone verifies its syntax. Only its parent can confirm the target names. Fix any reported errors and rerun the check before using the template.
 
-If the checker is unavailable, check the filename and any symlink names by hand. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
+If the checker is unavailable, check the filename and any symlink names by hand. Compare the shared block with the checklist and check the partial boundaries. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
 
 ### Try the result
 
-If the template has no directives, check that the destination matches the marked template byte for byte. Otherwise, try the template on separate copies with realistic inputs.
+For a partial, test it through its parent. For a standalone template, follow the embedded instructions on separate copies with realistic inputs. If the body has no directives, check that the destination matches the body byte for byte. Never include the instruction block in the destination.
 
-- Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and no partial adds another marker.
+- Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and each nonempty partial keeps its paired comments where supported.
 - For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
 - For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary. Try the parent with and without each variant. Check that only the named choices change outside the body, each selected target has one instruction and no directive or target name leaks into the output.
 - Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.

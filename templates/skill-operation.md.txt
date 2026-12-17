@@ -1,3 +1,30 @@
+--- BEGIN INSTRUCTIONS ---
+1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
+   For a file, use the requested destination and drop the final `.txt`.
+   For a partial, work in the including template. For updates, work on
+   a copy and preserve local edits.
+
+2. If there are no directives, you're done. Otherwise, look for these:
+
+   - `include` inserts a partial from a path relative to this template.
+   - `parent` overrides a named choice in the main template.
+   - `if` and `endif` surround text to keep when the condition holds.
+   - `fill` tells you what value to put in its place.
+
+3. Choose the includes first. Read only those partials at the same revision.
+   Use only the body after each partial's END INSTRUCTIONS. Apply its
+   parent instructions, even above the include, then insert the remaining
+   body. Stop on missing, invalid, nested or conflicting includes or
+   unclear targets.
+
+4. Resolve conditions consistently, then replace each entire fill. Ask for
+   missing values. Keep fixed text, examples and other tools' placeholders.
+
+5. Remove directives and target labels. Keep paired comments around nonempty
+   partials. Check the source marker and list selected includes in order,
+   even empty ones. Verify the result in its native format.
+--- END INSTRUCTIONS ---
+
 ---
 name: {% fill the full kebab-case skill ID including the project's public namespace %}
 description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
@@ -93,13 +120,8 @@ authorization before each change, distinguish previews from requests to
 act and keep read-only modes free of writes. For normalization, inspect
 the existing result first and skip changes already satisfied. If the
 operation processes guided templates directly, name the sources,
-destinations and evidence for fills. Link
-to [Process the templates](#process-the-templates) at the point of use.
-When a guide owns processing, follow that guide instead. %}
-
-{% if the operation processes guided templates directly during execution or setup %}
-{% include template-processing.md.txt %}
-{% endif %}
+destinations and evidence for fills. Follow each template's instructions.
+When a guide owns the task, follow that guide. %}
 
 {% if the operation pauses for approval, a handoff or an external result %}
 ### Pause and resume
@@ -116,36 +138,28 @@ cannot authorize sending a revised amount. %}
 {% if the operation offers to seed or adopt repository materials %}
 ## Seed materials
 
-During a non-preview `write`, offer to seed missing files and replace files without management metadata at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
+{% include skill-seed-materials.md.txt %}
 
-{% fill the source, destination, selection rule and native checks for
-each file. Link bundled templates directly. For guided templates, link to
-[Process the templates](#process-the-templates). Omit that link for
-files copied unchanged.
-For each guide, name the installed portable/<subject>.md and its
-destination under contributors/. Copy it unchanged, then follow
-[Link contributor guides](#link-contributor-guides). Skip guide setup
-from GitHub or unbuilt source.
-Preserve template markers on all copies. Only managed copies carry
-management metadata. A template marker alone never authorizes a refresh.
-For example, manage GitHub issue forms and offer config.yml as a starter,
-or seed a repository-owned campaign brief. Explain how to continue when
-setup is declined or a distribution copy is unavailable. %}
+{% fill which files to offer, when, where and how to validate them.
+Link each source and specify whether to render or copy it and whether
+it is managed or a starter. For example, manage GitHub issue forms and
+offer config.yml as a starter, or seed a repository-owned campaign brief.
+For guides, require the installed portable/<subject>.md, name the
+contributors/ destination and follow [Link contributor guides](#link-contributor-guides).
+Skip guide setup from GitHub or unbuilt source. Explain how to continue
+when setup is declined or a distribution copy is unavailable. %}
 {% endif %}
 
 {% if the operation supports refreshing managed repository materials %}
 ## Update materials
 
-Refresh only on request. Never prompt during ordinary work. Leave starters and files without management metadata alone. Check `managed-by: tanaab/canon`, the expected `source` and the recorded `version` before updating.
+{% include skill-update-materials.md.txt %}
 
-{% fill the supported destinations and how to find the recorded
-baseline and new distribution copy. For guides, require the installed
-portable copy and follow [Link contributor guides](#link-contributor-guides)
-after updating each guide or confirming it is current. Compare both
-versions with the local file, merge compatible
-edits and verify the result before advancing the version. Preserve the
-file and report any unresolved conflict or missing baseline. Skip
-unchanged files. %}
+{% fill which destinations support refresh, how to recover the baseline
+and new distribution copy, which inputs to use and how to verify the merge.
+For guides, require the installed portable copy and follow
+[Link contributor guides](#link-contributor-guides) after updating each
+guide or confirming it is current. %}
 {% endif %}
 
 {% if the operation adopts or refreshes portable contributor guides %}

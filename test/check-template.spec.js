@@ -4,11 +4,25 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import processing from '../templates/template-instructions.md' with { type: 'text' };
+import { instructionHeader } from '../utils/template-format.js';
 import checkTemplate from '../utils/check-template.js';
 
 describe('utils/check-template', () => {
   it('should allow direct copies and placeholders owned by other tools', () => {
     checkTemplate('notice.txt.txt', 'Keep {{ canon_version }} and ${{ matrix.os }}.');
+  });
+
+  it('should require shared instructions even when a standalone body has no directives', () => {
+    const instructions = instructionHeader(processing);
+    const body = 'blank_issues_enabled: false\n';
+    const check = (text) => checkTemplate('config.yml.txt', text, { instructions });
+    assert.throws(() => check(body), /Missing or stale/);
+    assert.throws(
+      () => check(instructionHeader('Different instructions.') + body),
+      /Missing or stale/,
+    );
+    check(instructions + body);
   });
 
   it('should allow adjacent fills, multiline instructions and repeated conditions', () => {
@@ -132,17 +146,24 @@ describe('scripts/validate-template', () => {
       mkdirSync(path.join(cwd, 'mirror'));
       const source = path.join(cwd, 'main.md.txt');
       const part = path.join(cwd, 'part.md.txt');
-      writeFileSync(source, '{% if used %}\n{% include part.md.txt %}\n{% endif %}');
-      writeFileSync(part, 'ready to copy');
+      const header = instructionHeader(processing);
+      writeFileSync(source, header + '{% if used %}\n{% include part.md.txt %}\n{% endif %}');
+      const body =
+        '<!-- canon-partial: part.md.txt -->\n\nready to copy\n\n<!-- /canon-partial -->';
+      writeFileSync(part, body);
       symlinkSync(source, path.join(cwd, 'mirror/main.md.txt'));
-      assert.match(check().stderr, /main.md.txt: line 2: part.md.txt: .*ENOENT/);
+      assert.match(check().stderr, /main.md.txt: line \d+: part.md.txt: .*ENOENT/);
       symlinkSync(part, path.join(cwd, 'mirror/part.md.txt'));
+      assert.match(check().stderr, /part.md.txt: Missing or stale instructions/);
+      writeFileSync(part, instructionHeader('Outdated.') + body);
+      assert.match(check().stderr, /part.md.txt: Missing or stale instructions/);
+      writeFileSync(part, header + body);
       assert.equal(check().status, 0);
       writeFileSync(part, '# Title\n{% fill %}');
-      assert.match(check().stderr, /line 2: part.md.txt: line 2: Missing instruction/);
+      assert.match(check().stderr, /line \d+: part.md.txt: line 2: Missing instruction/);
       writeFileSync(part, '{% include main.md.txt %}');
       assert.match(check().stderr, /part.md.txt: line 1: .*cannot include/);
-      writeFileSync(source, '{% include main.md.txt %}');
+      writeFileSync(source, header + '{% include main.md.txt %}');
       assert.match(check().stderr, /cannot include/);
     } finally {
       rmSync(cwd, { recursive: true, force: true });
@@ -174,7 +195,7 @@ describe('scripts/validate-template', () => {
     const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
     try {
       writeFileSync(path.join(cwd, 'bad.md.txt'), '# Title\n{% if missing %}\ncontent');
-      writeFileSync(path.join(cwd, 'good.md.txt'), '# Title');
+      writeFileSync(path.join(cwd, 'good.md.txt'), instructionHeader(processing) + '# Title');
       symlinkSync('good.md.txt', path.join(cwd, 'alias.md.txt'));
       const result = spawnSync(
         process.execPath,

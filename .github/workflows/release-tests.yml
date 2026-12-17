@@ -136,6 +136,8 @@ jobs:
         uses: tanaabased/actions/setup-bun@v1
       - name: Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check guided templates and shared sections
+        run: bun run check:templates
       - name: Test repository publication
         uses: tanaabased/actions/publish-repo@v1
         with:

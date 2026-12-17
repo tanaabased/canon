@@ -32,6 +32,8 @@ Markdown Card Advisor formats facts for chat, reports and GitHub issue forms. It
 - [Summarize an audit](./guides/markdown-card.md#status-reports-and-audits) without hiding gaps.
 - [Keep a chat update compact](./guides/markdown-card.md#compact-summaries) when space is tight.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                                 |
@@ -88,6 +90,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 Paste the card and its evidence if the agent cannot open the report. Applying changes to a file requires write access.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

@@ -32,6 +32,8 @@ GitHub Action Advisor traces a caller’s inputs through a standalone, catalog o
 - [Test the checkout](./guides/github-action.md#test-through-the-caller) with a real call and an observable result.
 - [Check the documented call](./guides/github-action.md#verification) against the action’s inputs, outputs and side effects.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                                        |
@@ -91,6 +93,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 Source access supports inspection and drafts. Building the runtime or exercising a workflow requires the project’s tools and an appropriate runner. Adding or refreshing the contributor guide requires an installed copy.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

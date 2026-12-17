@@ -32,6 +32,8 @@ Guide Advisor helps maintainers turn working examples and project rules into a s
 - [Check the steps](./guides/guide.md#verification) for missing prerequisites and unclear outcomes.
 - [Repair links](./guides/guide.md#links) that break when a guide moves into a skill.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                                           |
@@ -78,6 +80,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 A manual review can use the supplied text. Running the structural check requires Bun, the checker and the target project. Ask the agent to report checks it skipped.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

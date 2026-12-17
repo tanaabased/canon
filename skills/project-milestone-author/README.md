@@ -32,6 +32,8 @@ Project Milestone Author manages one milestone at a time. It separates changes t
 - [Preview assignments](#usage) to catch issues already assigned elsewhere.
 - [Resume a partial update](./SKILL.md#pause-and-resume) after checking what GitHub actually saved.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode      | What it does                                                       |
@@ -69,6 +71,8 @@ Use $tanaab-project-milestone-author to preview changing the due date of milesto
 # return the current milestone and its members as structured data
 Use $tanaab-project-milestone-author to inspect milestone acme/widgets#4 and return JSON only.
 ```
+
+<!-- /canon-partial -->
 
 ## Contributors
 

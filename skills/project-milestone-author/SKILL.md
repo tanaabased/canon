@@ -70,7 +70,11 @@ Run `inspect` with just `{"target":"acme/widgets#4"}`, substituting the actual t
 
 Show the exact proposed edits, including complete before and after descriptions when changed, issue moves and the plan digest. Wait for the missing decision without writing. On resume, inspect again and draft from current values. If the target, contents or digest changed, discard the old approval and obtain authorization for the revised plan.
 
+<!-- canon-partial: skill-packaged-execution.md.txt -->
+
 <!-- packaged-execution -->
+
+<!-- /canon-partial -->
 
 ## Verification
 

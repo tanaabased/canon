@@ -1,6 +1,8 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 
+import { templateBody, partialBlocks } from './template-format.js';
+
 const templateName = /^.+\.[^.\s]+\.txt$/;
 
 export function readTemplate(file) {
@@ -11,12 +13,18 @@ export function readTemplate(file) {
   return readFileSync(source, 'utf8');
 }
 
-export default function checkTemplate(file, text, { partial = false, parentTargets } = {}) {
+export default function checkTemplate(
+  file,
+  source,
+  { partial = false, parentTargets, instructions, readInclude = readTemplate } = {},
+) {
+  const text = templateBody(source);
+  const offsetLines = source.slice(0, source.length - text.length).split('\n').length - 1;
   if (!templateName.test(path.basename(file)))
     throw new Error('Use <base>.<native-extension>.txt, for example guide.md.txt.');
 
   function fail(offset, message) {
-    const line = text.slice(0, offset).split('\n').length;
+    const line = offsetLines + text.slice(0, offset).split('\n').length;
     throw new Error('line ' + line + ': ' + message);
   }
 
@@ -90,14 +98,37 @@ export default function checkTemplate(file, text, { partial = false, parentTarge
   if (opening !== undefined) fail(opening, 'Missing closing delimiter %}.');
   if (condition) fail(condition.start, 'Missing endif for this condition.');
 
+  if (instructions) {
+    if (source !== instructions.replaceAll('\n', source.includes('\r\n') ? '\r\n' : '\n') + text)
+      throw new Error('Missing or stale instructions. Run bun run sync:templates in Canon.');
+    const blocks = partialBlocks(text);
+    if (partial || blocks.length || overrides.size) {
+      const block = blocks[0];
+      if (
+        includes.length ||
+        blocks.length !== 1 ||
+        block.name !== path.basename(file) ||
+        text.slice(parentEnd).trim() !== block.text
+      )
+        throw new Error(
+          'Wrap the partial body in one matching pair of canon-partial comments after parent instructions.',
+        );
+    }
+  }
+
   // A partial can target a decision after its include, such as a footer.
   for (const { name, start } of includes) {
     if (overrides.size) fail(start, 'A partial cannot include another template.');
     const child = path.join(path.dirname(file), name);
     try {
-      checkTemplate(child, readTemplate(child), { partial: true, parentTargets: targets });
+      checkTemplate(child, readInclude(child), {
+        partial: true,
+        parentTargets: targets,
+        instructions,
+      });
     } catch (error) {
       fail(start, name + ': ' + error.message);
     }
   }
+  return includes.map(({ name }) => name);
 }

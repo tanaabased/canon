@@ -7,7 +7,7 @@ status: needs-review
 
 <!--
 canon-template: guide.md.txt
-canon-partials: [template-processing.md.txt]
+canon-partials: []
 -->
 
 # Write a README
@@ -25,17 +25,8 @@ Identify the primary reader, their first task and what success looks like. Check
 ## Steps
 
 1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes.
-2. Use the [README template](../templates/readme.md.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.txt) for each separate page. Select one type per page. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
+2. Use the [README template](../templates/readme.md.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.txt) for each separate page. Select one type per page and follow the instructions in each template. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
 3. For a generated reference, follow the [API generation rules](#generated-api-references) instead of filling a template. Use the template only to review coverage.
-
-### Process the templates
-
-1. Copy each selected template in full. Drop the final `.txt` and use the specified destination. For updates, compare a separate copy with the existing file and preserve local decisions. If a file has no directives, keep the copy unchanged and go to step 6 for that file.
-2. Decide only which `include` lines apply. Read the selected partials relative to the original template in the same bundle or revision. Skip excluded includes. Stop for that file if a selected partial is missing, unreadable, invalid or includes another file.
-3. Apply each partial’s leading `parent [name]` instructions to the matching `fill [name]` or `if [name]` in the parent, even if it appears earlier. Keep other defaults. Stop for that file if a target is missing, ambiguous or set by two selected partials. Remove the instructions and target names. Replace each selected include line with the partial body.
-4. Decide each remaining `if` once. Reuse the same decisions across related files. Remove excluded blocks and the entire `if` and `endif` lines.
-5. Read each remaining `fill` in full, including continuation lines. Replace it once using the named source. Ask about missing or ambiguous required values. Preserve fixed text, literal examples and other tools’ placeholders.
-6. Check the result in its native format. If it has a template marker, verify that `canon-template` names the source file and `canon-partials` lists the selected includes in order, or `[]` when none apply.
 
 ### Preview the pages
 

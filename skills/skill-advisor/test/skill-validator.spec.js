@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { skillTypes } from '../lib/skill-contract.js';
 import { validateSkillDir } from '../lib/skill-validator.js';
 import { readTemplate } from '../../../utils/check-template.js';
+import { templateBody } from '../../../utils/template-format.js';
 import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 
 const advisor = fileURLToPath(new URL('../', import.meta.url));
@@ -16,11 +17,12 @@ const read = (file) => readFile(path.join(advisor, file), 'utf8');
 // Inspect the fixed text of every branch, leaving conditions and fills intact.
 function assembledTemplate(type) {
   const file = path.join(advisor, 'templates', 'skill-' + type + '.md.txt');
-  const text = readTemplate(file).replace(
+  const text = templateBody(readTemplate(file)).replace(
     /^[ \t]*\{% include (\S+) %\}[ \t]*(?:\r?\n|$)/gm,
-    (_, name) => readTemplate(path.join(path.dirname(file), name)),
+    (_, name) => templateBody(readTemplate(path.join(path.dirname(file), name))),
   );
   assert.doesNotMatch(text, /\{% include /);
+  assert.doesNotMatch(text, /--- (?:BEGIN|END) INSTRUCTIONS ---/);
   return text;
 }
 
@@ -410,10 +412,22 @@ describe('skill advisor validation', () => {
     assert.ok(!skill.includes('contributors/'));
   });
 
-  it('should share guide linking instructions and ship the two section templates with adopting advisors', async () => {
-    const procedure = await read('templates/skill-guide-links.md.txt');
+  it('should share the applicable setup, refresh and guide linking procedures', async () => {
+    const procedures = [
+      ['skill-seed-materials.md.txt', '## Adopt the guide', '## Seed materials'],
+      ['skill-update-materials.md.txt', '## Update the guide', '## Update materials'],
+      ['skill-guide-links.md.txt', '## Link contributor guides'],
+    ];
+    const sources = new Map();
+    for (const [name] of procedures)
+      sources.set(name, templateBody(await read('templates/' + name)));
     for (const type of ['advisor', 'operation']) {
-      assert.ok(assembledTemplate(type).includes(procedure), type);
+      const template = assembledTemplate(type);
+      for (const [name, advisorTitle, operationTitle] of procedures) {
+        const title = type === 'operation' && operationTitle ? operationTitle : advisorTitle;
+        const section = template.split(title + '\n')[1]?.split('\n## ')[0];
+        assert.ok(section?.includes(sources.get(name)), type + ' ' + title);
+      }
     }
     for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
       const skill = await read('../' + file);
@@ -422,15 +436,18 @@ describe('skill advisor validation', () => {
       const headings = extractTopLevelSkillHeadings(skill);
       const linksGuides = headings.includes('## Link contributor guides');
       if (headings.includes('## Adopt the guide')) assert.ok(linksGuides, file);
-      assert.equal(skill.includes(procedure), linksGuides, file);
-      assert.equal(marker.includes('skill-guide-links.md.txt'), linksGuides, file);
+      for (const [name, ...titles] of procedures) {
+        const applies = titles.some((title) => headings.includes(title));
+        assert.equal(skill.includes(sources.get(name)), applies, file + ' ' + name);
+        assert.equal(marker.includes(name), applies, file + ' marker for ' + name);
+      }
       if (!linksGuides) continue;
       const name = path.dirname(file);
       for (const section of [
         'templates/agents-guides.md.txt',
         'templates/contributing-guides.md.txt',
       ]) {
-        assert.ok(procedure.includes('](./' + section + ')'));
+        assert.ok(sources.get('skill-guide-links.md.txt').includes('](./' + section + ')'));
         assert.equal(await read('../' + name + '/' + section), await read(section));
       }
     }

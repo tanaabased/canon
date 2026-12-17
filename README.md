@@ -71,6 +71,8 @@ Use $tanaab-task-author to preview a bug in this repository. On version 2.1, exp
 
 <a id="skills"></a>
 
+<!-- canon-partial: readme-catalog.md.txt -->
+
 ## Skills and guides
 
 Ask for a skill by name in Codex or OpenClaw. To do the work yourself, follow the linked guide where available.
@@ -124,6 +126,8 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)               | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                 | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
 | [`tanaab-template-advisor`](./skills/template-advisor/README.md)           | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
+
+<!-- /canon-partial -->
 
 ## Contributors
 

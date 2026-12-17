@@ -46,7 +46,7 @@ An operation names its default output format and how to request any alternatives
 
 ## Guided template processing
 
-Follow the selected guide when it owns template processing. When the skill itself processes guided templates, include the [shared procedure](../templates/template-processing.md.txt) once in `SKILL.md` and point each applicable mode or setup step to it. Keep template selection, destinations, authorization and verification with the task. Copying a ready-to-use file alone requires no processing section.
+Follow the selected guide for template choices and destinations. When a skill uses a template directly, link the template and specify the destination, evidence, authorization and checks. Follow the instructions in the template.
 
 Any skill can use a marker to identify a candidate template. Match it only against known resources for the task. Confirm the choice against the file's purpose and current guidance. If the marker is absent or stale, use the same selection criteria as for a new file. Resolve ambiguity before writing.
 
@@ -64,6 +64,13 @@ A human must be able to complete and verify the task without opening `SKILL.md`.
 A skill can offer to seed files in a target repository when its instructions explicitly support setup. A **starter** belongs to the repository as soon as it lands. A **managed** file records its Canon baseline so the repository can take later updates while keeping local changes.
 
 Use the repository's applicable file even when it differs from Canon. Management determines whether a skill can refresh that file.
+
+Choose how to prepare each approved source independently of who manages it.
+
+- **Render a template.** Follow its opening instruction block and use only the finished body at the destination. Drop the final `.txt` for new files. Keep the existing path for replacements. A body without directives passes through unchanged.
+- **Copy a finished file.** Copy the entire file unchanged, including any metadata. Portable guides follow this path even when they contain template examples.
+
+Use the declared source and its opening block to distinguish the two. A filename, a template marker or a directive inside an example is insufficient. Stop for that file if a required instruction block is missing or damaged. Preview, validate and compare the same destination content on setup and refresh.
 
 | Repository state                                  | Behavior                                                                                                                                               |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |

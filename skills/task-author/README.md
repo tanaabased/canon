@@ -32,6 +32,8 @@ Task Author reads the target repository’s issue forms before drafting. It can 
 - [Use a custom form](#forms) when the repository asks for different information.
 - [Seed missing forms](#seeding) without handing over control of the issue chooser.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                            |
@@ -101,6 +103,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 Use the issue preview prompts with a readable form and the supporting facts. A URL alone cannot supply GitHub access. Seeding and refreshing forms require the installed distribution.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

@@ -31,7 +31,8 @@
     "check:package": "bun scripts/check-package-task.js",
     "check:guides": "bun bin/check-guides.js",
     "check:skills": "bun scripts/validate-skill.js",
-    "check:templates": "bun scripts/validate-template.js",
+    "check:templates": "bun bin/sync-templates.js --check && bun scripts/validate-template.js",
+    "sync:templates": "bun bin/sync-templates.js",
     "leia": "bun ./node_modules/.bin/leia"
   },
   "license": "MIT",

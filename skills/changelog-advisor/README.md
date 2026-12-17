@@ -32,6 +32,8 @@ Changelog Advisor compares your unreleased entries with the work that landed sin
 - [Write concise entries](./guides/changelog.md#write-the-entries) that name the affected command or feature.
 - [Preview corrections](#usage) while preserving the heading your release workflow fills in.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                                       |
@@ -91,6 +93,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 Supply the changelog and relevant diffs if the agent cannot inspect the history. A partial history limits what it can say about release coverage. Adding or refreshing the contributor guide requires an installed copy.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

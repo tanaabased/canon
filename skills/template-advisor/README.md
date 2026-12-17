@@ -32,6 +32,8 @@ Template Advisor helps you decide which parts of a working file to keep, which v
 - [Share a partial](./guides/template.md#partials) across files without duplicating it.
 - [Try both branches](./guides/template.md#try-the-result) to catch broken output before someone copies it.
 
+<!-- canon-partial: readme-skill.md.txt -->
+
 ## Modes
 
 | Mode        | What it does                                                               |
@@ -81,6 +83,8 @@ The agent needs read access to the source. If you’re using a branch or release
 ### Limitations
 
 The agent can inspect readable files by hand. Running the syntax checker requires Bun and access to the checker and included files.
+
+<!-- /canon-partial -->
 
 ## Contributors
 

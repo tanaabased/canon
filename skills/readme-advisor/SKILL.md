@@ -21,6 +21,8 @@ canon-partials:
   - skill-packaged-execution.md.txt
   - skill-review-procedure.md.txt
   - skill-normalize-procedure.md.txt
+  - skill-seed-materials.md.txt
+  - skill-update-materials.md.txt
   - skill-guide-links.md.txt
 -->
 
@@ -42,7 +44,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 For each target, start at its directory and look for `contributors/readme.md` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
 
-During a non-preview `write`, if the selected path is missing or contains a guide without management metadata, check for `portable/readme.md` in this installed skill. When available, offer to [adopt the guide](#adopt-the-guide) once per destination. Continue with existing guidance if declined. Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Never seed or refresh from GitHub or unbuilt source.
 
 ### Load primary guidance
 
@@ -66,45 +68,75 @@ Flag missing landing pages, unlinked companions and broken links. Treat `contrib
 
 ## Review
 
+<!-- canon-partial: skill-review-procedure.md.txt -->
+
 1. Use the search criteria within the requested scope to find targets and identify missing items. Follow each advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. For direct investigations, follow the stated method. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks on the same target and elsewhere. Finish the review without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
 3. When the selected guide calls for a template, choose it by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
-   - Read the chosen template in full. Resolve only conditions that select includes. Read only those partials relative to the template in the same bundle or revision. Apply each leading `parent [name]` instruction to the matching named fill or condition before evaluating the rest. Exclude instructions and target names from the result. Report ambiguous selections, unknown or conflicting targets, unavailable or invalid resources and nested includes as coverage gaps.
-   - Compare the result with the assembled structure, fixed text and fill instructions. Allow documented variations. Check the source filename and ordered includes on template-produced files. Flag missing or incorrect markers. When a generator owns the format, use the template only to check coverage.
+   - Follow the template’s instructions to reconstruct the expected result without writing it. Read the selected partials from the same bundle or revision. Report ambiguous choices, conflicts or missing resources as coverage gaps.
+   - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers. When a generator owns the format, check coverage only.
 4. Apply the selected guide's **Verification** section when present. Skip duplicate checks and any that would change the target. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
 5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge each finding against the evidence and any exceptions. Reuse completed checks and drop unsupported findings.
 6. Report what you inspected. For each coverage gap, name the affected target, the checks you skipped and why. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
 
+<!-- /canon-partial -->
+
 ## Normalize
+
+<!-- canon-partial: skill-normalize-procedure.md.txt -->
 
 Run [Review](#review) first. In `preview`, show the proposed corrections and stop. On each pass, apply authorized corrections for unresolved findings from the latest review. If a correction needs a decision, a missing resource or further authorization, defer that correction and continue independent work. Do not reapply earlier fixes.
 
-For template changes, reconcile the content first. Correct the marker only after confirming the artifact matches the selected template and partials. Preserve management metadata.
+For template changes, reconcile the content before correcting the file marker or partial boundaries. Restore fixed sections from their sources. For sections with directives, preserve valid local values and recheck affected parent targets. Preserve management metadata.
 
 Verify the result and repeat the review. Stop when no actionable findings remain or progress stalls. Report remaining findings, what each deferred correction needs and any checks you couldn't run.
 
+<!-- /canon-partial -->
+
 ## Adopt the guide
 
-For an existing guide without management metadata, show the replacement diff, including any local instructions that would be lost. Require explicit approval for that replacement. Skip unreadable files, partial management headers and files managed elsewhere. If declined, continue using the repository guide.
+Use this installed skill's `portable/readme.md` as the managed source for the selected project's `contributors/readme.md`. Include the [guide links](#link-contributor-guides) in the offer.
 
-On acceptance, copy this installed skill's complete `portable/readme.md` unchanged to the selected project’s `contributors/readme.md`. Before copying, confirm the destination is still missing or matches the approved original. Check that the portable guide carries `managed-by: tanaab/canon`, a Canon `source` path and the installed version. If the file or its metadata is unavailable, skip adoption and explain why. Preserve unrelated content. [Link the adopted guide](#link-contributor-guides).
+<!-- canon-partial: skill-seed-materials.md.txt -->
+
+1. During a non-preview `write`, offer once per destination to seed a missing file or replace an unmanaged file at a managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
+2. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
+3. Validate the result and preserve template markers. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
+4. Show the diff, including any local content that would be lost. Get explicit approval for setup or replacement separately from the requested work. If declined, keep using the existing files. Before writing, confirm each destination is still missing or matches the approved original. Skip and report any that changed.
+
+<!-- /canon-partial -->
+
+After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Refresh only on request. Use the selected project’s `contributors/readme.md` as written during ordinary work. Never prompt for updates. If the local guide lacks `managed-by: tanaab/canon`, leave it under repository control. Neither a template marker nor a version establishes management.
+Use the selected project's `contributors/readme.md` and this installed skill's `portable/readme.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
-Compare the local guide, its recorded baseline and this installed skill's `portable/readme.md`. Check that both copies carry `managed-by: tanaab/canon`, identify the same source and each have a version. If the baseline or matching portable copy is unavailable, leave the guide unchanged and explain why. Merge compatible local edits. Preserve the file and report unresolved conflicts. Verify the result before recording the new version. [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
+<!-- canon-partial: skill-update-materials.md.txt -->
+
+1. Use existing files as written during ordinary work. Refresh only on request. Never prompt for updates. Leave starters and unmanaged files alone. A template marker or version alone does not establish management.
+2. Check the local file and new distribution copy for `managed-by: tanaab/canon`, the same expected `source` and a `version`. Confirm the new copy matches the installed version. Recover the baseline for the recorded version. If any check fails, preserve the file and explain why.
+3. Compare the baseline, local file and new copy in their destination format. For guided templates, render both versions with their respective instructions and inputs. If either cannot be rendered, skip that file and explain why. Compare only finished bodies. Use finished files such as portable guides directly, even when they contain template examples.
+4. Merge compatible local edits. If changes conflict, leave the affected file untouched and explain what needs a decision. Verify the result before recording the new version. Skip unchanged files.
+
+<!-- /canon-partial -->
+
+[Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 
 ## Link contributor guides
+
+<!-- canon-partial: skill-guide-links.md.txt -->
 
 Include the proposed document edits in the adoption offer. Check both documents for each guide successfully adopted or explicitly refreshed, even when the guide is already current. Leave them alone on a decline, preview, failed refresh or ordinary use.
 
 1. Start in the directory containing the seeded guide. Walk up through the repository root, looking independently for the nearest `AGENTS.md` and `CONTRIBUTING.md`. Stop searching for each file as soon as you find it. Never cross the repository boundary or bypass an unreadable file. If a file is missing throughout, create it beside the project's `contributors/` directory. Start a new or empty file with `# Agent instructions` or `# Contributing`, respectively.
-2. Read the selected documents and this skill's [agent section](./templates/agents-guides.md.txt) and [contributor section](./templates/contributing-guides.md.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
+2. Read the selected documents. Follow the instructions in this skill's [agent section](./templates/agents-guides.md.txt) and [contributor section](./templates/contributing-guides.md.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
 3. For **Files**, apply this skill's **Search criteria** to the full scope of the adopted guide, including targets outside the current edit. If the skill has no search criteria, use its declared targets and the guide's scope. Exclude files inspected only for context. Translate the targets and applicable exclusions into globs relative to `CONTRIBUTING.md` using the project's layout. Inspect links and file contents when needed. List exact paths where a glob would overreach.
 4. For the contributor source comment, use the guide's `source` path and the exact tag or full commit from its pinned Canon links or verified build revision. Never infer a revision from a development version. If uncertain, keep the local link and report the missing source.
 5. Match entries by resolved local path, even under another heading. Update them in place, reuse an equivalent section or add the filled section if missing. Keep one entry per guide and one fallback per section. Preserve local instructions, unrelated entries and file markers. Report conflicts instead of overwriting them.
 6. Compare the glob matches with the targets you found. Check for missed targets and unintended matches, including nested exclusions and neighboring components. Refine the patterns and recheck. Verify each link and the agent instruction for the task. Leave matching content unchanged.
+
+<!-- /canon-partial -->
 
 ## Related skills
 
