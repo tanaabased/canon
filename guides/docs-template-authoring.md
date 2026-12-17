@@ -29,7 +29,8 @@ bun --version
 1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.txt` to the filename.
 2. Identify what stays the same, which values change and which sections are optional. If the whole file can be copied as written, leave its contents unchanged and go straight to [Verification](#verification).
 3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
-4. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
+4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
+5. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
 
 ## Rules
 
@@ -49,6 +50,15 @@ bun --version
 
 - Put `{% if condition %}` and `{% endif %}` on separate lines. Include everything that belongs to the condition, such as a heading and its contents. Use the same wording wherever the same decision applies.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
+
+### Partials
+
+A partial is a template that supplies part of a file. Keep the same native extension and `.txt` suffix as the parent when they share a format.
+
+- Put `{% include part.md.txt %}` on its own line. Give a literal path relative to the template, using forward slashes. Use letters, digits, dots, underscores and hyphens. Keep the file in the same directory or a subdirectory. Avoid URLs, absolute paths, parent traversal and computed names.
+- Put optional includes inside a condition. Only the selected blocks need to be read during use. Keep the partial at the same revision as the parent. A missing selected file stops the task.
+- A partial can have its own conditions and fills. Reuse the parent's decisions. Keep each condition entirely within one file. A partial can't include another partial.
+- Write the partial as it should appear in the finished file. The entire include line is replaced, including its indentation. Put required indentation and spacing in the partial.
 
 ## Examples
 
@@ -84,6 +94,20 @@ For a changelog guide, [Documentation](../standards/documentation.md) supplies `
 ```markdown
 **STANDARD:** [Documentation](../standards/documentation.md)
 ```
+
+### A shared section
+
+Two skill templates can use the same procedure while keeping the heading in each parent. Here the partial supplies only the instructions below the heading.
+
+```markdown
+{% if the skill supports normalization %}
+## Normalize
+
+{% include normalize.md.txt %}
+{% endif %}
+```
+
+For a read-only skill the entire block disappears. For a skill that makes corrections, the author reads `normalize.md.txt` beside the template and inserts its completed instructions.
 
 ### A quoted YAML value
 
@@ -149,19 +173,20 @@ short_description: 'Review issues: bugs and features'
 From the project root, set `target` to the template you're checking, for example, `target="$PWD/templates/guide.md.txt"`. Then run the command from the directory containing this guide. You can pass several template paths.
 
 ```sh
-# should check the template filename and directive syntax
+# should check the template name, directives and included files
 bun ../scripts/validate-template.js "$target"
 ```
 
-Expect `passed` for each file. Fix any reported errors and rerun the check before using the template.
+Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files. Fix any reported errors and rerun the check before using the template.
 
-If the checker is unavailable, check the filename and any symlink names by hand. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Report that automated verification was skipped.
+If the checker is unavailable, check the filename and any symlink names by hand. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
 
 ### Try the result
 
 If the template has no directives, compare its contents with the working file. They should match byte for byte. Otherwise, try the template on separate copies with realistic inputs.
 
 - For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
+- For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary.
 - Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.
 - Try punctuation, quotes and multiline values where allowed. Render Markdown, parse YAML or run the project's usual source checks. Confirm that the result preserves the intended values.
 

@@ -16,7 +16,7 @@ An installed skill needs to work without a Canon checkout. Package the resources
 ## Steps
 
 1. Put `build.config.js` beside `SKILL.md`. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
-2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill.
+2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill. For each guided template, also mirror its declared partials at the same paths relative to the template, including conditional variants.
 3. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker when the skill has commands.
 4. Import Canon's shared `render` configuration and include it in the default export. Codex Tools bundles commands from their source paths, replaces symlinks at their skill-local paths and then stamps `metadata.version` in `SKILL.md` with the prepared package version.
 5. For [portable guides](#portable-guides), add a named `canon` export. Omit it when every guide stays inside the skill.
@@ -46,7 +46,7 @@ export const canon = { portableGuides: ['guides/intake.md', 'guides/triage.md'] 
 
 ## Verification
 
-- Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
+- Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Check template includes from the mirrored parent, even when it is a symlink. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
 - Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version.
 - Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
 

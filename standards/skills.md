@@ -49,10 +49,11 @@ An operation names its default output format and how to request any alternatives
 Include processing instructions only when the task uses templates. Put them in the guide's **Steps** when the guide owns the procedure, or in `SKILL.md` when the skill uses templates directly. Describe the shared steps once and call out differences between files.
 
 1. Choose the templates that apply. Link each source and name its destination. Drop the final `.txt` and keep the native extension. Use the original base name unless the task calls for another one.
-2. Copy each file in full. For updates, compare a separate copy with the existing file and preserve local decisions. If a template has no directives, keep the copy byte-for-byte intact and skip to step 5 for that file.
+2. Copy each file in full. For updates, compare a separate copy with the existing file and preserve local decisions. If a template has no directives, keep the copy byte-for-byte intact and skip to step 6 for that file.
 3. Resolve conditions before filling values. Decide each repeated condition once. Remove excluded blocks and all conditional markers.
-4. Replace each remaining fill once. Use the named source for each required value. If a value is missing or ambiguous, ask before proceeding. Preserve fixed text and other tools' placeholders.
-5. Check each result in its native format. Explain how to run the check and what success looks like.
+4. Replace each surviving `{% include part.md.txt %}` line with the completed partial. Read it relative to the original template in the same bundle or at the same source revision. Apply the same conditions and fill rules to the partial, reusing earlier decisions. Skip excluded includes. Stop on a missing, unreadable or invalid partial. Partials cannot include other files.
+5. Replace each remaining fill once. Use the named source for each required value. If a value is missing or ambiguous, ask before proceeding. Preserve fixed text and other tools' placeholders.
+6. Check the assembled result in its native format. Explain how to run the check and what success looks like.
 
 Read multiline instructions as a whole and allow whitespace inside delimiters. When reviewing the procedure, check that a reader can produce the intended files. The wording and level of detail can vary with the task.
 

@@ -27,8 +27,9 @@ bun install --frozen-lockfile --ignore-scripts
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide. Use the matching files’ front matter to fill the template’s metadata.
 2. Copy the complete raw [guide template](../templates/guide.md.txt) to `guides/<name>.md`. For an update, fill in a separate copy and compare it with the existing guide to preserve local decisions.
 3. Decide each repeated condition once. Use the same standard for the front matter and the credit below the title, or omit both when no single standard applies. Remove excluded blocks and conditional markers.
-4. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
-5. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
+4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
+5. Read each remaining fill in full and replace it once. Preserve fixed text, build placeholders and literal directives in examples. If a required value is missing or ambiguous, check the named source, then ask the requester if it remains unclear.
+6. [Check the draft](#verification) yourself. When it's ready for review, set `status` to `needs-review`.
 
 ## Rules
 
@@ -104,7 +105,7 @@ Comparing releases is an action the writer takes before drafting the entry, so i
 
 ## Verification
 
-Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.txt). Decide which conditions apply to this task. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
+Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.txt). Decide which conditions apply and compare any selected partials. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
 
 Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
 

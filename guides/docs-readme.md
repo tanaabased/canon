@@ -22,8 +22,9 @@ Identify the primary reader and what success looks like for them. Check the curr
 1. Try the reader's first task. Identify missing, duplicated or inaccurate instructions. Leave working documentation alone if it already answers the reader's question.
 2. Choose a [layout](#choose-a-layout). Copy the complete [README template](../templates/readme.md.txt) to `README.md` at the repository root. For each companion, copy the [companion template](../templates/readme-companion.md.txt) to `ADVANCED.md` or a topical file such as `CONFIGURATION.md` beside the README. Drop the final `.txt`. For updates, compare separate copies with the current files and preserve local decisions.
 3. Decide each condition once for the selected layout and the features the project actually ships. Remove excluded blocks and conditional markers. Keep an untouched copy if a template has no directives.
-4. Replace each remaining fill once using the evidence above. Preserve fixed text and other tools’ expressions. Ask the maintainer about missing required details. Omit optional sections without useful content.
-5. Preview the Markdown and [check the reader's path](#verification).
+4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
+5. Replace each remaining fill once using the evidence above. Preserve fixed text and other tools’ expressions. Ask the maintainer about missing required details. Omit optional sections without useful content.
+6. Preview the Markdown and [check the reader's path](#verification).
 
 ## Rules
 

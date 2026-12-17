@@ -26,6 +26,22 @@ describe('utils/check-template', () => {
       assert.throws(() => checkTemplate(file, 'Copy me'), /native-extension/);
   });
 
+  it('should check a conditional partial with independent conditions and multiple fills', () => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'canon-include-'));
+    try {
+      const parent = path.join(directory, 'parent.md.txt');
+      writeFileSync(
+        path.join(directory, 'part.md.txt'),
+        '{% if requested %}\n{% fill title %} and {% fill description %}\n{% endif %}',
+      );
+      const include = '  {% include part.md.txt %}';
+      checkTemplate(parent, ['{% if selected %}', include, '{% endif %}', include].join('\r\n'));
+      checkTemplate(parent, '{% include ./part.md.txt %}');
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   for (const [reason, input, error] of [
     ['an unclosed directive', '{% fill a name', /closing delimiter/],
     ['a stray closing delimiter', 'title %}', /Unexpected closing/],
@@ -34,6 +50,15 @@ describe('utils/check-template', () => {
     ['extra delimiter spacing', '{% fill a name  %}', /one space/],
     ['an unsupported verb', '{% else %}', /Expected fill/],
     ['an empty fill', '{% fill   %}', /Missing instruction/],
+    ['an empty include', '{% include %}', /Missing instruction/],
+    ['an inline include', '## {% include part.md.txt %}', /own line/],
+    ['a multiline include', '{% include\npart.md.txt %}', /relative/],
+    ['an include with two paths', '{% include a.md.txt b.md.txt %}', /relative/],
+    ['a non-template include', '{% include part.md %}', /native-extension/],
+    ['an absolute include', '{% include /tmp/part.md.txt %}', /relative/],
+    ['a remote include', '{% include https://example.org/part.md.txt %}', /relative/],
+    ['an escaping include', '{% include sub/../../part.md.txt %}', /relative/],
+    ['a dynamic include', '{% include {{name}}.md.txt %}', /relative/],
     ['a missing condition', '{% if %}', /Missing instruction/],
     ['an inline condition', 'title {% if present %}', /own line/],
     ['text after endif', '{% if present %}\n{% endif %} trailing', /own line/],
@@ -50,6 +75,31 @@ describe('utils/check-template', () => {
 
 describe('scripts/validate-template', () => {
   const command = path.resolve(import.meta.dir, '../scripts/validate-template.js');
+
+  it('should check each declared include from the skill path and report errors in the partial', () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'canon-includes-'));
+    const check = () =>
+      spawnSync(process.execPath, [command, 'mirror/main.md.txt'], { cwd, encoding: 'utf8' });
+    try {
+      mkdirSync(path.join(cwd, 'mirror'));
+      const source = path.join(cwd, 'main.md.txt');
+      const part = path.join(cwd, 'part.md.txt');
+      writeFileSync(source, '{% if used %}\n{% include part.md.txt %}\n{% endif %}');
+      writeFileSync(part, 'ready to copy');
+      symlinkSync(source, path.join(cwd, 'mirror/main.md.txt'));
+      assert.match(check().stderr, /main.md.txt: line 2: part.md.txt: .*ENOENT/);
+      symlinkSync(part, path.join(cwd, 'mirror/part.md.txt'));
+      assert.equal(check().status, 0);
+      writeFileSync(part, '# Title\n{% fill %}');
+      assert.match(check().stderr, /line 2: part.md.txt: line 2: Missing instruction/);
+      writeFileSync(part, '{% include main.md.txt %}');
+      assert.match(check().stderr, /part.md.txt: line 1: .*cannot include/);
+      writeFileSync(source, '{% include main.md.txt %}');
+      assert.match(check().stderr, /cannot include/);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
 
   it('should check shared templates and skill links by default', () => {
     const result = spawnSync(process.execPath, [command], { encoding: 'utf8' });

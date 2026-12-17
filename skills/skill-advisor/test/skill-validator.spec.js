@@ -6,10 +6,22 @@ import { fileURLToPath } from 'node:url';
 
 import { skillTypes } from '../lib/skill-contract.js';
 import { validateSkillDir } from '../lib/skill-validator.js';
+import { readTemplate } from '../../../utils/check-template.js';
 import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 
 const advisor = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFile(path.join(advisor, file), 'utf8');
+
+// Inspect the fixed text of every branch, leaving conditions and fills intact.
+function assembledTemplate(type) {
+  const file = path.join(advisor, 'templates', 'skill-' + type + '.md.txt');
+  const text = readTemplate(file).replace(
+    /^[ \t]*\{% include (\S+) %\}[ \t]*(?:\r?\n|$)/gm,
+    (_, name) => readTemplate(path.join(path.dirname(file), name)),
+  );
+  assert.doesNotMatch(text, /\{% include /);
+  return text;
+}
 
 describe('skill advisor validation', () => {
   let root;
@@ -116,6 +128,20 @@ describe('skill advisor validation', () => {
     assert.match((await check(options)).join(), /omit the public namespace/);
   });
 
+  it('should preserve section order and one conditional execution marker after including partials', () => {
+    for (const [type, contract] of skillTypes) {
+      const template = assembledTemplate(type);
+      assert.deepEqual(extractTopLevelSkillHeadings(template), contract.order, type);
+      assert.equal(template.match(/<!-- packaged-execution -->/g)?.length, 1, type);
+      assert.ok(
+        template.includes(
+          '{% if build.config.js declares command entrypoints %}\n<!-- packaged-execution -->\n{% endif %}',
+        ),
+        type,
+      );
+    }
+  });
+
   it('should accept all four template shapes and reject omitted required sections', async () => {
     assert.deepEqual([...skillTypes.keys()].sort(), ['advisor', 'generic', 'operation', 'review']);
     for (const [type, contract] of skillTypes) {
@@ -124,7 +150,6 @@ describe('skill advisor validation', () => {
       const template = await read('templates/skill-' + type + '.md.txt');
       assert.ok(template.includes('  type: ' + type + '\n'));
       assert.ok(template.includes("  version: '{{ canon_version }}'"));
-      assert.equal(template.match(/<!-- packaged-execution -->/g)?.length, 1, type);
       const required = {
         advisor: ['Modes', 'Workflow', 'Search criteria', 'Review', 'Normalize'],
         operation: [
@@ -359,16 +384,18 @@ describe('skill advisor validation', () => {
   });
 
   it('should keep the fixed advisor sections and shared review and normalization instructions in sync', async () => {
-    const template = await read('templates/skill-advisor.md.txt');
+    const template = assembledTemplate('advisor');
     const skill = await read('SKILL.md');
     const advisors = [
       skill,
       await read('../changelog-advisor/SKILL.md'),
+      await read('../github-action-advisor/SKILL.md'),
       await read('../guide-advisor/SKILL.md'),
       await read('../markdown-card-advisor/SKILL.md'),
+      await read('../readme-advisor/SKILL.md'),
       await read('../template-advisor/SKILL.md'),
     ];
-    const reviewer = await read('templates/skill-review.md.txt');
+    const reviewer = assembledTemplate('review');
     function section(text, heading) {
       return text
         .split('## ' + heading + '\n')[1]

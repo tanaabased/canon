@@ -41,9 +41,7 @@ metadata:
 
 {% fill the trigger, inputs, steps, limits and what the caller receives. Use this type only when the job falls outside advisor, operation and review. %}
 
-{% if build.config.js declares command entrypoints %}
-<!-- packaged-execution -->
-{% endif %}
+{% include skill-packaged-execution.md.txt %}
 
 {% if the result can be checked %}
 ## Verification

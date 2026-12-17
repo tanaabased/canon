@@ -23,10 +23,11 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 
 1. Create the skill directory. Copy the [review template](../templates/skill-review.md.txt) to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For updates, compare complete copies with the existing files and preserve local choices.
 2. Decide each `{% if condition %}` once across all three files. Keep matching blocks through their `{% endif %}`, discard the others and remove all conditional markers.
-3. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
-4. Fill in **Scope** and **Method**. Keep **Review** intact. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.
-5. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
-6. Check the finished Markdown and YAML and [verify the skill](#verification).
+3. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
+4. Read each remaining `{% fill instruction %}` in full and replace it once. Use the project settings and the caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
+5. Fill in **Scope** and **Method**. Keep **Review** intact. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.
+6. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
+7. Check the finished Markdown and YAML and [verify the skill](#verification).
 
 ## Rules
 
@@ -77,7 +78,7 @@ A caller asking for findings has not authorized a change.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
+- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.

@@ -18,10 +18,11 @@ Write an operation skill when people repeatedly ask an agent to complete a task 
 1. Check existing skills for the same trigger. Identify the target, [authoritative inputs](#authoritative-inputs), permissions and observable result for each mode.
 2. Create the skill directory. Copy the complete [operation template](../templates/skill-operation.md.txt) to `SKILL.md`, the [README template](../templates/skill-readme.md.txt) to `README.md` and the [Codex template](../templates/openai.yaml.txt) to `agents/openai.yaml`. For updates, compare separate copies with the existing files and preserve local choices.
 3. Evaluate each block between `{% if condition %}` and `{% endif %}` before filling values. Decide each repeated condition once across all three files. Keep matching contents, discard the others and remove all conditional markers.
-4. Read each remaining `{% fill instruction %}` in full, including continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
-5. Match the README example and Codex prompt to a supported mode and its expected output. Update callers on a rename.
-6. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
-7. Check the finished Markdown and YAML and [verify the skill](#verification).
+4. For each remaining `{% include part.md.txt %}`, read the partial relative to the original template in the same bundle or revision. Resolve its conditions and fills with the same decisions. Replace the entire line with the result. Stop on a missing or invalid file or a nested include.
+5. Read each remaining `{% fill instruction %}` in full, including continuation lines. Replace the whole directive once using the named source, project settings or caller's request. Ask the requester about missing or ambiguous values. Preserve fixed text and build placeholders.
+6. Match the README example and Codex prompt to a supported mode and its expected output. Update callers on a rename.
+7. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
+8. Check the finished Markdown and YAML and [verify the skill](#verification).
 
 ## Rules
 
@@ -176,7 +177,7 @@ This description could trigger for almost any repository task.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
+- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.

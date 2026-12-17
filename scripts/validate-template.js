@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
-import { globSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { globSync } from 'node:fs';
 import path from 'node:path';
 
-import checkTemplate from '../utils/check-template.js';
+import checkTemplate, { readTemplate } from '../utils/check-template.js';
 
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
@@ -25,13 +25,8 @@ const files = inputs.length
 
 for (const file of files) {
   try {
-    const source = realpathSync(file);
-    if (!statSync(source).isFile()) throw new Error('Expected a template file.');
-    const text = readFileSync(source, 'utf8');
-    if (!inputs.length && !file.endsWith('.txt') && !source.endsWith('.txt') && !/{%|%}/.test(text))
-      continue;
-    if (path.basename(file) !== path.basename(source))
-      throw new Error('Keep the source filename ' + path.basename(source) + ' in the symlink.');
+    const text = readTemplate(file);
+    if (!inputs.length && !file.endsWith('.txt') && !/{%|%}/.test(text)) continue;
     checkTemplate(file, text);
     process.stdout.write(file + ' passed\n');
   } catch (error) {

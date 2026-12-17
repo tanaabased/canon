@@ -87,8 +87,12 @@ item without repeating completed or uncertain writes. %}
 authorization before each change, distinguish previews from requests to
 act and keep read-only modes free of writes. For normalization, inspect
 the existing result first and skip changes already satisfied. If the
-operation uses guided templates directly, include the processing steps
-where it produces the files. %}
+operation uses guided templates directly, give the processing steps
+where it produces the files. Copy each source, resolve conditions,
+then replace each selected include line with its completed partial from
+the same bundle or revision, relative to the source. Reuse decisions
+for partial conditions and fills. Stop on missing or invalid partials
+or nested includes. Fill remaining values and check the assembled files. %}
 
 {% if the operation pauses for approval, a handoff or an external result %}
 ### Pause and resume
@@ -100,9 +104,7 @@ recompute if they changed. For example, an approved invoice draft
 cannot authorize sending a revised amount. %}
 {% endif %}
 
-{% if build.config.js declares command entrypoints %}
-<!-- packaged-execution -->
-{% endif %}
+{% include skill-packaged-execution.md.txt %}
 
 {% if the operation offers to seed or adopt repository materials %}
 ## Seed materials
@@ -110,7 +112,8 @@ cannot authorize sending a revised amount. %}
 During a non-preview `write`, offer to seed missing files and replace unmarked files at managed destinations. Show the replacement diff, including local content that would be lost. Get approval for setup separately from the requested operation. If declined, leave the files untouched and use the existing ones. Recheck each approved destination before copying and stop if it changed. Skip existing starters, unrelated files, incomplete management headers and files managed elsewhere.
 
 {% fill the source, destination, selection rule and native checks for
-each file. Link bundled templates directly and include processing steps.
+each file. Link bundled templates directly. Give the same processing steps here
+if setup uses templates separately.
 For each guide, name the installed portable/<subject>.md, copy it
 unchanged and link it from CONTRIBUTING.md and AGENTS.md. Skip guide
 setup from GitHub or unbuilt source.

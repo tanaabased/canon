@@ -77,10 +77,15 @@ steps once and call out differences between files.
    for that file.
 3. Resolve conditions before filling values. Decide each repeated condition
    once. Remove excluded blocks and all conditional markers.
-4. Replace each remaining fill once. Name the source for each required
+4. For each remaining include, read the partial relative to the original
+   template in the same bundle or revision. Resolve its conditions and
+   fills using the same decisions. Replace the entire include line with
+   the completed content. Skip excluded includes. Stop on missing or
+   unreadable files or a partial that includes another file.
+5. Replace each remaining fill once. Name the source for each required
    value and whom to ask if it is missing or ambiguous. Preserve fixed
    text and other tools' placeholders.
-5. Check each result in its native format. Show how to run the check and
+6. Check the assembled result in its native format. Show how to run the check and
    what success looks like. %}
 {% endif %}
 
@@ -139,7 +144,7 @@ completed actions. For a regression,
 distinguish the broken case from the fix.
 
 When the task uses templates, compare the finished artifact with the
-applicable conditions, fixed text and fill instructions. Check the result
+applicable conditions, included content, fixed text and fill instructions. Check the result
 against the rules even when an automated check passes.
 
 For each command, say where it runs, what it requires and whether it is
