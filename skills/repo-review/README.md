@@ -30,7 +30,7 @@ Repo Review checks a repository or selected paths against the available Canon ad
 
 - [Narrow the review](./SKILL.md#select-advisors) to a subject, a directory or named advisors.
 - [Review a single concern](./SKILL.md#individual-review) using the selected advisor’s own checks.
-- [Inspect architecture or tests](./SKILL.md#direct-review) even when no advisor covers the behavior.
+- [Identify coverage gaps](./SKILL.md#check-coverage) and see which checks need an advisor or access to more evidence.
 - [Compare related work](./SKILL.md#collective-review) to find contradictions and decide where to fix them.
 - [See sample reports](./examples/cards.md) for findings and incomplete coverage.
 
@@ -46,11 +46,8 @@ Try one request at a time. Replace the sample directory and advisor names as nee
 # compare documentation across the repository
 Use $tanaab-repo-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.
 
-# inspect the implementation
-Use $tanaab-repo-review to trace the export architecture. What happens if writing the file fails?
-
-# assess test coverage
-Use $tanaab-repo-review to check which export tests would catch missing rows and which checks overlap.
+# see which tests the available advisors can assess
+Use $tanaab-repo-review to review the export tests for lost rows. Show any checks the advisors could not perform.
 
 # check a single component
 Use $tanaab-repo-review to check export/ with README Advisor only.
@@ -70,7 +67,7 @@ Replace only `$tanaab-repo-review` in a [Usage](#usage) prompt with the text bel
 the skill at https://github.com/tanaabased/canon/blob/main/skills/repo-review/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
 ```
 
-For another revision, use the URL of [SKILL.md](./SKILL.md) at that revision. Give the agent read access to the target and identify the Canon skills directory at the same revision if the advisors aren't installed. Unavailable advisors leave gaps in the report.
+For another revision, use the URL of [SKILL.md](./SKILL.md) at that revision. Give the agent read access to the target and identify the Canon skills directory at the same revision if the advisors aren't installed. If an advisor is unavailable, the report identifies what went unchecked. Other reviews can still run.
 
 <!-- /canon-partial -->
 

@@ -81,14 +81,14 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                       | Owns                                                                                 | Guide                                                                      |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels.          | —                                                                          |
-| [`tanaab-milestone-author`](./skills/milestone-author/README.md)            | Milestone planning, issue assignments and dependencies.                              | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
-| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.                      | —                                                                          |
-| [`tanaab-repo-review`](./skills/repo-review/README.md)                      | Audit repositories, architecture and tests with evidence from the relevant advisors. | —                                                                          |
-| [`tanaab-task-author`](./skills/task-author/README.md)                      | Issue previews, creation, normalization, and optional form setup.                    | [Create a GitHub issue](./guides/work-task-authoring.md)                   |
-| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.            | [Decompose a task](./guides/work-task-decomposition.md)                    |
+| Skill                                                                       | Owns                                                                        | Guide                                                                      |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels. | —                                                                          |
+| [`tanaab-milestone-author`](./skills/milestone-author/README.md)            | Milestone planning, issue assignments and dependencies.                     | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
+| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.             | —                                                                          |
+| [`tanaab-repo-review`](./skills/repo-review/README.md)                      | Compare advisor findings and identify gaps in repository coverage.          | —                                                                          |
+| [`tanaab-task-author`](./skills/task-author/README.md)                      | Issue previews, creation, normalization, and optional form setup.           | [Create a GitHub issue](./guides/work-task-authoring.md)                   |
+| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.   | [Decompose a task](./guides/work-task-decomposition.md)                    |
 
 ### Code and interface authoring
 

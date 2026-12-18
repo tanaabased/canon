@@ -1,6 +1,6 @@
 ---
 name: tanaab-repo-review
-description: Review a repository, its architecture or its tests. Use Canon advisors and direct evidence to find conflicting requirements, duplicated responsibilities and missing coverage. Use for a read-only audit or improvement plan.
+description: Review a repository or selected paths with Canon advisors. Compare their results for conflicts, duplicated responsibilities and missing handoffs. Report what the available advisors could not check.
 license: MIT
 metadata:
   type: review
@@ -34,16 +34,17 @@ Start with [Scope](#scope) and [Method](#method).
 
 ## Scope
 
-What needs attention in the requested repository, and who owns the fix? Default to the whole local checkout. Honor narrower questions, paths, advisors and exclusions. Follow a dependency far enough to check a claim without expanding the audit to everything it touches.
+What do the selected advisors find, how do their results fit together and what remains unchecked? Default to the whole local checkout. Honor narrower questions, paths, advisors and exclusions. Follow a dependency far enough to check a claim without expanding the audit to everything it touches.
 
 Read applicable repository instructions and accepted decisions in `.github/OPTIMIZATION.md` or the designated equivalent when present. Note the revision and existing edits when available. Use one inventory for the review, including relevant untracked files. Count a missing item as a defect only when an applicable contract requires it. Inspect hosted settings only on explicit request for an identified repository. Leave files and external state unchanged. Skip checks that would install, generate, publish or otherwise change state.
 
 ## Method
 
 1. [Select advisors](#select-advisors) for the caller's request.
-2. Run an [individual review](#individual-review) for each selected advisor that can run. [Investigate directly](#direct-review) where the requested behavior still needs evidence, even if no advisor can run.
-3. When two or more advisors ran, perform a [collective review](#collective-review) across their work.
-4. [Reconcile findings](#reconcile-findings) and report the result.
+2. [Check coverage](#check-coverage) against the requested concerns and repository inventory.
+3. Run an [individual review](#individual-review) for each selected advisor that can run.
+4. When two or more advisors ran, perform a [collective review](#collective-review) across their work.
+5. [Reconcile findings](#reconcile-findings) and report the result.
 
 ### Select advisors
 
@@ -60,9 +61,20 @@ Translate the request into filters on `standard` (governing domain), `owner` (ma
 | Backend JavaScript | `tags` includes both `backend` and `javascript`                                          |
 | Review our tests   | Include the `test` standard and advisors whose search criteria cover the requested tests |
 
-For broad requests, use descriptions and search criteria to check applicability, including required but absent targets. Keep explicit filters intact when matches are sparse. Record the resolved filters, selected names and any uncovered subjects. Flag incomplete catalogs, unreadable skills and missing review modes. Continue with the remaining advisors.
+For broad requests, use descriptions and search criteria to check applicability, including required but absent targets. Keep explicit filters intact when matches are sparse. Record the filters and selected names.
 
 ## Review
+
+### Check coverage
+
+Map each requested concern to the selected advisors' search criteria and review instructions. For a broad audit, also identify substantial work within the requested scope, such as a CLI or a test suite. When the caller limits the review to named advisors, assess only their responsibilities. Group by responsibility. A file may be covered for one concern and unchecked for another. Reading a CLI entrypoint to verify a README example doesn't assess its implementation.
+
+Honor exclusions and skip unrelated concerns. Treat generated copies separately only when the output itself is in scope. A missing required artifact is for the responsible advisor to assess. An unmatched file alone doesn't justify a new advisor.
+
+- If an in-scope concern has no matching advisor, identify the missing check. Suggest extending an existing advisor when it owns that responsibility or creating one for a distinct concern.
+- If the right advisor lacks a `review` mode, recommend migrating it. If a filter, incomplete catalog, missing resource or unavailable evidence prevents assessment, name that limit and how to resolve it before proposing a new advisor.
+
+Record the gap and continue independent reviews. Never replace missing checks with general advice, legacy criteria or a standalone investigation.
 
 ### Individual review
 
@@ -70,17 +82,9 @@ Read each selected advisor and follow its `review` mode once within the requeste
 
 Retain the files inspected, evidence, exclusions and gaps. Even when checks pass, keep track of decisions other artifacts rely on, who makes them, who consumes them and what verifies them.
 
-### Direct review
-
-For a repository audit or a question about behavior, check what the individual reviews left uncovered. Stay within explicit filters. If the caller requested only particular advisors, report missing coverage instead of substituting a direct check. Never count direct work as an advisor run.
-
-Start with the observable contract. Read applicable local guidance and any relevant owner criteria, including legacy Review Criteria. Trace evidence in the implementation and its consumers. Report unavailable criteria separately from what the evidence establishes.
-
-- **Architecture.** Follow a real operation from entrypoint through decisions and state changes to the result. Trace a failure and a representative change. Show where coupling spreads either one. Check dynamic callers and deliberate boundaries before proposing a move or deletion. File size and import cycles alone don't establish a defect.
-- **Tests.** Group checks by the behavior they protect. Try a plausible wrong result against the fixture and assertion. Check what mocks bypass and what only an installed journey can prove. Assess flaky dependencies and maintenance costs. Distinguish local feedback from hosted runtime and measured cost from estimates. Before consolidating tests, name the remaining protection.
-- **Repository.** Compare the promised workflows with what users can actually install, run and verify. Check required but absent pieces, competing owners and the compatibility of proposed tooling changes. Revisit accepted tradeoffs only when the evidence or constraints have changed.
-
 ### Collective review
+
+Compare evidence from different advisors. Trace architecture and test behavior where those relationships warrant it. If one side of a comparison lacks coverage, record the gap and continue with supported comparisons.
 
 1. **Find relationships.** Group evidence across advisors by shared decisions, dependencies, handoffs and overlapping responsibilities. Include successful checks. Look for obligations each side assumes the other handles. Follow actual relationships instead of comparing every pair of advisors. If none connect, say so and stop this pass.
 2. **Trace representative scenarios.** Prioritize the caller's question, consequential failures, widely used dependencies and changes that require coordination. Follow a real use from entrypoint to observable result, including what reaches the user. Where relevant, trace a failure through recovery or retry, then follow a realistic change through the places that would need updating. Distinguish observed results from predictions.
@@ -98,7 +102,7 @@ Start with the observable contract. Read applicable local guidance and any relev
 
 ### Reconcile findings
 
-Check the original request against actual coverage. Reuse completed work and revisit only gaps or conflicting evidence. Distinguish samples from complete reviews. Count each defect once, with its evidence, impact and primary owner. Identify any unresolved ownership decision.
+Compare actual checks with the original scope. Merge overlapping gaps, including skipped checks reported by advisors. Remove gaps resolved by another advisor covering the same concern. Keep any explicitly requested advisor that could not run visible. Revisit conflicting evidence with the responsible advisors. Distinguish samples from complete reviews. Count each defect once, with its evidence, impact and primary owner. Identify any unresolved ownership decision.
 
 Compare proposed fixes for conflicts. Where one change would resolve several findings, group the affected IDs under that change. Order fixes by dependency and payoff. Correct the source before its consumers and name a focused check for each change. Retain small, supported fixes even when they can ship together. Separate preferences from defects and explain intentional differences worth keeping.
 
@@ -115,11 +119,12 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching 
 Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals.
 
 1. **🔎 REPO REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings.
-2. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked with the reason.
-3. **🔎 01 · ADVISOR NAME** — Give each advisor that ran a separate numbered card. Use the same format for direct findings under their subject (for example, **🔎 01 · TESTS**). Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, keep the card to the reviewed scope and **✅ All applicable checks passed.** Add at most one short sentence about what passed.
-4. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
-5. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
+2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.
+3. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked. Give the reason in the coverage card.
+4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, keep the card to the reviewed scope and **✅ All applicable checks passed.** Add at most one short sentence about what passed.
+5. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
+6. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
 
-Use **🔎 REPO REVIEW INCOMPLETE** for missing coverage. Keep supported findings and identify the affected checks and next safe action. Never mark an incomplete or skipped review as passed. Stop after the summary only if no applicable review could run. If the target itself is inaccessible, return only **❌ REPO REVIEW FAILED** with the cause and recovery step.
+When gaps remain, lead with **🔎 REPO REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ REPO REVIEW FAILED** with the cause and recovery step.
 
 <!-- /canon-partial -->

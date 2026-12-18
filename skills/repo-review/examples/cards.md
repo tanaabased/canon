@@ -192,20 +192,20 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > ✅ All applicable checks passed. Entries match the supplied changes, preserve release placeholders and follow the formatting conventions.
 
-## Direct test review
+## Uncovered concern
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 REPO REVIEW INCOMPLETE
 >
-> **acme/export** · ✅ No findings
+> **acme/export** · No advisor reviewed the requested tests.
 >
-> - **Selection** · Test coverage for lost rows
-> - **Coverage** · Direct inspection · 0 applicable advisors · 2 files · no collective review
+> - **Selection** · Test coverage for lost rows in `test/export.spec.js`
+> - **Coverage** · 0 advisors selected · 0 files assessed · no collective review
 
-> ## 🔎 01 · TESTS
+> ## ⚠️ COVERAGE GAPS
 >
-> **Reviewed** · `export.js`, `test/export.spec.js` · source inspection only
->
-> ✅ All applicable checks passed. The test compares every exported row against a fixed input containing duplicates.
+> | Concern    | Unchecked                                       | Reason                                               | Next step                     |
+> | ---------- | ----------------------------------------------- | ---------------------------------------------------- | ----------------------------- |
+> | Unit tests | Whether `test/export.spec.js` catches lost rows | No advisor covers unit test quality in this catalog. | Consider a unit test advisor. |
 
 ## Partial coverage
 
@@ -215,15 +215,19 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > - **Selection** · README and JavaScript CLI requested by name
 > - **Coverage** · 1 of 2 advisors ran · 3 files inspected · no collective review
-> - **Gap** · The available JavaScript CLI Advisor lacks a review mode.
-> - **Next** · Check the documented flags when CLI review is available.
+
+> ## ⚠️ COVERAGE GAPS
+>
+> | Concern     | Unchecked                             | Reason                                      | Next step                                 |
+> | ----------- | ------------------------------------- | ------------------------------------------- | ----------------------------------------- |
+> | CLI options | Flag compatibility in `bin/export.js` | JavaScript CLI Advisor lacks a review mode. | Migrate the advisor and rerun its review. |
 
 > ## 🔎 INDIVIDUAL REVIEWS
 >
-> | Advisor             | Files | Result                        | Findings |
-> | ------------------- | ----: | ----------------------------- | -------: |
-> | 01 · README         |     3 | ⚠️ Improvements               |        1 |
-> | 02 · JavaScript CLI |     — | ⚪ Unchecked · No review mode |        — |
+> | Advisor             | Files | Result          | Findings |
+> | ------------------- | ----: | --------------- | -------: |
+> | 01 · README         |     3 | ⚠️ Improvements |        1 |
+> | 02 · JavaScript CLI |     — | ⚪ Unchecked    |        — |
 
 > ## 🔎 01 · README
 >
@@ -245,9 +249,25 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 > ## 🔎 REPO REVIEW INCOMPLETE
 >
-> No available advisor matched both `javascript` and `backend`. No files were reviewed.
+> **acme/export** · No advisor matched the requested filters.
 >
-> **Next** · Identify an advisor covering both topics or explicitly widen the selection.
+> - **Selection** · Tags `javascript` and `backend` required together
+> - **Coverage** · 0 advisors selected · 0 files assessed · no collective review
+
+> ## ⚠️ COVERAGE GAPS
+>
+> | Concern            | Unchecked        | Reason                              | Next step                                       |
+> | ------------------ | ---------------- | ----------------------------------- | ----------------------------------------------- |
+> | Backend JavaScript | `server/**/*.js` | No available advisor has both tags. | Confirm the tags or name an advisor explicitly. |
+
+## Nothing applicable
+
+> ## 🔎 REPO REVIEW
+>
+> **acme/site** · No applicable actions.
+>
+> - **Selection** · GitHub Action Advisor only · 1 selected · repository inventory
+> - **Coverage** · No action metadata, local action calls or catalog entries found. No collective review.
 
 ## Unreadable target
 

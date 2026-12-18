@@ -75,7 +75,7 @@ These two pilots now live in the advisor catalog. Each wrapper reads a relative 
 
 These were the directory names at the start of the migration. The mapping preserves each job while leaving final public names to the migration.
 
-[Repo Review](../skills/repo-review/README.md) covers repository, architecture and test assessments. Cloud Reader Format Probe remains a separate investigation.
+[Repo Review](../skills/repo-review/README.md) combines advisor reviews and reports gaps in coverage. Cloud Reader Format Probe remains a separate investigation.
 
 | Disposition                       | Current skills                                                                                                                                                                                                                                                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -112,7 +112,7 @@ The subject tag describes the work. The outlines below describe each guide’s s
 ### Choosing sections and owners
 
 - **Documentation and metadata.** A written guide needs a reader, an organizing principle, examples, and a way to check its claims. A machine-read artifact needs its fields, their meaning, its consumers, and a compatibility check. Use the latter outline for a metadata-led advisor when one is identified. Today the changelog's tokenized heading, an action's `action.yml`, and a plugin's manifest each belong with the product whose behavior they control.
-- **Code and tests.** Describe the public behavior and implementation first, then the test inputs, assertions, and smallest execution boundary that proves it. Differences such as shell argument forwarding and Vue keyboard interaction warrant their own subject headings. A future advisor for authoring tests could use `test` as its primary tag. Repo Review assesses test quality.
+- **Code and tests.** Describe the public behavior and implementation first, then the test inputs, assertions, and smallest execution boundary that proves it. Differences such as shell argument forwarding and Vue keyboard interaction warrant their own subject headings. A future advisor for authoring tests could use `test` as its primary tag. Repo Review reports any requested test checks the available advisors cannot perform.
 - **CI and release.** The code or testing guide owns what a test must prove and how to run it. The GitHub workflow guide owns when CI runs it, with which permissions, and which job supplies the required check. The npm release guide owns the source version, channel, and exact tarball that gets prepared, checked, and published. It includes the GitHub Actions wiring needed for that path. A contributor wiring a release should be able to complete it from the release guide alone.
 
 For example, changing a Vue component's keyboard behavior belongs with Vue, moving its test job from push to pull requests belongs with GitHub workflow design, and changing the npm prerelease channel belongs with npm release. All three may touch YAML. Keep the service in the skill name when its interface defines the job. Use `ci` to group CI skills across services if another service gains an owner.
