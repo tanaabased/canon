@@ -54,7 +54,7 @@ Use these defaults for runtime, framework, and tooling choices in Tanaab-managed
 
 ## Linting and formatting
 
-Prefer ESLint for code quality and standalone Prettier for formatting. Configure them separately. Use the [JavaScript guide](../guides/code-javascript-guide.md#workspaces-and-development-tools) for the repository baseline.
+Prefer ESLint for code quality and standalone Prettier for formatting. Run the project's configured lint and formatting checks. Run its type checker separately for sources covered by the project configuration.
 
 ## Testing Defaults
 

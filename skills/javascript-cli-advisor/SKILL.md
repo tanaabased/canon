@@ -39,7 +39,6 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
 - `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-javascript-advisor` for Bun workspace and tooling configuration.
 - `$tanaab-shell-cli-advisor` for changing Bash and PowerShell commands, wrappers, argument handling, streams, and shell safety.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
 

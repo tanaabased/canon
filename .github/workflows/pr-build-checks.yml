@@ -22,7 +22,7 @@ jobs:
       - name: Verify the development build leaves source links intact
         run: |
           bun run build:plugin
-          companion=skills/javascript-advisor/old/standards/code-stack-preferences.md
+          companion=skills/typescript-module-advisor/standards/coding.md
           git diff --exit-code -- skills/ guides/ package.json .codex-plugin/plugin.json openclaw.plugin.json
           version=$(git describe --tags --match 'v[0-9]*' --always --dirty)
           if [[ "$version" != v* ]]; then version="0.0.0-dev.g$version"; fi
@@ -31,4 +31,4 @@ jobs:
           test -L "$companion"
           test ! -e dist/.git
           test ! -L "dist/$companion"
-          cmp "old/standards/code-stack-preferences.md" "dist/$companion"
+          cmp "standards/coding.md" "dist/$companion"

@@ -96,7 +96,6 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | Skill                                                                                              | Owns                                                                      | Guide                                                                                    |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)                                    | Codex plugin packaging, validation, npm delivery, and archive migration.  | —                                                                                        |
-| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)                                        | Bun workspaces, lint, formatting and type-check configuration.            | —                                                                                        |
 | [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)                                | JavaScript and TypeScript CLI source, distribution, help, and versioning. | —                                                                                        |
 | [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/)                              | Native OpenClaw plugin authoring and delivery.                            | —                                                                                        |
 | [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)                                          | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety. | —                                                                                        |
@@ -106,6 +105,8 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-typescript-unit-test-advisor`](./skills/typescript-unit-test-advisor/README.md)           | Isolated behavior, assertions, fixtures and unit test discovery.          | [Write a TypeScript or JavaScript unit test](./guides/test-typescript-unit.md)           |
 | [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)                                          | VitePress documentation and static-site surfaces.                         | —                                                                                        |
 | [`tanaab-vue-advisor`](./skills/vue-advisor/)                                                      | Vue 3 components, behavior tests, docs examples, and npm libraries.       | —                                                                                        |
+
+For project setup, [set up a Bun workspace](./guides/code-bun-workspace.md) or [configure JavaScript and TypeScript checks](./guides/code-typescript-tooling.md).
 
 ### GitHub and delivery
 

@@ -1,6 +1,6 @@
 # JavaScript and TypeScript
 
-Use this guide when implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.
+Use this guide when implementing JavaScript, TypeScript, and Bun modules.
 
 ## Modules and functions
 
@@ -37,65 +37,6 @@ export function repositorySlug(repository: Repository): string {
 - Separate present import groups with a single blank line.
 - Sort imports alphabetically within each group by imported binding name.
 - Keep type-only imports within the appropriate group and use `import type` rather than creating a separate type-import group.
-
-## Workspaces and development tools
-
-Keep a private coordinator root with workspaces, one pinned Bun version, and one committed lockfile. Give each workspace its own exports, runtime dependencies, tests, and scripts that run from its directory. Declare sibling packages as workspace dependencies. Reserve root tests for intentional cross-package behavior.
-
-From the root, use `bun run --workspaces --if-present test` to run every workspace’s test script where one exists. For a subset, use a filter such as `bun run --filter '@tanaab/one-utility' test`. Run the coordinator’s own lint and format checks explicitly.
-
-When standardizing package contents, run `bun pm pack` from each publishable workspace and inspect its tarball for the intended runtime files, declarations, README, license, and package metadata. Stop at local inspection or a publication dry run.
-
-When standardizing a JavaScript, TypeScript, or Bun repository, apply the shared baseline. Use the same Prettier configuration in editors, CI, and the CLI.
-
-- Use flat ESLint config at the repo root.
-- Run Prettier with `prettier --check` or `prettier --write` instead of routing formatting through ESLint.
-- Use one shared JS/TS/Bun base, then add narrow overrides for CJS, tests, templates, TS, or Vue only when the repo actually needs them.
-- Keep `typecheck` separate from `lint`; a successful Bun execution or build does not replace static type validation.
-- Prefer `eslint-config-prettier` over `eslint-plugin-prettier` for shared repo defaults.
-- Prefer `.js` config filenames in ESM repos; only fall back to `.mjs` when the repo cannot mark itself as ESM.
-
-```json
-{
-  "scripts": {
-    "lint:eslint": "bun run --bun eslint .",
-    "format:check": "bun run --bun prettier . --check --ignore-unknown",
-    "format:write": "bun run --bun prettier . --write --ignore-unknown",
-    "lint": "bun run lint:eslint && bun run format:check"
-  }
-}
-```
-
-Use this shape by default when standardizing a repo. If an existing repo already exposes equivalent scripts, keep the names aligned unless there is a strong repo-specific reason not to.
-
-When the repo owns TypeScript source, add this separate script without composing it into `lint`:
-
-```json
-{
-  "scripts": {
-    "typecheck": "bun run --bun tsc --noEmit"
-  }
-}
-```
-
-Report each missing item as baseline drift instead of treating this reference as an optional recommendation:
-
-- files: `eslint.config.js`, `prettier.config.js`, and `.prettierignore`
-- scripts: `lint:eslint`, `format:check`, `format:write`, and the composed `lint`
-- development dependencies: `@eslint/js`, `eslint`, `eslint-config-prettier`, `globals`, and `prettier`
-- Bun metadata: `packageManager`, `.bun-version`, and a committed `bun.lock`
-
-When a selected layer imports more packages, report those packages too. The Vue layer requires `eslint-plugin-vue` and `vue-eslint-parser`.
-
-When the repo owns `.ts` or `.tsx` source, excluding generated output, vendored code, and documentation templates, also report these missing items as drift:
-
-- file: `tsconfig.json`
-- script: `typecheck` using `bun run --bun tsc --noEmit`
-- development dependencies: `typescript`, `typescript-eslint`, and `@types/bun`
-- the TypeScript ESLint layer for `.ts` and `.tsx`
-- test discovery that includes `.spec.ts` when the repo owns TypeScript tests
-
-Use standalone Prettier with `printWidth: 100`, single quotes, semicolons, trailing commas, bracket spacing, parenthesized arrow parameters, preserved prose wrapping, and LF endings. For VitePress config JS/TS, use width 140 and `objectWrap: 'collapse'`. Put Prettier compatibility last in ESLint. Keep the TypeScript layer on non-type-aware recommended rules until the project accepts type-aware analysis costs.
 
 ## Implementation
 
