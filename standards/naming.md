@@ -2,7 +2,7 @@
 id: naming
 global: true
 tags: [naming, terminology, identifiers, filenames]
-status: todo
+status: in-progress
 ---
 
 # Naming
@@ -11,12 +11,8 @@ status: todo
 
 Naming covers how people recognize the same thing across products, repositories, commands, and documentation. It covers word choice, casing, and separators where several teams or tools need to agree. Each domain owns the syntax its consumers require. Documentation owns prose style and Coding owns source formatting.
 
-## Notes to organize
+## Files and identifiers
 
-### Migration candidates
+Choose the shortest name that identifies the responsibility to its users. Use kebab-case for project-owned filenames unless the surrounding convention, language or host requires a different spelling. Preserve names such as `SKILL.md`, framework filenames and published entrypoints.
 
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Shared vocabulary.** Can a reader trace a name from a catalog to the thing they install or invoke? Compare GitHub Workflow Advisor, `tanaab-github-workflow-advisor`, and `github-workflow.md`. Which words carry the identity, and which prefixes or suffixes belong to the host?
-- **Casing and separators.** Where would a default such as kebab-case help people predict a path? Compare action directories, guide filenames, and package names. Preserve required spellings such as `SKILL.md`, published identifiers, and product names. Check how a name appears in a commit subject separately from how a user types it.
-- **Renames.** Which names are public contracts? Trace a proposed rename through callers, links, generated copies, and release artifacts. A display name can change while a command or import stays stable.
+Use the same identifying words across a catalog, command and documentation. Before renaming an identifier, trace its callers, links, generated copies and distributed artifacts. A display name can change independently of a public import or command.

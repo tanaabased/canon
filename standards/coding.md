@@ -1,6 +1,18 @@
 ---
 id: code
-tags: [code, frontend, backend, javascript, typescript, vue, bun, cli, shell, powershell, plugins]
+tags:
+  - code
+  - frontend
+  - backend
+  - javascript
+  - typescript
+  - functions
+  - vue
+  - bun
+  - cli
+  - shell
+  - powershell
+  - plugins
 status: in-progress
 ---
 
@@ -10,9 +22,21 @@ status: in-progress
 
 Coding governs the languages, runtimes, frameworks, and tools we choose to implement and maintain software. It covers how we structure code and when an existing project or consumer environment calls for a different choice. This includes how we build plugins for Codex and OpenClaw.
 
+## Language and runtime
+
+Keep the language of the function, component or package being changed. In a mixed project, follow the nearest owner. Adding a helper to a JavaScript package stays a JavaScript change even if the workspace also contains TypeScript. Convert existing code only when migration is explicitly requested.
+
+Prefer TypeScript and ES modules for a new independent implementation. Plain JavaScript works well for a short bootstrap script, a configuration file loaded directly by a tool, or a standalone helper whose consumers would otherwise need a build step solely for types. Follow the host's required format.
+
+Use Bun for development where supported. Choose runtime APIs and build targets for the environment that will actually load the result. For example, the code that selects a Bun version before installation must run with tools already available on the host.
+
+## Functions and interfaces
+
+Keep decisions close to their inputs and effects at the boundary. Give callers a predictable contract for results, failures and mutation. Validate external values at runtime. In TypeScript, make public and uncertain boundaries explicit and infer clear local values. In JavaScript, document contracts that callers cannot infer from the code.
+
 ## JavaScript and TypeScript checks
 
-Use the owning project’s lint and formatting checks for JavaScript and TypeScript changes. Run its type checker for TypeScript and any JavaScript included in its type-checking configuration. A successful build alone may leave type errors undetected. Give the applicable commands alongside the verification steps in each guide. Keep tool configuration with the project or shared package that supplies it.
+Prefer ESLint for linting and standalone Prettier for formatting. Use the owning project’s lint and formatting checks for JavaScript and TypeScript changes. Run its type checker for TypeScript and any JavaScript included in its type-checking configuration. A successful build alone may leave type errors undetected. Give the applicable commands alongside the verification steps in each guide. Keep tool configuration with the project or shared package that supplies it.
 
 ## Notes to organize
 

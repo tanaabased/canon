@@ -12,7 +12,7 @@ Keep small scopes flat. A focused spec can sit beside the module it exercises. A
 - Prefer early returns for empty, invalid, or trivial edge cases.
 - Let data move forward through a small sequence of named constants.
 - Default to `const` and keep mutable working variables rare.
-- Clone before mutating arrays or objects that originated outside the current function.
+- Preserve caller-owned values unless the contract requires mutation. Keep promised in-place changes and return identities intact.
 - Keep side effects at the boundary. Read from the filesystem, environment, network, or child processes near the edge, then pass parsed data into smaller helpers.
 - Keep cohesive functions together. Extract a module when that improves ownership, effect isolation, reuse, or independent testing.
 
@@ -103,7 +103,7 @@ Use standalone Prettier with `printWidth: 100`, single quotes, semicolons, trail
 - In a workspace repo, treat each package as an owning scope, consume sibling packages through declared dependencies and public exports, and avoid relative imports into another package's private implementation.
 - Keep aggregate packages thin: depend on leaf workspaces and re-export their public APIs instead of copying their utility implementations.
 - Treat broader package, module, and Bun-runtime edits as support work for the owned JS or TS surface instead of the default authored pattern.
-- Prefer Bun for a new JS implementation. Preserve the existing scope’s language during maintenance. Use TypeScript for new work when the repository already uses it, an external contract requires it, or the user selects it. Converting existing JavaScript is a separate decision.
+- Prefer TypeScript for a new independent implementation. Preserve the owning scope’s language unless migration is explicitly requested. Plain JavaScript can keep bootstrap scripts and directly loaded helpers usable without a build.
 
 - **[@tanaab/merge 1.x](https://github.com/tanaabased/merge/blob/main/README.md):** Prefer for deep object merging that needs explicit array strategies, on supported Bun or Node runtimes. It mutates its target, and `replace` merges arrays by index rather than replacing the whole array; preserve existing semantics and avoid adding a dependency for shallow composition.
 

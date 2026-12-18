@@ -41,9 +41,7 @@ Use these defaults for runtime, framework, and tooling choices in Tanaab-managed
 ## TypeScript
 
 - Support JavaScript and TypeScript as first-class implementation languages under the same ownership and folder rules.
-- Preserve the language already used by an existing scope unless the repository or user selects TypeScript.
-- Use TypeScript for new work when the repo already uses it, an external contract requires it, or the user chooses it.
-- Treat migration of unrelated JavaScript as an explicit follow-on decision rather than automatic cleanup.
+- Prefer TypeScript for a new independent implementation. Preserve the owning scope’s language unless migration is explicitly requested. Plain JavaScript can keep bootstrap scripts and directly loaded helpers usable without a build.
 - In mixed-language Bun repos, use `allowJs` to support gradual adoption and keep static type-checking separate from execution or bundling.
 
 ## Frontend defaults

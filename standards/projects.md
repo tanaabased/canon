@@ -2,7 +2,7 @@
 id: project
 global: true
 tags: [project, layout, ownership, hoisting, discoverability]
-status: todo
+status: in-progress
 ---
 
 # Projects
@@ -13,14 +13,18 @@ This standard covers how to organize a [project](../definitions/project.md) arou
 
 Work owns how we track the project and its tasks. Coding owns language and tooling choices. Documentation owns what readers need and how to present it.
 
+## Organize by capability
+
+Keep work with the smallest scope that owns it. A single-purpose library can keep its implementation and tests at the root. Each action in a catalog can own its implementation, tests and README. Start flat and group related materials when that makes a change easier to find and verify. Preserve paths that a host, tool or public interface requires.
+
+Move a resource to the nearest common owner when independent consumers share it, it defines a shared contract or it verifies how several capabilities work together. Check that the move reduces duplication or conflicting decisions. Keep a fixture used by one capability with that capability.
+
+Make instructions reachable from the project entrypoint. A root README can link to shared documentation or directly to the relevant component README. Keep one maintained copy of each instruction.
+
 ## Notes to organize
 
 ### Migration candidates
 
 Open questions for Canon #144. Exclude these proposals from compliance checks.
 
-- **Organizing by capability.** Which parts of JavaScript and TypeScript Repo Structure make sense across projects? In a single-purpose library like `merge`, the root can own the implementation and tests. In an action catalog, each action can own its implementation, tests, and README. Where would someone look to change and verify one behavior?
-- **Hoisting.** Does moving a resource to the nearest common owner reduce duplication or conflicting decisions for independent consumers? Compare a helper used by two actions, a test spanning several packages, and a fixture used by one skill. When would a shared contract justify moving a file before a second caller exists?
-- **Discovery.** Can readers reach the relevant instructions from the repository README or contributor guide without knowing the directory layout? Compare a root API reference, a shared `docs/` directory, and a catalog linking directly to each skill’s README. A local document can stay with its owner while the catalog provides the route to it.
 - **Materials outside the repository.** Where should someone start to find the current design or campaign brief? Compare a link to the maintained original with a copy that can fall behind. Check whether the intended readers can follow the link.
-- **Fixed locations.** Which files need a predictable repository or package path because a host, tool, or contributor looks there? Check workflow discovery, package entrypoints, and contributor instructions before moving them closer to a capability.
