@@ -98,11 +98,21 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) in full before fo
 | Updated                           | ✅ MILESTONE UPDATED    | Only the affected issues and verified changes.                                                      |
 | No change or pending decision     | 🎯 MILESTONE            | Say when already aligned or name the decision needed.                                               |
 
-**Inspection.** Summarize readiness and show one row per issue in dependency order. Use **Issue** (linked number and short title), **Status** and **Blocked by** (direct prerequisites). Distinguish ready, in progress, blocked, unverified and closed work from the available evidence. Show the closure reason when relevant. Flag unresolved prerequisites even when closed.
+**Inspection.** Start with a bold progress line such as **Open · 0/4 completed · 1 ready · 3 blocked**. Count issues only. A closure such as `not_planned` doesn't count as completed. Show one row per issue in dependency order.
 
-**Plans and writes.** Use a bullet per issue with its linked number and short title. Group parallel work under headings such as **Ready now**, **After #12** and **After #18 and #19**. Show direct prerequisites without inventing a sequence. Distinguish proposals, newly created issues and existing issues added to the milestone. Claim creation only when verified.
+- **Issue** — Link the issue number and short title.
+- **Status** — Use 🟢 Ready, 🔵 In progress, 🔴 Blocked, ⚪ Unverified, ✅ Completed or Closed with the reason. Use the guide's readiness checks even when a prerequisite is closed.
+- **Blocked by** — List direct unresolved prerequisites. Use an em dash when clear and “Unknown” when unverified.
 
-Keep outside blockers visible and pull requests separate. Omit empty groups. If the milestone has no issues, say so and skip the table or list.
+End with **Next up** when work remains. Identify the first actionable issue and what it unlocks.
+
+**Plans and writes.** Link each issue by number and short title. Show direct prerequisites without inventing a sequence. Distinguish proposed work, newly created issues and existing issues added to the milestone.
+
+- For plans and creation, group issue bullets under H3s such as **Ready now**, **After #12 · in parallel** and **After #18 and #19**. End a plan with a coverage check. Start a creation report with verified assignment and dependency counts.
+- For previews, group changes by action, such as **Create**, **Assign** and **Add dependencies**. List each waiting issue and its prerequisites under the relevant action. Call out moves from other milestones and confirm nothing changed.
+- For updates, give each affected issue a bullet describing its verified change.
+
+Keep outside blockers visible and pull requests separate. Omit empty groups. If the milestone has no issues, say so and skip the empty table or list.
 
 ### JSON
 
