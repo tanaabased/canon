@@ -38,8 +38,10 @@ metadata:
 {% if the skill has an editorial owner %}
   owner: {% fill the maintaining domain ID %}
 {% endif %}
-  tags: {% fill the skill's assigned tags as a YAML list of unique topic
-    IDs. Start with the governing standard ID when assigned. %}
+  tags: {% fill a YAML list of unique kebab-case topics. Start with the
+    governing standard ID when assigned. Reuse relevant project tags and
+    add useful search terms such as plugins, metadata or utility. Omit the
+    publisher and skill type. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
 {% if the skill ships with Canon %}
   version: '{{ canon_version }}'
@@ -69,16 +71,40 @@ canon-partials: {% fill a YAML list of the selected include paths in order, or [
 {% fill the modes that support preview and what each shows without writing %}
 {% endif %}
 
+{% if a similar request needs a different skill or the behavior can outlive the request %}
+## Scope
+
+{% fill what the skill covers, where it stops and how to distinguish the
+closest request outside its scope %}
+{% endif %}
+
+{% if the caller must supply information or the skill must choose between sources %}
+## Inputs
+
+{% fill what to obtain, from whom or where, and how to resolve missing
+or conflicting values. Keep simple defaults in the workflow. %}
+{% endif %}
+
 ## Workflow
 
-{% fill the trigger, inputs, steps and limits. Use this type only when the job falls outside advisor, operation and review. %}
+{% fill the steps for each mode, starting from the caller's request and
+ending with the observable result. Give distinct paths their own H3s.
+Cover any inputs and limits not already stated above. %}
 
 {% include skill-packaged-execution.md.txt %}
 
 {% if the result can be checked %}
 ## Verification
 
-{% fill an observable check and the expected result %}
+{% fill what to compare with the source or expected behavior before
+reporting success %}
+{% endif %}
+
+{% if a failure needs a specific response or recovery step %}
+## Failure handling
+
+{% fill how to recognize the failure, what remains trustworthy, when to
+stop and how to recover. Leave presentation to Output when present. %}
 {% endif %}
 
 {% if the skill reports a result to the caller %}

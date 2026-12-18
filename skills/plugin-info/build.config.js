@@ -1,13 +1,7 @@
+import render from '../../lib/skill-render.js';
+
 export default {
   entrypoints: ['scripts/plugin-info.js'],
-  copy: [
-    'definitions/**',
-    'guides/**',
-    'old/guides/**',
-    'references/**',
-    'standards/**',
-    'old/standards/**',
-    'templates/**',
-    'values/**',
-  ],
+  copy: [],
+  render,
 };

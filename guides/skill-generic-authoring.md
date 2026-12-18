@@ -16,7 +16,7 @@ canon-partials: []
 
 ## Why
 
-Write a generic skill when an agent needs a repeatable behavior that falls outside artifact guidance, target operations and investigations. For example, a voice skill can keep a conversation consistent across many different tasks.
+Write a generic skill for a repeatable behavior such as adopting a voice or reporting what shipped with the plugin the agent is using. Both requests can come up during many different tasks.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 ## Steps
 
 1. Create the skill directory. Use the [generic template](../templates/skill-generic.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
-2. Include **Verification** when the result can be checked. Describe how the caller can recognize when the workflow ends.
+2. Start with **Modes** and **Workflow**. Follow the template's conditions for additional sections. Keep a short behavior short.
 
 ### Finish the skill
 
@@ -38,15 +38,15 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 ## Rules
 
 - Give the behavior a specific trigger and a clear limit. A voice request can change how a reply sounds without changing facts, permissions or the task itself.
-- Describe the effect of each mode and link it to its instructions. In **Workflow**, name the inputs, actions, limits and what the caller receives. If a mode supports `preview`, say what it shows without writing.
-- Use a more specific type when the job has a target to act on, an artifact guide to apply or a review question to investigate. Keep unrelated behaviors separate.
+- Choose the type by what the caller needs. Reporting the loaded plugin's own version is generic. Looking up a caller-selected release is an operation. Checking that a release matches its promises is a review. Applying an authoring guide to a release artifact belongs to an advisor.
+- Treat different presentations of the same result as output formats. A plugin can report the same inventory as a Markdown card or JSON with one `inspect` mode.
 
 ### Identity and discovery
 
 - Start the description with the action, target and distinguishing trigger. Check the collection for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
-- When migrating, move a legacy publisher from `owner` to `org`. Recheck the scope if several standards seem to govern the job. Check tag consumers before removing legacy tags.
+- When migrating, move a legacy publisher from `owner` to `org`. Leave `standard` and `owner` out when unassigned. A supporting guide for formatting results doesn't determine the skill's subject. Check tag consumers before removing legacy tags.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🧩 `#748a81` for this type.
 - Include a remote prompt only when the agent can work from source.
 
