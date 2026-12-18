@@ -165,7 +165,7 @@ describe('skill advisor validation', () => {
           'Failure handling',
           'Output',
         ],
-        review: ['Modes', 'Scope', 'Method', 'Review'],
+        review: ['Modes', 'Scope', 'Method', 'Review', 'Output'],
         generic: ['Modes', 'Workflow'],
       };
       const body = required[type]
@@ -193,6 +193,14 @@ describe('skill advisor validation', () => {
         .replace('#db2777', contract.color);
       await writeSkill(skill, host);
       assert.deepEqual(await check(), [], type);
+      if (type === 'generic') {
+        await writeSkill(skill + '\n\n## Output\n\nReturn a Markdown card.', host);
+        assert.deepEqual(await check(), [], type);
+      }
+      if (type === 'review' || type === 'operation') {
+        await writeSkill(skill.split('\n\n## Output')[0], host);
+        assert.match((await check()).join(), /template order/);
+      }
       if (type === 'advisor') {
         await writeSkill(skill.replace('## Search criteria\n\nCheck the issue.\n\n', ''), host);
         assert.match((await check()).join(), /template order/);

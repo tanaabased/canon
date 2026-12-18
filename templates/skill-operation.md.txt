@@ -184,35 +184,7 @@ repeat a denied action or duplicate a possible success. %}
 
 ## Output
 
-{% fill the default format and destination, how to request alternatives
-and which modes support them. Include at least one format below. Name
-the facts the caller needs for each outcome, including partial results
-and any next action. Keep the same evidence and authorization boundaries
-in every format. Separate the caller's report from any published content. %}
-
-{% if the operation returns Markdown cards %}
-### Markdown cards
-
-{% fill a direct link to the bundled Markdown cards guide and an instruction
-to read it before formatting. Specify the title, purpose emoji, fields
-and verified links for each outcome. Leave shared layout rules in the guide. %}
-{% endif %}
-
-{% if the operation returns JSON %}
-### JSON
-
-{% fill the schema inline or link the bundled schema. Define field names,
-types, required and optional values, allowed outcomes and how to represent
-missing evidence, previews and errors where applicable. Return valid JSON
-alone, without a Markdown fence, card or surrounding prose. %}
-{% endif %}
-
-{% if the operation returns another format %}
-### {% fill the name of the other format or a collective heading for several %}
-
-{% fill each remaining format's structure, destination and how the caller
-can recognize success or failure. Include a short example when useful. %}
-{% endif %}
+{% include skill-output.md.txt %}
 
 {% if another skill owns a concrete follow-up %}
 ## Related skills

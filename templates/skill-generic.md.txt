@@ -71,7 +71,7 @@ canon-partials: {% fill a YAML list of the selected include paths in order, or [
 
 ## Workflow
 
-{% fill the trigger, inputs, steps, limits and what the caller receives. Use this type only when the job falls outside advisor, operation and review. %}
+{% fill the trigger, inputs, steps and limits. Use this type only when the job falls outside advisor, operation and review. %}
 
 {% include skill-packaged-execution.md.txt %}
 
@@ -79,6 +79,12 @@ canon-partials: {% fill a YAML list of the selected include paths in order, or [
 ## Verification
 
 {% fill an observable check and the expected result %}
+{% endif %}
+
+{% if the skill reports a result to the caller %}
+## Output
+
+{% include skill-output.md.txt %}
 {% endif %}
 
 {% if another skill owns a concrete follow-up %}

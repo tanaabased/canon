@@ -21,6 +21,7 @@ canon-partials:
   - skill-packaged-execution.md.txt
   - skill-seed-materials.md.txt
   - skill-update-materials.md.txt
+  - skill-output.md.txt
 -->
 
 # Task Author
@@ -130,17 +131,30 @@ If a tool replaces a whole collection, read the current set and merge only inten
 
 ## Output
 
-Return one Markdown card in chat per result. For a direct write, review the proposal internally and show the verified outcome unless clarification is needed. Keep the card out of the published issue.
+<!-- canon-partial: skill-output.md.txt -->
+
+Return one Markdown card in chat per result by default or JSON alone on request in either mode. For a direct write, review the proposal internally and show the verified outcome unless clarification is needed. Keep the report out of the published issue.
 
 ### Markdown cards
 
-Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Link verified issues by repository and number.
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [card example](./examples/cards.md) for layout. Use the selected form and current evidence for all values. Link verified issues by repository and number.
 
-- **📝 ISSUE PREVIEW** — Repository, selected form, title, exact body or proposed edits, any public comment, type, labels, fields, estimate basis and unverified details. End with open questions or “No changes made.”
-- **✅ ISSUE CREATED** — Issue link, title, verified metadata and anything still unset.
-- **✅ ISSUE NORMALIZED** — Issue link, changed values, estimate basis and whether the body changed. For a no-op say “Already up to date.”
-- **📋 ISSUE FORMS** — Requested destinations, proposed or verified changes, preserved files and whether the forms are active.
-- **⚠️ ISSUE INCOMPLETE** or **❌ ISSUE FAILED** — Confirmed effects, any verified link, unknowns and the next safe action. Use a warning for partial or uncertain results.
+- **📝 ISSUE PREVIEW** — Name the repository, form and title. For a draft, show the exact Markdown body in a fence and list proposed metadata separately. For normalization, show exact edits with a Field, Current and Proposed table. Include any proposed public comment verbatim. Explain estimates and identify unchecked details. End with open questions or “No changes made.”
+- **✅ ISSUE CREATED** — Give the issue link and title, then bullets for verified type, labels, fields and anything still unset.
+- **✅ ISSUE NORMALIZED** — Link the issue. Show changed fields in a Field, Before and After table. Explain estimates and say whether the body changed or a comment was posted. For a no-op say “Already up to date.” and omit the table.
+- **📋 ISSUE FORMS** — Name the destination directory. Show one row per file with the proposed or verified action and active state on the default branch. Include preserved files. In preview, show the exact diff and confirm nothing changed.
+- **⚠️ ISSUE INCOMPLETE** or **❌ ISSUE FAILED** — A partial or uncertain result takes precedence over success. Give confirmed effects, verified links, unknowns and the next safe check. Use failure for a confirmed rejection or other definitive failure.
+
+### JSON
+
+Return one JSON object without a fence or surrounding prose. Include every field. Use `null` for unknown or inapplicable scalar values and empty arrays for absent items.
+
+- `mode` (`write` or `normalize`), `preview` (boolean) and `status` (`previewed`, `created`, `normalized`, `aligned`, `seeded`, `refreshed`, `partial`, `blocked` or `failed`).
+- `repository` (owner/name), `issue` (verified URL), `form` (selected path), `title`, `body` and `comment` are strings or null. For a draft include the exact proposed title and body. For edits include only proposed or verified changes to these texts.
+- `observed`, `proposed`, `verified` and `gaps` are arrays of strings. Include metadata, estimate reasons and any file changes or diffs in the corresponding arrays. Keep unverified effects out of `verified`. A preview always has an empty `verified` array.
+- `next` is the next safe action or open question as a string, or null.
+
+<!-- /canon-partial -->
 
 ## Related skills
 

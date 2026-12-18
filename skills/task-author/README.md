@@ -53,6 +53,13 @@ Use `preview` with either mode to see the proposed result without changing GitHu
 
 These are the bundled defaults. A matching repository form takes precedence. You can also request a custom form by name.
 
+## Formats
+
+| Format                                | Choose for                           |
+| ------------------------------------- | ------------------------------------ |
+| [Markdown cards](./examples/cards.md) | A summary in chat.                   |
+| [JSON](./SKILL.md#json)               | Structured results for another tool. |
+
 ## Usage
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
@@ -69,7 +76,7 @@ Use $tanaab-task-author to preview a bug in example/reports. Exporting three sel
 Use $tanaab-task-author to preview an issue in example/reports using its data request form. I need the monthly export broken down by region.
 
 # see missing information without overwriting the original report
-Use $tanaab-task-author to preview normalizing issue 42 in example/reports. Preserve reproduction steps and existing labels.
+Use $tanaab-task-author to preview normalizing issue 42 in example/reports. Preserve reproduction steps and existing labels. Return JSON.
 
 # see the proposed form changes before approving setup
 Use $tanaab-task-author to preview seeding missing issue forms in example/reports. Show any replacement diffs.

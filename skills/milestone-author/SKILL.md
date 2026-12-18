@@ -17,7 +17,7 @@ metadata:
 
 <!--
 canon-template: skill-operation.md.txt
-canon-partials: [skill-packaged-execution.md.txt]
+canon-partials: [skill-packaged-execution.md.txt, skill-output.md.txt]
 -->
 
 # Milestone Author
@@ -81,11 +81,13 @@ Keep independent findings when evidence is incomplete. Skip changes that depend 
 
 ## Output
 
+<!-- canon-partial: skill-output.md.txt -->
+
 Return one Markdown card in chat by default or JSON alone on request, in any mode. Keep the report separate from public milestone text.
 
 ### Markdown cards
 
-Read [Format a Markdown card](./guides/docs-markdown-cards.md) in full before formatting. Use the first matching title exactly. Lead with the milestone title, linked when verified, and the outcome in one sentence. Include a due date when set.
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [card example](./examples/cards.md) for layout. Use only current evidence for names, links and results. Use the first matching title exactly. Lead with the milestone title, linked when verified, and the outcome in one sentence. Include a due date when set.
 
 | Outcome                           | Card title              | Include                                                                                             |
 | --------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------- |
@@ -117,6 +119,8 @@ Keep outside blockers visible and pull requests separate. Omit empty groups. If 
 ### JSON
 
 Return one object with all fields required. Use `mode` (`inspect`, `plan` or `write`), `preview` (boolean), `repository` (string or null), `milestone` (URL or null), `status` (`inspected`, `planned`, `previewed`, `aligned`, `created`, `updated`, `partial`, `blocked` or `failed`), `observed`, `proposed`, `verified` and `gaps` (arrays of strings), and `next` (string or null). Use empty arrays for absent items. Keep unverified effects out of `verified`.
+
+<!-- /canon-partial -->
 
 ## Related skills
 

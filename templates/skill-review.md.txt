@@ -99,6 +99,10 @@ When reviewing a standard, trace the decision through links and search for the c
 {% include skill-normalize-procedure.md.txt %}
 {% endif %}
 
+## Output
+
+{% include skill-output.md.txt %}
+
 {% if another skill owns a concrete follow-up %}
 ## Related skills
 

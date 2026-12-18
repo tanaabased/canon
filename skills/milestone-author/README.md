@@ -46,10 +46,10 @@ Use `preview` with `write` to see the changes without applying them.
 
 ## Formats
 
-| Format                                      | Choose for                           |
-| ------------------------------------------- | ------------------------------------ |
-| [Markdown cards](./SKILL.md#markdown-cards) | A summary in chat.                   |
-| [JSON](./SKILL.md#json)                     | Structured results for another tool. |
+| Format                                | Choose for                           |
+| ------------------------------------- | ------------------------------------ |
+| [Markdown cards](./examples/cards.md) | A summary in chat.                   |
+| [JSON](./SKILL.md#json)               | Structured results for another tool. |
 
 ## Usage
 
