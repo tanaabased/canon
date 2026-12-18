@@ -1,6 +1,6 @@
 ---
 name: tanaab-github-action-advisor
-description: Build, review or normalize standalone, catalog and repository-local GitHub Actions, including action.yml or action.yaml, implementation, input tests, caller behavior and release refs.
+description: Build, review or normalize a standalone, catalog or repository-local GitHub Action. Check action.yml or action.yaml, implementation, input handling and caller tests.
 license: MIT
 metadata:
   type: advisor
@@ -60,9 +60,11 @@ For `write`, follow the primary guide and verify the result. For template-based 
 
 ## Search criteria
 
-Find `action.yml` or `action.yaml` at the repository root, in catalog directories and under `.github/actions/` within scope. Follow local `uses:` paths and catalog links to catch missing or renamed actions. Skip fixtures, vendored actions and build copies of metadata.
+Find `action.yml` or `action.yaml` at the repository root, in catalog directories and under `.github/actions/` within scope. Check opening `canon-template: action.yaml.txt` comments, local `uses: ./...` calls, sibling `uses: $/...` calls and catalog links for missing or renamed metadata. Include unmarked actions. Skip fixtures, vendored actions and build copies of metadata.
 
-Trace each action's inputs and outputs through its wrapper, scripts, helpers, tests and any build sources and shipped artifacts. Include referenced shared helpers once. Use examples and the adjacent README as evidence of what callers expect. Report missing public READMEs and discrepancies with the implementation. Route README changes to README Advisor. Inspect callers, PR tests and releases for evidence. Limit workflow edits to requested action calls and assertions. Leave job design, triggers, gates and publishing automation to their owners. Correct generated files through their source and build.
+Trace inputs and outputs through the wrapper, scripts, helpers, tests and shipped artifacts. Review shared helpers once. Correct generated files through their source and build.
+
+Use callers, examples, READMEs and releases as evidence. Report missing public READMEs and contract mismatches. Route README work to README Advisor. Limit workflow edits to requested action calls and assertions. Leave job design, triggers, gates and publishing automation to their owners.
 
 ## Review
 
@@ -139,6 +141,6 @@ Include the proposed document edits in the adoption offer. Check both documents 
 ## Related skills
 
 - `$tanaab-github-workflow-advisor` for triggers, job structure, permissions and gates.
-- `$tanaab-release-author` for release preparation and publication.
+- `$tanaab-release-author` for release readiness, tag selection and release drafts.
 - `$tanaab-javascript-advisor` for shared JavaScript or TypeScript conventions and tooling.
 - `$tanaab-readme-advisor` to write, review or normalize action READMEs, artwork, catalog pages and companion documents.

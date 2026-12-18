@@ -39,13 +39,9 @@ bun install --frozen-lockfile --ignore-scripts
    | Catalog    | One visible folder per action     | `tanaabased/actions/setup-bun@v1`      | Shared catalog tags                       |
    | Local      | Usually `.github/actions/<name>/` | `./.github/actions/build-dist`         | Caller checkout                           |
 
-2. For a new composite action, select the [action template](../templates/action.yaml.txt). Use `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Keep one metadata file. For an existing JavaScript or Docker action, keep its runtime and metadata structure. Check existing callers before changing inputs, outputs or defaults.
-3. For a Mocha project with a synchronous input helper that reads `@actions/core`, select the [input test](../templates/get-inputs.spec.js.txt) for `test/get-inputs.spec.js`.
-4. Follow each template’s instructions. Use the implementation, caller and project settings to fill each file. Confirm ambiguous public behavior with the maintainer. Skip to [testing](#test-the-action) if no template applies.
-
-### Test the action
-
-Implement the steps and [test the candidate](#testing) from a caller’s checkout. For a public action, check the adjacent `README.md` against the working call. A catalog listing alone won't tell someone how to run the action. A local helper can use its call site as documentation.
+2. For composite actions, follow the [action template](../templates/action.yaml.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
+3. Check existing callers before changing inputs, outputs or defaults. Implement the steps and [test the candidate](#testing) from a caller’s checkout.
+4. For a public action, check the adjacent `README.md` against the working call. Use the shared README template’s `action` layout when writing that page. A local helper can use its call site as documentation.
 
 ## Rules
 
@@ -63,15 +59,16 @@ Implement the steps and [test the candidate](#testing) from a caller’s checkou
 
 ### Diagnostics and dry runs
 
-- Give new public actions a `debug` input. Accept only `auto` (default), `true` or `false`. In automatic mode follow [RUNNER_DEBUG](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) equal to `1`. Explicit values override that signal. Reuse the catalog's resolver where available. Forward the resolved value to helpers and composed actions.
+- Give new public actions a `debug` input. Accept only `auto` (default), `true` or `false`. In automatic mode follow [RUNNER_DEBUG](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) equal to `1`. Explicit values override that signal. Reuse the catalog's resolver where available. Forward the resolved value to helpers and composed actions that support it.
 - Use `core.debug` or `::debug::` for runner diagnostics. For explicit verbose output with runner logging off, emit safe informational messages. Keep failures actionable in every mode. Preserve exit status, cleanup, retries and outputs. Never log secrets, full environments or shell traces. Leave caller commands unchanged.
 - For actions that change external systems, expose `dry-run` with a default of `'false'`. Validate the same inputs and local artifacts, use native previews where available and return locally knowable outputs without publication credentials or external writes. Caller commands can still have side effects. Use safe fixtures. Omit this switch for purely local work. Preserve existing controls such as `sync: false` where callers depend on them.
 
 ### Testing
 
-- Test input parsing separately. Supply the exact environment keys, exercise defaults and overrides, and restore the environment after each case. Include missing or malformed values where relevant. Check that debug follows the runner, honors explicit overrides and rejects invalid values without disclosing them. Compare failure and cleanup behavior with diagnostics on and off. Use a fake secret and check that it never appears in logs.
-- Exercise the checked-out action in a real job on supported runners. Use `uses: ./` at the root or `uses: ./<path>` for a subdirectory. Use it for the project's own work when possible. Test one observable effect per assertion, including output mappings and file changes. Keep input permutations in focused tests.
-- Check dry runs without publication credentials. Verify that the expected local result exists and the external destination stays unchanged. Confirm real writes during an authorized release. Leave job design, triggers, permissions and gates to the workflow author and publication to the release owner.
+- Unit-test input parsing with the project's test runner. Cover defaults, overrides, missing values and malformed inputs. Use the exact environment keys and restore any you change. For inline shell, exercise the relevant step with controlled inputs. There's no need to extract a helper just for the test.
+- Exercise the checked-out action in a GitHub Actions job on supported runners. Use `uses: ./` at the root or `uses: ./<path>` for a subdirectory. Use it for the project's own work when possible. For actions with inputs, try a default where available and an override that changes an observable result. Check public outputs, failures or file changes independently. A helper test alone can miss a broken input mapping.
+- Where supported, check that debug follows the runner, honors explicit overrides and rejects invalid values without disclosing them. Compare failure and cleanup behavior with diagnostics on and off. Use a fake secret and check that it never appears in logs.
+- Check dry runs without publication credentials. Verify that the expected local result exists and the external destination stays unchanged. With a fake destination, check that a malformed `dry-run` value fails before any write. Confirm real writes during an authorized release. Leave job design, triggers, permissions and gates to the workflow author and publication to the release owner.
 
 ### Distribution
 
@@ -208,7 +205,7 @@ In a catalog PR, this step tests the published action even after checking out th
 
 ## Verification
 
-- Parse the YAML. Trace a documented call through the wrapper and helper to the public result. Use the actual caller for local actions. Check the `uses:` path, permissions, credentials, inputs, defaults, outputs and side effects against the implementation.
+- Parse the YAML. Trace a documented call through the wrapper and helper to the public result. Use the actual caller for local actions. Check the `uses:` path, permissions, credentials, inputs, defaults, outputs and side effects against the implementation. Preserve documented compatibility inputs even when the action intentionally ignores them.
 - Run the project's tests from the package root in a disposable checkout. For the Tanaab catalog, exercise the [debug checks](https://github.com/tanaabased/actions/blob/main/.github/scripts/check-debug-contract.sh) with the action directory name.
 
 ```sh
@@ -229,4 +226,4 @@ bun run build
 git status --short -- measure-title/dist/
 ```
 
-- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. Rehearse release preparation without publishing or moving tags. Check the prepared files, then compare the version and major refs after publication.
+- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. For public actions, check that only a compatible stable release advances the major tag. Report any mismatch to the release owner.
