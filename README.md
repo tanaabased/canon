@@ -105,12 +105,12 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### GitHub and delivery
 
-| Skill                                                                      | Owns                                                                 | Guide                                                   |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
-| [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md) | GitHub Action metadata, implementation and caller tests.             | [Build a GitHub Action](./guides/code-github-action.md) |
-| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/)      | GitHub Actions triggers, permissions, jobs, and reusable workflows.  | —                                                       |
-| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/)              | npm package identity, tarball validation, channels, and publication. | —                                                       |
-| [`tanaab-release-author`](./skills/release-author/)                        | Changelog-backed GitHub Release drafts and readiness checks.         | —                                                       |
+| Skill                                                                          | Owns                                                                 | Guide                                                             |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md)     | GitHub Action metadata, implementation and caller tests.             | [Build a GitHub Action](./guides/code-github-action.md)           |
+| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/README.md) | GitHub Actions triggers, permissions, jobs and reusable workflows.   | [Write a GitHub Actions workflow](./guides/ci-github-workflow.md) |
+| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/)                  | npm package identity, tarball validation, channels, and publication. | —                                                                 |
+| [`tanaab-release-author`](./skills/release-author/)                            | Changelog-backed GitHub Release drafts and readiness checks.         | —                                                                 |
 
 ### Documentation and meta
 

@@ -32,7 +32,7 @@ Vue owns reusable behavior. VitePress owns the page that presents it, its place 
 
 ## GitHub Actions
 
-When another repository needs to invoke the same operation, a reusable action can expose inputs and outputs through `action.yml`. For a Bun-backed action, prefer a composite wrapper around a committed JavaScript build. When the change is which checks run on a pull request, or which job receives a credential, edit the calling workflow. [Action guide](../old/guides/code-github-action-guide.md) · [Workflow guide](../old/guides/ci-github-workflow-guide.md)
+When another repository needs to invoke the same operation, a reusable action can expose inputs and outputs through `action.yml`. For a Bun-backed action, prefer a composite wrapper around a committed JavaScript build. When the change is which checks run on a pull request, or which job receives a credential, edit the calling workflow. [Action guide](../guides/code-github-action.md) · [Workflow guide](../guides/ci-github-workflow.md)
 
 ## Host plugins
 
