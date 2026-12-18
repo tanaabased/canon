@@ -4,12 +4,12 @@ Use these criteria for JavaScript or TypeScript unit and component tests, includ
 
 ## Direct-Test Pattern
 
-Apply the shared [Testing Defaults](../old/standards/code-stack-preferences.md#testing-defaults) for tools, test placement, naming, and coverage.
+Apply the shared [Testing Defaults](../standards/code-stack-preferences.md#testing-defaults) for tools, test placement, naming, and coverage.
 
 - Keep each spec scoped to one helper surface and assert observable return values or narrow boundary behavior.
 - Hoist tests only when their implementation is also hoisted or the coverage is intentionally cross-scope.
 - When TypeScript is present, make sure the repo's test command discovers `.spec.ts` and run `typecheck` separately from the test runner.
-- Apply the shared [admission and retention gate](../old/standards/verification-boundaries.md#assertion-strength). Identify the consequential wrong decision, transformation, or effect and how the assertion rejects it; a helper's existence does not require its own test. Remove low-value cases without replacement when their maintenance cost exceeds the protection, even if they are unique and fast.
+- Apply the shared [admission and retention gate](../standards/verification-boundaries.md#assertion-strength). Identify the consequential wrong decision, transformation, or effect and how the assertion rejects it; a helper's existence does not require its own test. Remove low-value cases without replacement when their maintenance cost exceeds the protection, even if they are unique and fast.
 - Keep isolated edge cases in units and retain component coverage where real internal wiring can fail despite correct individual helpers. Packaging, installed CLI behavior, and native-host integration use their respective owners' criteria even when the test is written in JavaScript or TypeScript.
 - Compare meaningful failures before retaining permutations. Keep distinct consequential failures, not a case for every combination; testing a third-party dependency's own guarantees belongs upstream.
 - Audit fixture size and coupling independently of runtime. Exercise pure validation directly instead of preparing a whole dispatch or installation fixture. A component must exercise real internal cooperation, but needs no filesystem, OS, or process setup unless that boundary is the subject. Shrink setup to the behavior it proves.
@@ -19,7 +19,7 @@ Apply the shared [Testing Defaults](../old/standards/code-stack-preferences.md#t
 
 ### Assert According to Contract Strength
 
-- Apply [Assertion Strength](../old/standards/verification-boundaries.md#assertion-strength): test observable decisions and effects against an independently defined contract, and reserve exact implementation details for cases where those details are contractual.
+- Apply [Assertion Strength](../standards/verification-boundaries.md#assertion-strength): test observable decisions and effects against an independently defined contract, and reserve exact implementation details for cases where those details are contractual.
 - When order is not part of the contract, compare membership rather than array position.
 
 ### Keep Prose Assertions With Their Owner
@@ -40,7 +40,7 @@ Apply the shared [Testing Defaults](../old/standards/code-stack-preferences.md#t
 
 - Inject clocks, delays, schedulers, subprocesses, network clients, and similar boundaries when unit-testing orchestration.
 - Avoid fixed sleeps and assertions that nothing happened after an arbitrary number of milliseconds.
-- Use the [shared testing layers](../old/standards/code-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](../old/guides/test-writing-leia-scenarios.md).
+- Use the [shared testing layers](../standards/code-stack-preferences.md#testing-defaults) to place native-boundary coverage: a component may use a small isolated filesystem, socket, or process fixture when that contract is the subject; installed functional flows belong in the owning [Leia scenario](../guides/test-writing-leia-scenarios.md).
 
 ### Test Adapters Without Re-Testing Dependencies
 
@@ -61,10 +61,3 @@ Apply the shared [Testing Defaults](../old/standards/code-stack-preferences.md#t
 - **Canonical version versus release literal:** assert `runVersion() === packageJson.version`; use a synthetic value such as `9.8.7-test` when testing propagation or mismatch handling.
 - **Injected time versus fixed sleep:** pass a fake clock or scheduler and assert the requested deadline or callback; do not sleep and infer success from a timing window.
 - **Local adapter versus dependency behavior:** stub the dependency for local mapping and policy decisions; exercise real internal wiring in a bounded component, and installed compatibility through the owning Leia scenario.
-
-## Starter Shapes
-
-- `transform-unit.js` is the starter shape for pure or mostly pure transformation helpers.
-- `async-boundary-unit.js` is a function-shape starter that reads a filesystem boundary and passes data to smaller helpers. Its filename does not classify tests: inject the read for strict units and use an isolated filesystem fixture for a component exercising the native contract.
-- Both starters prefer early returns, straight-line derived constants, and minimal mutation.
-- When imports are needed, group them in built-in, external, and local blocks with a single blank line between blocks.

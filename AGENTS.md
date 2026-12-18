@@ -61,9 +61,9 @@
 - For files in root `guides/`, `references/`, and `ideas/` with a clear primary standard, use `<id>-<subject>` in kebab-case. Omit skill types such as `advisor`. Use a descriptive name when ownership is shared or still open. Keep required filenames such as `README.md`.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
-- Shared coding-stack defaults for runtime, frameworks, and tooling live in `old/standards/code-stack-preferences.md`.
-- Shared JS/TS/Bun repo-structure guidance for code-bearing surfaces lives in `old/guides/code-javascript-repo-structure.md`.
-- Shared JS/TS function-shape guidance lives in [Modules and functions](./old/guides/code-javascript-guide.md#modules-and-functions).
+- Use [Coding](./standards/coding.md) for language, runtime and checks, [Testing](./standards/testing.md) for test boundaries, and [Naming](./standards/naming.md) for filenames. Remaining framework and tool defaults live in `old/standards/code-stack-preferences.md`.
+- Use [Projects](./standards/projects.md) for capability ownership and hoisting. JS/TS/Bun layout examples live in `old/guides/code-javascript-repo-structure.md`.
+- Use the [function guide](./guides/code-typescript-function.md) for individual JavaScript and TypeScript implementations and the [unit test guide](./guides/test-typescript-unit.md) for isolated behavior.
 - Apply [Documentation Standards](./old/standards/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
 - Shared CLI, README, and frontend preference canon lives in `old/guides/code-cli-style.md`, [the README guide](./old/guides/docs-readme-guide.md), and [frontend defaults](./old/standards/code-stack-preferences.md#frontend-defaults).
 - Apply that repo-structure guidance in every code-bearing scope, including individual skills, together with the Canon placement rules here.

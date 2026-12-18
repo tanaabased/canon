@@ -142,5 +142,7 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 - `$tanaab-github-workflow-advisor` for triggers, job structure, permissions and gates.
 - `$tanaab-release-author` for release readiness, tag selection and release drafts.
-- `$tanaab-javascript-advisor` for shared JavaScript or TypeScript conventions and tooling.
+- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
+- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
+- `$tanaab-javascript-advisor` for module boundaries and project tooling.
 - `$tanaab-readme-advisor` to write, review or normalize action READMEs, artwork, catalog pages and companion documents.

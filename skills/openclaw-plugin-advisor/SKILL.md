@@ -36,7 +36,9 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Related skills
 
-- `$tanaab-javascript-advisor` for implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.
+- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
+- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
+- `$tanaab-javascript-advisor` for JavaScript and TypeScript module boundaries, Bun workspaces and project tooling.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
 - `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.
 
@@ -57,13 +59,10 @@ Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **co
 
 ## Bundled Resources
 
-- `$tanaab-javascript-advisor` for JS/TS implementation and direct tests.
-- `$tanaab-javascript-advisor`: Bun, TypeScript, lint, format, package identity, and repository baseline
 - `$tanaab-github-workflow-advisor`: independent workflow graph, permission, job, matrix, and reusable-workflow ownership
 - `$tanaab-readme-advisor`: repository entry-surface selection and authoring
 - [Release destinations](./references/release-destinations.md): shared product-surface-to-release-destination routing
 - [JavaScript repo structure](./old/guides/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
 - [Coding stack preferences](./old/standards/code-stack-preferences.md): Bun-first runtime and npm identity defaults
-- [JavaScript function data flow](./old/guides/code-javascript-guide.md#modules-and-functions): function shape and mutation boundaries
 - [Inline code and API documentation](./old/guides/docs-inline-code-and-api.md): public-contract and comment guidance
 - [Leia Markdown scenarios](./old/guides/test-writing-leia-scenarios.md): conditional end-to-end scenario contract

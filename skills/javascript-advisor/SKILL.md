@@ -1,6 +1,6 @@
 ---
 name: tanaab-javascript-advisor
-description: Tanaab-based guidance for implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.
+description: Design or review JavaScript and TypeScript module boundaries. Configure Bun workspaces, dependencies, lint, formatting and type checks.
 license: MIT
 metadata:
   type: advisor
@@ -17,6 +17,8 @@ metadata:
 # JavaScript Advisor
 
 ## Workflow
+
+Use this advisor for module and package structure or project tooling. For individual function changes or isolated test cases, use the corresponding [related skill](#related-skills) directly. Inspect functions and tests here only as evidence of module boundaries, placement and discovery.
 
 1. Before making the requested change, read `contributors/javascript.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
 2. If the guide is absent, read the [bundled guide](./references/javascript.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
@@ -36,6 +38,9 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Related skills
 
+- `$tanaab-typescript-function-advisor` for JavaScript or TypeScript function contracts and data flow.
+- `$tanaab-typescript-unit-test-advisor` for isolated behavior and assertions.
+
 - `$tanaab-javascript-cli-advisor` for building JavaScript and TypeScript CLI entrypoints, parsers, help, and package artifacts with Bun.
 - `$tanaab-vue-advisor` for changing Vue 3 components, their behavior tests, playgrounds, and library exports.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
@@ -49,7 +54,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Review Criteria
 
 - **Inspect:** Inspect owning scopes, entrypoints, libraries, utilities, types, imports, workspace manifests, tests, dependencies, scripts, and Bun metadata.
-- **Compare:** Check behavior, module boundaries, merge semantics, test placement, and the applicable lint, format, and TypeScript layers against the adopted guide.
+- **Compare:** Check module boundaries, test placement and runner discovery, and the applicable lint, format, and TypeScript layers against the adopted guide.
 - **Recommend:** Preserve cohesive owners and justified flat layouts. Tighten a boundary, extract a helper, or remove dead code when the evidence warrants it. Refresh lockfiles from their owning manifests.
 
 ## Bundled Resources
@@ -58,9 +63,6 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 - [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): Bun-first JavaScript and TypeScript runtime defaults
 - [./old/guides/docs-inline-code-and-api.md](./old/guides/docs-inline-code-and-api.md): sparse inline-comment and public-contract doc guidance for code-bearing surfaces
 - [./old/guides/code-javascript-repo-structure.md](./old/guides/code-javascript-repo-structure.md): owning scopes plus `bin/`, `lib/`, `scripts/`, `utils/`, `test/`, and hoisting rules
-- [./references/javascript-function-tests.md](./references/javascript-function-tests.md): local direct-test defaults for helper-shaped JavaScript and TypeScript code
-- [./templates/transform-unit.js](./templates/transform-unit.js): starter shape for pure or mostly pure transformation helpers
-- [./templates/async-boundary-unit.js](./templates/async-boundary-unit.js): starter shape for narrow boundary-reading helpers
 - [./references/ci-bun-unit-test-workflow-example.yml.md](./references/ci-bun-unit-test-workflow-example.yml.md): starter `.github/workflows/pr-unit-tests.yml` for the canonical direct-test path
 - [./references/release-bun-npm-workflow-example.yml.md](./references/release-bun-npm-workflow-example.yml.md): starter `release.yml` for trusted npm publication from a Bun-managed package
 

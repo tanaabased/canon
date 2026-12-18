@@ -93,15 +93,17 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Code and interface authoring
 
-| Skill                                                                 | Owns                                                                      | Guide |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----- |
-| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.  | —     |
-| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.    | —     |
-| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning. | —     |
-| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                            | —     |
-| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety. | —     |
-| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                         | —     |
-| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.       | —     |
+| Skill                                                                                    | Owns                                                                      | Guide                                                                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)                          | Codex plugin packaging, validation, npm delivery, and archive migration.  | —                                                                                 |
+| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)                              | Module boundaries, Bun workspaces and project tooling.                    | —                                                                                 |
+| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)                      | JavaScript and TypeScript CLI source, distribution, help, and versioning. | —                                                                                 |
+| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/)                    | Native OpenClaw plugin authoring and delivery.                            | —                                                                                 |
+| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)                                | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety. | —                                                                                 |
+| [`tanaab-typescript-function-advisor`](./skills/typescript-function-advisor/README.md)   | Function contracts, data flow, errors and mutation.                       | [Write a TypeScript or JavaScript function](./guides/code-typescript-function.md) |
+| [`tanaab-typescript-unit-test-advisor`](./skills/typescript-unit-test-advisor/README.md) | Isolated behavior, assertions, fixtures and unit test discovery.          | [Write a TypeScript or JavaScript unit test](./guides/test-typescript-unit.md)    |
+| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)                                | VitePress documentation and static-site surfaces.                         | —                                                                                 |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/)                                            | Vue 3 components, behavior tests, docs examples, and npm libraries.       | —                                                                                 |
 
 ### GitHub and delivery
 

@@ -27,7 +27,7 @@
       "Use $tanaab-repo-review to review this repository with the applicable advisors and prioritize fixes in chat.",
       "Use $tanaab-repo-review to compare advisor findings across this workflow. Where do responsibilities overlap or handoffs break?",
       "Use $tanaab-repo-review to review the tests with applicable advisors and identify which behaviors they could not assess.",
-      "Use $tanaab-javascript-advisor to add Bun-run tests for TypeScript utility functions in utils/.",
+      "Use $tanaab-typescript-unit-test-advisor to add focused tests for TypeScript utility functions in utils/.",
       "Use $tanaab-javascript-advisor to standardize a JavaScript and TypeScript Bun workspace monorepo, including package boundaries, formatting, type-checking, and baseline scripts.",
       "Use $tanaab-github-workflow-advisor to create a Tanaab-approved GitHub Actions release workflow.",
       "Use $tanaab-readme-advisor to tighten a repository README around its primary user journey while preserving complete reference material.",

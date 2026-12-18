@@ -3,7 +3,7 @@
 ## First principles
 
 - **Start with the code someone will maintain.** Extend the language and layout of the owning package or component when they fit the change. A new feature should be possible to review without migrating its neighbors. [Repository structure](../old/guides/code-javascript-repo-structure.md)
-- **Use the smallest implementation that fits the job.** A shell wrapper can hand work to an existing program. Parsing, validation, and decisions that need independent tests belong in functions with explicit inputs. [Modules and functions](../old/guides/code-javascript-guide.md#modules-and-functions)
+- **Use the smallest implementation that fits the job.** A shell wrapper can hand work to an existing program. Parsing, validation, and decisions that need independent tests belong in functions with explicit inputs. [Functions](../guides/code-typescript-function.md)
 - **Honor the consumer’s environment.** We can develop with Bun and ship to someone using Node, a browser, or a plugin host. Choose APIs and verify the shipped entrypoint against the environment we promise to support. [Testing consumer runtimes](../standards/testing.md#consumer-runtime)
 
 ## What we use
@@ -20,7 +20,7 @@
 
 ## Modules and packages
 
-Use Bun for development where the tools support it. Keep the language of the scope you are editing. TypeScript fits a package that already uses it, an external interface that requires it, or an explicit project choice. For example, adding YAML validation to a JavaScript library can be an ordinary JavaScript change. Use ESLint for code quality, Prettier for formatting, and a separate type check for TypeScript. [JavaScript and TypeScript guide](../old/guides/code-javascript-guide.md)
+Follow [Coding](../standards/coding.md#language-and-runtime) for language and runtime selection and [project checks](../standards/coding.md#javascript-and-typescript-checks). For example, adding YAML validation to a JavaScript library can be an ordinary JavaScript change.
 
 ## Command-line tools
 

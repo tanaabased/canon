@@ -1,7 +1,7 @@
 interface:
   display_name: 'JavaScript Advisor'
-  short_description: 'Tanaab-based guidance for JavaScript and TypeScript.'
+  short_description: 'Check module boundaries, Bun workspaces and project tooling.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-javascript-advisor for implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.'
+  default_prompt: 'Use $tanaab-javascript-advisor for JavaScript and TypeScript module boundaries, Bun workspaces and project tooling.'

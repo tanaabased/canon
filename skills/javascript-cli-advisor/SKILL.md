@@ -36,7 +36,9 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Related skills
 
-- `$tanaab-javascript-advisor` for implementing JavaScript, TypeScript, and Bun modules and maintaining workspace, lint, formatting, and type-check baselines.
+- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
+- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
+- `$tanaab-javascript-advisor` for JavaScript and TypeScript module boundaries, Bun workspaces and project tooling.
 - `$tanaab-shell-cli-advisor` for changing Bash and PowerShell commands, wrappers, argument handling, streams, and shell safety.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
 
