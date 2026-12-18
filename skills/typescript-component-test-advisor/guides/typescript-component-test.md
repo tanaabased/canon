@@ -1,0 +1,1 @@
+../../../guides/test-typescript-component.md

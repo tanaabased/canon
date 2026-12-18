@@ -1,0 +1,9 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
+interface:
+  display_name: 'TypeScript Module Advisor'
+  short_description: 'Check imports, exports and ownership across JS and TS modules.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-typescript-module-advisor to review report.ts for accidental exports and dependencies on the CLI.'

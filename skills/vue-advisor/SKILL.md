@@ -38,7 +38,8 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests. Keep rendered interactions in the Vue suite.
-- `$tanaab-javascript-advisor` for JavaScript and TypeScript module boundaries, Bun workspaces and project tooling.
+- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
+- `$tanaab-javascript-advisor` for Bun workspace and tooling configuration.
 - `$tanaab-vitepress-advisor` for editing VitePress pages, navigation, site config, and local subthemes.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
 

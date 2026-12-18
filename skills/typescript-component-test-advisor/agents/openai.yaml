@@ -1,0 +1,9 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
+interface:
+  display_name: 'TypeScript Component Test Advisor'
+  short_description: 'Test how TypeScript and JavaScript modules work together.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-typescript-component-test-advisor to review the tests for the report loader. Would they catch it bypassing the parser?'

@@ -143,3 +143,4 @@ Include the proposed document edits in the adoption offer. Check both documents 
 ## Related skills
 
 - `$tanaab-typescript-function-advisor` to change the underlying decision.
+- `$tanaab-typescript-component-test-advisor` for tests of real collaboration across the subsystem.

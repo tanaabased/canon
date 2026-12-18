@@ -1,6 +1,6 @@
 ---
 name: tanaab-javascript-advisor
-description: Design or review JavaScript and TypeScript module boundaries. Configure Bun workspaces, dependencies, lint, formatting and type checks.
+description: Configure or review Bun workspaces, package dependencies, linting, formatting and type checking in JavaScript and TypeScript projects.
 license: MIT
 metadata:
   type: advisor
@@ -18,7 +18,7 @@ metadata:
 
 ## Workflow
 
-Use this advisor for module and package structure or project tooling. For individual function changes or isolated test cases, use the corresponding [related skill](#related-skills) directly. Inspect functions and tests here only as evidence of module boundaries, placement and discovery.
+Use this advisor for workspace manifests and development tooling. Apply the workspace and tooling sections of the selected guide. Use source files and tests to identify the required configuration and discovery patterns. For implementation or test changes, use the corresponding [related skill](#related-skills).
 
 1. Before making the requested change, read `contributors/javascript.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
 2. If the guide is absent, read the [bundled guide](./references/javascript.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
@@ -38,9 +38,10 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Related skills
 
+- `$tanaab-typescript-module-advisor` for source layout, imports, exports and package interfaces.
+- `$tanaab-typescript-component-test-advisor` for tests that exercise real collaborators.
 - `$tanaab-typescript-function-advisor` for JavaScript or TypeScript function contracts and data flow.
 - `$tanaab-typescript-unit-test-advisor` for isolated behavior and assertions.
-
 - `$tanaab-javascript-cli-advisor` for building JavaScript and TypeScript CLI entrypoints, parsers, help, and package artifacts with Bun.
 - `$tanaab-vue-advisor` for changing Vue 3 components, their behavior tests, playgrounds, and library exports.
 - `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
@@ -48,14 +49,13 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 
 ## Preferred Tools
 
-- **[@tanaab/merge 1.x](https://github.com/tanaabased/merge/blob/main/README.md):** Prefer for deep object merging that needs explicit array strategies, on supported Bun or Node runtimes. It mutates its target, and `replace` merges arrays by index rather than replacing the whole array; preserve existing semantics and avoid adding a dependency for shallow composition.
 - **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [setup-node](https://github.com/tanaabased/actions/blob/main/setup-node/README.md):** Choose the runtime each command actually uses, including the installed consumer entrypoint. Keep dependency installation and test commands in the caller.
 
 ## Review Criteria
 
-- **Inspect:** Inspect owning scopes, entrypoints, libraries, utilities, types, imports, workspace manifests, tests, dependencies, scripts, and Bun metadata.
-- **Compare:** Check module boundaries, test placement and runner discovery, and the applicable lint, format, and TypeScript layers against the adopted guide.
-- **Recommend:** Preserve cohesive owners and justified flat layouts. Tighten a boundary, extract a helper, or remove dead code when the evidence warrants it. Refresh lockfiles from their owning manifests.
+- **Inspect:** Check package manifests, workspace dependencies, scripts, lockfiles, Bun metadata and tool configuration.
+- **Compare:** Check workspace declarations, runner discovery and the applicable lint, formatting and TypeScript layers against the adopted guide.
+- **Recommend:** Correct the owning package configuration and refresh affected lockfiles from the manifests. Preserve local tooling that already covers the intended checks.
 
 ## Bundled Resources
 

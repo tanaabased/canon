@@ -141,3 +141,4 @@ Include the proposed document edits in the adoption offer. Check both documents 
 ## Related skills
 
 - `$tanaab-typescript-unit-test-advisor` to write or review focused tests for the function.
+- `$tanaab-typescript-module-advisor` for imports, exports and responsibilities across modules.

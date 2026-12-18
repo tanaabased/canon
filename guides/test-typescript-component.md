@@ -1,0 +1,124 @@
+---
+standard: test
+owner: test
+tags: [test, typescript, javascript, component, fixtures]
+status: needs-review
+---
+
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
+
+# Write a TypeScript or JavaScript component test
+
+**STANDARD:** [Testing](../standards/testing.md)
+
+## Why
+
+Two parts of a system can pass their own tests and still disagree about a default, a file format or an error. A component test exercises those parts together through the interface their caller uses. It can catch a broken handoff without installing the entire product.
+
+## Before you start
+
+Identify the supported call and a failure that isolated tests could miss. Check the local runner, setup, loaders and discovery patterns. Use the project's dependency setup if needed. For a Bun project with a committed lockfile, run this at the lockfile root.
+
+```sh
+# should install the versions selected by the project
+bun install --frozen-lockfile
+```
+
+## Steps
+
+1. Trace one request from the caller through the real collaborators to an observable result or effect. Name the mistake that could happen between them. Skip another test if existing coverage already protects that behavior.
+2. Pick input that makes the correct result differ from a plausible mistake. For example, choose a nondefault option whose loss would change the result. Determine the expected outcome independently of the implementation.
+3. Keep the collaborators under test real. Substitute only incidental dependencies and external services. Set up the smallest fixture that preserves the relevant behavior.
+4. Invoke the subsystem through its normal interface. Check the result, error or external effect the caller relies on. When relevant, check what survives failure or what a second invocation changes.
+5. Run the test in isolation and in the intended suite. Check that the runner discovers it and that state from another test cannot determine the outcome.
+
+## Rules
+
+### Choose the boundary
+
+| Risk                                                             | Appropriate check                                                                     |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| An isolated parser accepts a bad value.                          | A unit test with direct inputs.                                                       |
+| A loader passes encoded text to the parser or forgets an option. | A component test with the real loader and parser.                                     |
+| A Vue interaction emits the wrong event.                         | The project's Vue component suite, using Vue Test Utils and Vitest where appropriate. |
+| An installed command cannot load its dependencies.               | An isolated consumer or installed journey, using Leia where it fits.                  |
+
+Use the boundary each assertion exercises, even in a mixed file. A component can be entirely in memory. A single file or class can also own the interaction with a native API. Avoid adding a component suite solely because one function calls another.
+
+### Fixtures and evidence
+
+- Keep real internal decisions in the path. A fake service supplies a response or records an effect. It must leave the code under test responsible for making the decision.
+- Use a real temporary directory, socket or child process when its native behavior is the point. Isolate resources per test. Register cleanup immediately after acquisition with a teardown hook or a `finally` block so a failed assertion leaves no files, handles or child processes behind. Control incidental time and avoid fixed sleeps.
+- Check meaningful results. For a file update, read back the file and check any required preservation of content or mode. For a rejected request, check the protected effect never happened. Assert call order or exact messages only when the contract requires them.
+- Preserve distinct safety, recovery and compatibility checks. Shrink fixtures and remove redundant permutations before extending timeouts. Move isolated edge cases into unit tests when the wiring adds no evidence.
+
+### Placement and discovery
+
+Keep the test with the subsystem, using the existing suite's language and conventions. Reserve root-level coverage for root-owned behavior or intentional cross-package tests. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
+
+If separate selection is useful, choose patterns that avoid double execution. A broad `**/*.spec.ts` pattern also matches `**/*.component.spec.ts`. Check the exclusions as well as the includes. Check any platform-specific suite separately. A test that asserts file permissions may belong in a native OS suite even when the rest of the subsystem is portable. Keep existing build and fixture preparation when running a subset.
+
+## Examples
+
+A reader loads a list of names from text. A fake reader returns raw lines. The real loader must select the requested file and the real parser must remove blank lines and whitespace. In this project, the runner supports TypeScript imports and the spec sits next to `report.ts`.
+
+```ts
+import assert from 'node:assert/strict';
+
+import { loadNames } from './report.ts';
+
+describe('report', () => {
+  it('should return the nonblank names from the selected report', async () => {
+    const files = new Map([['team.txt', ' Jo\n\nSam ']]);
+    const names = await loadNames('team.txt', async (path) => files.get(path) ?? '');
+    assert.deepEqual(names, ['Jo', 'Sam']);
+  });
+});
+```
+
+A plain JavaScript suite can use the same test with its local import path. If the contract concerns file encoding or permissions, exercise the filesystem adapter in a temporary directory instead.
+
+### Option forwarding
+
+Suppose a merge operation combines arrays by index unless the caller chooses another fallback. Test the outer operation with `[80]`, `[443]` and a fallback of `concat`. Expect `[80, 443]`. A wrapper that drops the option produces `[443]`, even when every direct test of the array helper passes. One such case can cover forwarding without repeating the helper's full strategy matrix.
+
+## Violations
+
+This test bypasses both collaborators. It would pass even if the loader stopped calling the parser.
+
+```js
+const load = async () => ['Jo', 'Sam'];
+assert.deepEqual(await load('team.txt'), ['Jo', 'Sam']);
+```
+
+**Corrected:**
+
+```js
+const names = await loadNames('team.txt', async () => ' Jo\n\nSam ');
+assert.deepEqual(names, ['Jo', 'Sam']);
+```
+
+## Verification
+
+Identify a wrong handoff the assertion would reject. For the report example, returning raw lines would leave whitespace and an empty name. In a disposable copy you can try that mistake, confirm the intended assertion fails, then restore the implementation and rerun. During a read-only review, trace the failure without editing the target.
+
+Use the owning package's actual commands. For example, with Bun and Mocha and a separate component suite, run from the package root.
+
+```sh
+# should run the selected test with its real collaborators
+bun run --bun mocha report.component.spec.ts
+
+# should discover the same case in the component suite
+bun run test:component
+
+# should pass the project's lint and formatting checks
+bun run lint
+
+# should check types when the project includes the test
+bun run typecheck
+```
+
+For a combined suite, run its normal test command. Confirm the expected cases actually ran, rerun to check repeatability and inspect cleanup. Report unavailable checks and any untested boundary.

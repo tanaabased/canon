@@ -144,5 +144,6 @@ Include the proposed document edits in the adoption offer. Check both documents 
 - `$tanaab-release-author` for release readiness, tag selection and release drafts.
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
-- `$tanaab-javascript-advisor` for module boundaries and project tooling.
+- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
+- `$tanaab-javascript-advisor` for Bun workspace and tooling configuration.
 - `$tanaab-readme-advisor` to write, review or normalize action READMEs, artwork, catalog pages and companion documents.
