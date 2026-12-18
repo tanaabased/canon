@@ -92,7 +92,7 @@ Offer to seed the whole guide when absent. On adoption, connect it to `CONTRIBUT
 - `[manual]` Keep each entry to a short bullet: **linked tool and necessary compatibility minimum or range — when to prefer it; material exceptions.** Follow [compatibility and link guidance](./docs-authoring.md#compatibility-and-links): link maintained upstream docs and avoid patch-pinned documentation URLs. Include runtime, behavioral, or platform limits when they affect selection.
 - `[manual]` When a workflow chooses a tool, require [Tool Selection](./tool-selection.md) at that decision.
 - `[manual]` Keep selection policy with the narrowest skill owner and mechanics upstream. Reference the entry from the workflow or lifecycle that uses it; update affected templates and remove contradictory defaults in the same change. A broader catalog may link the same tools for discovery without repeating their contracts.
-- `[manual]` When the skill has Review Criteria, connect its concrete adoption and version-freshness checks to Preferred Tools and require [Preferred Tool Assessment](./review-standard.md#preferred-tool-assessment) before that assessment. Keep tool-specific compatibility and behavior checks with the owning skill.
+- `[manual]` When the skill has Review Criteria, connect its concrete adoption and version-freshness checks to Preferred Tools and require [Preferred Tool Assessment](./tool-selection.md#preferred-tool-assessment) before that assessment. Keep tool-specific compatibility and behavior checks with the owning skill.
 
 ## Resource Placement Rules
 
@@ -142,7 +142,7 @@ Offer to seed the whole guide when absent. On adoption, connect it to `CONTRIBUT
 - `[warn]` Prefer references for detailed facts, schemas, and long examples instead of stuffing them into `SKILL.md`.
 - `[warn]` Prefer scripts when deterministic reliability matters or the same code keeps being rewritten.
 - `[warn]` Keep bundled references one hop from `SKILL.md`; link to them directly instead of hiding them behind deeper navigation.
-- `[manual]` Skills that deliver issue-backed commits must link to the shared [commit-subject convention](../../guides/work-commit-subject.md) from their authoring workflow rather than duplicating its rules.
+- `[manual]` Skills that deliver issue-backed commits must link to the shared commit-subject guide for issue-backed work from their authoring workflow rather than duplicating its rules.
 - `[manual]` For `coding` skills, load the [documentation change gate](./docs-authoring.md#documentation-change-gate) before deciding whether prose needs to change. Keep documentation-specific guidance reachable from `## Documentation`; `## Bundled Resources` is an inventory, not the primary discovery path. A required lifecycle section is not a requirement to change docs on every task.
 - `[manual]` For `coding` skills, testing artifacts belong in `## Testing` even when they are README- or Markdown-backed, unless the skill explicitly treats them as durable user-facing examples.
 - `[manual]` For `coding` skills, `Documentation` and `Testing` should each describe one canonical mechanism and one minimal example when an example materially shapes the skill.

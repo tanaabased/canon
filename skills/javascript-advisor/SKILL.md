@@ -44,7 +44,7 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Preferred Tools
 
 - **[@tanaab/merge 1.x](https://github.com/tanaabased/merge/blob/main/README.md):** Prefer for deep object merging that needs explicit array strategies, on supported Bun or Node runtimes. It mutates its target, and `replace` merges arrays by index rather than replacing the whole array; preserve existing semantics and avoid adding a dependency for shallow composition.
-- **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [setup-node](https://github.com/tanaabased/actions/blob/main/setup-node/README.md):** Select runtimes through [Test Runtimes](./guides/test-consumer-runtime.md). Keep dependency installation and test commands in the caller.
+- **Tanaab Actions 1.x — [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) and [setup-node](https://github.com/tanaabased/actions/blob/main/setup-node/README.md):** Choose the runtime each command actually uses, including the installed consumer entrypoint. Keep dependency installation and test commands in the caller.
 
 ## Review Criteria
 

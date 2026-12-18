@@ -96,4 +96,11 @@ jobs:
 
 ## Verification
 
-Inspect the packed manifest, exports, runtime dependencies, and package files. Exercise the supported consumer entrypoint outside the checkout. Confirm the release event, selected dist-tag, trusted publisher, tarball path, and dry-run result. Before retrying a release, establish which destinations succeeded and retry the failed destination from the original release commit.
+Inspect the packed manifest, exports, runtime dependencies, and package files. Install the candidate tarball outside the checkout. Run its executable and exercise each promised public import under its declared runtime. For example, for a Node package named `example-tool` with an ESM export, run this in the consumer project.
+
+```sh
+# should load the installed package through its public export
+node --input-type=module -e "import 'example-tool'"
+```
+
+Confirm the release event, selected dist-tag, trusted publisher, tarball path, and dry-run result. Before retrying a release, establish which destinations succeeded and retry the failed destination from the original release commit.

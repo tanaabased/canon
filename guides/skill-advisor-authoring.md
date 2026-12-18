@@ -37,11 +37,15 @@ Decide whether the skill needs bundled commands before processing the templates.
 
 ## Rules
 
-- Keep one concern per advisor. Extend an existing advisor when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+- Extend an existing advisor when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
 - Check that a human can follow the primary guide and its resources to complete and verify the task without reading `SKILL.md`. The advisor selects that guide, finds targets and applies the requested mode.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 
 ### Primary guidance
+
+Check the [scope of the change](../standards/skills.md#primary-guidance) before choosing a guide. Can a contributor request the work, find its review targets, verify the result and adopt the guidance independently? If two tasks have different answers, try separate guides. Give each an advisor when it benefits from its own discovery, review or normalization.
+
+For example, writing a TypeScript function and testing it can be separate requests with different review targets. Running the project’s formatter is a shared check. Keep it in verification wherever it applies. Try the narrowest request against the proposed guide. A contributor writing one function should never have to adopt a workspace setup guide.
 
 Choose one row before processing the templates. Apply the adoption decision to both `SKILL.md` and `README.md`.
 

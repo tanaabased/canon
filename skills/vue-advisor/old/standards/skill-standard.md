@@ -1,1 +1,0 @@
-../../../../old/standards/skill-standard.md

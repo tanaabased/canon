@@ -102,7 +102,7 @@ const items = values.item ?? env.TANAAB_ITEM?.split(',') ?? [];
 - Use a [Leia](https://github.com/lando/leia) scenario for observable behavior through the actual command or installed host. Keep setup local to the example and assert the effect a user depends on.
 - Consider adding `examples/AGENTS.md` separately when the suite needs durable examples-local editing rules.
 - Use the shared testing layers: keep parser decisions in units and command wiring with injected external services in bounded components. Leia owns installed CLI product flows; reuse the existing runner for internal coverage.
-- When the CLI ships as a built artifact, run Leia against its executable entrypoint under the declared consumer runtime, following Test Runtimes.
+- When the CLI ships as a built artifact, run Leia against its executable entrypoint outside the checkout under the declared consumer runtime. For Node targets, avoid Bun overrides that redirect the executable’s shebang.
 - Retain distinct option/precedence, stdin, exit-status, stream, and file-effect contracts after consolidation. Parser edge cases belong in cheaper focused tests; installed cases must expose an entrypoint, packaging, or consumer-runtime failure those tests cannot catch. Repeated help snapshots or an install per parser permutation add little evidence unless the rendered text or installation difference is itself contractual.
 
 Minimal generic example:

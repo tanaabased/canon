@@ -52,6 +52,8 @@ Any skill can use a marker to identify a candidate template. Match it only again
 
 ## Primary guidance
 
+An advisor owns one independently useful change. A contributor should be able to adopt its guidance without taking on unrelated tasks. A check shared by several tasks can belong in each guide without needing its own advisor.
+
 Before writing an advisor, have a primary guide for each target type. Each advisor selects one primary guide per target before acting in any mode. Read it in full. Stop for that target if the selected guide is unreadable. The advisor finds targets, applies the requested mode and supplies the resources needed to follow the guide.
 
 A human must be able to complete and verify the task without opening `SKILL.md`. Put the procedure, criteria, examples and verification in the guide. Keep instructions for filling a template with the fields they govern.
@@ -152,3 +154,12 @@ Keep the public namespace in `name`. Store the following fields under `metadata`
 An advisor inherits `standard`, `owner` and `tags` from its bundled primary guides. For a single guide, copy those fields. For several guides, require agreement on each of `standard` and `owner`, including whether it is present. Resolve disagreements before combining guides. Use the union of their tags, once each, with the standard ID first when assigned. Supporting guides and other resources contribute no metadata.
 
 To select documentation advisors, filter on `type: advisor` and `standard: docs`. To find JavaScript across domains, filter on the `javascript` tag.
+
+## Notes to organize
+
+### Migration candidates
+
+Open questions for Canon #144. Exclude these proposals from compliance checks.
+
+- **Invocation.** Compare the Codex presentation template, Cloud Reader Format Probe and the OpenClaw discovery example. Which jobs should match an ordinary request, require an explicit request by purpose, or require a named invocation? Check installed visibility, selection and delegation separately. Hiding an advisor can remove Repo Review coverage. Invocation alone grants no write permission.
+- **Adoption during renames.** Compare the previous advisor format with Guide adoption above. How should a renamed or split advisor discover an earlier contributor path without silently replacing local decisions or creating competing guides? Test both contributor links, nested targets, refusal and a requested refresh. Leave the old copy intact until the repository chooses a transition.

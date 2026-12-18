@@ -87,7 +87,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Omit Windows runners unless the user or repository policy explicitly identifies Windows CI as a maintained surface; a PowerShell script, wrapper, or template alone is not sufficient evidence.
 - When Windows CI is explicitly required, use a supported versioned runner label selected for that repository and never `windows-latest`.
 
-For runtime setup and testing the shipped entrypoint, use [Testing consumer runtimes](../../guides/test-consumer-runtime.md).
+Exercise the installed entrypoint under the runtime promised to consumers. A Bun development check alone cannot establish Node compatibility. When a tool must run under Bun, select it explicitly. Keep `--bun` out of Node compatibility checks because it can redirect child `node` calls.
 
 Use the [Leia authoring guide](../guides/test-writing-leia-scenarios.md) for operational scenarios.
 

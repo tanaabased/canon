@@ -1,1 +1,0 @@
-../../../guides/work-commit-subject.md

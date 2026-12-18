@@ -6,6 +6,7 @@ Use this guide when designing GitHub Actions triggers, permissions, jobs, valida
 
 - Prefer Bun-first workflow wiring when a repository's runtime surface is JavaScript or TypeScript.
 - Select `tanaabased/actions/setup-bun@v1` or `setup-node@v1`, using project declarations and the correct package directory; retain direct upstream actions when required inputs or runners are unsupported.
+- Check the runtimes the selected actions already provide. A Bun harness exercising an installed Node CLI needs both runtimes. Add a setup step only for a missing requirement. A Node-based action alone does not require a separate Node installer.
 - Keep dependency installation, package caching, lint, and tests caller-owned. Runtime installers do not replace those steps.
 - Choose the workflow file for each gate. Give independent commands, runners, matrices, failure owners, or required checks their own workflow. Combine checks only when they run and fail together under the same owner and status check.
 - For Bun-backed actions authored in JavaScript or TypeScript, prefer composite wrappers that install Bun and invoke a stable built JavaScript runtime artifact such as `dist/index.js`.

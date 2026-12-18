@@ -29,7 +29,7 @@
 ## Runtime Boundaries
 
 - Keep support material local to the owning skill by default.
-- Apply [`guides/agents-github-cli-routing.md`](./guides/agents-github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
+- Preserve the [host’s identity and permissions](./standards/agents.md#delegated-tools). For GitHub CLI calls, invoke bare `gh` through the inherited `PATH`, environment and working directory. Select the repository with an explicit argument or API endpoint. Use [the shared runner](./lib/run-github-cli.js) in Canon scripts. Preserve the command’s streams and exit status, including host denials.
 - Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.
@@ -57,7 +57,7 @@
 
 - Keep previous guides and standards in `old/` while their replacements take shape. Check remaining readers and skill links before retiring a file.
 - Keep `definitions/`, `guides/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, `templates/`, and `values/` flat by default.
-- Name each standard for its domain. Declare its unique, stable `id` in YAML frontmatter and list it first in `tags`. Add topical tags when they help readers find the standard. Topics can appear under several standards. Use the Scope section to decide which standard owns a decision.
+- Name each standard for its domain. Declare its unique, stable `id` in YAML frontmatter and list it first in `tags`. Add topical tags when they help readers find the standard. Topics can appear under several standards. Use the Scope section to decide which standard owns a decision. Follow [Standards compliance](./standards/reviews.md#standards-compliance) when marking global standards or reviewing downstream consumers.
 - For files in root `guides/`, `references/`, and `ideas/` with a clear primary standard, use `<id>-<subject>` in kebab-case. Omit skill types such as `advisor`. Use a descriptive name when ownership is shared or still open. Keep required filenames such as `README.md`.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
