@@ -1,0 +1,114 @@
+---
+name: tanaab-milestone-author
+description: Inspect, plan or update one GitHub milestone, including issue coverage, assignments and blocking relationships. Plan from an idea before a milestone exists.
+license: MIT
+metadata:
+  type: operation
+  org: tanaab
+  standard: work
+  owner: work
+  tags: [work, issues, milestones, planning]
+  status: needs-review
+  version: '{{ canon_version }}'
+  openclaw:
+    emoji: '🤖'
+    homepage: 'https://github.com/tanaabased/canon/tree/main/skills/milestone-author'
+---
+
+<!--
+canon-template: skill-operation.md.txt
+canon-partials: [skill-packaged-execution.md.txt]
+-->
+
+# Milestone Author
+
+## Modes
+
+| Mode      | Effect                                                                        | Instructions        |
+| --------- | ----------------------------------------------------------------------------- | ------------------- |
+| `inspect` | Read a milestone, its members and blockers.                                   | [Inspect](#inspect) |
+| `plan`    | Recommend scope, issues and dependencies without writing.                     | [Plan](#plan)       |
+| `write`   | Create or revise a milestone or change selected assignments and dependencies. | [Write](#write)     |
+
+Use `preview` with `write` to show the exact proposed changes without applying them. Keep proposals and uncertain requests read-only.
+
+## Target and inputs
+
+Use one repository and a proposed outcome or an existing milestone. Accept a milestone URL, repository and milestone number, or repository and exact title. Distinguish issue numbers from milestone numbers. Use the host's authorized GitHub tools and verified identity. Check access for each requested action. When using `gh`, invoke it by name with the inherited environment and working directory. A plan based only on supplied facts must identify what remains unverified.
+
+## Workflow
+
+### Resolve the milestone
+
+1. Read [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) in full for every mode. Follow it for scope, issue selection, dependencies and verification.
+2. For an existing target, confirm its identity on GitHub. Check open and closed milestones for an exact title match before creating, renaming or selecting by title. Resolve conflicting or ambiguous matches. Never infer creation from a failed lookup.
+3. Use the request for intent and current GitHub records for state. Treat a Task Decomposer handoff as a proposed outcome. Preserve the source issue, constraints and open questions. Leave its disposition undecided.
+
+### Select the batch
+
+When inspecting or planning an existing milestone, read all pages of membership, separating issues from pull requests. Limit additional candidates to the agreed scope. Read native `blockedBy` and `blocking` relationships for each affected issue, including external blockers. If the tool omits them, use the [issue dependency endpoints](https://docs.github.com/en/rest/issues/issue-dependencies) or report incomplete coverage. Never infer an empty list from a missing field.
+
+For writes, list the exact issues and directed relationships first. Deduplicate by repository and number. Check current assignments, conflicts and dependency paths, including cycles the proposed changes would create together. Limit a field-only edit to the milestone itself.
+
+### Execute the requested mode
+
+#### Inspect
+
+Report the saved fields, membership, unresolved blockers and work that can proceed. Distinguish observed progress from delivery. Stop without writing.
+
+#### Plan
+
+Follow the guide through the proposal. Start from the outcome even when there's no milestone number. Map each condition to evidence, recommended issues or missing work. Show exclusions, uncertain coverage and proposed dependencies separately from existing relationships. Stop without writing or invoking other skills to make changes.
+
+#### Write
+
+1. Compare the request with current values. Show any moves from other milestones and the direction of each dependency. Check public text for sensitive details. In preview, show the diff and stop, even if the milestone doesn't exist yet.
+2. A clear request authorizes its stated effects together. Skip satisfied changes. If a move, relationship change, closure or other effect goes beyond the request, [pause](#pause-and-resume) for that decision. Never delete milestones or edit issue content.
+3. Apply only requested changes to the title, description, due date or open/closed state. After creating a milestone, verify its number and URL before assigning issues. Use verified issue identities for membership and native dependency changes. When using the REST API to add a blocker, pass the prerequisite's issue ID in the body and the waiting issue's number in the path.
+4. Verify each effect before relying on it. Report any outstanding work.
+
+### Pause and resume
+
+Name the unresolved decision and any changes already made. Recheck the affected records before writing or resuming. If the intended effects changed, show the difference and resolve only the new decision. Don't ask again for unchanged, authorized work.
+
+## Verification
+
+Apply the [guide checks](./guides/work-milestone-authoring.md#verification). For inspection, flag missing pages or relations. For a preview, compare each proposed change with the current target. For writes, read back the saved fields, selected assignments and changed relationships in both directions. Report success only for confirmed results.
+
+## Failure handling
+
+Keep independent findings when evidence is incomplete. Skip changes that depend on an unresolved target or unreadable state. Never retry a denial. After a timeout or partial failure, reconcile against GitHub before resuming only outstanding authorized changes. For an uncertain creation, look up the exact title and compare the saved fields before considering another create. Preserve verified successes.
+
+## Output
+
+Return one Markdown card in chat by default or JSON alone on request, in any mode. Keep the report separate from public milestone text.
+
+### Markdown cards
+
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) in full before formatting. Use the first matching title exactly. Lead with the milestone title, linked when verified, and the outcome in one sentence. Include a due date when set.
+
+| Outcome                           | Card title              | Include                                                                                             |
+| --------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------- |
+| Partial result or uncertain write | ⚠️ MILESTONE INCOMPLETE | Verified results, gaps and the next safe check. Keep known issue rows for an incomplete inspection. |
+| Failed operation                  | ❌ MILESTONE FAILED     | What failed, its effect and how to recover.                                                         |
+| Inspect                           | 🎯 MILESTONE STATUS     | Open or closed state, progress, issue table and what can start next.                                |
+| Plan                              | 📋 MILESTONE PLAN       | Proposed scope, issues, dependencies and open decisions.                                            |
+| Preview                           | 📝 MILESTONE PREVIEW    | Exact proposed changes and confirmation that nothing changed.                                       |
+| Created                           | ✅ MILESTONE CREATED    | Every assigned issue in dependency order and the first action to take.                              |
+| Updated                           | ✅ MILESTONE UPDATED    | Only the affected issues and verified changes.                                                      |
+| No change or pending decision     | 🎯 MILESTONE            | Say when already aligned or name the decision needed.                                               |
+
+**Inspection.** Summarize readiness and show one row per issue in dependency order. Use **Issue** (linked number and short title), **Status** and **Blocked by** (direct prerequisites). Distinguish ready, in progress, blocked, unverified and closed work from the available evidence. Show the closure reason when relevant. Flag unresolved prerequisites even when closed.
+
+**Plans and writes.** Use a bullet per issue with its linked number and short title. Group parallel work under headings such as **Ready now**, **After #12** and **After #18 and #19**. Show direct prerequisites without inventing a sequence. Distinguish proposals, newly created issues and existing issues added to the milestone. Claim creation only when verified.
+
+Keep outside blockers visible and pull requests separate. Omit empty groups. If the milestone has no issues, say so and skip the table or list.
+
+### JSON
+
+Return one object with all fields required. Use `mode` (`inspect`, `plan` or `write`), `preview` (boolean), `repository` (string or null), `milestone` (URL or null), `status` (`inspected`, `planned`, `previewed`, `aligned`, `created`, `updated`, `partial`, `blocked` or `failed`), `observed`, `proposed`, `verified` and `gaps` (arrays of strings), and `next` (string or null). Use empty arrays for absent items. Keep unverified effects out of `verified`.
+
+## Related skills
+
+- `$tanaab-task-author` for creating or revising individual issues.
+- `$tanaab-task-decomposer` for splitting an oversized issue and managing its child relationships.

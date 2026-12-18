@@ -85,21 +85,21 @@ For a Codex Dot, keep the full result and diagnostics in the worker chat. Send t
 
 ### GitHub issue form
 
-This excerpt from the [bug report form](../templates/bug.yml.txt) shows how to give the reporter an example title before they answer the questions.
+Give people a sample title before they fill out a feature request.
 
 ```yaml
 body:
   - type: markdown
     attributes:
       value: |
-        > ## 🐛 REPORT A BUG
+        > ## ✨ REQUEST A FEATURE
         >
-        > Name the problem in the title. For example, **CSV export skips the last selected row**.
+        > Name the result you want in the title. For example, **Export selected rows as CSV**.
 ```
 
-> ## 🐛 REPORT A BUG
+> ## ✨ REQUEST A FEATURE
 >
-> Name the problem in the title. For example, **CSV export skips the last selected row**.
+> Name the result you want in the title. For example, **Export selected rows as CSV**.
 
 ### Chat update
 

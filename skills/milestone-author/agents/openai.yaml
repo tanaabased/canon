@@ -1,0 +1,9 @@
+# canon-template: openai.yaml.txt
+# canon-partials: []
+interface:
+  display_name: 'Milestone Author'
+  short_description: 'Plan a GitHub milestone and check issue dependencies.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#db2777'
+  default_prompt: 'Use $tanaab-milestone-author to plan a CSV export milestone in acme/widgets using issues 8 and 12. Identify gaps and blockers.'

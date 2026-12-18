@@ -24,7 +24,7 @@ metadata:
 
 Review one canonical Task, Bug, or Feature and recommend keeping it intact, splitting it into one level of child tasks, or reframing it as a project milestone. Preview or publish a split only through one exact, approved plan.
 
-Recommendations are always read-only. Reframing a task as a milestone prepares a handoff for Project Milestone Author and leaves the source task unchanged.
+Recommendations are always read-only. Reframing a task as a milestone prepares a handoff for Milestone Author and leaves the source task unchanged.
 
 When publishing a split, use the decomposition contract for child payloads, metadata, labels, fallback storage, safety, and verification. Task Decomposer owns the operation order, sub-issue and dependency graph, parent rollup, and recovery from partial failure.
 
@@ -42,15 +42,15 @@ Read each applicable document in full, or the explicitly named section, before d
 
 - Review an oversized task whose Work size or evidence suggests multiple independently completable outcomes.
 - Produce `keep_intact`, `decompose`, or `reframe_as_milestone` advice with evidence-based rationale.
-- Reframe a milestone-shaped project outcome and prepare a complete read-only Project Milestone Author handoff.
+- Reframe a milestone-shaped project outcome and prepare a complete read-only Milestone Author handoff.
 - Propose non-overlapping canonical children that collectively cover the parent's acceptance criteria.
 - Reuse existing exact child tasks and add only missing shallow native relationships.
 - Materialize one explicitly authorized decomposition and revise the original task into an outcome rollup.
-- Accept an oversized-task handoff from Project Milestone Planner; return verified child references for the planner's later milestone-membership phase without changing membership here.
+- Accept an oversized issue from Milestone Author and return verified child references without changing milestone membership.
 
 ## When Not to Use
 
-- Do not create, revise, select, or change membership for a project milestone. Send a separately authorized reframe handoff to `$tanaab-project-milestone-author`, then use `$tanaab-project-milestone-planner` only after an exact milestone exists.
+- Leave milestone planning, creation and membership to `$tanaab-milestone-author`. A reframe supplies inputs for its read-only `plan` mode.
 - Do not create or revise one unrelated task; use `$tanaab-task-author`.
 - Do not assess completion, close issues, create schema or labels, or manage a GitHub Projects board.
 - Do not create recursive hierarchies, move a child from another parent, or add a dependency merely to express execution preference.
@@ -85,7 +85,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 3. For `keep_intact`, explain why the task remains independently completable and stop without a child, relationship, parent-revision, digest, or mutation plan.
 
-4. For `reframe_as_milestone`, author the semantic request defined by [the decomposition contract](./references/task-decomposition-contract.md). Supply structured non-size classification evidence plus a proposed title, outcome, bounded scope, completion conditions, preserved constraints, and explicit open questions. Return exact source-task provenance, a still-unapproved source-task disposition, and routing to Project Milestone Author. Stop without children, parent revision, publication approval, digest, task mutation, or Project Milestone Planner invocation.
+4. For `reframe_as_milestone`, author the semantic request defined by [the decomposition contract](./references/task-decomposition-contract.md). Supply structured non-size classification evidence plus a proposed title, outcome, bounded scope, completion conditions, preserved constraints, and explicit open questions. Return exact source-task provenance, a still-unapproved source-task disposition, and routing to Milestone Author. Stop without children, parent revision, publication approval, digest, task mutation, or automatic handoff execution.
 
 5. For `decompose`, author the semantic request defined by the decomposition contract. Propose at least two one-level children with child task inputs, distinct checkable acceptance criteria, source evidence, exact parent-criterion coverage, and completion-pull-request evidence. Put shared constraints once at the proposal level and retain each one in every child's canonical sections and the parent revision.
 
@@ -120,7 +120,7 @@ When running a command copied from the skill reader, use the temporary directory
 
 - Inspect and recommendation reports state `mutatesGitHub: false` and identify one exact parent.
 - The final recommendation is exactly one of `keep_intact`, `decompose`, or `reframe_as_milestone`, with unsupported classification left unresolved and explicit Work size review where required.
-- A milestone reframe preserves exact source-task provenance, reports `mutatesGitHub: false`, leaves the source task unchanged, and blocks milestone planning until Project Milestone Author returns an exact milestone.
+- A milestone reframe preserves exact source-task provenance, reports `mutatesGitHub: false` and leaves the source task unchanged.
 - A decomposition has complete, non-overlapping coverage; independently completable canonical children; one shallow acyclic graph; and no unresolved gaps, duplicates, or constraints.
 - The publication preview binds every planned public and storage effect to one exact target and digest.
 - Publication creates only missing children and relationships, preserves unmanaged state, and never creates schema or labels.

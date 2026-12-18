@@ -21,8 +21,7 @@
     "category": "Tanaab-based",
     "capabilities": ["Interactive", "Write"],
     "defaultPrompt": [
-      "Use $tanaab-project-milestone-planner to assess the current milestone, identify coverage gaps, and recommend a conservative task set.",
-      "Use $tanaab-project-milestone-author to draft an exact verified milestone update after the desired plan is approved.",
+      "Use $tanaab-milestone-author to plan a milestone for this repository and identify missing work and issue dependencies.",
       "Use $tanaab-task-decomposer to decide whether tanaabased/example#12 should remain intact, split into child tasks, or become a project milestone.",
       "Use $tanaab-task-author to draft one canonical GitHub task from the available evidence without publishing it yet.",
       "Use $tanaab-project-review to review this project or requested surfaces through their applicable owners and prioritize a read-only improvement plan in chat.",

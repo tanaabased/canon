@@ -112,7 +112,7 @@ Send that request to `decompose-task.js --input -`. The result has status `refra
 - The deterministic result derives source-task repository, number, URL, title, and body digest from the exact inspected task. Model-supplied provenance is not accepted.
 - The source-task disposition remains `{ "status": "decision_required", "decision": null }`; the handoff records that the task is unchanged and never closes, revises, relates, or otherwise mutates it.
 - A reframe cannot contain children, dependencies, a parent revision, publication approval, digest, or mutation plan.
-- Project Milestone Author must independently resolve whether to create or revise, build a fresh exact plan and digest, obtain separate authorization, and verify the milestone. Project Milestone Planner remains blocked until that step returns an exact existing milestone.
+- The handoff routes to `tanaab-milestone-author` in `plan` mode with the source repository. Planning can begin before a milestone exists. Any write requires its own authorization.
 
 ## Child and Coverage Invariants
 
@@ -179,7 +179,7 @@ Stop after the first failed write. Never close, delete, detach, or otherwise com
 ## Statuses
 
 - `keep_intact`: complete read-only recommendation with no mutation plan.
-- `reframe_as_milestone`: complete read-only Project Milestone Author handoff with the source task unchanged and no mutation plan.
+- `reframe_as_milestone`: complete read-only Milestone Author handoff with the source task unchanged and no mutation plan.
 - `blocked`: evidence or semantic/graph validation is incomplete or unsafe.
 - `publication_blocked`: public text fails publication safety.
 - `approval_required`: complete preview with no matching exact publication approval.
@@ -191,6 +191,6 @@ Stop after the first failed write. Never close, delete, detach, or otherwise com
 
 ## Owner Handoffs
 
-For `decompose`, Task Decomposer returns a verified shallow task graph. Project Milestone Planner may request an approved decomposition, consume the verified child references, and later recommend them for milestone membership. The planner must not bypass this skill by inventing children for an oversized task.
+For `decompose`, return verified child references to Milestone Author for membership planning.
 
-For `reframe_as_milestone`, Task Decomposer returns a bounded semantic handoff to Project Milestone Author. The author independently creates or revises the milestone after separate authorization. Only then may Project Milestone Planner begin from the exact milestone. Task Decomposer never creates or selects a milestone, invokes milestone planning, or decides the source task's disposition.
+For `reframe_as_milestone`, return the proposal without invoking another skill, choosing a milestone or deciding what happens to the source issue.

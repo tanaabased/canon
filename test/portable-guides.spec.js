@@ -239,7 +239,7 @@ describe('Canon guide distribution', () => {
       'readme-advisor',
       'guide-advisor',
       'markdown-card-advisor',
-      'project-milestone-author',
+      'milestone-author',
       'template-advisor',
     ]) {
       const skillRoot = path.resolve(import.meta.dir, '../skills', id);

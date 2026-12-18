@@ -45,7 +45,7 @@ function sourceTaskProvenance(evidence) {
   };
 }
 
-/** Validate and normalize one read-only Project Milestone Author handoff. */
+/** Validate and normalize one read-only Milestone Author handoff. */
 export default function validateMilestoneReframingHandoff(proposal = {}, evidence) {
   const errors = [];
   const recommendation = proposal.recommendation ?? {};
@@ -127,17 +127,9 @@ export default function validateMilestoneReframingHandoff(proposal = {}, evidenc
         sourceTaskUnchanged: true,
       },
       routing: {
-        projectMilestoneAuthor: {
-          skill: 'tanaab-project-milestone-author',
-          repositoryTarget: evidence.target.slug,
-          request: 'create_or_revise',
-          requiresSeparateAuthorization: true,
-        },
-        projectMilestonePlanner: {
-          skill: 'tanaab-project-milestone-planner',
-          status: 'blocked_until_exact_milestone',
-          exactMilestoneTarget: null,
-        },
+        skill: 'tanaab-milestone-author',
+        mode: 'plan',
+        repositoryTarget: evidence.target.slug,
       },
     },
   };

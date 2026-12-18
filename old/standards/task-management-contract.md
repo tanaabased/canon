@@ -15,8 +15,7 @@ The initial consumers are:
 - **Task Author**, which owns one task and its directly managed values;
 - **Task Decomposer**, which owns keep-intact, decompose, or reframe-as-milestone review plus one approved shallow child-task and relationship lifecycle or one read-only milestone-authoring handoff;
 - **GitHub Issue Schema Author**, which owns organization issue types and fields plus repository label definitions;
-- **Project Milestone Author**, which owns one repository milestone and explicitly selected task membership without changing task semantics; and
-- **Project Milestone Planner**, which compares one bounded milestone outcome with delivery and task evidence, recommends conservative membership, and hands approved work to its owning skills without redefining canonical task semantics.
+- **Milestone Author**, which plans and manages one repository milestone, its issue assignments and agreed dependencies.
 
 Those skills keep separate provider, authorization, and failure boundaries. They must not restate or independently reinterpret this contract. Changes to task shapes, metadata authority, fallback keys, field options, label semantics, or completion evidence must update the shared [fixture corpus](../../references/work-task-management-fixtures.md).
 
@@ -264,7 +263,7 @@ For existing tasks, distinguish assessed eligibility from missing evidence: pres
 
 ## Task Lifecycle Operations
 
-Use the guide for the operation at hand: [Create a GitHub issue](../../guides/work-task-authoring.md), [Normalize an incoming task](../../guides/work-task-intake.md), [Decompose a task](../../guides/work-task-decomposition.md), [Plan a project milestone](../../guides/work-milestone-planning.md), [Migrate a fallback task field](../../guides/work-task-field-migration.md).
+Use the guide for the operation at hand: [Create a GitHub issue](../../guides/work-task-authoring.md), [Normalize an incoming task](../../guides/work-task-intake.md), [Decompose a task](../../guides/work-task-decomposition.md), [Plan and create a GitHub milestone](../../guides/work-milestone-authoring.md), [Migrate a fallback task field](../../guides/work-task-field-migration.md).
 
 ### Completion Pull Request
 

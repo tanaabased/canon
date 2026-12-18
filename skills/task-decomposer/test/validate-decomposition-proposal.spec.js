@@ -68,10 +68,8 @@ describe('Task Decomposer recommendation and graph validation', () => {
     assert.deepEqual(report.errors, []);
     assert.equal(report.milestoneHandoff.sourceTask.target, 'acme/widgets#1');
     assert.equal(report.milestoneHandoff.sourceTaskDisposition.status, 'decision_required');
-    assert.equal(
-      report.milestoneHandoff.routing.projectMilestonePlanner.status,
-      'blocked_until_exact_milestone',
-    );
+    assert.equal(report.milestoneHandoff.mutatesGitHub, false);
+    assert.equal(report.milestoneHandoff.routing.mode, 'plan');
   });
 
   it('should reject Work-size-only milestone classification and unresolved cases', () => {

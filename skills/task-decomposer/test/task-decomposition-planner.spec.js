@@ -221,14 +221,11 @@ describe('Task Decomposer exact planning', () => {
       decision: null,
       sourceTaskUnchanged: true,
     });
-    assert.equal(
-      report.milestoneHandoff.routing.projectMilestoneAuthor.requiresSeparateAuthorization,
-      true,
-    );
-    assert.equal(
-      report.milestoneHandoff.routing.projectMilestonePlanner.status,
-      'blocked_until_exact_milestone',
-    );
+    assert.deepEqual(report.milestoneHandoff.routing, {
+      skill: 'tanaab-milestone-author',
+      mode: 'plan',
+      repositoryTarget: 'acme/widgets',
+    });
     assert.deepEqual(client.state.issues.get(1), sourceBefore);
     assert.equal(
       client.calls.some(({ operation } = {}) =>

@@ -30,7 +30,7 @@ Canon collects Tanaab’s values, standards and working examples. Most of the gu
 
 - [Audit a project](./skills/project-review/SKILL.md#overview) for gaps between the README and the code.
 - [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.
-- [Check a milestone change](./skills/project-milestone-author/README.md#usage) before moving issues.
+- [Check a milestone change](./skills/milestone-author/README.md#usage) before moving issues.
 - [Write a status card](./guides/docs-markdown-cards.md#examples) for a README, issue form or chat.
 
 ## Documentation
@@ -81,15 +81,14 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                            | Owns                                                                        | Guide                                                           |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/)      | Personal and organization issue fields, organization pins, and repo labels. | —                                                               |
-| [`tanaab-project-author`](./skills/project-author/)                              | GitHub repository creation, settings, descriptions, and topics.             | —                                                               |
-| [`tanaab-project-milestone-author`](./skills/project-milestone-author/README.md) | Milestone state, due dates, and verified task membership.                   | —                                                               |
-| [`tanaab-project-milestone-planner`](./skills/project-milestone-planner/)        | Milestone coverage, task selection, and owner handoffs.                     | [Plan a project milestone](./guides/work-milestone-planning.md) |
-| [`tanaab-project-review`](./skills/project-review/)                              | Read-only project audits and staged improvement plans.                      | —                                                               |
-| [`tanaab-task-author`](./skills/task-author/README.md)                           | Issue previews, creation, normalization, and optional form setup.           | [Create a GitHub issue](./guides/work-task-authoring.md)        |
-| [`tanaab-task-decomposer`](./skills/task-decomposer/)                            | Task splitting, milestone reframing, and verified child-task publication.   | [Decompose a task](./guides/work-task-decomposition.md)         |
+| Skill                                                                       | Owns                                                                        | Guide                                                                      |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels. | —                                                                          |
+| [`tanaab-milestone-author`](./skills/milestone-author/README.md)            | Milestone planning, issue assignments and dependencies.                     | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
+| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.             | —                                                                          |
+| [`tanaab-project-review`](./skills/project-review/)                         | Read-only project audits and staged improvement plans.                      | —                                                                          |
+| [`tanaab-task-author`](./skills/task-author/README.md)                      | Issue previews, creation, normalization, and optional form setup.           | [Create a GitHub issue](./guides/work-task-authoring.md)                   |
+| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.   | [Decompose a task](./guides/work-task-decomposition.md)                    |
 
 ### Code and interface authoring
 
