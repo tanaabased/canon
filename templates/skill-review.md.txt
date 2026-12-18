@@ -74,29 +74,33 @@ Start with [Scope](#scope) and [Method](#method).
 
 ## Scope
 
-{% fill the review question, scope and exclusions %}
+{% fill the question to answer, what to examine by default and how the
+caller can narrow it. Identify any exclusions or access limits. %}
 
 ## Method
 
-{% if the review combines advisors %}
-Select advisors by the requested scope, standard, owner and topics. Use each advisor's **Search criteria** and follow its guide selection instructions. Report an empty selection as a coverage gap. For several advisors, also compare their findings.
-{% endif %}
-{% if the review investigates a question directly %}
-{% fill the search criteria for this question, the evidence to collect and how to assess it %}
-{% endif %}
-
-When reviewing a standard, trace the decision through links and search for the convention itself to catch untagged consumers. If the decision appears wrong, flag it for review before propagating a change.
+{% fill the order of work and any choices that change which checks run.
+For delegated work, explain how to select the sources of the checks.
+Link to the applicable procedure in Review. Keep simple cases short. %}
 
 {% include skill-packaged-execution.md.txt %}
 
 ## Review
 
-{% include skill-review-procedure.md.txt %}
+{% fill the procedure that answers this skill's question. Use direct
+checks, delegated checks or both. For direct checks, explain how to find
+targets, collect evidence and judge the result. For delegated checks,
+name the instructions to follow and reuse their results. Explain any
+comparisons this skill makes and how to handle incomplete evidence.
+Use descriptive subsections where helpful. Keep the target unchanged. %}
 
 {% if the review supports normalization %}
 ## Normalize
 
-{% include skill-normalize-procedure.md.txt %}
+{% fill how to review first, preview without writing, apply only authorized
+corrections and verify the result. Identify any work to delegate. Recheck
+affected findings until resolved or progress stalls. Report remaining
+gaps and decisions. %}
 {% endif %}
 
 ## Output

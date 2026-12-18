@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Replaced `$tanaab-project-review`, `$tanaab-architecture-review` and `$tanaab-testing-review` with `$tanaab-repo-review` for repository, architecture and test audits. [#144](https://github.com/tanaabased/canon/issues/144)
+
 ## v0.16.0 - [November 21, 2026](https://github.com/tanaabased/canon/releases/tag/v0.16.0)
 
 - Standardized README headers and badge rows across `$tanaab-readme-author` starters.

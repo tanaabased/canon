@@ -44,7 +44,9 @@ links to verify. Bundle the linked guide with the skill. Leave shared
 formatting rules in the guide.
 
 Show a complete, rendered example of every distinct card layout, including
-partial and failed outcomes when applicable. Use realistic sample data.
+clean, partial and failed outcomes when applicable. For a series of cards,
+show a full report in order and explain when to omit a card. Use realistic
+sample data.
 Keep examples inline or link a bundled examples file and tell the reader
 to consult the matching example. Replace sample facts with evidence from
 the current request. Never copy example values into a result or a write. %}

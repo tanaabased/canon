@@ -393,7 +393,7 @@ describe('skill advisor validation', () => {
     assert.match((await check()).join(), /guide topics/);
   });
 
-  it('should keep the fixed advisor sections and shared review and normalization instructions in sync', async () => {
+  it('should keep the fixed advisor sections in sync with the advisor template', async () => {
     const template = assembledTemplate('advisor');
     const skill = await read('SKILL.md');
     const advisors = [
@@ -405,7 +405,6 @@ describe('skill advisor validation', () => {
       await read('../readme-advisor/SKILL.md'),
       await read('../template-advisor/SKILL.md'),
     ];
-    const reviewer = assembledTemplate('review');
     function section(text, heading) {
       return text
         .split('## ' + heading + '\n')[1]
@@ -415,9 +414,17 @@ describe('skill advisor validation', () => {
     for (const heading of ['Modes', 'Review', 'Normalize']) {
       for (const advisor of advisors)
         assert.equal(section(advisor, heading), section(template, heading));
-      if (heading !== 'Modes') assert.equal(section(reviewer, heading), section(template, heading));
     }
     assert.ok(!skill.includes('contributors/'));
+  });
+
+  it('should let review skills define their own procedures without embedding advisor checks', async () => {
+    const template = assembledTemplate('review');
+    const repoReview = await read('../repo-review/SKILL.md');
+    for (const text of [template, repoReview])
+      assert.doesNotMatch(text, /skill-(?:review|normalize)-procedure\.md\.txt/);
+    for (const heading of ['Review', 'Normalize'])
+      assert.match(template.split('## ' + heading + '\n')[1].trimStart(), /^\{% fill /);
   });
 
   it('should share the applicable setup, refresh and guide linking procedures', async () => {

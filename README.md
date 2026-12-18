@@ -28,7 +28,7 @@ canon-partials: [readme-catalog.md.txt]
 
 Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project. During migration, some skills still use the [previous standards](./old/standards/) and [previous guides](./old/guides/).
 
-- [Audit a project](./skills/project-review/SKILL.md#overview) for gaps between the README and the code.
+- [Audit a project](./skills/repo-review/README.md#usage) for gaps between the README and the code.
 - [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.
 - [Check a milestone change](./skills/milestone-author/README.md#usage) before moving issues.
 - [Write a status card](./guides/docs-markdown-cards.md#examples) for a README, issue form or chat.
@@ -61,7 +61,7 @@ Open a project you work on and try either example. The issue preview needs read 
 
 ```text
 # catch stale instructions
-Use $tanaab-project-review to compare this README with the commands in this project. Show any mismatches without editing files.
+Use $tanaab-repo-review to compare this README with the commands in this project. Show any mismatches without editing files.
 ```
 
 ```text
@@ -81,28 +81,26 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                       | Owns                                                                        | Guide                                                                      |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels. | —                                                                          |
-| [`tanaab-milestone-author`](./skills/milestone-author/README.md)            | Milestone planning, issue assignments and dependencies.                     | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
-| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.             | —                                                                          |
-| [`tanaab-project-review`](./skills/project-review/)                         | Read-only project audits and staged improvement plans.                      | —                                                                          |
-| [`tanaab-task-author`](./skills/task-author/README.md)                      | Issue previews, creation, normalization, and optional form setup.           | [Create a GitHub issue](./guides/work-task-authoring.md)                   |
-| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.   | [Decompose a task](./guides/work-task-decomposition.md)                    |
+| Skill                                                                       | Owns                                                                                 | Guide                                                                      |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/) | Personal and organization issue fields, organization pins, and repo labels.          | —                                                                          |
+| [`tanaab-milestone-author`](./skills/milestone-author/README.md)            | Milestone planning, issue assignments and dependencies.                              | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
+| [`tanaab-project-author`](./skills/project-author/)                         | GitHub repository creation, settings, descriptions, and topics.                      | —                                                                          |
+| [`tanaab-repo-review`](./skills/repo-review/README.md)                      | Audit repositories, architecture and tests with evidence from the relevant advisors. | —                                                                          |
+| [`tanaab-task-author`](./skills/task-author/README.md)                      | Issue previews, creation, normalization, and optional form setup.                    | [Create a GitHub issue](./guides/work-task-authoring.md)                   |
+| [`tanaab-task-decomposer`](./skills/task-decomposer/)                       | Task splitting, milestone reframing, and verified child-task publication.            | [Decompose a task](./guides/work-task-decomposition.md)                    |
 
 ### Code and interface authoring
 
-| Skill                                                                 | Owns                                                                         | Guide |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----- |
-| [`tanaab-architecture-review`](./skills/architecture-review/)         | Source-grounded architecture reviews and proportionate refactoring plans.    | —     |
-| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.     | —     |
-| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.       | —     |
-| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning.    | —     |
-| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                               | —     |
-| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety.    | —     |
-| [`tanaab-testing-review`](./skills/testing-review/)                   | Read-only test-value, coverage, reliability, and cost reviews across layers. | —     |
-| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                            | —     |
-| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.          | —     |
+| Skill                                                                 | Owns                                                                      | Guide |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----- |
+| [`tanaab-codex-plugin-advisor`](./skills/codex-plugin-advisor/)       | Codex plugin packaging, validation, npm delivery, and archive migration.  | —     |
+| [`tanaab-javascript-advisor`](./skills/javascript-advisor/)           | JavaScript, TypeScript, Bun workspaces, and lint and format baselines.    | —     |
+| [`tanaab-javascript-cli-advisor`](./skills/javascript-cli-advisor/)   | JavaScript and TypeScript CLI source, distribution, help, and versioning. | —     |
+| [`tanaab-openclaw-plugin-advisor`](./skills/openclaw-plugin-advisor/) | Native OpenClaw plugin authoring and delivery.                            | —     |
+| [`tanaab-shell-cli-advisor`](./skills/shell-cli-advisor/)             | Bash and PowerShell CLI entrypoints, wrappers, help, logging, and safety. | —     |
+| [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)             | VitePress documentation and static-site surfaces.                         | —     |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/)                         | Vue 3 components, behavior tests, docs examples, and npm libraries.       | —     |
 
 ### GitHub and delivery
 

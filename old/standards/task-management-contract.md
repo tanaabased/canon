@@ -34,7 +34,7 @@ The task owns its state and acceptance criteria. Repository changes are delivere
 - Task Author uses repository issue forms when available. When forms are absent, it can offer to add the Task, Bug, and Feature templates. Preserve existing forms and chooser settings.
 - Each GitHub-backed Tanaab project must keep its canonical repository-label definitions aligned and expose the applicable organization issue types and managed fields when those capabilities are available. Organization-native metadata and personal-repository fallbacks remain distinct projections of the same task contract.
 - Treat a missing canonical repository-label definition as drift rather than silently classifying the surface as not applicable. Preserve unmanaged templates, labels, fields, and other repository-specific additions through their owning skills.
-- GitHub Issue Schema Author owns the issue-type, field, pinning, visibility, option-color, and repository-label projection. Project Review may discover and assess both surfaces but must not duplicate their contracts or mutation paths.
+- GitHub Issue Schema Author owns the issue-type, field, pinning, visibility, option-color, and repository-label projection. Repo Review may discover and assess both surfaces but must not duplicate their contracts or mutation paths.
 - Remote issue-schema and label inspection remains optional during a local project audit and requires an explicit or confirmed `OWNER/REPO`; unavailable remote evidence is unresolved, not proof of drift or alignment.
 
 ## Target Resolution and Authorization

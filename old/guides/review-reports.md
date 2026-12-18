@@ -34,7 +34,7 @@ Users may request breadth/depth targets for the whole review or individual bucke
 
 These hypothetical summaries demonstrate presentation, not actual repository findings or scoring benchmarks. Each follows Scope and precedes Findings; the full report continues with Plan and Limits.
 
-**Project Review — whole repository requested; assessment incomplete**
+**Whole repository · Assessment incomplete**
 
 | Bucket        | Breadth | Depth | Notes                                                                           |
 | ------------- | ------- | ----- | ------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ These hypothetical summaries demonstrate presentation, not actual repository fin
 
 Hypothetical finding: Both adapters independently maintain the same persistence mapping. Consolidate that owner; finish the named gaps before claiming whole-project convergence.
 
-**Architecture Review — workflow integration only; other subsystems excluded**
+**Architecture · Workflow integration only**
 
 | Bucket        | Breadth | Depth | Notes                                                                                            |
 | ------------- | ------- | ----- | ------------------------------------------------------------------------------------------------ |
@@ -56,7 +56,7 @@ Hypothetical finding: Both adapters independently maintain the same persistence 
 
 Hypothetical finding: Dispatch validates unrelated records before selecting its target, so one malformed record blocks independent work. Narrow validation while preserving ownership checks. No repository-wide conclusion follows.
 
-**Testing Review — unit/component suites and supporting contracts only**
+**Tests · Unit and component suites and supporting contracts only**
 
 | Bucket        | Breadth | Depth | Notes                                                                                                  |
 | ------------- | ------- | ----- | ------------------------------------------------------------------------------------------------------ |

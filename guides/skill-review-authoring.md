@@ -27,21 +27,22 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 ## Steps
 
 1. Create the skill directory. Use the [review template](../templates/skill-review.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
-2. Keep **Review** intact. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.
+2. Outline the order of work in **Method**. Write the checks specific to this skill in **Review**. For a short investigation, a sentence linking to the procedure can be enough for **Method**.
+3. Include the `normalize` mode, its preview instructions and **Normalize** together only when the skill can make corrections.
 
 ### Finish the skill
 
-1. Check that **Scope** identifies the targets and **Method** explains how to inspect them.
+1. Check that **Scope** identifies the targets and that each path through **Method** leads to the right checks.
 2. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
 3. [Verify the skill](#verification) and both companion files.
 
 ## Rules
 
 - Use **Scope** for the question, targets and exclusions. A check against one existing guide usually belongs in that advisor's `review` mode.
-- In **Method**, identify the evidence and how to weigh it. When combining advisors, select by scope, standard, owner and topics. Use their search criteria and guide selection rules. Report missing coverage, including an empty selection.
-- For a standard, follow links and search for the convention itself. Flag a questionable decision for review before proposing changes to consumers.
-- Keep `review` read-only. Report what was inspected, what remains unknown and the evidence, impact and suggested correction for each finding. Compare results across targets and distinguish defects from preferences.
-- If supported, `normalize` starts with a review and verifies authorized corrections. Its `preview` shows proposed changes without applying them.
+- A **direct** assessment defines its own targets and criteria. A **delegated** assessment uses another source's targets and criteria. Combine them when useful. For example, apply existing checks to individual files and investigate discrepancies between them directly.
+- Delegate an advisor's review through its `review` mode. The advisor already knows how to find targets, select a guide and verify the result. Reuse that work. Give the reviewer its own procedure for any comparison it needs to make.
+- Keep `review` read-only. Use **Output** to show the caller what you learned, following the [review standard](../standards/reviews.md). Leave the detailed checks with the source that owns them.
+- If supported, `normalize` starts with a review. Identify who can correct each finding and how to verify the result. Its `preview` shows proposed changes without applying them.
 
 ### Identity and discovery
 
@@ -56,7 +57,9 @@ In Canon, link `assets/composer-review.svg` and `assets/icon-large.png` from the
 
 ## Examples
 
-A release review compares what users were promised with what they can install. These sections give the reviewer a concrete question and a way to answer it.
+### Direct assessment
+
+A release review compares what users were promised with what they can install.
 
 ```markdown
 ## Scope
@@ -66,10 +69,32 @@ Check the requested tag and package only. Leave publication settings alone.
 
 ## Method
 
-Read the version and public commands in the release notes. Compare them
-with the manifest and entrypoints in the published archive. Cite the tag,
+Use the requested tag to identify the published archive, then
+[check the release claims](#review).
+
+## Review
+
+Compare the version and public commands in the release notes with
+the manifest and entrypoints in the published archive. Cite the tag,
 archive version and affected command for each mismatch. If the archive is
 unavailable, report the gap and leave the comparison open.
+```
+
+### Delegated assessment
+
+A documentation review can reuse the checks maintained by the selected advisors.
+
+```markdown
+## Method
+
+Select the requested documentation advisors and [review the pages](#review)
+within the caller's paths.
+
+## Review
+
+Run each selected advisor in review mode. Combine findings about the
+same defect and retain the supporting evidence. Identify any requested
+checks that couldn't run.
 ```
 
 ## Violations
@@ -82,13 +107,21 @@ A caller asking for findings has not authorized a change.
 
 > Report both versions, cite their sources and recommend which manifest entry to check.
 
+> The root README passed, so all the repository's documentation is current.
+
+One page can't establish coverage of an entire repository.
+
+**Corrected:**
+
+> The root README passed. I couldn't inspect the component guides because their directory was unavailable.
+
 ## Verification
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
-- Before changing a tool recommendation, check the upstream evidence and the cost of switching.
+- For delegated checks, try a narrow selection and an unavailable source. Confirm the review respects the selected scope and still reports independent results. Check each supported output against the same evidence.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 
