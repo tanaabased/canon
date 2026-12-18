@@ -1,59 +1,78 @@
 ---
 standard: work
 owner: work
-tags: [work]
+tags: [work, commits]
 status: needs-review
-version: null
 ---
+
+<!--
+canon-template: guide.md.txt
+canon-partials: []
+-->
 
 # Write an issue-backed commit subject
 
-**STANDARD:** [Work](https://github.com/tanaabased/canon/blob/main/standards/work.md)
+**STANDARD:** [Work](../standards/work.md)
 
 ## Why
 
-An issue number in the subject ties each delivered change back to the task that authorized it.
+A commit subject tells a reader what changed. The issue number lets them find the reason for the change from a single line of Git history, even when the pull request has a different number.
+
+## Steps
+
+1. Identify the GitHub issue behind the change. Check the task or the linked pull request. If the issue is unclear, confirm it before adding a number.
+2. Describe the change in this commit. For a follow-up, say what the follow-up fixes. Keep any additional explanation in the body. When editing a subject, preserve the body, trailers and comments.
+3. Check [who supplies the prefix](#prefix-ownership) and prepare the subject. After delivery, [verify the recorded subject](#verification).
 
 ## Rules
 
-Use `#<issue-number>: <lowercase description>`.
+Use `#<issue-number>: <description>` for human and agent commits backed by a GitHub issue.
 
-- Use the backing GitHub issue's number, not the pull request's number.
-- Begin the description with a lowercase verb and use lowercase for ordinary prose. Render proper names and terms with established capitalization in ALL CAPS: `OpenClaw` becomes `OPENCLAW`, `GitHub` becomes `GITHUB`, and `EMORI` stays `EMORI`. Do not retain mixed-case styling in the description.
-- Do not substitute Conventional Commit prefixes such as `fix:` or `docs:` for this form, or insert them before the description. Use verbs such as `fix` and `document` without a colon.
+- Use the issue number even when working on a pull request. Never substitute the PR number.
+- Start the description with a lowercase verb. Use lowercase for ordinary prose and all caps for proper names and terms with established capitalization, such as `OPENCLAW`, `GITHUB` and `EMORI`.
+- Use verbs like `fix` and `document` directly. Omit category prefixes such as `fix:` and `docs:`.
 
 ### Prefix ownership
 
-Supply the complete canonical subject by default, including for a manually delivered first commit.
+Supply the full subject unless Agent System explicitly supplies the trusted issue prefix on the **first lifecycle commit**. In that case, provide the description alone. The presence of Agent System by itself tells you nothing about who adds the prefix.
 
-Only when Agent System explicitly owns the trusted issue-number prefix for the **first lifecycle commit**, supply the lowercase description alone. Agent System's presence is not evidence of that ownership. The delivered commit must still have the complete canonical subject, with the trusted prefix applied exactly once.
-
-For every later commit, including Agent System PR follow-ups and manually delivered commits, supply the complete canonical subject. Do not carry the first-commit exception into subsequent delivery.
-
-## Applies to
-
-Use this convention for human- and agent-authored issue-backed commits, including follow-ups to a PR. Link here from authoring guidance so there is one maintained convention.
+Supply the full subject for every later commit, including Agent System follow-ups. The final subject always has exactly one issue prefix.
 
 ## Examples
 
-These cases use issue `42` and, where applicable, PR `73`. `Agent System` in the prefix-owner column means explicit trusted ownership for that first lifecycle commit; `author` means the author supplies the whole subject.
+The change belongs to issue `42`. The pull request is `73`.
 
-| Delivery                                                    | Issue | PR   | Prefix owner | Supplied subject                        | Delivered subject                       |
-| ----------------------------------------------------------- | ----- | ---- | ------------ | --------------------------------------- | --------------------------------------- |
-| Agent System first lifecycle commit                         | 42    | 73   | Agent System | `add OPENCLAW delivery support`         | `#42: add OPENCLAW delivery support`    |
-| Agent System first commit without explicit prefix ownership | 42    | 73   | author       | `#42: add OPENCLAW delivery support`    | `#42: add OPENCLAW delivery support`    |
-| Agent System PR follow-up                                   | 42    | 73   | author       | `#42: preserve EMORI identity on retry` | `#42: preserve EMORI identity on retry` |
-| Manual first commit                                         | 42    | none | author       | `#42: document OPENCLAW setup`          | `#42: document OPENCLAW setup`          |
-| Manual PR follow-up                                         | 42    | 73   | author       | `#42: fix EMORI retry handling`         | `#42: fix EMORI retry handling`         |
+| Delivery                                                        | What you supply                         | What Git records                        |
+| --------------------------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Manual commit or first commit without explicit prefix ownership | `#42: add OPENCLAW delivery support`    | `#42: add OPENCLAW delivery support`    |
+| First lifecycle commit with an explicit Agent System prefix     | `add OPENCLAW delivery support`         | `#42: add OPENCLAW delivery support`    |
+| Follow-up through either path                                   | `#42: preserve EMORI identity on retry` | `#42: preserve EMORI identity on retry` |
 
-Reject `fix: preserve EMORI identity`, `#42: docs: update OPENCLAW setup`, `#42: Add OPENCLAW support`, and `#42: add OpenClaw support`. A description alone is also invalid for a follow-up commit, and `#73: fix EMORI retry handling` uses the PR number instead of the backing issue.
+## Violations
+
+`#73: fix EMORI retry handling` points to the pull request instead of the issue.
+
+**Corrected:**
+
+`#42: fix EMORI retry handling`
+
+`#42: #42: add OPENCLAW delivery support` repeats the prefix because both the author and Agent System supplied it.
+
+**Corrected:**
+
+`#42: add OPENCLAW delivery support`
 
 ## Verification
 
-Before delivery, verify the backing issue, lifecycle stage, and explicit prefix owner; check the supplied subject against the applicable example. After delivery, inspect the actual commit subject, for example with `git log -1 --format=%s`, and verify the complete form, correct issue number, a single prefix, and description casing.
+Before delivery, compare the subject with the change, backing issue and prefix owner. A draft can establish what to supply. Check what Git actually recorded after delivery. For the latest commit, run this from the repository.
+
+```sh
+# should show one issue prefix and the description for this change
+git log -1 --format=%s
+```
+
+For an earlier commit, append its SHA. Check the issue number, spacing, verb and casing. Report a discrepancy in an existing commit without rewriting history.
 
 ## Exceptions
 
-Generated release commits, dependency automation, merge commits, and other explicitly machine-owned formats retain the format owned by their generating workflow. An ordinary human- or agent-authored issue-backed change does not become exempt merely because it concerns a release or dependencies.
-
-GitHub merge and squash settings select message sources; they do not define authored commit-subject syntax. This convention does not change those settings or rewrite generated history.
+Generated release commits, dependency automation, merge commits and other machine-owned formats follow their generating workflow. An ordinary issue-backed commit about a release or dependency still follows these rules. GitHub merge and squash settings select message sources and do not change the authored subject convention.
