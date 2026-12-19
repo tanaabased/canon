@@ -72,7 +72,10 @@ explain how recording a change helps someone decide whether to upgrade. %}
 Distinguish required tools and inputs from optional ones. Show how to
 check for them and install only missing dependencies at the owning scope.
 Name the conditions for optional packages. Repeat prerequisites wherever
-readers need them. Keep file selection and preparation in Steps.
+readers need them. If a setup command needs files first, link to
+[Inventory](#inventory) and have readers prepare those files before
+running it. Keep other file selection in Steps. Prefer native commands
+to add missing dependencies to existing files.
 
 If setup requires commands, show them in a fenced code block. Default to
 sh unless the commands require another shell. Above each instruction,
@@ -99,7 +102,7 @@ require another shell. Above each instruction, write a lowercase sentence
 starting with “# should” that describes one expected outcome.
 
 Link each output template here and give its destination. If the task
-offers supporting files, link to [Inventory](#inventory) at
+offers other supporting files, link to [Inventory](#inventory) at
 the step that selects them. Check for local equivalents first. Identify
 the evidence for fills, tell readers to follow each selected template's
 instructions and explain how to continue when optional setup is skipped. %}
@@ -109,18 +112,20 @@ instructions and explain how to continue when optional setup is skipped. %}
 ## Inventory
 
 {% fill tell readers to select only the supporting files needed for this
-task. The list is not exhaustive. Explain how to recognize effective
+task. The list is not exhaustive. Repeat applicable rows from supporting
+guides here, linking the same templates. Explain how to recognize effective
 local or inherited settings. Use the target repository root by default.
 State any different base here and honor an explicitly selected target
-directory. Keep primary outputs and variants in Steps. Omit the guide
+directory. Label any repository-root exceptions and keep changes
+within the agreed scope. Keep primary outputs and variants in Steps. Omit the guide
 itself and files this task only reads. %}
 
 | Destination | Template | When needed | Ownership |
 | --- | --- | --- | --- |
 {% fill one row per destination in alphabetical order. Give the path
 relative to the inventory base, a guide-relative template link, the condition
-that makes the file required or optional and whether it is a repository-owned
-starter or Canon-managed. Use a starter when the format cannot preserve
+that makes the file required or optional and exactly one ownership value,
+`starter` for repository-owned or `managed` for Canon-managed files. Use a starter when the format cannot preserve
 management metadata. Keep file contents and format choices in the
 template. For example, a test runner config may be optional when the
 package already declares equivalent discovery settings. %}

@@ -85,7 +85,7 @@ describe('Canon guide distribution', () => {
       '## Inventory',
       '| Destination | Template | When needed | Ownership |',
       '| --- | --- | --- | --- |',
-      '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Required for exports | Starter |',
+      '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Required for exports | `starter` |',
     ].join('\n');
     const file = path.join(root, 'guides/docs-demo.md');
     const source = guide.replace('## Rules', inventory + '\n## Rules');

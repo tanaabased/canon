@@ -210,6 +210,20 @@ describe('skill advisor validation', () => {
     }
   });
 
+  it('should expose the same build starter directly in every skill authoring inventory', async () => {
+    for (const file of [
+      'skill-packaging',
+      ...Array.from(skillTypes.keys(), (type) => 'skill-' + type + '-authoring'),
+    ]) {
+      const guide = await read('guides/' + file + '.md');
+      const inventory = guide.split('\n## Inventory\n')[1]?.split('\n## ')[0];
+      assert.ok(inventory, file);
+      const row = inventory.split('\n').find((line) => line.startsWith('| `build.config.js`'));
+      assert.ok(row?.includes('](../templates/build.config.js.mtpl.txt)'), file);
+      assert.equal(row.split('|')[4].trim(), '`starter`', file);
+    }
+  });
+
   it('should route each type to its guide and template with the standard artwork', async () => {
     const standard = await read('../../standards/skills.md');
     const index = await read('guides/skill-authoring.md');
@@ -498,7 +512,7 @@ describe('skill advisor validation', () => {
         '## Inventory',
         '| Destination | Template | When needed | Ownership |',
         '| --- | --- | --- | --- |',
-        '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Optional for exports | Starter |',
+        '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Optional for exports | `starter` |',
         '## Rules',
         'Use the local setup.',
       ].join('\n'),

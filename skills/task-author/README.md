@@ -86,7 +86,9 @@ To do the work by hand, follow [Create a GitHub issue](./guides/work-task-author
 
 ## Seeding
 
-When you open an issue, the installed skill can offer to add missing forms or replace matching files that lack management metadata. Review the diff before approving a replacement. Decline to keep the repository’s forms. You can ask to seed forms again or refresh managed copies at any time. The [inventory](./SKILL.md#inventory) includes the chooser only when it’s missing and a usable form will be available.
+When you open an issue, the installed skill checks all three [managed forms](./SKILL.md#inventory). It offers to add missing forms and shows a diff before replacing an unmanaged counterpart. You can decline and still file the issue. The active repository form takes precedence, even when a newer copy is available. If no local or inherited form applies and intake allows it, the skill uses a bundled form to draft the issue.
+
+Ask to seed forms later or refresh managed copies while preserving compatible edits. The chooser stays under your control and is offered only if missing and a usable form will be available.
 
 | File                                 | Purpose                      | Management               |
 | ------------------------------------ | ---------------------------- | ------------------------ |

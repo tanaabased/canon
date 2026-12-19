@@ -28,11 +28,11 @@ An installed skill needs to work without a Canon checkout. Package the resources
 
 ## Inventory
 
-Use the directory containing the target `SKILL.md`, including for a standalone skill at the repository root. Keep a working build configuration and reconcile only the settings needed for this skill.
+Destinations are relative to the directory containing the target `SKILL.md`. Reuse an existing configuration that meets the plugin’s build requirements.
 
-| Destination       | Template                                                 | When needed                                                                         | Ownership |
-| ----------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------- |
-| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required for Canon packaging. Resolve the shared renderer from the skill directory. | Starter   |
+| Destination       | Template                                                 | When needed                                                                       | Ownership |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required when distributing the skill in a plugin that uses Canon’s build process. | `starter` |
 
 ## Rules
 

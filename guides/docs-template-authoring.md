@@ -99,6 +99,8 @@ The first nonblank line after the block starts the template body. Preserve its i
 
 ### Conditions
 
+Prefer a native command when it can extend an existing file safely. For example, have the setup guide check for ShellCheck and use `brew bundle add --file=./Brewfile --no-describe shellcheck` only when missing. Reserve template conditions for structural choices and settings the command can't express.
+
 - Put `{% if condition %}` and `{% endif %}` on separate lines. Keep the heading, contents and any spacing they need inside the block. Check that removing the directive lines leaves no blank line between a table header and its rows. Use the same wording wherever the same decision applies.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
 

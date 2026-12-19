@@ -143,14 +143,13 @@ cannot authorize sending a revised amount. %}
 {% fill when setup applies, the owning directory and how to verify the result.
 For supporting files, use the governing guide’s **Inventory** and
 prerequisites. If the operation owns setup, put the inventory here.
-List supporting files as choices, not an exhaustive checklist. Use the
-target repository root unless the operator selects another directory
-or you state a different base above the table. Sort rows alphabetically
-by Destination. Link each Template relative to the skill. For finished
-files, link the source to copy instead. In When needed, state when each
-file is required or optional. Give its starter or managed Ownership.
-For example, manage GitHub issue forms and
-offer config.yml as a starter, or seed a repository-owned campaign brief.
+Use the target repository root by default. State any different base
+above the table. List each Destination relative to that base in
+alphabetical order. Link each Template or finished source relative to
+the skill. Under When needed, distinguish files the job requires from
+offers the operation must make even when setup can be declined. Under
+Ownership, use `managed` or `starter`. For example, check each managed
+issue form and offer a missing chooser as a repository-owned starter.
 For guides, require the installed portable/<subject>.md, name the
 contributors/ destination and follow [Link contributor guides](#link-contributor-guides).
 Skip guide setup from GitHub or unbuilt source. Explain how to continue

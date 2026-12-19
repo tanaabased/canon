@@ -45,10 +45,10 @@ For an existing issue, read the current title, body, relevant discussion, linked
 
 ### Select the issue form
 
-1. Inspect the target's default branch. List `.github/ISSUE_TEMPLATE/`, read the chooser configuration (`config.yml` or `config.yaml`) and inspect the available YAML forms and Markdown templates. Exclude the chooser from candidates. During issue creation, check for [setup](#seed-materials) once when an installed distribution is available. Skip offers in preview and normalization. For a materials-only request, inventory the destinations and preview the exact diff or go directly to [seeding](#seed-materials) or [refresh](#update-materials).
+1. Inspect the target's default branch. List `.github/ISSUE_TEMPLATE/`, read the chooser configuration (`config.yml` or `config.yaml`) and inspect the available YAML forms and Markdown templates. Exclude the chooser from candidates. During non-preview issue creation with the installed distribution, check every [inventory](#inventory) row once and follow [Seed materials](#seed-materials). Skip offers in preview and normalization. For a materials-only request, inventory the destinations and preview the exact diff or go directly to [seeding](#seed-materials) or [refresh](#update-materials).
 2. Honor an explicitly requested form. Otherwise match the reported outcome to the form names, descriptions and questions. Resolve ambiguous matches with the caller. A matching repository form wins even if customized, unmanaged or outdated. A form's name and its GitHub issue type can differ.
 3. **Read the selected file in full before drafting or editing.** Follow its instructions, title prefix, required fields, options and defaults. For existing issues preserve useful answers to earlier questions. If access fails or the selected file is invalid, report the problem. Never substitute a bundled form for an unreadable or explicitly requested missing form.
-4. If no local form applies, check any effective inherited templates and respect contact routes and restrictions on blank issues. If the route is unclear, ask. When intake without a form is allowed, read the closest bundled [bug](./templates/bug.yml.mtpl.txt), [feature](./templates/feature.yml.mtpl.txt) or [task](./templates/task.yml.mtpl.txt) form’s YAML body as drafting guidance. Skip the instruction block. This fallback also works when setup is unavailable or declined.
+4. If no local form applies, check any effective inherited templates and respect contact routes and restrictions on blank issues. If the route is unclear, ask. When intake without a form is allowed, choose the closest bundled bug, feature or task template from the [inventory](#inventory). Read its full YAML body as drafting guidance. Skip the instruction block. This fallback also works when setup is unavailable or declined.
 
 ### Execute the requested mode
 
@@ -100,18 +100,20 @@ In preview, show the exact changes and stop. Re-read the issue before writing an
 
 ### Inventory
 
-Use the target repository root. Offer only applicable forms from the installed distribution. Treat `.yaml` and `.yml` as equivalents and check for matching forms under other names. Leave additional forms alone.
+Destinations are relative to `.github/ISSUE_TEMPLATE/` at the target repository root. Template links are relative to this skill. Treat `.yaml` and `.yml` as equivalents. Check for matching forms under other names before proposing additions. Leave unrelated and custom issue types alone.
 
-| Destination                          | Template                                        | When needed                                                                                                     | Ownership |
-| ------------------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------- |
-| `.github/ISSUE_TEMPLATE/bug.yml`     | [bug.yml](./templates/bug.yml.mtpl.txt)         | Optional when the repository wants the Canon bug form.                                                          | Managed   |
-| `.github/ISSUE_TEMPLATE/config.yml`  | [config.yml](./templates/config.yml.mtpl.txt)   | Optional only when missing and a usable form will be available. Explain that the starter disables blank issues. | Starter   |
-| `.github/ISSUE_TEMPLATE/feature.yml` | [feature.yml](./templates/feature.yml.mtpl.txt) | Optional when the repository wants the Canon feature form.                                                      | Managed   |
-| `.github/ISSUE_TEMPLATE/task.yml`    | [task.yml](./templates/task.yml.mtpl.txt)       | Optional when the repository wants the Canon task form.                                                         | Managed   |
+Check all three managed forms regardless of the kind of issue being filed. Group the applicable changes into one offer. For an explicit setup request, limit the offer to the requested files. Filing an issue never requires accepting setup.
 
-For each managed form, expect `templates/<kind>.yml.mtpl.txt` as its installed source. Omit a confirmed unsupported `type` and resolve unknown type support before proceeding. Validate the YAML and source comments. Keep the chooser repository-owned.
+| Destination   | Template                                        | When needed                                                                                       | Ownership |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------- |
+| `bug.yml`     | [bug.yml](./templates/bug.yml.mtpl.txt)         | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
+| `config.yml`  | [config.yml](./templates/config.yml.mtpl.txt)   | Offer only if missing and a usable form will be available. Explain that it disables blank issues. | `starter` |
+| `feature.yml` | [feature.yml](./templates/feature.yml.mtpl.txt) | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
+| `task.yml`    | [task.yml](./templates/task.yml.mtpl.txt)       | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
 
-Follow the repository’s contribution process. For issue creation, read the active form again without repeating the offer. A pending branch change does not change the active form. If replacement is declined, use the existing form and its custom questions. Use the fallback only when no form applies and intake allows it.
+Render approved files from the installed distribution. Verify each managed form’s source is `templates/<kind>.yml.mtpl.txt`. Omit a confirmed unsupported `type` and resolve unknown type support before writing. Validate the YAML and management headers. Keep the chooser’s template marker without management metadata. Never replace an existing chooser during setup.
+
+Follow the repository’s contribution process. For issue creation, after setup or a decline, resume [form selection](#select-the-issue-form) without repeating the offer. Use the active form on the default branch, including any custom questions. Pending changes do not affect the current issue. Use the bundled fallback only when no applicable local or inherited form exists and intake permits it.
 
 ## Update materials
 
@@ -129,7 +131,7 @@ For a requested managed refresh, skip starters and unmanaged files.
 
 <!-- /canon-partial -->
 
-For the source check, `templates/<kind>.yml.txt` and `templates/<kind>.yml.mtpl.txt` identify the same form only for a matching `bug`, `feature` or `task` kind. Retrieve the baseline at the recorded path in the recorded Canon release or verified source commit. Use plain YAML from older releases directly. Use the installed form and its current source path for the new copy. Never infer a revision from an abbreviated version or silently downgrade.
+Use the [inventory](#inventory) to match each requested managed form to its installed template. For the source check, `templates/<kind>.yml.txt` and `templates/<kind>.yml.mtpl.txt` identify the same form only for a matching `bug`, `feature` or `task` kind. Retrieve the baseline at the recorded path in the recorded Canon release or verified source commit. Use plain YAML from older releases directly. Use the installed form and its current source path for the new copy. Never infer a revision from an abbreviated version or silently downgrade.
 
 Compare the YAML bodies, ignoring only management metadata. Preserve compatible local questions, instructions, choices and type adaptations. Check the merged YAML, required fields, unique IDs and available types before recording the new header.
 

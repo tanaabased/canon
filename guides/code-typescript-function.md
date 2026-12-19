@@ -32,16 +32,16 @@ Use the package that owns the source file unless another target directory was sp
 
 | Destination          | Template                                                       | When needed                                                                                    | Ownership |
 | -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                       | Starter   |
-| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for source files.           | Starter   |
-| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when source files need explicit checkout or line-ending rules. | Starter   |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when new caches or generated files would otherwise show up in Git.                    | Starter   |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                      | Starter   |
-| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | Starter   |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on owned source. Include TypeScript rules only where needed.        | Starter   |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the function needs a dependency or a missing check script.                       | Starter   |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for source files and lacks shared settings.            | Starter   |
-| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the source is type-checked. Keep JavaScript checking opt-in.                     | Starter   |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                       | `starter` |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for source files.           | `starter` |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when source files need explicit checkout or line-ending rules. | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when new caches or generated files would otherwise show up in Git.                    | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                      | `starter` |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on owned source. Include TypeScript rules only where needed.        | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the function needs a dependency or a missing check script.                       | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for source files and lacks shared settings.            | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the source is type-checked. Keep JavaScript checking opt-in.                     | `starter` |
 
 ## Rules
 

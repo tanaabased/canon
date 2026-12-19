@@ -31,6 +31,14 @@ Prefer TypeScript and ES modules for a new independent implementation. Plain Jav
 
 Use Bun for development where supported. Choose runtime APIs and build targets for the environment that will actually load the result. For example, the code that selects a Bun version before installation must run with tools already available on the host.
 
+## Local development
+
+Start with [Homebrew](https://brew.sh/) on `PATH`. Use one repository-root `Brewfile` for system tools and the owning package's `package.json` for JavaScript dependencies. Reuse equivalent tools in CI and other provisioned environments.
+
+For new projects select the development majors in `.bun-version` (default `1`) and `.node-version` (default `26`) for the runtimes in use. Keep intentional pins and host constraints. Derive default `engines` ranges for required runtimes from those majors, capped below the next major. Preserve actual minimum versions and other supported majors. A development tool alone doesn't impose a requirement on consumers.
+
+Verify the active versions before running dependent commands. An incompatible runtime blocks those commands. A different project major is an informational upgrade opportunity when alignment would help. On a requested upgrade, reconcile version files, applicable engine ranges, build and CI settings together and test the result.
+
 ## Functions and interfaces
 
 Keep decisions close to their inputs and effects at the boundary. Give callers a predictable contract for results, failures and mutation. Validate external values at runtime. In TypeScript, make public and uncertain boundaries explicit and infer clear local values. In JavaScript, document contracts that callers cannot infer from the code.

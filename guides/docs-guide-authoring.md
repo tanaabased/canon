@@ -31,7 +31,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide.
 2. Use the [guide template](../templates/guide.md.mtpl.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
-3. Follow the template's instructions. Link each output template to the step that uses it. If readers can set up supporting files, add an [Inventory](#inventory) section and refer to it from that step.
+3. Follow the template's instructions. Link each output template to the step that uses it. If readers can set up supporting files, add an [Inventory](#inventory) section and link it where readers first need those files.
 
 ### Check the draft
 
@@ -51,11 +51,15 @@ bun install --frozen-lockfile --ignore-scripts
 
 Use **Inventory** when the task can create or reconcile supporting files from templates. For example, a guide to writing a test can offer a runner configuration. If the task is to write that configuration itself, link the output template directly in **Steps**. Keep reference material and alternative layouts out of the inventory. A skill can offer to adopt the guide itself separately.
 
+List applicable supporting files in the primary guide even when a supporting guide explains setup. Both guides can list the same destination. Link both rows to the same template so readers can start from either guide.
+
 Treat the table as a non-exhaustive set of choices. Include only files this task can reasonably offer to set up. Reading a project setting does not make this task responsible for creating it. Sort rows alphabetically by destination. Say when each file is required or optional and accept effective local or inherited equivalents.
 
 Resolve destinations from the target repository root by default. If the task uses another base, describe it above the table, for example “Destinations are relative to the directory containing `SKILL.md`.” Honor an explicit target directory. Keep template links relative to the document. If setup would require changing a parent project, identify the owner and leave that change separate.
 
-Give readers the prerequisites in **Before you start**. In **Steps**, explain when to consult the table and which project decisions supply template inputs. Explain how to check the result in **Verification**.
+Use `starter` or `managed` for [ownership](../standards/skills.md#repository-materials). A required file can be a starter. Label repository-root exceptions when other rows use a narrower base.
+
+If a command in **Before you start** depends on an inventory file, link the table and prepare that file first. For example, prepare runtime selectors and the root `Brewfile` before running `brew bundle install`. Use **Steps** for the remaining selections and their template inputs. Explain how to check the result in **Verification**.
 
 ### Links
 

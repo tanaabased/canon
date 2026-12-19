@@ -32,8 +32,16 @@ Check existing skills for the same trigger. Extend an existing skill when only t
 ### Finish the skill
 
 1. Check that **Modes** and **Workflow** cover the same requests.
-2. Match the README and Codex prompt to a supported mode. Add artwork and resources. In Canon, add the [build configuration](./skill-packaging.md). Update callers on a rename.
+2. Match the README and Codex prompt to a supported mode. Add artwork and resources. For plugin distribution, check the [inventory](#inventory) and [package the resources](./skill-packaging.md). Update callers on a rename.
 3. [Verify the skill](#verification) and both companion files.
+
+## Inventory
+
+Destinations are relative to the directory containing the target `SKILL.md`. Reuse an existing configuration that meets the plugin’s build requirements.
+
+| Destination       | Template                                                 | When needed                                                                       | Ownership |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required when distributing the skill in a plugin that uses Canon’s build process. | `starter` |
 
 ## Rules
 
@@ -86,7 +94,7 @@ The instruction changes future replies beyond the requested one.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
 - Try a similar request outside the skill's scope. For the voice example, check that the requested reply preserves facts and that the next reply returns to the usual voice.
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 

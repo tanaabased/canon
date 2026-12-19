@@ -50,16 +50,16 @@ Use the action’s package unless another target directory was specified. Skip s
 
 | Destination          | Template                                                       | When needed                                                                                    | Ownership |
 | -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional when the action selects Bun for building or execution.                                | Starter   |
-| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for action files.           | Starter   |
-| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when action files need explicit checkout or line-ending rules. | Starter   |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional for temporary outputs. Keep shipped bundles tracked.                                  | Starter   |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional when the action selects Node for execution or tests.                                  | Starter   |
-| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | Starter   |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when ESLint checks action code.                                                       | Starter   |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when action scripts need dependencies, build commands or tests.                       | Starter   |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for action files and lacks shared settings.            | Starter   |
-| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the action has type-checked sources.                                             | Starter   |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional when the action selects Bun for building or execution.                                | `starter` |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for action files.           | `starter` |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when action files need explicit checkout or line-ending rules. | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional for temporary outputs. Keep shipped bundles tracked.                                  | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional when the action selects Node for execution or tests.                                  | `starter` |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when ESLint checks action code.                                                       | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when action scripts need dependencies, build commands or tests.                       | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for action files and lacks shared settings.            | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the action has type-checked sources.                                             | `starter` |
 
 ## Rules
 

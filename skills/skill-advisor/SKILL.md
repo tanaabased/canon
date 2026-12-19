@@ -60,7 +60,7 @@ Inspect the target and its callers. Flag any mismatch between the job and `metad
 
 Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
 
-For Canon packaging, use the [packaging inventory](./guides/skill-packaging.md#inventory) per skill, including during review. Check the plugin’s existing renderer before proposing setup. If it is missing, report the packaging gap and continue independent checks. Leave plugin-wide setup to the plugin owner.
+Resolve the selected inventory beside each target `SKILL.md`. For Canon plugin builds, check the plugin’s existing renderer before proposing setup. If it is missing, report the packaging gap and continue independent checks. Leave plugin-wide setup to the plugin owner.
 
 ### Execute the requested mode
 

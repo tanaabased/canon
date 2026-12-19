@@ -59,8 +59,10 @@ Each target type needs one existing primary guide across all modes. Read it in f
 
 Use the repository’s applicable files, even when they differ from Canon. Permission to create an artifact, set up supporting files or adopt a guide covers only the agreed work. Reviewing a supporting file as evidence doesn’t authorize changing it.
 
-- **Starters** belong to the repository immediately. Edit them only on request. Exclude them from managed refreshes.
-- **Managed files** record a Canon baseline. Use the local file without prompting for updates. Refresh only on request, preserving compatible local edits. Leave the file alone if the baseline is unavailable or changes conflict.
+Inventory uses two ownership values. Whether a file is required is a separate decision.
+
+- `starter` files belong to the repository immediately. An approved setup can add requested dependencies to an existing starter. Preserve local choices and exclude starters from managed refreshes.
+- `managed` files record a Canon baseline. Use the local file without prompting for updates. Refresh only on request, preserving compatible local edits. Leave the file alone if the baseline is unavailable or changes conflict.
 
 ### Seeding and updates
 

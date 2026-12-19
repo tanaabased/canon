@@ -26,8 +26,16 @@ Write an operation skill when people repeatedly ask an agent to complete a task 
 ### Finish the skill
 
 1. Match the README example and Codex prompt to a supported mode and its expected output. Update callers on a rename.
-2. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
+2. Add [artwork](#artwork). For plugin distribution, check the [inventory](#inventory) and [package the resources](./skill-packaging.md). Check which files the operation can seed or refresh.
 3. [Verify the skill](#verification) and both companion files.
+
+## Inventory
+
+Destinations are relative to the directory containing the target `SKILL.md`. Reuse an existing configuration that meets the plugin’s build requirements.
+
+| Destination       | Template                                                 | When needed                                                                       | Ownership |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required when distributing the skill in a plugin that uses Canon’s build process. | `starter` |
 
 ## Rules
 
@@ -43,7 +51,7 @@ Choose the source that a person would trust for each decision. For example, Task
 
 Declare each guide the operation distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files, adopt existing files or refresh [managed files](../standards/skills.md#repository-materials). Use the governing guide’s **Inventory** for supporting files. If the operation owns setup, put the inventory in **Seed materials** instead. Keep access to a local input independent of permission to change it.
 
-For example, Task Author can offer managed issue forms and a repository-owned `config.yml` starter. If setup is declined and the repository permits intake without a form, use a bundled form to draft the issue without changing the repository. A custom local form still governs when it applies.
+Distinguish a required setup offer from a prerequisite. For example, Task Author checks all managed forms and offers missing ones, but filing an issue never requires accepting setup.
 
 ### Identity and discovery
 
@@ -179,7 +187,7 @@ This description could trigger for almost any repository task.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
 - For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
 - Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.

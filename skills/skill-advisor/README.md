@@ -82,7 +82,7 @@ To do the work by hand, follow [Choose a skill type](./guides/skill-authoring.md
 
 ## Seeding
 
-When you write a Canon skill, the advisor can offer a missing [build configuration](./guides/skill-packaging.md#inventory). Review the proposed file before approving it. Decline to leave the skill unchanged or request setup later. Existing configurations change only on request.
+When you package a skill for a plugin using Canon’s build process, the advisor can offer a missing build configuration. Each [skill type’s guide](#types) lists the file in its inventory. Review the proposed file before approving it. Decline to leave the skill unchanged or request setup later. Existing configurations change only on request.
 
 | File                                | Purpose                                      | Management               |
 | ----------------------------------- | -------------------------------------------- | ------------------------ |

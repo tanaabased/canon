@@ -46,11 +46,11 @@ Use JSON escaping and one entry per key. Never publish as part of setup. %}",
 {% endif %}
 {% if the package declares runtime requirements or new code requires Bun or Node %}
   "engines": {% fill one JSON object listing only the required runtimes.
-For a new package targeting both, default to {"bun": "^1.4.0", "node": "^26.0.0"}.
-Use the lowest supported minor through the end of that major. Keep a
-higher patch floor or other supported majors when the project needs
-them. Development tools alone do not imply consumer requirements.
-Use .bun-version and .node-version for development runtime selection. %},
+For new requirements read the major from the applicable .bun-version
+or .node-version. Default to a caret range from that major's first
+release, for example {"bun": "^1.0.0", "node": "^26.0.0"} for 1 and 26.
+Keep higher minimums and other supported majors. A development pin
+alone doesn't set the consumer minimum. Omit development-only tools. %},
 {% endif %}
 {% if the package exposes public imports %}
   "exports": {% fill the existing or requested public entrypoints as a JSON string or object. Preserve subpaths and conditional types, import and require targets. Check each built path. %},

@@ -32,8 +32,16 @@ Decide whether the skill needs bundled commands before processing the templates.
 ### Finish the skill
 
 1. Check that **Search criteria** can find missing artifacts as well as existing ones. Match the README example and Codex prompt to a supported mode. Update callers on a rename.
-2. Add [artwork](#artwork) and [package the resources](./skill-packaging.md). For adoption, declare the single guide named in **Workflow** as [portable](./skill-packaging.md#portable-guides).
+2. Add [artwork](#artwork). For plugin distribution, check the [inventory](#inventory) and [package the resources](./skill-packaging.md). For adoption, declare the single guide named in **Workflow** as [portable](./skill-packaging.md#portable-guides).
 3. [Verify the skill](#verification) and both companion files.
+
+## Inventory
+
+Destinations are relative to the directory containing the target `SKILL.md`. Reuse an existing configuration that meets the plugin’s build requirements.
+
+| Destination       | Template                                                 | When needed                                                                       | Ownership |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required when distributing the skill in a plugin that uses Canon’s build process. | `starter` |
 
 ## Rules
 
@@ -121,7 +129,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 
 - Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
 - In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
+- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
 - For inventory support, try missing, equivalent and unreadable files. Confirm review checks only applicable requirements, preview writes nothing and a declined setup leaves existing files intact. Verify that guide adoption and file setup can be accepted independently.

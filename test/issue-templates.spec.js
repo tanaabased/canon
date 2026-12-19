@@ -14,6 +14,24 @@ const questions = {
 };
 
 describe('task author issue forms', () => {
+  it('should route each inventory destination to the corresponding bundled form or chooser', () => {
+    const skill = readFileSync(new URL('../skills/task-author/SKILL.md', import.meta.url), 'utf8');
+    const inventory = skill.split('\n### Inventory\n')[1].split('\n## ')[0];
+    assert.ok(inventory.includes('`.github/ISSUE_TEMPLATE/`'));
+    const rows = inventory.split('\n').filter((line) => line.startsWith('| `'));
+    const files = [...Object.keys(questions), 'config'].sort().map((kind) => kind + '.yml');
+    assert.equal(rows.length, files.length);
+    for (const [index, file] of files.entries()) {
+      const [, destination, template, , ownership] = rows[index]
+        .split('|')
+        .map((cell) => cell.trim());
+      const source = 'templates/' + file + '.mtpl.txt';
+      assert.equal(destination, '`' + file + '`');
+      assert.ok(template.includes('](./' + source + ')'));
+      assert.equal(ownership, config.render[source] ? '`managed`' : '`starter`');
+    }
+  });
+
   it('should leave the chooser starter under repository control', () => {
     const file = 'templates/config.yml.mtpl.txt';
     const source = readFileSync(new URL('../skills/task-author/' + file, import.meta.url), 'utf8');
