@@ -20,11 +20,19 @@ An installed skill needs to work without a Canon checkout. Package the resources
 
 ## Steps
 
-1. Put `build.config.js` beside `SKILL.md`. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
+1. Use the [inventory](#inventory) to select the build configuration. Follow the template’s instructions for the skill’s entrypoints, resources and portable guides. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
 2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill. For each guided template, also mirror its declared partials at the same paths relative to the template, including conditional variants.
 3. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker when the skill has commands.
 4. Import Canon's shared `render` configuration and include it in the default export. Codex Tools bundles commands from their source paths, replaces symlinks at their skill-local paths and then stamps `metadata.version` in `SKILL.md` with the prepared package version.
 5. For [portable guides](#portable-guides), add a named `canon` export. Omit it when every guide stays inside the skill.
+
+## Inventory
+
+Use the directory containing the target `SKILL.md`, including for a standalone skill at the repository root. Keep a working build configuration and reconcile only the settings needed for this skill.
+
+| Destination       | Template                                                 | When needed                                                                         | Ownership |
+| ----------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------- |
+| `build.config.js` | [build.config.js](../templates/build.config.js.mtpl.txt) | Required for Canon packaging. Resolve the shared renderer from the skill directory. | Starter   |
 
 ## Rules
 
@@ -53,6 +61,7 @@ export const canon = { portableGuides: ['guides/intake.md', 'guides/triage.md'] 
 
 ## Verification
 
+- Confirm the build configuration resolves its renderer and entrypoints from the target skill. Leave plugin-wide discovery settings unchanged.
 - Compare the installed resources with their sources, allowing for declared build changes. Follow local links from inside the skill. Check template includes from the mirrored parent, even when it is a symlink. Run shared commands against the same target from the guide directory in Canon and in the installed skill.
 - Compare the files in `portable/` with the declared list. Check each copy's [management metadata](../standards/skills.md#management-metadata) against the original Canon source path and prepared package version. Confirm the template comment still matches the bundled guide.
 - Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.

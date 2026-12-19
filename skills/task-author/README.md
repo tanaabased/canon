@@ -86,14 +86,14 @@ To do the work by hand, follow [Create a GitHub issue](./guides/work-task-author
 
 ## Seeding
 
-When you open an issue, the installed skill can offer to add missing forms or replace matching files that lack management metadata. Review the diff before approving a replacement. Decline to keep the repository’s forms. You can ask to seed forms again or refresh managed copies at any time. The chooser is only added when missing.
+When you open an issue, the installed skill can offer to add missing forms or replace matching files that lack management metadata. Review the diff before approving a replacement. Decline to keep the repository’s forms. You can ask to seed forms again or refresh managed copies at any time. The [inventory](./SKILL.md#inventory) includes the chooser only when it’s missing and a usable form will be available.
 
 | File                                 | Purpose                      | Management               |
 | ------------------------------------ | ---------------------------- | ------------------------ |
 | `.github/ISSUE_TEMPLATE/bug.yml`     | Report a defect.             | Canon-managed            |
+| `.github/ISSUE_TEMPLATE/config.yml`  | Disable blank issues.        | Repository-owned starter |
 | `.github/ISSUE_TEMPLATE/feature.yml` | Request a capability.        | Canon-managed            |
 | `.github/ISSUE_TEMPLATE/task.yml`    | Describe a specific outcome. | Canon-managed            |
-| `.github/ISSUE_TEMPLATE/config.yml`  | Disable blank issues.        | Repository-owned starter |
 
 <a id="from-github"></a>
 

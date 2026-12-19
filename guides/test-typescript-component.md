@@ -31,9 +31,27 @@ bun install --frozen-lockfile
 
 1. Trace one request from the caller through the real collaborators to an observable result or effect. Name the mistake that could happen between them. Skip another test if existing coverage already protects that behavior.
 2. Pick input that makes the correct result differ from a plausible mistake. For example, choose a nondefault option whose loss would change the result. Determine the expected outcome independently of the implementation.
-3. Keep the collaborators under test real. Substitute only incidental dependencies and external services. Set up the smallest fixture that preserves the relevant behavior.
-4. Invoke the subsystem through its normal interface. Check the result, error or external effect the caller relies on. When relevant, check what survives failure or what a second invocation changes.
-5. Run the test in isolation and in the intended suite. Check that the runner discovers it and that state from another test cannot determine the outcome.
+3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+4. Keep the collaborators under test real. Substitute only incidental dependencies and external services. Set up the smallest fixture that preserves the relevant behavior.
+5. Invoke the subsystem through its normal interface. Check the result, error or external effect the caller relies on. When relevant, check what survives failure or what a second invocation changes.
+6. Run the test in isolation and in the intended suite. Check that the runner discovers it and that state from another test cannot determine the outcome.
+
+## Inventory
+
+Use the package that owns the component suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+
+| Destination          | Template                                                       | When needed                                                                                       | Ownership |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                          | Starter   |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for component tests.           | Starter   |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when component tests need explicit checkout or line-ending rules. | Starter   |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage, generated reports or test caches would otherwise show up in Git.          | Starter   |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                         | Starter   |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                  | Starter   |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on the suite. Only select Vue for actual Vue lint targets.             | Starter   |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the suite needs dependencies, preparation or distinct component commands.           | Starter   |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for component tests and lacks shared settings.            | Starter   |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when component specs or collaborators need type coverage.                                | Starter   |
 
 ## Rules
 
@@ -102,6 +120,8 @@ assert.deepEqual(names, ['Jo', 'Sam']);
 ```
 
 ## Verification
+
+Check that the project’s commands pick up the effective settings for the component suite. Report missing required setup and any checks it prevents. Skip absent optional files.
 
 Identify a wrong handoff the assertion would reject. For the report example, returning raw lines would leave whitespace and an empty name. In a disposable copy you can try that mistake, confirm the intended assertion fails, then restore the implementation and rerun. During a read-only review, trace the failure without editing the target.
 

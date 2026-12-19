@@ -479,15 +479,11 @@ describe('skill advisor validation', () => {
   it('should allow an advisor to offer file setup without adopting a contributor guide', async () => {
     dir = path.join(root, 'skill-advisor');
     const skill = await advisorFixture();
-    const setup = ['seed', 'update'];
-    const sections = await Promise.all(
-      setup.map(async (action) => {
-        const source = await read('templates/skill-' + action + '-materials.md.mtpl.txt');
-        const heading = action === 'seed' ? 'Seed materials' : 'Update materials';
-        return '## ' + heading + '\n\n' + templateBody(source);
-      }),
-    );
-    await writeSkill(skill + '\n' + sections.join('\n'), await read('agents/openai.yaml'));
+    const headings = extractTopLevelSkillHeadings(skill);
+    assert.ok(headings.includes('## Seed materials'));
+    assert.ok(headings.includes('## Update materials'));
+    assert.ok(!headings.includes('## Adopt the guide'));
+    await writeSkill(skill, await read('agents/openai.yaml'));
     await mkdir(path.join(dir, 'guides'));
     const metadata = (await read('guides/skill-authoring.md')).split('---\n')[1];
     await writeFile(

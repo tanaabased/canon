@@ -70,9 +70,12 @@ To do the work by hand, follow [Write a TypeScript or JavaScript function](./gui
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
-| File                                  | Purpose                                    | Management    |
-| ------------------------------------- | ------------------------------------------ | ------------- |
-| `contributors/typescript-function.md` | Write a TypeScript or JavaScript function. | Canon-managed |
+| File                                                           | Purpose                                                 | Management                |
+| -------------------------------------------------------------- | ------------------------------------------------------- | ------------------------- |
+| `contributors/typescript-function.md`                          | Write a TypeScript or JavaScript function.              | Canon-managed             |
+| [Package inventory](./guides/typescript-function.md#inventory) | Set up missing tools and checks for the owning package. | Repository-owned starters |
+
+You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 

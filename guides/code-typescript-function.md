@@ -22,8 +22,26 @@ A caller needs to know what it can pass, what comes back and what might change. 
 
 1. Read the closest caller, tests and public contract. Identify a normal result, a consequential edge case and any promised effects or failures. Resolve conflicting expectations before changing behavior.
 2. Keep the language and conventions of the owning file or package. A new helper in a JavaScript module stays JavaScript. For a new independent implementation, prefer TypeScript unless plain JavaScript better fits the host or avoids an unnecessary build. Convert existing code only on an explicit migration request.
-3. Normalize inputs once, handle exceptional cases early and give intermediate decisions meaningful names. Keep the normal path easy to follow. Keep related helpers together until a separate owner would make a change easier.
-4. Check the result through a real caller or a focused test. Check the original input too when callers depend on mutation or identity.
+3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+4. Normalize inputs once, handle exceptional cases early and give intermediate decisions meaningful names. Keep the normal path easy to follow. Keep related helpers together until a separate owner would make a change easier.
+5. Check the result through a real caller or a focused test. Check the original input too when callers depend on mutation or identity.
+
+## Inventory
+
+Use the package that owns the source file unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+
+| Destination          | Template                                                       | When needed                                                                                    | Ownership |
+| -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                       | Starter   |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for source files.           | Starter   |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when source files need explicit checkout or line-ending rules. | Starter   |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when new caches or generated files would otherwise show up in Git.                    | Starter   |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                      | Starter   |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | Starter   |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on owned source. Include TypeScript rules only where needed.        | Starter   |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the function needs a dependency or a missing check script.                       | Starter   |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for source files and lacks shared settings.            | Starter   |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the source is type-checked. Keep JavaScript checking opt-in.                     | Starter   |
 
 ## Rules
 
@@ -88,6 +106,8 @@ return options.retries ?? 3;
 ```
 
 ## Verification
+
+Check that the project’s commands pick up the effective settings for the source file. Report missing required setup and any checks it prevents. Skip absent optional files.
 
 Exercise normal, missing and invalid inputs where supported. Confirm callers see the promised result, error and side effects. For the limit example, omission gives 20, zero stays zero and the string `"0"` throws.
 

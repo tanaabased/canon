@@ -72,9 +72,12 @@ To do the work by hand, follow [Build a GitHub Action](./guides/github-action.md
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
-| File                            | Purpose                                            | Management    |
-| ------------------------------- | -------------------------------------------------- | ------------- |
-| `contributors/github-action.md` | How to build, test and distribute a GitHub Action. | Canon-managed |
+| File                                                     | Purpose                                                                 | Management                |
+| -------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------- |
+| `contributors/github-action.md`                          | How to build, test and distribute a GitHub Action.                      | Canon-managed             |
+| [Package inventory](./guides/github-action.md#inventory) | Set up missing tools and checks for an independently configured action. | Repository-owned starters |
+
+You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 

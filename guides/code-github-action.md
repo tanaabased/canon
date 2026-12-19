@@ -39,9 +39,27 @@ bun install --frozen-lockfile --ignore-scripts
    | Catalog    | One visible folder per action     | `tanaabased/actions/setup-bun@v1`      | Shared catalog tags                       |
    | Local      | Usually `.github/actions/<name>/` | `./.github/actions/build-dist`         | Caller checkout                           |
 
-2. For composite actions, follow the [action template](../templates/action.yaml.mtpl.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
-3. Check existing callers before changing inputs, outputs or defaults. Implement the steps and [test the candidate](#testing) from a caller’s checkout.
-4. For a public action, check the adjacent `README.md` against the working call. Use the shared README template’s `action` layout when writing that page. A local helper can use its call site as documentation.
+2. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+3. For composite actions, follow the [action template](../templates/action.yaml.mtpl.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
+4. Check existing callers before changing inputs, outputs or defaults. Implement the steps and [test the candidate](#testing) from a caller’s checkout.
+5. For a public action, check the adjacent `README.md` against the working call. Use the shared README template’s `action` layout when writing that page. A local helper can use its call site as documentation.
+
+## Inventory
+
+Use the action’s package unless another target directory was specified. Skip setup for shell-only actions and actions using shared catalog tooling. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+
+| Destination          | Template                                                       | When needed                                                                                    | Ownership |
+| -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional when the action selects Bun for building or execution.                                | Starter   |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for action files.           | Starter   |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when action files need explicit checkout or line-ending rules. | Starter   |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional for temporary outputs. Keep shipped bundles tracked.                                  | Starter   |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional when the action selects Node for execution or tests.                                  | Starter   |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | Starter   |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when ESLint checks action code.                                                       | Starter   |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when action scripts need dependencies, build commands or tests.                       | Starter   |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for action files and lacks shared settings.            | Starter   |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the action has type-checked sources.                                             | Starter   |
 
 ## Rules
 
@@ -205,6 +223,7 @@ In a catalog PR, this step tests the published action even after checking out th
 
 ## Verification
 
+- Check that the project’s commands pick up the effective settings for the action. Report missing required setup and any checks it prevents. Skip absent optional files.
 - Parse the YAML. Trace a documented call through the wrapper and helper to the public result. Use the actual caller for local actions. Check the `uses:` path, permissions, credentials, inputs, defaults, outputs and side effects against the implementation. Preserve documented compatibility inputs even when the action intentionally ignores them.
 - Run the project's tests from the package root in a disposable checkout. For the Tanaab catalog, exercise the [debug checks](https://github.com/tanaabased/actions/blob/main/.github/scripts/check-debug-contract.sh) with the action directory name.
 

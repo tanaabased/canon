@@ -56,6 +56,12 @@ The bundled guide is [Write a TypeScript or JavaScript function](./guides/typesc
 
 Preserve applicable local decisions in any broader coding guide the project still uses. Leave that guide in place when adopting the narrow guide. Report conflicts that affect the requested change.
 
+### Set up supporting files
+
+Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
+
+Use the package that owns the source file. Honor an explicit setup target. If the selected guide has no inventory, skip file setup. Report unavailable requirements and continue independent work.
+
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.

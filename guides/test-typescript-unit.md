@@ -32,7 +32,25 @@ bun install --frozen-lockfile
 1. Name a plausible mistake and what it would cost the caller. Check existing coverage, including higher-level tests. Add a case when it provides useful protection beyond those checks.
 2. Choose the smallest public input that exposes the mistake. Derive the expected result from the contract, an independently calculated example or an authoritative source such as package metadata.
 3. Put the spec beside the owning code or in its established test directory. Match the local suite's language, runner, imports and discovery pattern. Keep JavaScript suites in JavaScript unless migration was requested.
-4. Exercise the real decision. Assert the result or consequential effect, including an error or a prohibited write when relevant. Verify that a plausible wrong implementation would fail.
+4. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+5. Exercise the real decision. Assert the result or consequential effect, including an error or a prohibited write when relevant. Verify that a plausible wrong implementation would fail.
+
+## Inventory
+
+Use the package that owns the unit suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+
+| Destination          | Template                                                       | When needed                                                                                               | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                                  | Starter   |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for unit tests.                        | Starter   |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when unit tests need explicit checkout or line-ending rules.              | Starter   |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage or runner caches would otherwise show up in Git.                                   | Starter   |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                                 | Starter   |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                          | Starter   |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on specs. Enable Mocha globals only when used.                                 | Starter   |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when runner dependencies, test discovery or unit commands need setup. Reuse the existing runner. | Starter   |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for unit tests and lacks shared settings.                         | Starter   |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when unit specs need type coverage or test declarations.                                         | Starter   |
 
 ## Rules
 
@@ -100,6 +118,8 @@ assert.equal(requestLimit(0), 0);
 ```
 
 ## Verification
+
+Check that the project’s commands pick up the effective settings for the unit suite. Report missing required setup and any checks it prevents. Skip absent optional files.
 
 Run the focused spec and confirm the owning suite discovers those cases. Check the reported case names or counts against the intended selection. A green run with no matching cases leaves the test unverified. For a Bun project using Mocha, substitute the real spec and project commands. Preserve required loaders, fixtures and runner settings.
 

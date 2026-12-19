@@ -71,11 +71,22 @@ Use $tanaab-skill-advisor to preview writing a read-only operation that summariz
 # check that the agent can follow every selected guide
 Use $tanaab-skill-advisor to review the type routing in skills/skill-advisor and flag any missing templates.
 
+# preview setup for a single skill
+Use $tanaab-skill-advisor to preview seeding the build configuration for skills/example without changing plugin settings.
+
 # see focused fixes without changing the files
 Use $tanaab-skill-advisor to preview normalizing the descriptions of the two overlapping skills identified in the review. Preserve their distinct responsibilities.
 ```
 
 To do the work by hand, follow [Choose a skill type](./guides/skill-authoring.md).
+
+## Seeding
+
+When you write a Canon skill, the advisor can offer a missing [build configuration](./guides/skill-packaging.md#inventory). Review the proposed file before approving it. Decline to leave the skill unchanged or request setup later. Existing configurations change only on request.
+
+| File                                | Purpose                                      | Management               |
+| ----------------------------------- | -------------------------------------------- | ------------------------ |
+| `build.config.js` beside `SKILL.md` | Package this skill’s resources and commands. | Repository-owned starter |
 
 <a id="from-github"></a>
 

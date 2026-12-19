@@ -98,12 +98,20 @@ In preview, show the exact changes and stop. Re-read the issue before writing an
 
 <!-- /canon-partial -->
 
-Apply these rules to the GitHub issue chooser and forms.
+### Inventory
 
-- Check `.github/ISSUE_TEMPLATE/` for each managed destination. Treat `.yaml` and `.yml` as equivalents. For example, offer the same Canon bug form whether `bug.yml` is absent or exists without management metadata. If declined, read and follow the repository's `bug.yml`, including its custom questions. Use the fallback only when no form applies and intake allows it. Leave additional forms alone and avoid duplicates under other names.
-- Render the installed [bug](./templates/bug.yml.mtpl.txt), [feature](./templates/feature.yml.mtpl.txt) and [task](./templates/task.yml.mtpl.txt) forms. Expect `templates/<kind>.yml.mtpl.txt` in each form's leading source comment. Omit a confirmed unsupported `type` and resolve unknown type support before proceeding.
-- Offer to render the [chooser starter](./templates/config.yml.mtpl.txt) only when missing and a usable form will be available. Explain that it disables blank issues. Keep its template marker and leave it under repository control without management metadata.
-- Validate the rendered YAML, including its source and management comments. Write approved results under `.github/ISSUE_TEMPLATE/`. Follow the repository's contribution process. For an issue request, read the active form again without repeating the offer. A pending branch change doesn't alter the active form.
+Use the target repository root. Offer only applicable forms from the installed distribution. Treat `.yaml` and `.yml` as equivalents and check for matching forms under other names. Leave additional forms alone.
+
+| Destination                          | Template                                        | When needed                                                                                                     | Ownership |
+| ------------------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------- |
+| `.github/ISSUE_TEMPLATE/bug.yml`     | [bug.yml](./templates/bug.yml.mtpl.txt)         | Optional when the repository wants the Canon bug form.                                                          | Managed   |
+| `.github/ISSUE_TEMPLATE/config.yml`  | [config.yml](./templates/config.yml.mtpl.txt)   | Optional only when missing and a usable form will be available. Explain that the starter disables blank issues. | Starter   |
+| `.github/ISSUE_TEMPLATE/feature.yml` | [feature.yml](./templates/feature.yml.mtpl.txt) | Optional when the repository wants the Canon feature form.                                                      | Managed   |
+| `.github/ISSUE_TEMPLATE/task.yml`    | [task.yml](./templates/task.yml.mtpl.txt)       | Optional when the repository wants the Canon task form.                                                         | Managed   |
+
+For each managed form, expect `templates/<kind>.yml.mtpl.txt` as its installed source. Omit a confirmed unsupported `type` and resolve unknown type support before proceeding. Validate the YAML and source comments. Keep the chooser repository-owned.
+
+Follow the repository’s contribution process. For issue creation, read the active form again without repeating the offer. A pending branch change does not change the active form. If replacement is declined, use the existing form and its custom questions. Use the fallback only when no form applies and intake allows it.
 
 ## Update materials
 

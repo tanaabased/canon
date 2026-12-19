@@ -22,8 +22,26 @@ A module gives callers one place to reach a capability without learning how its 
 
 1. Pick a real caller. Trace its import through any re-exports to the implementation. Identify the names, types, defaults, effects and errors the caller relies on. For a new module, sketch the smallest useful call first.
 2. Find the nearest owner. Check existing implementations, tests, package entrypoints and local conventions. Keep the owner's language, including for a new file in a JavaScript package. Prefer TypeScript and ES modules for an independent implementation unless the host or distribution favors plain JavaScript. Convert existing code only on explicit request.
-3. Decide what stays private and what callers need. Trace how collaborators pass values and options, including failure paths. Keep a cohesive implementation together. Extract a collaborator when it isolates an effect, removes conflicting implementations or gives independent consumers a shared owner.
-4. Update affected imports, re-exports and type references together. Preserve supported names and paths unless a breaking change was authorized. Check callers through their normal entrypoints.
+3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+4. Decide what stays private and what callers need. Trace how collaborators pass values and options, including failure paths. Keep a cohesive implementation together. Extract a collaborator when it isolates an effect, removes conflicting implementations or gives independent consumers a shared owner.
+5. Update affected imports, re-exports and type references together. Preserve supported names and paths unless a breaking change was authorized. Check callers through their normal entrypoints.
+
+## Inventory
+
+Use the package that owns the module unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+
+| Destination          | Template                                                       | When needed                                                                                        | Ownership |
+| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                           | Starter   |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for module files.               | Starter   |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when module files need explicit checkout or line-ending rules.     | Starter   |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise show up in Git.            | Starter   |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                          | Starter   |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                   | Starter   |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on modules. Respect existing ESM and CommonJS boundaries.               | Starter   |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.               | Starter   |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for module files and lacks shared settings.                | Starter   |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the module needs type checking. Keep existing emit and declaration configs separate. | Starter   |
 
 ## Rules
 
@@ -91,6 +109,8 @@ import { loadNames } from '@example/reports';
 ```
 
 ## Verification
+
+Check that the project’s commands pick up the effective settings for the module. Report missing required setup and any checks it prevents. Skip absent optional files.
 
 Exercise the same import and call as a consumer. Confirm the expected values exist at runtime, inputs reach their intended collaborators and importing the module doesn't start unrelated work. Check the affected callers and any stale paths after a move.
 
