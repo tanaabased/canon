@@ -20,34 +20,62 @@ Two parts of a system can pass their own tests and still disagree about a defaul
 
 ## Before you start
 
-Identify the supported call and a failure that isolated tests could miss. Check the local runner, setup, loaders and discovery patterns. Use the project's dependency setup if needed. For a Bun project with a committed lockfile, run this at the lockfile root.
+Identify the supported call and a failure that isolated tests could miss. Check the local runner, setup, loaders and discovery patterns.
+
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
-# should install the versions selected by the project
+# should install missing development tools from the root Brewfile
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should show the active Bun version when the project uses Bun
+bun --version
+
+# should show the active Node version when the project uses Node
+node --version
+```
+
+The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
+
+For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+
+```sh
+# should install locked dependencies
 bun install --frozen-lockfile
+```
+
+For new tooling, prepare `package.json` first. Add only missing dependencies for the selected tools at the owning package.
+
+```sh
+# should add Mocha when starting a suite without an existing runner
+bun add -d mocha
+
+# should supply Mocha declarations for TypeScript specs
+bun add -d @types/mocha
 ```
 
 ## Steps
 
 1. Trace one request from the caller through the real collaborators to an observable result or effect. Name the mistake that could happen between them. Skip another test if existing coverage already protects that behavior.
 2. Pick input that makes the correct result differ from a plausible mistake. For example, choose a nondefault option whose loss would change the result. Determine the expected outcome independently of the implementation.
-3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+3. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 4. Keep the collaborators under test real. Substitute only incidental dependencies and external services. Set up the smallest fixture that preserves the relevant behavior.
 5. Invoke the subsystem through its normal interface. Check the result, error or external effect the caller relies on. When relevant, check what survives failure or what a second invocation changes.
 6. Run the test in isolation and in the intended suite. Check that the runner discovers it and that state from another test cannot determine the outcome.
 
 ## Inventory
 
-Use the package that owns the component suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+Use the package that owns the component suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
 | Destination          | Template                                                       | When needed                                                                                       | Ownership |
 | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                          | `starter` |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                         | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for component tests.           | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when component tests need explicit checkout or line-ending rules. | `starter` |
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage, generated reports or test caches would otherwise show up in Git.          | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                         | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                        | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                  | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                 | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on the suite. Only select Vue for actual Vue lint targets.             | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the suite needs dependencies, preparation or distinct component commands.           | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for component tests and lacks shared settings.            | `starter` |
@@ -120,6 +148,8 @@ assert.deepEqual(names, ['Jo', 'Sam']);
 ```
 
 ## Verification
+
+Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
 
 Check that the project’s commands pick up the effective settings for the component suite. Report missing required setup and any checks it prevents. Skip absent optional files.
 

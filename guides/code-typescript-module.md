@@ -18,26 +18,64 @@ canon-partials: []
 
 A module gives callers one place to reach a capability without learning how its parts fit together. A clear interface lets you change the implementation without breaking imports, loading an unrelated host or maintaining the same decision in multiple places.
 
+## Before you start
+
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
+
+```sh
+# should install missing development tools from the root Brewfile
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should show the active Bun version when the project uses Bun
+bun --version
+
+# should show the active Node version when the project uses Node
+node --version
+```
+
+The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
+
+For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+
+```sh
+# should install locked dependencies
+bun install --frozen-lockfile
+```
+
+For new tooling, prepare `package.json` first. Add only missing dependencies for the selected tools at the owning package.
+
+```sh
+# should install the dependencies for the shared lint and format configuration
+bun add -d eslint @eslint/js globals eslint-config-prettier prettier
+
+# should add the compiler and lint rules for TypeScript
+bun add -d typescript typescript-eslint
+
+# should provide runtime declarations for TypeScript targeting Bun
+bun add -d @types/bun
+```
+
 ## Steps
 
 1. Pick a real caller. Trace its import through any re-exports to the implementation. Identify the names, types, defaults, effects and errors the caller relies on. For a new module, sketch the smallest useful call first.
 2. Find the nearest owner. Check existing implementations, tests, package entrypoints and local conventions. Keep the owner's language, including for a new file in a JavaScript package. Prefer TypeScript and ES modules for an independent implementation unless the host or distribution favors plain JavaScript. Convert existing code only on explicit request.
-3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+3. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 4. Decide what stays private and what callers need. Trace how collaborators pass values and options, including failure paths. Keep a cohesive implementation together. Extract a collaborator when it isolates an effect, removes conflicting implementations or gives independent consumers a shared owner.
 5. Update affected imports, re-exports and type references together. Preserve supported names and paths unless a breaking change was authorized. Check callers through their normal entrypoints.
 
 ## Inventory
 
-Use the package that owns the module unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+Use the package that owns the module unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
 | Destination          | Template                                                       | When needed                                                                                        | Ownership |
 | -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                           | `starter` |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                          | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for module files.               | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when module files need explicit checkout or line-ending rules.     | `starter` |
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise show up in Git.            | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                          | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                         | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                   | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                  | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on modules. Respect existing ESM and CommonJS boundaries.               | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.               | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for module files and lacks shared settings.                | `starter` |
@@ -109,6 +147,8 @@ import { loadNames } from '@example/reports';
 ```
 
 ## Verification
+
+Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
 
 Check that the project’s commands pick up the effective settings for the module. Report missing required setup and any checks it prevents. Skip absent optional files.
 

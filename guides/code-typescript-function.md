@@ -18,26 +18,64 @@ canon-partials: []
 
 A caller needs to know what it can pass, what comes back and what might change. Writing a function around one decision makes it easier to handle unexpected inputs and keep existing callers working.
 
+## Before you start
+
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
+
+```sh
+# should install missing development tools from the root Brewfile
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should show the active Bun version when the project uses Bun
+bun --version
+
+# should show the active Node version when the project uses Node
+node --version
+```
+
+The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
+
+For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+
+```sh
+# should install locked dependencies
+bun install --frozen-lockfile
+```
+
+For new tooling, prepare `package.json` first. Add only missing dependencies for the selected tools at the owning package.
+
+```sh
+# should install the dependencies for the shared lint and format configuration
+bun add -d eslint @eslint/js globals eslint-config-prettier prettier
+
+# should add the compiler and lint rules for TypeScript
+bun add -d typescript typescript-eslint
+
+# should provide runtime declarations for TypeScript targeting Bun
+bun add -d @types/bun
+```
+
 ## Steps
 
 1. Read the closest caller, tests and public contract. Identify a normal result, a consequential edge case and any promised effects or failures. Resolve conflicting expectations before changing behavior.
 2. Keep the language and conventions of the owning file or package. A new helper in a JavaScript module stays JavaScript. For a new independent implementation, prefer TypeScript unless plain JavaScript better fits the host or avoids an unnecessary build. Convert existing code only on an explicit migration request.
-3. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+3. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 4. Normalize inputs once, handle exceptional cases early and give intermediate decisions meaningful names. Keep the normal path easy to follow. Keep related helpers together until a separate owner would make a change easier.
 5. Check the result through a real caller or a focused test. Check the original input too when callers depend on mutation or identity.
 
 ## Inventory
 
-Use the package that owns the source file unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+Use the package that owns the source file unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
 | Destination          | Template                                                       | When needed                                                                                    | Ownership |
 | -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                       | `starter` |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                      | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for source files.           | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when source files need explicit checkout or line-ending rules. | `starter` |
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when new caches or generated files would otherwise show up in Git.                    | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                      | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                     | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                              | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on owned source. Include TypeScript rules only where needed.        | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the function needs a dependency or a missing check script.                       | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for source files and lacks shared settings.            | `starter` |
@@ -106,6 +144,8 @@ return options.retries ?? 3;
 ```
 
 ## Verification
+
+Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
 
 Check that the project’s commands pick up the effective settings for the source file. Report missing required setup and any checks it prevents. Skip absent optional files.
 

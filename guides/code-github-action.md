@@ -20,12 +20,27 @@ Build an action when several jobs need to do the same thing with one `uses:` ste
 
 ## Before you start
 
-Find a real caller. Identify the result it needs, the supported runners, permissions, credentials and any external changes. Check whether an existing action already does the job. Use a reusable workflow when you need to control jobs, runners or approvals.
+Find a real caller. Identify the result it needs, the supported runners, permissions, credentials and any external changes. Check whether an existing action already does the job. Use a reusable workflow when you need to control jobs, runners or approvals. Skip package setup for shell-only actions and entries that share catalog tooling.
 
-For projects with a Bun lockfile, use the project's pinned Bun version at the package root.
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
-# should install the locked dependencies without running release hooks
+# should install missing development tools from the root Brewfile
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should show the active Bun version when the project uses Bun
+bun --version
+
+# should show the active Node version when the project uses Node
+node --version
+```
+
+The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
+
+For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+
+```sh
+# should install locked dependencies without running release hooks
 bun install --frozen-lockfile --ignore-scripts
 ```
 
@@ -39,23 +54,24 @@ bun install --frozen-lockfile --ignore-scripts
    | Catalog    | One visible folder per action     | `tanaabased/actions/setup-bun@v1`      | Shared catalog tags                       |
    | Local      | Usually `.github/actions/<name>/` | `./.github/actions/build-dist`         | Caller checkout                           |
 
-2. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+2. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 3. For composite actions, follow the [action template](../templates/action.yaml.mtpl.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
 4. Check existing callers before changing inputs, outputs or defaults. Implement the steps and [test the candidate](#testing) from a caller’s checkout.
 5. For a public action, check the adjacent `README.md` against the working call. Use the shared README template’s `action` layout when writing that page. A local helper can use its call site as documentation.
 
 ## Inventory
 
-Use the action’s package unless another target directory was specified. Skip setup for shell-only actions and actions using shared catalog tooling. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+Use the action’s package unless another target directory was specified. Skip setup for shell-only actions and actions using shared catalog tooling. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
 | Destination          | Template                                                       | When needed                                                                                    | Ownership |
 | -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional when the action selects Bun for building or execution.                                | `starter` |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                      | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for action files.           | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when action files need explicit checkout or line-ending rules. | `starter` |
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional for temporary outputs. Keep shipped bundles tracked.                                  | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional when the action selects Node for execution or tests.                                  | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                     | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                              | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when ESLint checks action code.                                                       | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when action scripts need dependencies, build commands or tests.                       | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for action files and lacks shared settings.            | `starter` |
@@ -223,6 +239,7 @@ In a catalog PR, this step tests the published action even after checking out th
 
 ## Verification
 
+- Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
 - Check that the project’s commands pick up the effective settings for the action. Report missing required setup and any checks it prevents. Skip absent optional files.
 - Parse the YAML. Trace a documented call through the wrapper and helper to the public result. Use the actual caller for local actions. Check the `uses:` path, permissions, credentials, inputs, defaults, outputs and side effects against the implementation. Preserve documented compatibility inputs even when the action intentionally ignores them.
 - Run the project's tests from the package root in a disposable checkout. For the Tanaab catalog, exercise the [debug checks](https://github.com/tanaabased/actions/blob/main/.github/scripts/check-debug-contract.sh) with the action directory name.

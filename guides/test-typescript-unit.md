@@ -20,11 +20,38 @@ A unit test catches a wrong decision with a small example that explains the expe
 
 ## Before you start
 
-Find the contract, nearby tests and the package's test command. For local execution, install the project's declared dependencies using its usual setup. For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+Find the contract, nearby tests and the package's test command.
+
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
-# should install the dependencies recorded by the project
+# should install missing development tools from the root Brewfile
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should show the active Bun version when the project uses Bun
+bun --version
+
+# should show the active Node version when the project uses Node
+node --version
+```
+
+The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
+
+For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
+
+```sh
+# should install locked dependencies
 bun install --frozen-lockfile
+```
+
+For new tooling, prepare `package.json` first. Add only missing dependencies for the selected tools at the owning package.
+
+```sh
+# should add Mocha when starting a suite without an existing runner
+bun add -d mocha
+
+# should supply Mocha declarations for TypeScript specs
+bun add -d @types/mocha
 ```
 
 ## Steps
@@ -32,21 +59,22 @@ bun install --frozen-lockfile
 1. Name a plausible mistake and what it would cost the caller. Check existing coverage, including higher-level tests. Add a case when it provides useful protection beyond those checks.
 2. Choose the smallest public input that exposes the mistake. Derive the expected result from the contract, an independently calculated example or an authoritative source such as package metadata.
 3. Put the spec beside the owning code or in its established test directory. Match the local suite's language, runner, imports and discovery pattern. Keep JavaScript suites in JavaScript unless migration was requested.
-4. If setup is missing, choose the applicable [inventory](#inventory) rows. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
+4. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 5. Exercise the real decision. Assert the result or consequential effect, including an error or a prohibited write when relevant. Verify that a plausible wrong implementation would fail.
 
 ## Inventory
 
-Use the package that owns the unit suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only options apply only when this package is the repository root.
+Use the package that owns the unit suite unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
 | Destination          | Template                                                       | When needed                                                                                               | Ownership |
 | -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Optional for a package that selects its own Bun runtime.                                                  | `starter` |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                                 | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for unit tests.                        | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when unit tests need explicit checkout or line-ending rules.              | `starter` |
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage or runner caches would otherwise show up in Git.                                   | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Optional for a package that selects its own Node runtime.                                                 | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                                | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                          | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                         | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on specs. Enable Mocha globals only when used.                                 | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when runner dependencies, test discovery or unit commands need setup. Reuse the existing runner. | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for unit tests and lacks shared settings.                         | `starter` |
@@ -118,6 +146,8 @@ assert.equal(requestLimit(0), 0);
 ```
 
 ## Verification
+
+Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
 
 Check that the project’s commands pick up the effective settings for the unit suite. Report missing required setup and any checks it prevents. Skip absent optional files.
 

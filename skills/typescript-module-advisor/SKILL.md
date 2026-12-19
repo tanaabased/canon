@@ -110,7 +110,7 @@ Verify the result and repeat the review. Stop when no actionable findings remain
 <!-- canon-partial: skill-seed-materials.md.mtpl.txt -->
 
 1. Limit setup to what this skill offers. Select only applicable files from the governing **Inventory**. Resolve destinations from the requested directory, otherwise the stated base or the target repository root. Reuse effective local or inherited settings. Leave parent projects outside the selected scope unchanged. Keep guide adoption a separate choice.
-2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
+2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Never reseed an existing starter. For missing dependencies, propose only the native command that extends it. Skip unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
 3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.mtpl.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
 4. Validate the rendered format and preserve template markers where supported. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
 5. Show the proposed changes, including any local content that would be lost. Obtain explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify the approved result. If declined, use the existing setup and report any blocked checks.
@@ -123,7 +123,7 @@ Verify the result and repeat the review. Stop when no actionable findings remain
 
 Use existing files during ordinary work. Never prompt for updates. On request, use the same base and ownership as setup. Confirm each destination before editing. A template marker or version alone does not establish management.
 
-For a supported, explicitly requested starter edit, render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
+For a supported, explicitly requested starter edit, prefer a native command for dependency changes. Otherwise render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
 
 For a requested managed refresh, skip starters and unmanaged files.
 
