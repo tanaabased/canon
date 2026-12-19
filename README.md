@@ -106,7 +106,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-vitepress-advisor`](./skills/vitepress-advisor/)                                          | VitePress documentation and static-site surfaces.                         | —                                                                                        |
 | [`tanaab-vue-advisor`](./skills/vue-advisor/)                                                      | Vue 3 components, behavior tests, docs examples, and npm libraries.       | —                                                                                        |
 
-For project setup, see [Configure JavaScript and TypeScript checks](./guides/code-typescript-tooling.md).
+For project setup, see [module setup](./guides/code-typescript-module.md#before-you-start) and the [configuration inventory](./guides/code-typescript-module.md#inventory).
 
 ### GitHub and delivery
 

@@ -87,7 +87,9 @@ Do not add packageManager or duplicate fields represented elsewhere. %},
 ranges. Keep existing tools. For ESLint with Prettier include eslint,
 @eslint/js, globals, eslint-config-prettier and prettier. Add typescript
 and typescript-eslint for TypeScript linting, eslint-plugin-vue and
-vue-eslint-parser only for Vue linting. Match host declarations to
+vue-eslint-parser only for Vue linting. For TypeScript in Vue components,
+include typescript-eslint and retain the framework’s type checker.
+Match host declarations to
 the type-checking target. Add mocha and any required test declarations
 only for suites using them. Do not invent versions or install every option. %},
 {% endif %}

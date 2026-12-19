@@ -75,6 +75,12 @@ Use the package that owns the module unless another target directory was specifi
 
 ## Rules
 
+### Project checks
+
+Configure checks at the package or workspace that owns them. Match file patterns and globals to the sources and tests it maintains. Preserve local exclusions and exceptions. For example, a Vue snippet in documentation alone doesn’t require a Vue lint configuration. Use `.mjs` for ES module configs in a CommonJS package.
+
+Point editors and CI at the same configuration. Commit changes to the configuration, manifest and lockfile together.
+
 ### Placement
 
 - Keep small capabilities flat. A single-purpose package can own its implementation and tests at the root. Preserve paths required by frameworks, package exports and established callers. TypeScript alone doesn't require a new `src/` directory.
@@ -143,6 +149,8 @@ import { loadNames } from '@example/reports';
 Compare local runtime requirements with CI and package support ranges. The starter selects the Node major and installs the current Bun formula. Use the project’s pinned setup when exact versions are required. Where a patch pin just repeats a development default, consider tracking the major to reduce maintenance. Preserve pins needed for reproducibility and change versions only on request.
 
 Check that the project’s commands pick up the effective settings for the module. Report missing required setup and any checks it prevents. Missing optional files are allowed.
+
+When changing check coverage, test a disposable copy with one deliberate fault at a time, such as an undefined name, a formatting error or a type mismatch. Confirm the intended check catches the fault in that file and passes after the correction.
 
 Exercise the same import and call as a consumer. Confirm the expected values exist at runtime, inputs reach their intended collaborators and importing the module doesn't start unrelated work. Check the affected callers and any stale paths after a move.
 

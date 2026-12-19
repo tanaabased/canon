@@ -1,0 +1,1 @@
+../../../templates/CHANGELOG.md.mtpl.txt

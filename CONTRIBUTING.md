@@ -4,12 +4,15 @@ To use a published version, see [Installation](./docs/installation.md). To work 
 
 ## Setup
 
-Use the Node and Bun versions in [`.node-version`](./.node-version) and [`.bun-version`](./.bun-version).
+For local setup, put [Homebrew](https://brew.sh/) on `PATH`. The [Brewfile](./Brewfile) selects the Node major in [`.node-version`](./.node-version) and installs the current Bun release. For an exact Bun match, use the version in [`.bun-version`](./.bun-version).
 
 ```sh
 # should create a working copy
 git clone git@github.com:tanaabased/canon.git
 cd canon
+
+# should install missing development tools
+brew bundle install --file=./Brewfile --no-upgrade
 
 # should install the locked dependencies
 bun install --frozen-lockfile --ignore-scripts

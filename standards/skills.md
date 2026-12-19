@@ -39,13 +39,16 @@ Operations declare their default output and how to request alternatives. Output 
 
 ## Companion files
 
-The skill’s `README.md` documents invocation and supported modes. `agents/openai.yaml` configures Codex presentation and invocation. OpenClaw settings live in `SKILL.md`.
+| File                                                 | Scope   | Purpose                                                                       |
+| ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| `README.md`                                          | Skill   | Invocation and supported modes.                                               |
+| `agents/openai.yaml`                                 | Skill   | Codex presentation and invocation.                                            |
+| `SKILL.md`                                           | Skill   | Instructions, metadata and OpenClaw settings.                                 |
+| [`CHANGELOG.md`](../templates/CHANGELOG.md.mtpl.txt) | Project | Shared release history for the project’s skills when using `prepare-release`. |
 
 ## Guided template processing
 
-The selected guide determines template choices and destinations. A skill using a template directly must link it and specify the destination, evidence, authorization and checks. The template owns rendering instructions.
-
-A marker suggests a template. Match it only to known resources for the task and confirm the choice against the artifact’s purpose and current guidance. For missing or stale markers, select as for a new artifact. Resolve ambiguity before writing.
+Guides own template selection and destinations. Skills using templates directly own those decisions. Templates own rendering. Markers suggest a template among the task’s known resources and grant no authority to load other files.
 
 ## Primary guidance
 
@@ -53,24 +56,16 @@ An advisor owns one independently useful change. Its primary guide and resources
 
 Split jobs with different triggers, permissions or recovery steps. Shared checks alone don’t require another advisor.
 
-Each target type needs one existing primary guide across all modes. Read it in full before acting. If it’s unavailable, stop for that target.
+Each target type requires one existing primary guide across all modes.
 
 ## Repository materials
 
-Use the repository’s applicable files, even when they differ from Canon. Permission to create an artifact, set up supporting files or adopt a guide covers only the agreed work. Reviewing a supporting file as evidence doesn’t authorize changing it.
+Local files govern the work. Reviewing them grants no permission to change them. Setup requires approval, including explicit approval for each replacement of an unmanaged file.
 
-Inventory uses two ownership values. Whether a file is required is a separate decision.
+Inventory ownership is independent of whether a file is required.
 
-- `starter` files belong to the repository immediately. An approved setup can add requested dependencies to an existing starter. Preserve local choices and exclude starters from managed refreshes.
-- `managed` files record a Canon baseline. Use the local file without prompting for updates. Refresh only on request, preserving compatible local edits. Leave the file alone if the baseline is unavailable or changes conflict.
-
-### Seeding and updates
-
-Skills that support setup use **Seed materials** during a non-preview `write`. Offer to seed missing files and get approval before writing. At a declared managed destination, also offer to replace an unmanaged counterpart. Show the diff and get explicit approval for each replacement. If declined, keep using the existing files.
-
-Use **Update materials** for requested changes. Never take ownership of starters, unrelated files or another manager’s files. Report unreadable files or incomplete headers and skip them.
-
-In both procedures, render declared templates and use finished files unchanged, even when they contain template examples.
+- `starter` files belong to the repository and are excluded from managed updates.
+- `managed` files track a Canon baseline. Updates require a request and preserve compatible local edits.
 
 ### Management metadata
 
@@ -90,7 +85,7 @@ Any skill can package portable guides. Only skills that explicitly offer adoptio
 
 For advisors supporting adoption, the nearest applicable `contributors/<subject>.md` within the repository governs the target. Use the bundled guide only when the repository guide is absent.
 
-Reading an adopted guide requires no installation. Seeding or refreshing one requires the installed skill’s matching `portable/<subject>.md` as the [managed source](#repository-materials). After adoption or a successful requested refresh, check the guide links in `AGENTS.md` and `CONTRIBUTING.md`, even if the guide was already current.
+The installed skill’s `portable/<subject>.md` is the [managed source](#repository-materials) for adoption and refresh. Reading an existing guide requires no installation.
 
 ## Versions
 

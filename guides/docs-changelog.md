@@ -18,9 +18,12 @@ canon-partials: []
 
 Write a changelog entry so readers can see what changed for them and decide whether to upgrade. Recording the change while the details are fresh also gives the next release author a starting point.
 
-## Rules
+## Steps
 
-Add entries to the unreleased section of `CHANGELOG.md`. Preserve the existing sections. Edit a released section only when explicitly correcting history.
+1. Open the project’s `CHANGELOG.md`. For a new changelog using [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), render the [changelog template](../templates/CHANGELOG.md.mtpl.txt). Otherwise follow the project’s release format.
+2. [Select the changes](#select-the-changes) and [write the entries](#write-the-entries) in the unreleased section. Preserve the exact release placeholders and existing sections. Edit released entries only when explicitly correcting history.
+
+## Rules
 
 ### Select the changes
 
@@ -29,12 +32,6 @@ Inspect the existing changelog and use the requested change, pull request, or ve
 Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Git log revision ranges](https://git-scm.com/docs/git-log)
 
 ### Write the entries
-
-For a changelog stamped by [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), preserve the unreleased heading exactly so the release job can fill it in:
-
-```md
-## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
-```
 
 Use a dash bullet and start with a past-tense verb such as “Added” or “Fixed.” Describe the outcome in one sentence. Aim for under 150 visible characters before trailing issue or PR links. Name affected commands, packages, and versions in backticks. For a skill, use its declared name with a `$` prefix. Use plain language for a project-wide change.
 

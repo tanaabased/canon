@@ -37,7 +37,7 @@ Start with [Homebrew](https://brew.sh/) on `PATH`. Use one repository-root `Brew
 
 For new projects select the development majors in `.bun-version` (default `1`) and `.node-version` (default `26`) for the runtimes in use. Keep intentional pins and host constraints. Derive default `engines` ranges for required runtimes from those majors, capped below the next major. Preserve actual minimum versions and other supported majors. A development tool alone doesn't impose a requirement on consumers.
 
-Verify the active versions before running dependent commands. An incompatible runtime blocks those commands. A different project major is an informational upgrade opportunity when alignment would help. On a requested upgrade, reconcile version files, applicable engine ranges, build and CI settings together and test the result.
+Local development, builds and CI must support the project’s runtime requirements. CI can pin a specific release within a supported range.
 
 ## Functions and interfaces
 
@@ -51,7 +51,7 @@ Keep host registration, startup and optional adapters separate from reusable log
 
 ## JavaScript and TypeScript checks
 
-Prefer ESLint for linting and standalone Prettier for formatting. Use the owning project’s lint and formatting checks for JavaScript and TypeScript changes. Run its type checker for TypeScript and any JavaScript included in its type-checking configuration. A successful build alone may leave type errors undetected. Give the applicable commands alongside the verification steps in each guide. Keep tool configuration with the project or shared package that supplies it.
+Prefer ESLint for code quality and standalone Prettier for formatting. Type checking covers TypeScript and any JavaScript included in the project’s type configuration. A successful build alone may leave type errors undetected. The project or shared package supplying the tools owns their configuration.
 
 ## Notes to organize
 
