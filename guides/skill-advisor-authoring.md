@@ -57,6 +57,10 @@ Choose one row before processing the templates. Apply the adoption decision to b
 
 For a single guide, derive the filename from the public skill ID by removing the namespace and final `-advisor`, then adding `.md`. Use that filename for the bundled guide and any portable and repository copies. For **Types**, use each guide's own filename.
 
+### Supporting files
+
+Decide whether to offer [setup for supporting files](../standards/skills.md#repository-materials) independently of guide adoption. Use the **Inventory** in the selected guide. Identify the owning directory and any targets the advisor can repair in **Search criteria**. A test advisor can check whether a runner finds the spec while leaving shared runner settings to their owner.
+
 ### Identity and discovery
 
 - Check neighboring skills for contradictory instructions, missing handoffs and obsolete callers.
@@ -120,6 +124,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon, [verify the packaged resources](./skill-packaging.md#verification).
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
+- For inventory support, try missing, equivalent and unreadable files. Confirm review checks only applicable requirements, preview writes nothing and a declined setup leaves existing files intact. Verify that guide adoption and file setup can be accepted independently.
 - Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker, then try refreshing a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.

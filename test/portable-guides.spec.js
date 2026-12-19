@@ -78,6 +78,42 @@ describe('Canon guide distribution', () => {
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
+  it('should mirror an inventory template locally and pin its link in the portable guide', () => {
+    const inventory = [
+      '## Steps',
+      'Choose files from the [inventory](#inventory).',
+      '## Inventory',
+      '| Destination | Template | When needed | Ownership |',
+      '| --- | --- | --- | --- |',
+      '| `demo.json` | [Config](../templates/demo.json.txt) | Required for exports | Starter |',
+    ].join('\n');
+    const file = path.join(root, 'guides/docs-demo.md');
+    const source = guide.replace('## Rules', inventory + '\n## Rules');
+    const template = 'templates/demo.json.txt';
+    mkdirSync(path.join(root, 'templates'));
+    writeFileSync(path.join(root, template), '{}');
+    writeFileSync(file, source);
+    assert.throws(() => skillGuides(root, directory, canon), /mirror/);
+    mkdirSync(path.join(local, 'templates'));
+    symlinkSync('../../../' + template, path.join(local, template));
+    const plans = skillGuides(root, directory, canon);
+    for (const name of ['guides/demo.md', 'guides/more.md', template]) {
+      const target = path.join(local, name);
+      const bytes = readFileSync(target);
+      unlinkSync(target);
+      writeFileSync(target, bytes);
+    }
+    processGuides(root, plans, revision, version, true);
+    const portable = readFileSync(path.join(local, 'portable/demo.md'), 'utf8');
+    assert.ok(portable.includes('[inventory](#inventory)'));
+    assert.ok(
+      portable.includes('https://github.com/tanaabased/canon/blob/' + revision + '/' + template),
+    );
+    assert.equal(readFileSync(path.join(local, 'guides/demo.md'), 'utf8'), source);
+    writeFileSync(file, guide + '\n' + inventory);
+    assert.throws(() => checkSourceGuide(root, 'guides/docs-demo.md'), /template order/);
+  });
+
   it('should require a linked directory inside the skill without copying its contents', () => {
     mkdirSync(path.join(root, 'examples'));
     writeFileSync(path.join(root, 'examples/extra.md'), 'Optional example');

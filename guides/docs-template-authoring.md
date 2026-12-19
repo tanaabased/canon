@@ -42,7 +42,7 @@ bun --version
 
 ### File format
 
-- Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links.
+- Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links. For a dotfile, give the template a base name such as `project.gitignore.txt` and specify the exact destination `.gitignore` in the consuming guide.
 - Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Keep required syntax in the body. Tools that expect the native format must read the body alone.
 - Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
 
@@ -101,6 +101,17 @@ The first nonblank line after the block starts the template body. Preserve its i
 
 - Put `{% if condition %}` and `{% endif %}` on separate lines. Keep the heading, contents and any spacing they need inside the block. Check that removing the directive lines leaves no blank line between a table header and its rows. Use the same wording wherever the same decision applies.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
+
+Keep punctuation valid for every supported combination. In strict JSON, put an optional member and its comma inside the same block. Here the required member always follows it.
+
+```text
+{
+{% if the project uses source maps %}
+  "sourceMap": true,
+{% endif %}
+  "strict": true
+}
+```
 
 ### Partials
 
@@ -283,6 +294,7 @@ If the checker is unavailable, check the filename and any symlink names by hand.
 For a partial, test it through its parent. For a standalone template, follow the embedded instructions on separate copies with realistic inputs. If the body has no directives, check that the destination matches the body byte for byte. Never include the instruction block in the destination.
 
 - Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and each nonempty partial keeps its paired comments where supported.
+- Parse the rendered results with the destination format’s reader. For strict JSON, use a JSON parser on each supported combination of adjacent optional members, including all omitted.
 - For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
 - For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary. Try the parent with and without each variant. Check that only the named choices change outside the body, each selected target has one instruction and no directive or target name leaks into the output.
 - Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.

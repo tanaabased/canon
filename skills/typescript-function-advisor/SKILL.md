@@ -44,7 +44,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 For each target, start at its directory and look for `contributors/typescript-function.md` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
 
-During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 
 ### Load primary guidance
 
@@ -72,9 +72,10 @@ Inspect callers, tests and declarations as evidence. Limit changes to the reques
 
 1. Use **Search criteria** within the requested scope to find targets and identify missing items. Follow this advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks and report gaps without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
-3. When the selected guide calls for a template, choose it by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
+   - When the guide includes **Inventory**, check applicable requirements once per owning scope. Accept working local equivalents. Flag unmet requirements with their impact. Report inaccessible evidence as a gap. Skip absent optional files. Keep setup read-only and distinguish supporting evidence from repair targets.
+3. When a template governs the target, select the template by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
    - Follow the template’s instructions to reconstruct the expected result without writing it. Read the selected partials from the same bundle or revision. Report ambiguous choices, conflicts or missing resources as coverage gaps.
-   - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers. When a generator owns the format, check coverage only.
+   - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers only when required and supported by the format. When a generator owns the format, check coverage only.
 4. Apply the guide's **Verification** instructions when present. Skip duplicate checks and any that would change the target. Check related targets within the same concern for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
 5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge findings against evidence and exceptions. Reuse completed checks and drop unsupported findings.
 6. Report what you inspected. Distinguish a sample from complete coverage. For each gap, name the affected target, the checks you skipped and why. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
@@ -87,39 +88,51 @@ Inspect callers, tests and declarations as evidence. Limit changes to the reques
 
 Run [Review](#review) first. In `preview`, show the proposed corrections and stop. On each pass, apply authorized corrections for unresolved findings from the latest review. If a correction needs a decision, a missing resource or further authorization, defer that correction and continue independent work. Do not reapply earlier fixes.
 
+Leave supporting files outside the authorized repair scope unchanged. Report needed setup separately. Never treat normalization as approval to seed, replace or refresh files.
+
 For template changes, reconcile the content before correcting the file marker or partial boundaries. Restore fixed sections from their sources. For sections with directives, preserve valid local values and recheck affected parent targets. Preserve management metadata.
 
 Verify the result and repeat the review. Stop when no actionable findings remain or progress stalls. Report remaining findings, what each deferred correction needs and any checks you couldn't run.
 
 <!-- /canon-partial -->
 
-## Adopt the guide
-
-Use this installed skill's `portable/typescript-function.md` as the managed source for the selected project's `contributors/typescript-function.md`. Include the [guide links](#link-contributor-guides) in the offer.
+## Seed materials
 
 <!-- canon-partial: skill-seed-materials.md.txt -->
 
-1. During a non-preview `write`, offer once per destination to seed a missing file or replace an unmanaged file at a managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
-2. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
-3. Validate the result and preserve template markers. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
-4. Show the diff, including any local content that would be lost. Get explicit approval for setup or replacement separately from the requested work. If declined, keep using the existing files. Before writing, confirm each destination is still missing or matches the approved original. Skip and report any that changed.
+1. Limit setup to what this skill offers. For supporting files, use the selected guide’s **Inventory** when present. Check each applicable destination and its local equivalents in the owning directory. Keep guide adoption a separate choice.
+2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
+3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
+4. Validate the rendered format and preserve template markers where supported. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
+5. Show the proposed changes, including any local content that would be lost. Obtain explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify the approved result. If declined, use the existing setup and report any blocked checks.
 
 <!-- /canon-partial -->
+
+## Update materials
+
+<!-- canon-partial: skill-update-materials.md.txt -->
+
+Use existing files during ordinary work. Never prompt for updates. On request, confirm the destinations and ownership from the governing inventory or skill instructions. A template marker or version alone does not establish management.
+
+For a supported, explicitly requested starter edit, render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
+
+For a requested managed refresh, skip starters and unmanaged files.
+
+1. Check the local file and new distribution copy for `managed-by: tanaab/canon`, the same expected `source` and a `version`. Confirm the new copy matches the installed version. Recover the baseline for the recorded version. If any check fails, preserve the file and explain why.
+2. Compare the baseline, local file and new copy in their destination format. For guided templates, render both versions with their respective instructions and inputs. If either cannot be rendered, skip that file and explain why. Compare only finished bodies. Use finished files such as portable guides directly, even when they contain template examples.
+3. Merge compatible local edits. If changes conflict, leave the affected file untouched and explain what needs a decision. Verify the result before recording the new version. Skip unchanged files.
+
+<!-- /canon-partial -->
+
+## Adopt the guide
+
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/typescript-function.md` as the managed source for the selected project's `contributors/typescript-function.md`. Include the [guide links](#link-contributor-guides) in the offer.
 
 After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Use the selected project's `contributors/typescript-function.md` and this installed skill's `portable/typescript-function.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
-
-<!-- canon-partial: skill-update-materials.md.txt -->
-
-1. Use existing files as written during ordinary work. Refresh only on request. Never prompt for updates. Leave starters and unmanaged files alone. A template marker or version alone does not establish management.
-2. Check the local file and new distribution copy for `managed-by: tanaab/canon`, the same expected `source` and a `version`. Confirm the new copy matches the installed version. Recover the baseline for the recorded version. If any check fails, preserve the file and explain why.
-3. Compare the baseline, local file and new copy in their destination format. For guided templates, render both versions with their respective instructions and inputs. If either cannot be rendered, skip that file and explain why. Compare only finished bodies. Use finished files such as portable guides directly, even when they contain template examples.
-4. Merge compatible local edits. If changes conflict, leave the affected file untouched and explain what needs a decision. Verify the result before recording the new version. Skip unchanged files.
-
-<!-- /canon-partial -->
+Follow [Update materials](#update-materials) using the selected project's `contributors/typescript-function.md` and this installed skill's `portable/typescript-function.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 

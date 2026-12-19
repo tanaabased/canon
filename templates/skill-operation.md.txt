@@ -140,9 +140,13 @@ cannot authorize sending a revised amount. %}
 
 {% include skill-seed-materials.md.txt %}
 
-{% fill which files to offer, when, where and how to validate them.
-Link each source and specify whether to render or copy it and whether
-it is managed or a starter. For example, manage GitHub issue forms and
+{% fill when setup applies, the owning directory and how to verify the result.
+For supporting files, use the governing guide’s **Inventory** and
+prerequisites. If the operation owns setup, put the inventory here.
+Use one row per destination with the columns Destination, Template,
+When needed and Ownership. Link each template. For finished files,
+link the source to copy instead.
+For example, manage GitHub issue forms and
 offer config.yml as a starter, or seed a repository-owned campaign brief.
 For guides, require the installed portable/<subject>.md, name the
 contributors/ destination and follow [Link contributor guides](#link-contributor-guides).
@@ -150,13 +154,14 @@ Skip guide setup from GitHub or unbuilt source. Explain how to continue
 when setup is declined or a distribution copy is unavailable. %}
 {% endif %}
 
-{% if the operation supports refreshing managed repository materials %}
+{% if the operation supports managed refreshes or requested starter edits %}
 ## Update materials
 
 {% include skill-update-materials.md.txt %}
 
-{% fill which destinations support refresh, how to recover the baseline
-and new distribution copy, which inputs to use and how to verify the merge.
+{% fill how to identify the requested files and verify the result. Use the
+same inventory as setup. For managed refreshes, give the sources for the
+baseline and new distribution copy and the inputs for each.
 For guides, require the installed portable copy and follow
 [Link contributor guides](#link-contributor-guides) after updating each
 guide or confirming it is current. %}

@@ -31,7 +31,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide.
 2. Use the [guide template](../templates/guide.md.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
-3. Follow the instructions in the template. If your guide uses templates, link each one, name its destination and tell readers what they need to fill it in.
+3. Follow the template's instructions. Link each output template to the step that uses it. If readers can set up supporting files, add an [Inventory](#inventory) section and refer to it from that step.
 
 ### Check the draft
 
@@ -46,6 +46,12 @@ bun install --frozen-lockfile --ignore-scripts
 - Keep selection decisions, essential examples and checks in the guide. Let the template own shared structure and its partials own variant choices. Readers should be able to finish with the guide and its templates. Put instructions for invoking a skill in its README.
 - Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.
 - Leave `managed-by`, `source` and `version` out of source guides. The build adds [management metadata](../standards/skills.md#management-metadata) only to portable copies for adoption.
+
+### Inventory
+
+Use **Inventory** when the task can create or reconcile supporting files from templates. For example, a guide to writing a test can offer a runner configuration. If the task is to write that configuration itself, link the output template directly in **Steps**. Keep reference material and alternative layouts out of the inventory. A skill can offer to adopt the guide itself separately.
+
+Give readers the prerequisites in **Before you start**. In **Steps**, explain when to consult the table and which project decisions supply template inputs. Keep each destination and its selection rule in one row. A local equivalent can satisfy the requirement even under another name. Explain how to check the result in **Verification**.
 
 ### Links
 
@@ -112,6 +118,8 @@ Comparing releases is an action the writer takes before drafting the entry, so i
 ## Verification
 
 Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.txt). Decide which conditions apply and compare any selected partials. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
+
+For each inventory row, try a project that needs the file, one with an equivalent already in place and one where the condition doesn't apply. Confirm the step selects the right template and that verification catches a missing requirement without demanding optional files.
 
 Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
 

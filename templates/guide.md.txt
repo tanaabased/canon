@@ -70,8 +70,9 @@ explain how recording a change helps someone decide whether to upgrade. %}
 
 {% fill a short answer to “What needs to be in place before I can begin?”
 Distinguish required tools and inputs from optional ones. Show how to
-check for them, get anything missing and skip unnecessary setup. Keep template
-selection, copying and processing together in Steps.
+check for them and install only missing dependencies at the owning scope.
+Name the conditions for optional packages. Repeat prerequisites wherever
+readers need them. Keep file selection and preparation in Steps.
 
 If setup requires commands, show them in a fenced code block. Default to
 sh unless the commands require another shell. Above each instruction,
@@ -97,9 +98,29 @@ Show commands in fenced code blocks. Default to sh unless the commands
 require another shell. Above each instruction, write a lowercase sentence
 starting with “# should” that describes one expected outcome.
 
-If the reader uses templates, link each one to its destination and identify
-the evidence for fills. Tell readers to follow the instructions in each
-template. Include any task-specific preparation and follow-up here. %}
+Link each output template here and give its destination. If the task
+offers supporting files, link to [Inventory](#inventory) at
+the step that selects them. Check for local equivalents first. Identify
+the evidence for fills, tell readers to follow each selected template's
+instructions and explain how to continue when optional setup is skipped. %}
+{% endif %}
+
+{% if the task offers supporting files from guided templates %}
+## Inventory
+
+{% fill identify the directory that owns the files and how to recognize
+equivalent local configurations. Keep the primary output and its variants
+in Steps. List only supporting files for this task. Omit the guide itself. %}
+
+| Destination | Template | When needed | Ownership |
+| --- | --- | --- | --- |
+{% fill one row per destination. Give the path relative to the owning
+directory, a relative Markdown link to the guided template, the condition
+that makes the file required or optional and whether it is a repository-owned
+starter or Canon-managed. Use a starter when the format cannot preserve
+management metadata. Keep file contents and format choices in the
+template. For example, a test runner config may be optional when the
+package already declares equivalent discovery settings. %}
 {% endif %}
 
 ## Rules
@@ -161,6 +182,10 @@ Where failure or partial success is possible, show how to identify what
 succeeded and how to correct or resume the work safely without repeating
 completed actions. For a regression,
 distinguish the broken case from the fix.
+
+When the guide includes Inventory, explain how to check the effective setup, including
+local equivalents. State what an absent required file prevents. Skip
+inapplicable files and allow omitted optional files.
 
 When the task uses templates, compare the finished artifact with the
 applicable conditions, included content, fixed text and fill instructions. Check the result

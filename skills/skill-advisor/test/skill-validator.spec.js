@@ -429,8 +429,8 @@ describe('skill advisor validation', () => {
 
   it('should share the applicable setup, refresh and guide linking procedures', async () => {
     const procedures = [
-      ['skill-seed-materials.md.txt', '## Adopt the guide', '## Seed materials'],
-      ['skill-update-materials.md.txt', '## Update the guide', '## Update materials'],
+      ['skill-seed-materials.md.txt', '## Seed materials'],
+      ['skill-update-materials.md.txt', '## Update materials'],
       ['skill-guide-links.md.txt', '## Link contributor guides'],
     ];
     const sources = new Map();
@@ -438,10 +438,10 @@ describe('skill advisor validation', () => {
       sources.set(name, templateBody(await read('templates/' + name)));
     for (const type of ['advisor', 'operation']) {
       const template = assembledTemplate(type);
-      for (const [name, advisorTitle, operationTitle] of procedures) {
-        const title = type === 'operation' && operationTitle ? operationTitle : advisorTitle;
+      for (const [name, title] of procedures) {
         const section = template.split(title + '\n')[1]?.split('\n## ')[0];
         assert.ok(section?.includes(sources.get(name)), type + ' ' + title);
+        assert.equal(template.split(sources.get(name)).length, 2, type + ' ' + name);
       }
     }
     for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
@@ -450,9 +450,13 @@ describe('skill advisor validation', () => {
       if (!marker.includes('canon-template: skill-')) continue;
       const headings = extractTopLevelSkillHeadings(skill);
       const linksGuides = headings.includes('## Link contributor guides');
-      if (headings.includes('## Adopt the guide')) assert.ok(linksGuides, file);
-      for (const [name, ...titles] of procedures) {
-        const applies = titles.some((title) => headings.includes(title));
+      if (headings.includes('## Adopt the guide')) {
+        assert.ok(linksGuides, file);
+        assert.ok(headings.includes('## Seed materials'), file);
+        assert.ok(headings.includes('## Update materials'), file);
+      }
+      for (const [name, title] of procedures) {
+        const applies = headings.includes(title);
         assert.equal(skill.includes(sources.get(name)), applies, file + ' ' + name);
         assert.equal(marker.includes(name), applies, file + ' marker for ' + name);
       }
@@ -466,6 +470,43 @@ describe('skill advisor validation', () => {
         assert.equal(await read('../' + name + '/' + section), await read(section));
       }
     }
+  });
+
+  it('should allow an advisor to offer file setup without adopting a contributor guide', async () => {
+    dir = path.join(root, 'skill-advisor');
+    const skill = await advisorFixture();
+    const setup = ['seed', 'update'];
+    const sections = await Promise.all(
+      setup.map(async (action) => {
+        const source = await read('templates/skill-' + action + '-materials.md.txt');
+        const heading = action === 'seed' ? 'Seed materials' : 'Update materials';
+        return '## ' + heading + '\n\n' + templateBody(source);
+      }),
+    );
+    await writeSkill(skill + '\n' + sections.join('\n'), await read('agents/openai.yaml'));
+    await mkdir(path.join(dir, 'guides'));
+    const metadata = (await read('guides/skill-authoring.md')).split('---\n')[1];
+    await writeFile(
+      path.join(dir, 'guides/skill.md'),
+      [
+        '---',
+        metadata.trim(),
+        '---',
+        '# Write a skill',
+        '## Steps',
+        'Use the [inventory](#inventory).',
+        '## Inventory',
+        '| Destination | Template | When needed | Ownership |',
+        '| --- | --- | --- | --- |',
+        '| `demo.json` | [Config](../templates/demo.json.txt) | Optional for exports | Starter |',
+        '## Rules',
+        'Use the local setup.',
+      ].join('\n'),
+    );
+    assert.match((await check()).join(), /Broken relative link in guides\/skill.md/);
+    await mkdir(path.join(dir, 'templates'));
+    await writeFile(path.join(dir, 'templates/demo.json.txt'), '{}');
+    assert.deepEqual(await check(), []);
   });
 
   it('should support optional adoption only with a matching path and both sections', async () => {

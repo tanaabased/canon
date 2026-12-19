@@ -87,7 +87,7 @@ guide at ./guides/<filename>.md. Use at least two types. %}
 
 {% fill where to start looking for the guide. For files, write “For each target, start at its directory”. For other targets, start at the explicitly selected component or the repository root. If the advisor can work without a repository, precede this with a sentence to use the bundled guide and skip adoption in that case. %} and look for `contributors/{% fill the bundled guide filename from Workflow, including .md %}` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
 
-During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Never seed or refresh from GitHub or unbuilt source.
+During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 {% endif %}
 
 ### Load primary guidance
@@ -105,6 +105,14 @@ Select one row in [Types](#types) for each target based on the job it does, inde
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
+{% if the advisor offers setup from a guide's inventory %}
+### Set up supporting files
+
+Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
+
+{% fill how to locate the owning directory, which local choices govern and what to do if required setup is unavailable. For managed files, identify the installed source and how to retrieve the recorded baseline. Keep the file list in the guide. %}
+{% endif %}
+
 {% if this task needs additional steps %}
 {% fill only the steps specific to running the advisor. Keep instructions a human needs in the guide or its templates. %}
 {% endif %}
@@ -119,6 +127,7 @@ For `write`, follow the primary guide and verify the result. For template-based 
 
 {% fill how to find review targets within the requested scope. Give paths,
 patterns or observable traits, exclusions and signs of missing items.
+Distinguish files the advisor may repair from setup files it only inspects.
 Where templates apply, include relevant canon-template comments as
 discovery clues alongside paths and content. Cover unmarked files too.
 For example, look for templates/*.*.txt and skills/*/templates/*.*.txt,
@@ -133,20 +142,26 @@ skip generated copies and review shared symlink targets once. %}
 
 {% include skill-normalize-procedure.md.txt %}
 
+{% if the advisor offers setup for supporting files or contributor guide adoption %}
+## Seed materials
+
+{% include skill-seed-materials.md.txt %}
+
+## Update materials
+
+{% include skill-update-materials.md.txt %}
+{% endif %}
+
 {% if the advisor offers contributor guide adoption %}
 ## Adopt the guide
 
-Use this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}` as the managed source for the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Include the [guide links](#link-contributor-guides) in the offer.
-
-{% include skill-seed-materials.md.txt %}
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}` as the managed source for the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Include the [guide links](#link-contributor-guides) in the offer.
 
 After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Use the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Retrieve the original portable guide from the recorded Canon release or verified build.
-
-{% include skill-update-materials.md.txt %}
+Follow [Update materials](#update-materials) using the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 
