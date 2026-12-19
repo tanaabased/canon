@@ -16,14 +16,14 @@ metadata:
 ---
 
 <!--
-canon-template: skill-advisor.md.txt
+canon-template: skill-advisor.md.mtpl.txt
 canon-partials:
-  - skill-packaged-execution.md.txt
-  - skill-review-procedure.md.txt
-  - skill-normalize-procedure.md.txt
-  - skill-seed-materials.md.txt
-  - skill-update-materials.md.txt
-  - skill-guide-links.md.txt
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-review-procedure.md.mtpl.txt
+  - skill-normalize-procedure.md.mtpl.txt
+  - skill-seed-materials.md.mtpl.txt
+  - skill-update-materials.md.mtpl.txt
+  - skill-guide-links.md.mtpl.txt
 -->
 
 # TypeScript Module Advisor
@@ -70,11 +70,12 @@ Skip vendored and generated code, fixture modules, templates and test-only helpe
 
 ## Review
 
-<!-- canon-partial: skill-review-procedure.md.txt -->
+<!-- canon-partial: skill-review-procedure.md.mtpl.txt -->
 
 1. Use **Search criteria** within the requested scope to find targets and identify missing items. Follow this advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks and report gaps without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
-   - When the guide includes **Inventory**, check applicable requirements once per owning scope. Accept working local equivalents. Flag unmet requirements with their impact. Report inaccessible evidence as a gap. Skip absent optional files. Keep setup read-only and distinguish supporting evidence from repair targets.
+   - For each applicable **Inventory**, resolve destinations from the requested directory, otherwise the stated base or the target repository root. Check each effective destination once. Accept working local or inherited equivalents. Flag unmet requirements with their impact. Report inaccessible evidence as a gap. Skip absent optional files. Keep setup read-only and distinguish supporting evidence from repair targets.
+   - If an applicable inventory file still works but a newer template offers a verified improvement, report one ℹ️ **Optional update** per destination. Name the file, benefit and how to request the update. A version difference alone is insufficient. Keep optional updates out of defect counts and normalization.
 3. When a template governs the target, select the template by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
    - Follow the template’s instructions to reconstruct the expected result without writing it. Read the selected partials from the same bundle or revision. Report ambiguous choices, conflicts or missing resources as coverage gaps.
    - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers only when required and supported by the format. When a generator owns the format, check coverage only.
@@ -86,7 +87,7 @@ Skip vendored and generated code, fixture modules, templates and test-only helpe
 
 ## Normalize
 
-<!-- canon-partial: skill-normalize-procedure.md.txt -->
+<!-- canon-partial: skill-normalize-procedure.md.mtpl.txt -->
 
 Run [Review](#review) first. In `preview`, show the proposed corrections and stop. On each pass, apply authorized corrections for unresolved findings from the latest review. If a correction needs a decision, a missing resource or further authorization, defer that correction and continue independent work. Do not reapply earlier fixes.
 
@@ -100,11 +101,11 @@ Verify the result and repeat the review. Stop when no actionable findings remain
 
 ## Seed materials
 
-<!-- canon-partial: skill-seed-materials.md.txt -->
+<!-- canon-partial: skill-seed-materials.md.mtpl.txt -->
 
-1. Limit setup to what this skill offers. For supporting files, use the selected guide’s **Inventory** when present. Check each applicable destination and its local equivalents in the owning directory. Keep guide adoption a separate choice.
+1. Limit setup to what this skill offers. Select only applicable files from the governing **Inventory**. Resolve destinations from the requested directory, otherwise the stated base or the target repository root. Reuse effective local or inherited settings. Leave parent projects outside the selected scope unchanged. Keep guide adoption a separate choice.
 2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
-3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
+3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.mtpl.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
 4. Validate the rendered format and preserve template markers where supported. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
 5. Show the proposed changes, including any local content that would be lost. Obtain explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify the approved result. If declined, use the existing setup and report any blocked checks.
 
@@ -112,9 +113,9 @@ Verify the result and repeat the review. Stop when no actionable findings remain
 
 ## Update materials
 
-<!-- canon-partial: skill-update-materials.md.txt -->
+<!-- canon-partial: skill-update-materials.md.mtpl.txt -->
 
-Use existing files during ordinary work. Never prompt for updates. On request, confirm the destinations and ownership from the governing inventory or skill instructions. A template marker or version alone does not establish management.
+Use existing files during ordinary work. Never prompt for updates. On request, use the same base and ownership as setup. Confirm each destination before editing. A template marker or version alone does not establish management.
 
 For a supported, explicitly requested starter edit, render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
 
@@ -140,12 +141,12 @@ Follow [Update materials](#update-materials) using the selected project's `contr
 
 ## Link contributor guides
 
-<!-- canon-partial: skill-guide-links.md.txt -->
+<!-- canon-partial: skill-guide-links.md.mtpl.txt -->
 
 Include the proposed document edits in the adoption offer. Check both documents for each guide successfully adopted or explicitly refreshed, even when the guide is already current. Leave them alone on a decline, preview, failed refresh or ordinary use.
 
 1. Start in the directory containing the seeded guide. Walk up through the repository root, looking independently for the nearest `AGENTS.md` and `CONTRIBUTING.md`. Stop searching for each file as soon as you find it. Never cross the repository boundary or bypass an unreadable file. If a file is missing throughout, create it beside the project's `contributors/` directory. Start a new or empty file with `# Agent instructions` or `# Contributing`, respectively.
-2. Read the selected documents. Follow the instructions in this skill's [agent section](./templates/agents-guides.md.txt) and [contributor section](./templates/contributing-guides.md.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
+2. Read the selected documents. Follow the instructions in this skill's [agent section](./templates/agents-guides.md.mtpl.txt) and [contributor section](./templates/contributing-guides.md.mtpl.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
 3. For **Applies to**, use this skill’s **Search criteria** across the full scope of the adopted guide. If absent, use the skill’s declared targets and the guide’s scope. Omit material used only for context. For files, derive relative patterns and exclusions from the project layout. Use exact paths where a glob would overreach. For other targets, name what the guide covers in plain language. For example, use “Commit messages” even when a draft lives in a file.
 4. For the contributor source comment, use the guide's `source` path and the exact tag or full commit from its pinned Canon links or verified build revision. Never infer a revision from a development version. If uncertain, keep the local link and report the missing source.
 5. Match entries by resolved local path, even under another heading. Update matching entries in place. Reuse an equivalent section or add the filled section if missing. In an existing guide table, rename **Files** to **Applies to**. Keep one entry per guide and one fallback per section. Preserve local instructions, unrelated entries and file markers. Report conflicts instead of overwriting them.

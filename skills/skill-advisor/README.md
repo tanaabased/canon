@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Skill Advisor</h1>
@@ -32,7 +32,7 @@ Skill Advisor checks how an agent discovers a skill and what it can do once it g
 - [Review a collection](#usage) for overlapping descriptions and missing guidance.
 - [Check packaging](./guides/skill-packaging.md) so the skill can still reach its guides and scripts after installation.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 TypeScript Module Advisor</h1>
@@ -32,7 +32,7 @@ Trace an import from the caller to the code that owns the behavior.
 - [Check dependencies](./guides/typescript-module.md#dependencies) for private imports and unwanted startup work.
 - [Preserve public exports](./guides/typescript-module.md#public-interface) for runtime and type consumers.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

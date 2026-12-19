@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -24,7 +24,7 @@ Find the package or project root that supplies the tools. Inspect its manifests,
 
 ## Steps
 
-1. Keep the root `.bun-version` and `packageManager` pin aligned. Run the base command at the tooling root. Add the second set only for TypeScript projects targeting Bun. For another host, use its declarations in place of `@types/bun`.
+1. Use `.bun-version` for the development Bun minor and `.node-version` for the Node major when applicable. Keep exact versions where reproducibility requires them. Run the base command at the tooling root. Add the second set only for TypeScript projects targeting Bun. For another host, use its declarations in place of `@types/bun`.
 
    ```sh
    # should install the linter, formatter and shared configuration dependencies
@@ -34,8 +34,8 @@ Find the package or project root that supplies the tools. Inspect its manifests,
    bun add -d typescript typescript-eslint @types/bun
    ```
 
-2. Follow the instructions in [eslint.config.js.txt](../templates/eslint.config.js.txt) and [prettier.config.js.txt](../templates/prettier.config.js.txt) to create or update `eslint.config.js` and `prettier.config.js` at that root. Use `.mjs` when the package treats `.js` as CommonJS. Select the TypeScript rules for owned TypeScript files and Mocha globals only where tests use them. Match the file patterns and runtime globals to the actual source and tests.
-3. For TypeScript, follow [tsconfig.json.txt](../templates/tsconfig.json.txt) to set up `tsconfig.json`. Adapt the Bun defaults to the runtime, libraries and source directories. For Mocha globals in TypeScript tests, install `@types/mocha` and include `mocha` in the test project's `types`. Check that the runner discovers the TypeScript specs.
+2. Follow the instructions in [eslint.config.js.mtpl.txt](../templates/eslint.config.js.mtpl.txt) and [prettier.config.js.mtpl.txt](../templates/prettier.config.js.mtpl.txt) to create or update `eslint.config.js` and `prettier.config.js` at that root. Use `.mjs` when the package treats `.js` as CommonJS. Select the TypeScript rules for owned TypeScript files and Mocha globals only where tests use them. Match the file patterns and runtime globals to the actual source and tests.
+3. For TypeScript, follow [tsconfig.json.mtpl.txt](../templates/tsconfig.json.mtpl.txt) to set up `tsconfig.json`. Adapt the Bun defaults to the runtime, libraries and source directories. For Mocha globals in TypeScript tests, install `@types/mocha` and include `mocha` in the test project's `types`. Check that the runner discovers the TypeScript specs.
 4. Merge the applicable patterns below into `.prettierignore`. Preserve local exclusions and their exceptions. Compare ESLint's ignores with the generated directories in the project.
 5. Add the check scripts below to `package.json`. Point the editor and CI at the same configs. Commit the manifests, root lockfile and configuration together.
 
@@ -110,4 +110,4 @@ On a disposable copy, introduce an undefined JavaScript name, a formatting chang
 
 ## Exceptions
 
-For Vue components, add `eslint-plugin-vue` and `vue-eslint-parser` and use the [Vue layer](../templates/vue-eslint-layer.js) in place of the final Prettier entry. The layer already ends with that entry. Preserve any framework-specific parser and type checker needed for embedded TypeScript.
+When the project lints Vue components, add `eslint-plugin-vue` and `vue-eslint-parser`. Select the [Vue partial](../templates/eslint-vue.js.mtpl.txt) in the ESLint template. Keep one configuration file. For TypeScript scripts in Vue components, include `typescript-eslint` and keep the project's framework-specific type checker. A sample outside the lint scope doesn't require Vue tooling.

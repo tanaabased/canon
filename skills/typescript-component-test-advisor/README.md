@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 TypeScript Component Test Advisor</h1>
@@ -32,7 +32,7 @@ Exercise a subsystem through the interface its callers use. Keep the collaborati
 - [Trim fixtures](./guides/typescript-component-test.md#fixtures-and-evidence) without hiding real effects.
 - [Verify discovery](./guides/typescript-component-test.md#placement-and-discovery) in separate and combined suites.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

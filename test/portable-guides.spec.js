@@ -31,7 +31,7 @@ describe('Canon guide distribution', () => {
     'tags: [docs]',
     '---',
     '<!--',
-    'canon-template: guide.md.txt',
+    'canon-template: guide.md.mtpl.txt',
     'canon-partials: []',
     '-->',
     '# Write a demo',
@@ -85,11 +85,11 @@ describe('Canon guide distribution', () => {
       '## Inventory',
       '| Destination | Template | When needed | Ownership |',
       '| --- | --- | --- | --- |',
-      '| `demo.json` | [Config](../templates/demo.json.txt) | Required for exports | Starter |',
+      '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Required for exports | Starter |',
     ].join('\n');
     const file = path.join(root, 'guides/docs-demo.md');
     const source = guide.replace('## Rules', inventory + '\n## Rules');
-    const template = 'templates/demo.json.txt';
+    const template = 'templates/demo.json.mtpl.txt';
     mkdirSync(path.join(root, 'templates'));
     writeFileSync(path.join(root, template), '{}');
     writeFileSync(file, source);
@@ -248,7 +248,7 @@ describe('Canon guide distribution', () => {
     for (const [from, to, pattern] of [
       ['## Examples', '## Wrong', /template order/],
       ['Share a result.', '{% fill why %}', /instructions/],
-      ['Share a result.', '{% include why.md.txt %}', /instructions/],
+      ['Share a result.', '{% include why.md.mtpl.txt %}', /instructions/],
       ['Share a result.', '{% parent [title] Use the public name. %}', /instructions/],
       ['needs-review', 'draft', /front matter/],
       ['status: needs-review', 'status: needs-review\nversion: 1', /only portable/],

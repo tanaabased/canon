@@ -3,7 +3,11 @@ import path from 'node:path';
 
 import { templateBody, partialBlocks } from './template-format.js';
 
-const templateName = /^.+\.[^.\s]+\.txt$/;
+export const templateGlobs = [
+  'templates/**/{*,.*}.mtpl.txt',
+  'skills/*/templates/**/{*,.*}.mtpl.txt',
+];
+const templateName = /^[^\s/\\]*[^.\s/\\]\.mtpl\.txt$/;
 
 export function readTemplate(file) {
   const source = realpathSync(file);
@@ -21,7 +25,9 @@ export default function checkTemplate(
   const text = templateBody(source);
   const offsetLines = source.slice(0, source.length - text.length).split('\n').length - 1;
   if (!templateName.test(path.basename(file)))
-    throw new Error('Use <base>.<native-extension>.txt, for example guide.md.txt.');
+    throw new Error(
+      'Append .mtpl.txt to the destination filename, for example guide.md.mtpl.txt or LICENSE.mtpl.txt.',
+    );
 
   function fail(offset, message) {
     const line = offsetLines + text.slice(0, offset).split('\n').length;
@@ -83,7 +89,7 @@ export default function checkTemplate(
         name.split('/').includes('..') ||
         !templateName.test(path.basename(name))
       )
-        fail(start, 'Include one relative <base>.<native-extension>.txt path on this line.');
+        fail(start, 'Include one relative template path ending in .mtpl.txt on this line.');
 
       includes.push({ name, start });
     } else if (verb === 'if') {

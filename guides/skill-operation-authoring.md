@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -21,7 +21,7 @@ Write an operation skill when people repeatedly ask an agent to complete a task 
 ## Steps
 
 1. Check existing skills for the same trigger. Identify the target, [authoritative inputs](#authoritative-inputs), permissions and observable result for each mode.
-2. Create the skill directory. Use the [operation template](../templates/skill-operation.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
+2. Create the skill directory. Use the [operation template](../templates/skill-operation.md.mtpl.txt) for `SKILL.md`, the [README template](../templates/readme.md.mtpl.txt) for `README.md` and the [Codex template](../templates/openai.yaml.mtpl.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
 
 ### Finish the skill
 

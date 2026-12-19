@@ -1,1 +1,0 @@
-../../../templates/readme-plugin.md.txt

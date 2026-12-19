@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 

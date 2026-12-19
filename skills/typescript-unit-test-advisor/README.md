@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 TypeScript Unit Test Advisor</h1>
@@ -32,7 +32,7 @@ Check that a TypeScript or JavaScript test catches a real mistake without settin
 - [Choose assertions](./guides/typescript-unit-test.md#assertions) that survive harmless refactors.
 - [Verify discovery](./guides/typescript-unit-test.md#verification) under the package's normal test command.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

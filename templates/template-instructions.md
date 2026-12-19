@@ -1,5 +1,5 @@
 1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
-   For a file, use the requested destination and drop the final `.txt`.
+   Use the requested destination or strip the final `.mtpl.txt` from the name.
    For a partial, work in the including template. For updates, work on
    a copy and preserve local edits.
 

@@ -16,10 +16,10 @@ metadata:
 ---
 
 <!--
-canon-template: skill-review.md.txt
+canon-template: skill-review.md.mtpl.txt
 canon-partials:
-  - skill-packaged-execution.md.txt
-  - skill-output.md.txt
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-output.md.mtpl.txt
 -->
 
 # Repo Review
@@ -108,7 +108,7 @@ Compare proposed fixes for conflicts. Where one change would resolve several fin
 
 ## Output
 
-<!-- canon-partial: skill-output.md.txt -->
+<!-- canon-partial: skill-output.md.mtpl.txt -->
 
 Return the report in chat as separate Markdown cards in the order below. Use tables for summaries and inventories. Give findings and recommendations their own headings and supporting details.
 
@@ -116,7 +116,7 @@ Return the report in chat as separate Markdown cards in the order below. Use tab
 
 Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching [report example](./examples/cards.md) before formatting. Use only the current review's evidence. Leave an unquoted blank line between cards.
 
-Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals.
+Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Show each optional inventory update once in the relevant advisor card, outside numbered fixes and totals.
 
 1. **🔎 REPO REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings.
 2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.

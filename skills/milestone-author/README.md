@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🤖 Milestone Author</h1>
@@ -32,7 +32,7 @@ Milestone Author works with one GitHub repository at a time. Start with an idea,
 - [Inspect dependencies](./SKILL.md#inspect) to see what can start now and what's waiting on other work.
 - [Preview changes](./SKILL.md#write) before moving issues or recording blockers.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

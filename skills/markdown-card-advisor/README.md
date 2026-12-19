@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Markdown Card Advisor</h1>
@@ -32,7 +32,7 @@ Markdown Card Advisor formats facts for chat, reports and GitHub issue forms. It
 - [Summarize an audit](./guides/markdown-card.md#status-reports-and-audits) without hiding gaps.
 - [Keep a chat update compact](./guides/markdown-card.md#compact-summaries) when space is tight.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

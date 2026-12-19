@@ -32,8 +32,8 @@ grep -F 'missing or out-of-tree link: ../standards/documentation.md' "$TMPDIR/gu
 # should check the requested template and report an unfinished condition
 mkdir -p "$TMPDIR/project/templates"
 cd "$TMPDIR/project"
-target="$PWD/templates/example.md.txt"
-printf '%s\n' '# {% fill the project name from package.json %}' > "$target"
+target="$PWD/templates/example.md.mtpl.txt"
+cp "$TMPDIR/package/templates/guide.md.mtpl.txt" "$target"
 cd "$TMPDIR/package/skills/template-advisor/guides"
 bun --no-install ../scripts/validate-template.js "$target" | grep -Fx "$target passed"
 printf '%s\n' '{% if the project has a website %}' >> "$target"
@@ -69,7 +69,7 @@ bun -e '
 
 # should ship the skill templates and the exact codex companion
 cd "$TMPDIR/package"
-for source in templates/guide.md.txt templates/skill-*.md.txt templates/openai.yaml.txt; do
+for source in templates/guide.md.mtpl.txt templates/skill-*.md.mtpl.txt templates/openai.yaml.mtpl.txt; do
   file="skills/skill-advisor/$source"
   test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
 done
@@ -77,7 +77,7 @@ done
 # should ship the same readme template and partials in both advisors
 cd "$TMPDIR/package"
 for skill in readme-advisor skill-advisor; do
-  for source in templates/readme*.md.txt; do
+  for source in templates/readme*.md.mtpl.txt; do
     file="skills/$skill/$source"
     test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
   done
@@ -142,12 +142,13 @@ bun -e '
   import { lstatSync, readFileSync } from "node:fs";
   const { version } = require("./package.json");
   for (const kind of ["bug", "feature", "task", "config"]) {
-    const source = "templates/" + kind + ".yml.txt";
+    const source = "templates/" + kind + ".yml.mtpl.txt";
     const bundled = "skills/task-author/" + source;
     assert.ok(lstatSync(bundled).isFile(), bundled);
     const text = readFileSync(bundled, "utf8");
     if (kind === "config") {
-      assert.equal(text.trim(), "blank_issues_enabled: false");
+      assert.ok(text.startsWith("--- BEGIN INSTRUCTIONS ---"));
+      assert.ok(text.endsWith("# canon-template: config.yml.mtpl.txt\n# canon-partials: []\nblank_issues_enabled: false\n"));
       continue;
     }
     const header = "# managed-by: tanaab/canon\n# source: " + source + "\n# version: " + version;

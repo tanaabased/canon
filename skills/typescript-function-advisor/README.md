@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 TypeScript Function Advisor</h1>
@@ -32,7 +32,7 @@ Work on one function in the language its callers already use.
 - [Control mutation](./guides/typescript-function.md#effects-and-mutation) without breaking intentional in-place operations.
 - [Verify the result](./guides/typescript-function.md#verification) against the caller's contract.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

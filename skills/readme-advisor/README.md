@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 README Advisor</h1>
@@ -32,7 +32,7 @@ Use README Advisor when you’re starting a project, documenting a component or 
 - [Move detailed instructions](#companions) out of the README without losing the path back.
 - [Check examples](#usage) against the commands and options your project actually supports.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -46,26 +46,26 @@ Use `preview` with `write` or `normalize` to see proposed changes without applyi
 
 ## Layouts
 
-| Layout                                           | Choose for                                                   |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| [`standard`](./templates/readme-standard.md.txt) | A project, library or CLI with one main use.                 |
-| [`catalog`](./templates/readme-catalog.md.txt)   | A collection of independently useful items.                  |
-| [`action`](./templates/readme-action.md.txt)     | A GitHub Action and its workflow contract.                   |
-| [`plugin`](./templates/readme-plugin.md.txt)     | An extension installed into a host.                          |
-| [`agent`](./templates/readme-agent.md.txt)       | An agent’s responsibilities and setup.                       |
-| [`tool`](./templates/readme-tool.md.txt)         | A specific command or tool interface.                        |
-| [`skill`](./templates/readme-skill.md.txt)       | Prompts and capabilities for an agent skill.                 |
-| [`site`](./templates/readme-site.md.txt)         | A landing page that directs readers to a documentation site. |
+| Layout                                                | Choose for                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| [`standard`](./templates/readme-standard.md.mtpl.txt) | A project, library or CLI with one main use.                 |
+| [`catalog`](./templates/readme-catalog.md.mtpl.txt)   | A collection of independently useful items.                  |
+| [`action`](./templates/readme-action.md.mtpl.txt)     | A GitHub Action and its workflow contract.                   |
+| [`plugin`](./templates/readme-plugin.md.mtpl.txt)     | An extension installed into a host.                          |
+| [`agent`](./templates/readme-agent.md.mtpl.txt)       | An agent’s responsibilities and setup.                       |
+| [`tool`](./templates/readme-tool.md.mtpl.txt)         | A specific command or tool interface.                        |
+| [`skill`](./templates/readme-skill.md.mtpl.txt)       | Prompts and capabilities for an agent skill.                 |
+| [`site`](./templates/readme-site.md.mtpl.txt)         | A landing page that directs readers to a documentation site. |
 
 ## Companions
 
-| Guide                                                      | Choose for                                            |
-| ---------------------------------------------------------- | ----------------------------------------------------- |
-| [`install`](./templates/readme-companion-install.md.txt)   | Multiple installation targets or setup steps.         |
-| [`cli`](./templates/readme-companion-cli.md.txt)           | Commands, options and environment variables.          |
-| [`config`](./templates/readme-companion-config.md.txt)     | Configuration keys, defaults and precedence.          |
-| [`api`](./templates/readme-companion-api.md.txt)           | Public interfaces, respecting any existing generator. |
-| [`standard`](./templates/readme-companion-standard.md.txt) | Other tasks such as migration or troubleshooting.     |
+| Guide                                                           | Choose for                                            |
+| --------------------------------------------------------------- | ----------------------------------------------------- |
+| [`install`](./templates/readme-companion-install.md.mtpl.txt)   | Multiple installation targets or setup steps.         |
+| [`cli`](./templates/readme-companion-cli.md.mtpl.txt)           | Commands, options and environment variables.          |
+| [`config`](./templates/readme-companion-config.md.mtpl.txt)     | Configuration keys, defaults and precedence.          |
+| [`api`](./templates/readme-companion-api.md.mtpl.txt)           | Public interfaces, respecting any existing generator. |
+| [`standard`](./templates/readme-companion-standard.md.mtpl.txt) | Other tasks such as migration or troubleshooting.     |
 
 ## Usage
 

@@ -1,4 +1,4 @@
-# canon-template: openai.yaml.txt
+# canon-template: openai.yaml.mtpl.txt
 # canon-partials: []
 interface:
   display_name: 'TypeScript Function Advisor'

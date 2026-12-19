@@ -1,6 +1,6 @@
 <!--
-canon-template: readme-companion.md.txt
-canon-partials: [readme-companion-install.md.txt]
+canon-template: readme-companion.md.mtpl.txt
+canon-partials: [readme-companion-install.md.mtpl.txt]
 -->
 
 # Installation
@@ -13,7 +13,7 @@ Choose Codex or OpenClaw to install a published version of Canon.
 
 Have Bun available for bundled scripts, including the installation check. For GitHub work, have `git` and an authenticated `gh` available.
 
-<!-- canon-partial: readme-companion-install.md.txt -->
+<!-- canon-partial: readme-companion-install.md.mtpl.txt -->
 
 ## Codex
 

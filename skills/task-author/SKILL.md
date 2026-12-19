@@ -16,12 +16,12 @@ metadata:
 ---
 
 <!--
-canon-template: skill-operation.md.txt
+canon-template: skill-operation.md.mtpl.txt
 canon-partials:
-  - skill-packaged-execution.md.txt
-  - skill-seed-materials.md.txt
-  - skill-update-materials.md.txt
-  - skill-output.md.txt
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-seed-materials.md.mtpl.txt
+  - skill-update-materials.md.mtpl.txt
+  - skill-output.md.mtpl.txt
 -->
 
 # Task Author
@@ -48,7 +48,7 @@ For an existing issue, read the current title, body, relevant discussion, linked
 1. Inspect the target's default branch. List `.github/ISSUE_TEMPLATE/`, read the chooser configuration (`config.yml` or `config.yaml`) and inspect the available YAML forms and Markdown templates. Exclude the chooser from candidates. During issue creation, check for [setup](#seed-materials) once when an installed distribution is available. Skip offers in preview and normalization. For a materials-only request, inventory the destinations and preview the exact diff or go directly to [seeding](#seed-materials) or [refresh](#update-materials).
 2. Honor an explicitly requested form. Otherwise match the reported outcome to the form names, descriptions and questions. Resolve ambiguous matches with the caller. A matching repository form wins even if customized, unmanaged or outdated. A form's name and its GitHub issue type can differ.
 3. **Read the selected file in full before drafting or editing.** Follow its instructions, title prefix, required fields, options and defaults. For existing issues preserve useful answers to earlier questions. If access fails or the selected file is invalid, report the problem. Never substitute a bundled form for an unreadable or explicitly requested missing form.
-4. If no local form applies, check any effective inherited templates and respect contact routes and restrictions on blank issues. If the route is unclear, ask. When intake without a form is allowed, read the closest bundled [bug](./templates/bug.yml.txt), [feature](./templates/feature.yml.txt) or [task](./templates/task.yml.txt) form’s YAML body as drafting guidance. Skip the instruction block. This fallback also works when setup is unavailable or declined.
+4. If no local form applies, check any effective inherited templates and respect contact routes and restrictions on blank issues. If the route is unclear, ask. When intake without a form is allowed, read the closest bundled [bug](./templates/bug.yml.mtpl.txt), [feature](./templates/feature.yml.mtpl.txt) or [task](./templates/task.yml.mtpl.txt) form’s YAML body as drafting guidance. Skip the instruction block. This fallback also works when setup is unavailable or declined.
 
 ### Execute the requested mode
 
@@ -88,11 +88,11 @@ In preview, show the exact changes and stop. Re-read the issue before writing an
 
 ## Seed materials
 
-<!-- canon-partial: skill-seed-materials.md.txt -->
+<!-- canon-partial: skill-seed-materials.md.mtpl.txt -->
 
-1. Limit setup to what this skill offers. For supporting files, use the selected guide’s **Inventory** when present. Check each applicable destination and its local equivalents in the owning directory. Keep guide adoption a separate choice.
+1. Limit setup to what this skill offers. Select only applicable files from the governing **Inventory**. Resolve destinations from the requested directory, otherwise the stated base or the target repository root. Reuse effective local or inherited settings. Leave parent projects outside the selected scope unchanged. Keep guide adoption a separate choice.
 2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Skip existing starters, unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
-3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
+3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.mtpl.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
 4. Validate the rendered format and preserve template markers where supported. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
 5. Show the proposed changes, including any local content that would be lost. Obtain explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify the approved result. If declined, use the existing setup and report any blocked checks.
 
@@ -101,15 +101,15 @@ In preview, show the exact changes and stop. Re-read the issue before writing an
 Apply these rules to the GitHub issue chooser and forms.
 
 - Check `.github/ISSUE_TEMPLATE/` for each managed destination. Treat `.yaml` and `.yml` as equivalents. For example, offer the same Canon bug form whether `bug.yml` is absent or exists without management metadata. If declined, read and follow the repository's `bug.yml`, including its custom questions. Use the fallback only when no form applies and intake allows it. Leave additional forms alone and avoid duplicates under other names.
-- Render the installed [bug](./templates/bug.yml.txt), [feature](./templates/feature.yml.txt) and [task](./templates/task.yml.txt) forms. Expect `templates/<kind>.yml.txt` in each form's leading source comment. Omit a confirmed unsupported `type` and resolve unknown type support before proceeding.
-- Offer to render the [chooser starter](./templates/config.yml.txt) only when missing and a usable form will be available. Explain that it disables blank issues. Keep its template marker and leave it under repository control without management metadata.
+- Render the installed [bug](./templates/bug.yml.mtpl.txt), [feature](./templates/feature.yml.mtpl.txt) and [task](./templates/task.yml.mtpl.txt) forms. Expect `templates/<kind>.yml.mtpl.txt` in each form's leading source comment. Omit a confirmed unsupported `type` and resolve unknown type support before proceeding.
+- Offer to render the [chooser starter](./templates/config.yml.mtpl.txt) only when missing and a usable form will be available. Explain that it disables blank issues. Keep its template marker and leave it under repository control without management metadata.
 - Validate the rendered YAML, including its source and management comments. Write approved results under `.github/ISSUE_TEMPLATE/`. Follow the repository's contribution process. For an issue request, read the active form again without repeating the offer. A pending branch change doesn't alter the active form.
 
 ## Update materials
 
-<!-- canon-partial: skill-update-materials.md.txt -->
+<!-- canon-partial: skill-update-materials.md.mtpl.txt -->
 
-Use existing files during ordinary work. Never prompt for updates. On request, confirm the destinations and ownership from the governing inventory or skill instructions. A template marker or version alone does not establish management.
+Use existing files during ordinary work. Never prompt for updates. On request, use the same base and ownership as setup. Confirm each destination before editing. A template marker or version alone does not establish management.
 
 For a supported, explicitly requested starter edit, render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
 
@@ -121,7 +121,7 @@ For a requested managed refresh, skip starters and unmanaged files.
 
 <!-- /canon-partial -->
 
-For each requested managed form, retrieve the original `templates/<kind>.yml.txt` from the recorded Canon release or verified source commit. Use the installed form for the new copy. For older releases that shipped plain YAML, use that body directly. Never infer a revision from an abbreviated version or silently downgrade.
+For the source check, `templates/<kind>.yml.txt` and `templates/<kind>.yml.mtpl.txt` identify the same form only for a matching `bug`, `feature` or `task` kind. Retrieve the baseline at the recorded path in the recorded Canon release or verified source commit. Use plain YAML from older releases directly. Use the installed form and its current source path for the new copy. Never infer a revision from an abbreviated version or silently downgrade.
 
 Compare the YAML bodies, ignoring only management metadata. Preserve compatible local questions, instructions, choices and type adaptations. Check the merged YAML, required fields, unique IDs and available types before recording the new header.
 
@@ -137,7 +137,7 @@ If a tool replaces a whole collection, read the current set and merge only inten
 
 ## Output
 
-<!-- canon-partial: skill-output.md.txt -->
+<!-- canon-partial: skill-output.md.mtpl.txt -->
 
 Return one Markdown card in chat per result by default or JSON alone on request in either mode. For a direct write, review the proposal internally and show the verified outcome unless clarification is needed. Keep the report out of the published issue.
 

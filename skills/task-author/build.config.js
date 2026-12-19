@@ -2,7 +2,7 @@ import render from '../../lib/skill-render.js';
 
 const targets = { ...render };
 for (const kind of ['bug', 'feature', 'task']) {
-  const file = `templates/${kind}.yml.txt`;
+  const file = `templates/${kind}.yml.mtpl.txt`;
   targets[file] = {
     delimiters: ['{{ }}'],
     values: {

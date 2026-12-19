@@ -87,7 +87,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > --- /dev/null
 > +++ b/.github/ISSUE_TEMPLATE/config.yml
 > @@ -0,0 +1,3 @@
-> +# canon-template: config.yml.txt
+> +# canon-template: config.yml.mtpl.txt
 > +# canon-partials: []
 > +blank_issues_enabled: false
 > ```

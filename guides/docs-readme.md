@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -25,7 +25,7 @@ Identify the primary reader, their first task and what success looks like. Check
 ## Steps
 
 1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes.
-2. Use the [README template](../templates/readme.md.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.txt) for each separate page. Select one type per page and follow the instructions in each template. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
+2. Use the [README template](../templates/readme.md.mtpl.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.mtpl.txt) for each separate page. Select one type per page and follow the instructions in each template. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
 3. For a generated reference, follow the [API generation rules](#generated-api-references) instead of filling a template. Use the template only to review coverage.
 
 ### Preview the pages
@@ -38,16 +38,16 @@ Omit empty optional sections. Preview each finished page and [check the reader�
 
 Choose by the reader’s main task. The last column shows the body that the shared README template includes. Start from the shared template even when the README lives in a subdirectory.
 
-| Type       | Choose it when the reader needs to                                          | Body partial                                                  |
-| ---------- | --------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `standard` | Install or use a single product, library or CLI. Use this as the default.   | [readme-standard.md.txt](../templates/readme-standard.md.txt) |
-| `catalog`  | Choose among several independently useful items, such as actions or skills. | [readme-catalog.md.txt](../templates/readme-catalog.md.txt)   |
-| `action`   | Run one GitHub Action from a workflow.                                      | [readme-action.md.txt](../templates/readme-action.md.txt)     |
-| `plugin`   | Install, enable and use an extension in a host application.                 | [readme-plugin.md.txt](../templates/readme-plugin.md.txt)     |
-| `agent`    | Work with a particular agent or operate it.                                 | [readme-agent.md.txt](../templates/readme-agent.md.txt)       |
-| `tool`     | Invoke a specific capability through a host, command or agent interface.    | [readme-tool.md.txt](../templates/readme-tool.md.txt)         |
-| `skill`    | Request a workflow described by a neighboring `SKILL.md`.                   | [readme-skill.md.txt](../templates/readme-skill.md.txt)       |
-| `site`     | Start a task and continue in the product’s published documentation.         | [readme-site.md.txt](../templates/readme-site.md.txt)         |
+| Type       | Choose it when the reader needs to                                          | Body partial                                                            |
+| ---------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `standard` | Install or use a single product, library or CLI. Use this as the default.   | [readme-standard.md.mtpl.txt](../templates/readme-standard.md.mtpl.txt) |
+| `catalog`  | Choose among several independently useful items, such as actions or skills. | [readme-catalog.md.mtpl.txt](../templates/readme-catalog.md.mtpl.txt)   |
+| `action`   | Run one GitHub Action from a workflow.                                      | [readme-action.md.mtpl.txt](../templates/readme-action.md.mtpl.txt)     |
+| `plugin`   | Install, enable and use an extension in a host application.                 | [readme-plugin.md.mtpl.txt](../templates/readme-plugin.md.mtpl.txt)     |
+| `agent`    | Work with a particular agent or operate it.                                 | [readme-agent.md.mtpl.txt](../templates/readme-agent.md.mtpl.txt)       |
+| `tool`     | Invoke a specific capability through a host, command or agent interface.    | [readme-tool.md.mtpl.txt](../templates/readme-tool.md.mtpl.txt)         |
+| `skill`    | Request a workflow described by a neighboring `SKILL.md`.                   | [readme-skill.md.mtpl.txt](../templates/readme-skill.md.mtpl.txt)       |
+| `site`     | Start a task and continue in the product’s published documentation.         | [readme-site.md.mtpl.txt](../templates/readme-site.md.mtpl.txt)         |
 
 When several types fit, choose the one that answers the first question a visitor brings. A collection can have shared installation instructions. A project with a documentation site can still be a library, action or plugin.
 
@@ -103,13 +103,13 @@ A new command alone doesn’t warrant a CLI reference. If a flag overrides a set
 
 Use the first matching row for each document. Choose by the question it answers, even when the filename differs. Keep established paths. For new documents use lowercase filenames in the `docs/` directory beside the owning README.
 
-| Type       | Choose it when readers need to                                                 | Suggested names                                     | Body partial                                                 |
-| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------ |
-| `install`  | Choose a target or complete a multi-step installation.                         | `installation.md`, `codex.md`                       | [Installation](../templates/readme-companion-install.md.txt) |
-| `cli`      | Look up commands, arguments, flags and their interactions.                     | `cli.md`, `<command>.md`                            | [CLI](../templates/readme-companion-cli.md.txt)              |
-| `config`   | Look up settings, accepted values, defaults and precedence.                    | `config.md`, `manifest.md`, `<subject>.md`          | [Configuration](../templates/readme-companion-config.md.txt) |
-| `api`      | Use a public programming interface.                                            | `api.md`, `<module>.md`                             | [API](../templates/readme-companion-api.md.txt)              |
-| `standard` | Complete another distinct task, such as migrating data or diagnosing failures. | `advanced.md`, `upgrading.md`, `troubleshooting.md` | [Standard](../templates/readme-companion-standard.md.txt)    |
+| Type       | Choose it when readers need to                                                 | Suggested names                                     | Body partial                                                      |
+| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------- |
+| `install`  | Choose a target or complete a multi-step installation.                         | `installation.md`, `codex.md`                       | [Installation](../templates/readme-companion-install.md.mtpl.txt) |
+| `cli`      | Look up commands, arguments, flags and their interactions.                     | `cli.md`, `<command>.md`                            | [CLI](../templates/readme-companion-cli.md.mtpl.txt)              |
+| `config`   | Look up settings, accepted values, defaults and precedence.                    | `config.md`, `manifest.md`, `<subject>.md`          | [Configuration](../templates/readme-companion-config.md.mtpl.txt) |
+| `api`      | Use a public programming interface.                                            | `api.md`, `<module>.md`                             | [API](../templates/readme-companion-api.md.mtpl.txt)              |
+| `standard` | Complete another distinct task, such as migrating data or diagnosing failures. | `advanced.md`, `upgrading.md`, `troubleshooting.md` | [Standard](../templates/readme-companion-standard.md.mtpl.txt)    |
 
 Several companions can share a type. For example, global operator settings and a workspace manifest can each have a `config` reference. Keep related files together when readers normally use them together. Reserve `advanced.md` for related secondary tasks that don't have a clearer shared name.
 

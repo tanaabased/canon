@@ -16,10 +16,10 @@ metadata:
 ---
 
 <!--
-canon-template: skill-generic.md.txt
+canon-template: skill-generic.md.mtpl.txt
 canon-partials:
-  - skill-packaged-execution.md.txt
-  - skill-output.md.txt
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-output.md.mtpl.txt
 -->
 
 # Plugin Info
@@ -40,7 +40,7 @@ Inspect the copy of Canon that supplied this skill. For the latest published ver
 2. Read the package name and version from `package`, the author from `plugin.author` and the inventory from `skills`. Count the full list before filtering it for a specific request. Keep `developmentVersion` separate from the package version when present.
 3. Verify the result and respond in the requested [format](#output).
 
-<!-- canon-partial: skill-packaged-execution.md.txt -->
+<!-- canon-partial: skill-packaged-execution.md.mtpl.txt -->
 
 <!-- packaged-execution -->
 
@@ -56,7 +56,7 @@ If Bun or the command is unavailable, the command fails or the result is invalid
 
 ## Output
 
-<!-- canon-partial: skill-output.md.txt -->
+<!-- canon-partial: skill-output.md.mtpl.txt -->
 
 Return a Markdown card in chat by default. Return JSON alone when requested.
 

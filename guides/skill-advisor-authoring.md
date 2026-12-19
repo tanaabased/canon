@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -27,7 +27,7 @@ Decide whether the skill needs bundled commands before processing the templates.
 ## Steps
 
 1. Check existing skills for the same trigger. Identify the artifacts a reviewer should find and [choose the primary guidance](#primary-guidance).
-2. Create the skill directory. Use the [advisor template](../templates/skill-advisor.md.txt) for `SKILL.md`, the [README template](../templates/readme.md.txt) for `README.md` and the [Codex template](../templates/openai.yaml.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
+2. Create the skill directory. Use the [advisor template](../templates/skill-advisor.md.mtpl.txt) for `SKILL.md`, the [README template](../templates/readme.md.mtpl.txt) for `README.md` and the [Codex template](../templates/openai.yaml.mtpl.txt) for `agents/openai.yaml`. Select only the `skill` README layout and follow the [README rules](./docs-readme.md#rules). Follow each template’s instructions using the project settings and the caller’s request.
 
 ### Finish the skill
 
@@ -59,7 +59,7 @@ For a single guide, derive the filename from the public skill ID by removing the
 
 ### Supporting files
 
-Decide whether to offer [setup for supporting files](../standards/skills.md#repository-materials) independently of guide adoption. Use the **Inventory** in the selected guide. Identify the owning directory and any targets the advisor can repair in **Search criteria**. A test advisor can check whether a runner finds the spec while leaving shared runner settings to their owner.
+Decide whether to offer [setup for supporting files](../standards/skills.md#repository-materials) independently of guide adoption. Use the **Inventory** in the selected guide. Use the base declared by the inventory for setup. Identify targets the advisor can repair in **Search criteria**. A test advisor can check whether a runner finds the spec while leaving shared runner settings to their owner.
 
 ### Identity and discovery
 
@@ -101,8 +101,8 @@ assets/icon-small.svg                -> ../../../assets/composer-advisor.svg
 assets/icon-large.png                -> ../../../assets/icon-large.png
 guides/changelog.md                  -> ../../../guides/docs-changelog.md
 standards/documentation.md           -> ../../../standards/documentation.md
-templates/agents-guides.md.txt       -> ../../../templates/agents-guides.md.txt
-templates/contributing-guides.md.txt -> ../../../templates/contributing-guides.md.txt
+templates/agents-guides.md.mtpl.txt       -> ../../../templates/agents-guides.md.mtpl.txt
+templates/contributing-guides.md.mtpl.txt -> ../../../templates/contributing-guides.md.mtpl.txt
 ```
 
 The build creates `portable/changelog.md` inside the packaged skill. Adoption copies it to `contributors/changelog.md` in the target repository.

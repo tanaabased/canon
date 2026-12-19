@@ -1,0 +1,1 @@
+../../../templates/readme.md.mtpl.txt

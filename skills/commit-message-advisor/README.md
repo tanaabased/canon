@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Commit Message Advisor</h1>
@@ -32,7 +32,7 @@ Commit Message Advisor drafts and checks the first line of an issue-backed Git c
 - [Avoid duplicate prefixes](./guides/commit-message.md#prefix-ownership) on Agent System’s first commit.
 - [Verify the recorded subject](./guides/commit-message.md#verification) after delivery.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

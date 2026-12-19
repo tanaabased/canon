@@ -15,12 +15,12 @@ const questions = {
 
 describe('task author issue forms', () => {
   it('should leave the chooser starter under repository control', () => {
-    const file = 'templates/config.yml.txt';
+    const file = 'templates/config.yml.mtpl.txt';
     const source = readFileSync(new URL('../skills/task-author/' + file, import.meta.url), 'utf8');
     assert.ok(source.startsWith('--- BEGIN INSTRUCTIONS ---'));
     const starter = templateBody(source);
     assert.equal(config.render[file], undefined);
-    assert.ok(starter.startsWith('# canon-template: config.yml.txt\n# canon-partials: []\n'));
+    assert.ok(starter.startsWith('# canon-template: config.yml.mtpl.txt\n# canon-partials: []\n'));
     assert.doesNotMatch(starter, /canon_management|managed-by:|source:|version:/);
     assert.deepEqual(YAML.parse(starter), { blank_issues_enabled: false });
     assert.equal(config.render['SKILL.md'], render['SKILL.md']);
@@ -28,9 +28,9 @@ describe('task author issue forms', () => {
 
   for (const [kind, required] of Object.entries(questions)) {
     it(`should stamp only the distributed ${kind} form without changing its fields`, () => {
-      const file = `templates/${kind}.yml.txt`;
+      const file = `templates/${kind}.yml.mtpl.txt`;
       const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-      const marker = `# canon-template: ${kind}.yml.txt\n# canon-partials: []\n`;
+      const marker = `# canon-template: ${kind}.yml.mtpl.txt\n# canon-partials: []\n`;
       assert.ok(source.startsWith('--- BEGIN INSTRUCTIONS ---'));
       const body = templateBody(source);
       assert.ok(body.startsWith(marker + '# {{ canon_management }}\n'));
@@ -53,8 +53,11 @@ describe('task author issue forms', () => {
     });
 
     it(`should collect ${kind} evidence and leave both estimates optional`, () => {
-      const template = new URL(`../templates/${kind}.yml.txt`, import.meta.url);
-      const bundled = new URL(`../skills/task-author/templates/${kind}.yml.txt`, import.meta.url);
+      const template = new URL(`../templates/${kind}.yml.mtpl.txt`, import.meta.url);
+      const bundled = new URL(
+        `../skills/task-author/templates/${kind}.yml.mtpl.txt`,
+        import.meta.url,
+      );
       const source = readFileSync(template, 'utf8');
       assert.equal(readFileSync(bundled, 'utf8'), source);
       const form = YAML.parse(templateBody(source));

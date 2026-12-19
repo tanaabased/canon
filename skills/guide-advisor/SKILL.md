@@ -16,11 +16,11 @@ metadata:
 ---
 
 <!--
-canon-template: skill-advisor.md.txt
+canon-template: skill-advisor.md.mtpl.txt
 canon-partials:
-  - skill-packaged-execution.md.txt
-  - skill-review-procedure.md.txt
-  - skill-normalize-procedure.md.txt
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-review-procedure.md.mtpl.txt
+  - skill-normalize-procedure.md.mtpl.txt
 -->
 
 # Guide Advisor
@@ -49,7 +49,7 @@ Use the target project's standards when authoring in a Canon checkout. Otherwise
 
 For `write`, follow the primary guide and verify the result. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
-<!-- canon-partial: skill-packaged-execution.md.txt -->
+<!-- canon-partial: skill-packaged-execution.md.mtpl.txt -->
 
 <!-- packaged-execution -->
 
@@ -61,11 +61,12 @@ Start with the requested source guides or scan `guides/*.md` in the target proje
 
 ## Review
 
-<!-- canon-partial: skill-review-procedure.md.txt -->
+<!-- canon-partial: skill-review-procedure.md.mtpl.txt -->
 
 1. Use **Search criteria** within the requested scope to find targets and identify missing items. Follow this advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks and report gaps without waiting for clarification.
 2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
-   - When the guide includes **Inventory**, check applicable requirements once per owning scope. Accept working local equivalents. Flag unmet requirements with their impact. Report inaccessible evidence as a gap. Skip absent optional files. Keep setup read-only and distinguish supporting evidence from repair targets.
+   - For each applicable **Inventory**, resolve destinations from the requested directory, otherwise the stated base or the target repository root. Check each effective destination once. Accept working local or inherited equivalents. Flag unmet requirements with their impact. Report inaccessible evidence as a gap. Skip absent optional files. Keep setup read-only and distinguish supporting evidence from repair targets.
+   - If an applicable inventory file still works but a newer template offers a verified improvement, report one ℹ️ **Optional update** per destination. Name the file, benefit and how to request the update. A version difference alone is insufficient. Keep optional updates out of defect counts and normalization.
 3. When a template governs the target, select the template by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
    - Follow the template’s instructions to reconstruct the expected result without writing it. Read the selected partials from the same bundle or revision. Report ambiguous choices, conflicts or missing resources as coverage gaps.
    - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers only when required and supported by the format. When a generator owns the format, check coverage only.
@@ -77,7 +78,7 @@ Start with the requested source guides or scan `guides/*.md` in the target proje
 
 ## Normalize
 
-<!-- canon-partial: skill-normalize-procedure.md.txt -->
+<!-- canon-partial: skill-normalize-procedure.md.mtpl.txt -->
 
 Run [Review](#review) first. In `preview`, show the proposed corrections and stop. On each pass, apply authorized corrections for unresolved findings from the latest review. If a correction needs a decision, a missing resource or further authorization, defer that correction and continue independent work. Do not reapply earlier fixes.
 

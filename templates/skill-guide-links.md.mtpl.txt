@@ -1,0 +1,39 @@
+--- BEGIN INSTRUCTIONS ---
+1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
+   Use the requested destination or strip the final `.mtpl.txt` from the name.
+   For a partial, work in the including template. For updates, work on
+   a copy and preserve local edits.
+
+2. If there are no directives, you're done. Otherwise, look for these:
+
+   - `include` inserts a partial from a path relative to this template.
+   - `parent` overrides a named choice in the main template.
+   - `if` and `endif` surround text to keep when the condition holds.
+   - `fill` tells you what value to put in its place.
+
+3. Choose the includes first. Read only those partials at the same revision.
+   Use only the body after each partial's END INSTRUCTIONS. Apply its
+   parent instructions, even above the include, then insert the remaining
+   body. Stop on missing, invalid, nested or conflicting includes or
+   unclear targets.
+
+4. Resolve conditions consistently, then replace each entire fill. Ask for
+   missing values. Keep fixed text, examples and other tools' placeholders.
+
+5. Remove directives and target labels. Keep paired comments around nonempty
+   partials. Check the source marker and list selected includes in order,
+   even empty ones. Verify the result in its native format.
+--- END INSTRUCTIONS ---
+
+<!-- canon-partial: skill-guide-links.md.mtpl.txt -->
+
+Include the proposed document edits in the adoption offer. Check both documents for each guide successfully adopted or explicitly refreshed, even when the guide is already current. Leave them alone on a decline, preview, failed refresh or ordinary use.
+
+1. Start in the directory containing the seeded guide. Walk up through the repository root, looking independently for the nearest `AGENTS.md` and `CONTRIBUTING.md`. Stop searching for each file as soon as you find it. Never cross the repository boundary or bypass an unreadable file. If a file is missing throughout, create it beside the project's `contributors/` directory. Start a new or empty file with `# Agent instructions` or `# Contributing`, respectively.
+2. Read the selected documents. Follow the instructions in this skill's [agent section](./templates/agents-guides.md.mtpl.txt) and [contributor section](./templates/contributing-guides.md.mtpl.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
+3. For **Applies to**, use this skill’s **Search criteria** across the full scope of the adopted guide. If absent, use the skill’s declared targets and the guide’s scope. Omit material used only for context. For files, derive relative patterns and exclusions from the project layout. Use exact paths where a glob would overreach. For other targets, name what the guide covers in plain language. For example, use “Commit messages” even when a draft lives in a file.
+4. For the contributor source comment, use the guide's `source` path and the exact tag or full commit from its pinned Canon links or verified build revision. Never infer a revision from a development version. If uncertain, keep the local link and report the missing source.
+5. Match entries by resolved local path, even under another heading. Update matching entries in place. Reuse an equivalent section or add the filled section if missing. In an existing guide table, rename **Files** to **Applies to**. Keep one entry per guide and one fallback per section. Preserve local instructions, unrelated entries and file markers. Report conflicts instead of overwriting them.
+6. Check the description or glob matches against the intended targets. For files, check nested exclusions and neighboring components. Correct missed or unintended matches and recheck. Verify each link and the agent instruction for the task. Leave matching content unchanged.
+
+<!-- /canon-partial -->

@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 GitHub Action Advisor</h1>
@@ -28,11 +28,11 @@ canon-partials: [readme-skill.md.txt]
 
 GitHub Action Advisor traces a caller’s inputs through a standalone, catalog or repository-local action to its public outputs.
 
-- [Define the action contract](./templates/action.yaml.txt) and map inputs to the implementation.
+- [Define the action contract](./templates/action.yaml.mtpl.txt) and map inputs to the implementation.
 - [Test the checkout](./guides/github-action.md#test-through-the-caller) with a real call and an observable result.
 - [Check the documented call](./guides/github-action.md#verification) against the action’s inputs, outputs and side effects.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

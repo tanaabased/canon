@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Guide Advisor</h1>
@@ -32,7 +32,7 @@ Guide Advisor helps maintainers turn working examples and project rules into a s
 - [Check the steps](./guides/guide.md#verification) for missing prerequisites and unclear outcomes.
 - [Repair links](./guides/guide.md#links) that break when a guide moves into a skill.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

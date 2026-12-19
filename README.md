@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-catalog.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-catalog.md.mtpl.txt]
 -->
 
 <h1 align="center">Tanaab Canon</h1>
@@ -71,7 +71,7 @@ Use $tanaab-task-author to preview a bug in this repository. On version 2.1, exp
 
 <a id="skills"></a>
 
-<!-- canon-partial: readme-catalog.md.txt -->
+<!-- canon-partial: readme-catalog.md.mtpl.txt -->
 
 ## Skills and guides
 

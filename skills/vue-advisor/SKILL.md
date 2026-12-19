@@ -69,4 +69,4 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/bun-pr-component-tests-example.yml.md](./references/bun-pr-component-tests-example.yml.md): component-test workflow
 - [./references/component-package-example.md](./references/component-package-example.md): library exports and prepared-package consumer example
 
-- [vue-eslint-layer.js](./templates/vue-eslint-layer.js)
+- [ESLint configuration](./templates/eslint.config.js.mtpl.txt) with the [Vue partial](./templates/eslint-vue.js.mtpl.txt) for projects that lint Vue components

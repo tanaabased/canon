@@ -16,8 +16,8 @@ metadata:
 ---
 
 <!--
-canon-template: skill-operation.md.txt
-canon-partials: [skill-packaged-execution.md.txt, skill-output.md.txt]
+canon-template: skill-operation.md.mtpl.txt
+canon-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
 -->
 
 # Milestone Author
@@ -81,7 +81,7 @@ Keep independent findings when evidence is incomplete. Skip changes that depend 
 
 ## Output
 
-<!-- canon-partial: skill-output.md.txt -->
+<!-- canon-partial: skill-output.md.mtpl.txt -->
 
 Return one Markdown card in chat by default or JSON alone on request, in any mode. Keep the report separate from public milestone text.
 

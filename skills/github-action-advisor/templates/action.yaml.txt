@@ -1,1 +1,0 @@
-../../../templates/action.yaml.txt

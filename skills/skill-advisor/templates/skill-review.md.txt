@@ -1,1 +1,0 @@
-../../../templates/skill-review.md.txt

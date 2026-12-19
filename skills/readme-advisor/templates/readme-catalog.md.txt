@@ -1,1 +1,0 @@
-../../../templates/readme-catalog.md.txt

@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🤖 Task Author</h1>
@@ -32,7 +32,7 @@ Task Author reads the target repository’s issue forms before drafting. It can 
 - [Use a custom form](#forms) when the repository asks for different information.
 - [Seed missing forms](#seeding) without handing over control of the issue chooser.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -45,11 +45,11 @@ Use `preview` with either mode to see the proposed result without changing GitHu
 
 ## Forms
 
-| Bundled form                             | Choose for                                            |
-| ---------------------------------------- | ----------------------------------------------------- |
-| [`bug`](./templates/bug.yml.txt)         | Something behaves differently from what you expected. |
-| [`feature`](./templates/feature.yml.txt) | A new capability or improvement.                      |
-| [`task`](./templates/task.yml.txt)       | A specific piece of work with a clear result.         |
+| Bundled form                                  | Choose for                                            |
+| --------------------------------------------- | ----------------------------------------------------- |
+| [`bug`](./templates/bug.yml.mtpl.txt)         | Something behaves differently from what you expected. |
+| [`feature`](./templates/feature.yml.mtpl.txt) | A new capability or improvement.                      |
+| [`task`](./templates/task.yml.mtpl.txt)       | A specific piece of work with a clear result.         |
 
 These are the bundled defaults. A matching repository form takes precedence. You can also request a custom form by name.
 

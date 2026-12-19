@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Template Advisor</h1>
@@ -32,7 +32,7 @@ Template Advisor helps you decide which parts of a working file to keep, which v
 - [Share a partial](./guides/template.md#partials) across files without duplicating it.
 - [Try both branches](./guides/template.md#try-the-result) to catch broken output before someone copies it.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -54,7 +54,7 @@ Try one prompt at a time. These examples leave your files unchanged.
 
 ```text
 # find instructions that leave an author guessing
-Use $tanaab-template-advisor to review templates/guide.md.txt for ambiguous fills and incomplete conditions.
+Use $tanaab-template-advisor to review templates/guide.md.mtpl.txt for ambiguous fills and incomplete conditions.
 
 # draft a reusable template with an optional section
 Use $tanaab-template-advisor to preview turning the attached deployment checklist into a guided template. Include rollback steps only for reversible releases.

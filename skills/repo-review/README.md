@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🔎 Repo Review</h1>
@@ -34,7 +34,7 @@ Repo Review checks a repository or selected paths against the available Canon ad
 - [Compare related work](./SKILL.md#collective-review) to find contradictions and decide where to fix them.
 - [See sample reports](./examples/cards.md) for findings and incomplete coverage.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Usage
 

@@ -1,0 +1,83 @@
+--- BEGIN INSTRUCTIONS ---
+1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
+   Use the requested destination or strip the final `.mtpl.txt` from the name.
+   For a partial, work in the including template. For updates, work on
+   a copy and preserve local edits.
+
+2. If there are no directives, you're done. Otherwise, look for these:
+
+   - `include` inserts a partial from a path relative to this template.
+   - `parent` overrides a named choice in the main template.
+   - `if` and `endif` surround text to keep when the condition holds.
+   - `fill` tells you what value to put in its place.
+
+3. Choose the includes first. Read only those partials at the same revision.
+   Use only the body after each partial's END INSTRUCTIONS. Apply its
+   parent instructions, even above the include, then insert the remaining
+   body. Stop on missing, invalid, nested or conflicting includes or
+   unclear targets.
+
+4. Resolve conditions consistently, then replace each entire fill. Ask for
+   missing values. Keep fixed text, examples and other tools' placeholders.
+
+5. Remove directives and target labels. Keep paired comments around nonempty
+   partials. Check the source marker and list selected includes in order,
+   even empty ones. Verify the result in its native format.
+--- END INSTRUCTIONS ---
+
+# canon-template: task.yml.mtpl.txt
+# canon-partials: []
+# {{ canon_management }}
+name: Task
+description: Request a specific piece of work, such as research, maintenance, or a report.
+type: task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ## 📋 REQUEST A TASK
+        >
+        > Name the result in the title. For example, **Prepare the December infrastructure cost report**.
+        >
+        > Focus on one outcome. Make it clear where the work should stop and who needs to approve any next step.
+        > Leave out secrets and personal data.
+  - type: textarea
+    id: work
+    attributes:
+      label: What needs to be done, and why?
+      description: Describe the situation, the work you want, and who needs it.
+      placeholder: Finance needs a breakdown of December hosting costs by service to review the January budget.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: How will we know it is complete?
+      description: Describe the deliverable or the change someone can observe.
+      placeholder: A draft lists each service and its cost. The total matches the December invoice.
+    validations:
+      required: true
+  - type: textarea
+    id: task-context
+    attributes:
+      label: What constraints, inputs, or approvals should we know about?
+      description: Include relevant deadlines, budgets, access needs, dependencies, privacy limits, or approvals.
+      placeholder: Use the approved invoice. Leave the draft for review before sending it to Finance.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-size
+    attributes:
+      label: Suggested work size
+      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
+      options: ['1', '2', '3', '5', '8', '13', '21']
+    validations:
+      required: false
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Suggested complexity
+      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
+      options: [Low, Medium, High]
+    validations:
+      required: false

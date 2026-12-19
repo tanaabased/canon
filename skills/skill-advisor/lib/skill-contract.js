@@ -1,9 +1,9 @@
 import { templateBody } from '../../../utils/template-format.js';
 import standard from '../standards/skills.md' with { type: 'text' };
-import advisor from '../templates/skill-advisor.md.txt' with { type: 'text' };
-import generic from '../templates/skill-generic.md.txt' with { type: 'text' };
-import operation from '../templates/skill-operation.md.txt' with { type: 'text' };
-import review from '../templates/skill-review.md.txt' with { type: 'text' };
+import advisor from '../templates/skill-advisor.md.mtpl.txt' with { type: 'text' };
+import generic from '../templates/skill-generic.md.mtpl.txt' with { type: 'text' };
+import operation from '../templates/skill-operation.md.mtpl.txt' with { type: 'text' };
+import review from '../templates/skill-review.md.mtpl.txt' with { type: 'text' };
 import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
 

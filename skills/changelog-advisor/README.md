@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 Changelog Advisor</h1>
@@ -32,7 +32,7 @@ Changelog Advisor compares your unreleased entries with the work that landed sin
 - [Write concise entries](./guides/changelog.md#write-the-entries) that name the affected command or feature.
 - [Preview corrections](#usage) while preserving the heading your release workflow fills in.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

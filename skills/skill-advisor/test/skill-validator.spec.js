@@ -16,7 +16,7 @@ const read = (file) => readFile(path.join(advisor, file), 'utf8');
 
 // Inspect the fixed text of every branch, leaving conditions and fills intact.
 function assembledTemplate(type) {
-  const file = path.join(advisor, 'templates', 'skill-' + type + '.md.txt');
+  const file = path.join(advisor, 'templates', 'skill-' + type + '.md.mtpl.txt');
   const text = templateBody(readTemplate(file)).replace(
     /^[ \t]*\{% include (\S+) %\}[ \t]*(?:\r?\n|$)/gm,
     (_, name) => templateBody(readTemplate(path.join(path.dirname(file), name))),
@@ -72,11 +72,11 @@ describe('skill advisor validation', () => {
     await mkdir(path.join(dir, 'guides'));
     await writeFile(
       path.join(dir, 'guides/cards.md'),
-      '---\nstandard: docs\ntags: [docs]\n---\n# Cards\n## Rules\nUse [the form](../templates/bug.yml.txt).',
+      '---\nstandard: docs\ntags: [docs]\n---\n# Cards\n## Rules\nUse [the form](../templates/bug.yml.mtpl.txt).',
     );
     assert.match((await check()).join(), /Broken relative link in guides\/cards.md/);
     await mkdir(path.join(dir, 'templates'));
-    await writeFile(path.join(dir, 'templates/bug.yml.txt'), 'name: Bug');
+    await writeFile(path.join(dir, 'templates/bug.yml.mtpl.txt'), 'name: Bug');
     assert.deepEqual(await check(), []);
   });
 
@@ -102,9 +102,9 @@ describe('skill advisor validation', () => {
     await writeSkill();
     const file = path.join(dir, 'README.md');
     assert.deepEqual((await validateSkillDir(advisor)).warnings, []);
-    await writeFile(file, await read('templates/readme.md.txt'));
+    await writeFile(file, await read('templates/readme.md.mtpl.txt'));
     assert.match((await check()).join(), /Unresolved placeholders in README.md/);
-    await writeFile(file, '# Demo\n\n{% include readme-skill.md.txt %}\n');
+    await writeFile(file, '# Demo\n\n{% include readme-skill.md.mtpl.txt %}\n');
     assert.match((await check()).join(), /Unresolved placeholders in README.md/);
     await writeFile(file, '  ');
     assert.match((await check()).join(), /Missing or empty skill README.md/);
@@ -152,7 +152,7 @@ describe('skill advisor validation', () => {
     for (const [type, contract] of skillTypes) {
       const name = type === 'advisor' ? 'issue-summary-advisor' : 'issue-summary';
       dir = path.join(root, name);
-      const template = await read('templates/skill-' + type + '.md.txt');
+      const template = await read('templates/skill-' + type + '.md.mtpl.txt');
       assert.ok(template.includes('  type: ' + type + '\n'));
       assert.ok(template.includes("  version: '{{ canon_version }}'"));
       const required = {
@@ -224,7 +224,7 @@ describe('skill advisor validation', () => {
         .split('\n')
         .find((line) => line.startsWith('| ' + contract.emoji + ' `' + type + '`'));
       const file = 'skill-' + type + '-authoring.md';
-      const template = '../templates/skill-' + type + '.md.txt';
+      const template = '../templates/skill-' + type + '.md.mtpl.txt';
       assert.ok(route?.includes('](./' + file + ')'), type);
       assert.ok(route.includes('](' + template + ')'), type);
       const selection = wrapper
@@ -234,7 +234,11 @@ describe('skill advisor validation', () => {
         .find((line) => line.startsWith('| `' + type + '`'));
       assert.ok(selection?.includes('](./guides/' + file + ')'), type);
       const guide = await read('guides/' + file);
-      for (const link of [template, '../templates/readme.md.txt', '../templates/openai.yaml.txt'])
+      for (const link of [
+        template,
+        '../templates/readme.md.mtpl.txt',
+        '../templates/openai.yaml.mtpl.txt',
+      ])
         assert.ok(guide.includes('](' + link + ')'), file + ': ' + link);
       assert.ok(guide.includes(contract.emoji + ' `' + color + '`'));
       const icon = await read('../../assets/composer-' + type + '.svg');
@@ -422,16 +426,16 @@ describe('skill advisor validation', () => {
     const template = assembledTemplate('review');
     const repoReview = await read('../repo-review/SKILL.md');
     for (const text of [template, repoReview])
-      assert.doesNotMatch(text, /skill-(?:review|normalize)-procedure\.md\.txt/);
+      assert.doesNotMatch(text, /skill-(?:review|normalize)-procedure\.md\.mtpl\.txt/);
     for (const heading of ['Review', 'Normalize'])
       assert.match(template.split('## ' + heading + '\n')[1].trimStart(), /^\{% fill /);
   });
 
   it('should share the applicable setup, refresh and guide linking procedures', async () => {
     const procedures = [
-      ['skill-seed-materials.md.txt', '## Seed materials'],
-      ['skill-update-materials.md.txt', '## Update materials'],
-      ['skill-guide-links.md.txt', '## Link contributor guides'],
+      ['skill-seed-materials.md.mtpl.txt', '## Seed materials'],
+      ['skill-update-materials.md.mtpl.txt', '## Update materials'],
+      ['skill-guide-links.md.mtpl.txt', '## Link contributor guides'],
     ];
     const sources = new Map();
     for (const [name] of procedures)
@@ -463,10 +467,10 @@ describe('skill advisor validation', () => {
       if (!linksGuides) continue;
       const name = path.dirname(file);
       for (const section of [
-        'templates/agents-guides.md.txt',
-        'templates/contributing-guides.md.txt',
+        'templates/agents-guides.md.mtpl.txt',
+        'templates/contributing-guides.md.mtpl.txt',
       ]) {
-        assert.ok(sources.get('skill-guide-links.md.txt').includes('](./' + section + ')'));
+        assert.ok(sources.get('skill-guide-links.md.mtpl.txt').includes('](./' + section + ')'));
         assert.equal(await read('../' + name + '/' + section), await read(section));
       }
     }
@@ -478,7 +482,7 @@ describe('skill advisor validation', () => {
     const setup = ['seed', 'update'];
     const sections = await Promise.all(
       setup.map(async (action) => {
-        const source = await read('templates/skill-' + action + '-materials.md.txt');
+        const source = await read('templates/skill-' + action + '-materials.md.mtpl.txt');
         const heading = action === 'seed' ? 'Seed materials' : 'Update materials';
         return '## ' + heading + '\n\n' + templateBody(source);
       }),
@@ -498,14 +502,14 @@ describe('skill advisor validation', () => {
         '## Inventory',
         '| Destination | Template | When needed | Ownership |',
         '| --- | --- | --- | --- |',
-        '| `demo.json` | [Config](../templates/demo.json.txt) | Optional for exports | Starter |',
+        '| `demo.json` | [Config](../templates/demo.json.mtpl.txt) | Optional for exports | Starter |',
         '## Rules',
         'Use the local setup.',
       ].join('\n'),
     );
     assert.match((await check()).join(), /Broken relative link in guides\/skill.md/);
     await mkdir(path.join(dir, 'templates'));
-    await writeFile(path.join(dir, 'templates/demo.json.txt'), '{}');
+    await writeFile(path.join(dir, 'templates/demo.json.mtpl.txt'), '{}');
     assert.deepEqual(await check(), []);
   });
 

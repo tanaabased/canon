@@ -10,13 +10,13 @@ import checkTemplate from '../utils/check-template.js';
 
 describe('utils/check-template', () => {
   it('should allow direct copies and placeholders owned by other tools', () => {
-    checkTemplate('notice.txt.txt', 'Keep {{ canon_version }} and ${{ matrix.os }}.');
+    checkTemplate('notice.txt.mtpl.txt', 'Keep {{ canon_version }} and ${{ matrix.os }}.');
   });
 
   it('should require shared instructions even when a standalone body has no directives', () => {
     const instructions = instructionHeader(processing);
     const body = 'blank_issues_enabled: false\n';
-    const check = (text) => checkTemplate('config.yml.txt', text, { instructions });
+    const check = (text) => checkTemplate('config.yml.mtpl.txt', text, { instructions });
     assert.throws(() => check(body), /Missing or stale/);
     assert.throws(
       () => check(instructionHeader('Different instructions.') + body),
@@ -32,25 +32,41 @@ describe('utils/check-template', () => {
       '  the front matter %}{% fill the title %}',
       '  {% endif %}',
     ].join('\r\n');
-    checkTemplate('guide.md.txt', block + '\r\n' + block);
+    checkTemplate('guide.md.mtpl.txt', block + '\r\n' + block);
   });
 
-  it('should require a base name, native extension and final txt suffix', () => {
-    for (const file of ['guide.md', 'guide.txt', 'guide..txt', '.md.txt'])
-      assert.throws(() => checkTemplate(file, 'Copy me'), /native-extension/);
+  it('should accept the full destination filename followed by .mtpl.txt', () => {
+    for (const file of [
+      'guide.md.mtpl.txt',
+      'note.txt.mtpl.txt',
+      'LICENSE.mtpl.txt',
+      '.gitignore.mtpl.txt',
+      '.mcp.json.mtpl.txt',
+    ])
+      checkTemplate(file, 'Copy me');
+    for (const file of [
+      'guide.md',
+      'guide.md.txt',
+      'notes.txt',
+      '.mtpl.txt',
+      '..mtpl.txt',
+      '...mtpl.txt',
+      'guide..mtpl.txt',
+    ])
+      assert.throws(() => checkTemplate(file, 'Copy me'), /destination filename/);
   });
 
   it('should check a conditional partial with independent conditions and multiple fills', () => {
     const directory = mkdtempSync(path.join(tmpdir(), 'canon-include-'));
     try {
-      const parent = path.join(directory, 'parent.md.txt');
+      const parent = path.join(directory, 'parent.md.mtpl.txt');
       writeFileSync(
-        path.join(directory, 'part.md.txt'),
+        path.join(directory, 'part.md.mtpl.txt'),
         '{% if requested %}\n{% fill title %} and {% fill description %}\n{% endif %}',
       );
-      const include = '  {% include part.md.txt %}';
+      const include = '  {% include part.md.mtpl.txt %}';
       checkTemplate(parent, ['{% if selected %}', include, '{% endif %}', include].join('\r\n'));
-      checkTemplate(parent, '{% include ./part.md.txt %}');
+      checkTemplate(parent, '{% include ./part.md.mtpl.txt %}');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
@@ -59,12 +75,12 @@ describe('utils/check-template', () => {
   it('should match parent instructions to named fills and conditions on either side of an include', () => {
     const directory = mkdtempSync(path.join(tmpdir(), 'canon-parent-'));
     try {
-      const parent = path.join(directory, 'parent.md.txt');
-      const child = path.join(directory, 'part.md.txt');
+      const parent = path.join(directory, 'parent.md.mtpl.txt');
+      const child = path.join(directory, 'part.md.mtpl.txt');
       const source = [
         '# {% fill [title] the public name %}',
         '{% if selected %}',
-        '{% include part.md.txt %}',
+        '{% include part.md.mtpl.txt %}',
         '{% endif %}',
         '{% if [show-credit] the credits apply %}',
         '## Credits',
@@ -77,7 +93,7 @@ describe('utils/check-template', () => {
       checkTemplate(child, partial);
       assert.throws(
         () => checkTemplate(parent, source.replace('[show-credit]', '[footer]')),
-        /part.md.txt: line 3: Unknown parent target/,
+        /part.md.mtpl.txt: line 3: Unknown parent target/,
       );
     } finally {
       rmSync(directory, { recursive: true, force: true });
@@ -102,7 +118,7 @@ describe('utils/check-template', () => {
     ],
     [
       'a selectable include controlled by a target',
-      '{% if [id] show %}\n{% include part.md.txt %}\n{% endif %}',
+      '{% if [id] show %}\n{% include part.md.mtpl.txt %}\n{% endif %}',
       /cannot select an include/,
     ],
     ['an unclosed directive', '{% fill a name', /closing delimiter/],
@@ -113,14 +129,14 @@ describe('utils/check-template', () => {
     ['an unsupported verb', '{% else %}', /Expected fill/],
     ['an empty fill', '{% fill   %}', /Missing instruction/],
     ['an empty include', '{% include %}', /Missing instruction/],
-    ['an inline include', '## {% include part.md.txt %}', /own line/],
-    ['a multiline include', '{% include\npart.md.txt %}', /relative/],
-    ['an include with two paths', '{% include a.md.txt b.md.txt %}', /relative/],
-    ['a non-template include', '{% include part.md %}', /native-extension/],
-    ['an absolute include', '{% include /tmp/part.md.txt %}', /relative/],
-    ['a remote include', '{% include https://example.org/part.md.txt %}', /relative/],
-    ['an escaping include', '{% include sub/../../part.md.txt %}', /relative/],
-    ['a dynamic include', '{% include {{name}}.md.txt %}', /relative/],
+    ['an inline include', '## {% include part.md.mtpl.txt %}', /own line/],
+    ['a multiline include', '{% include\npart.md.mtpl.txt %}', /relative/],
+    ['an include with two paths', '{% include a.md.mtpl.txt b.md.mtpl.txt %}', /relative/],
+    ['a plain text include', '{% include part.md.txt %}', /ending in \.mtpl\.txt/],
+    ['an absolute include', '{% include /tmp/part.md.mtpl.txt %}', /relative/],
+    ['a remote include', '{% include https://example.org/part.md.mtpl.txt %}', /relative/],
+    ['an escaping include', '{% include sub/../../part.md.mtpl.txt %}', /relative/],
+    ['a dynamic include', '{% include {{name}}.md.mtpl.txt %}', /relative/],
     ['a missing condition', '{% if %}', /Missing instruction/],
     ['an inline condition', 'title {% if present %}', /own line/],
     ['text after endif', '{% if present %}\n{% endif %} trailing', /own line/],
@@ -130,7 +146,7 @@ describe('utils/check-template', () => {
     ['an unclosed condition', '{% if present %}\ntext', /Missing endif/],
   ]) {
     it('should reject ' + reason, () => {
-      assert.throws(() => checkTemplate('guide.md.txt', input), error);
+      assert.throws(() => checkTemplate('guide.md.mtpl.txt', input), error);
     });
   }
 });
@@ -141,29 +157,29 @@ describe('scripts/validate-template', () => {
   it('should check each declared include from the skill path and report errors in the partial', () => {
     const cwd = mkdtempSync(path.join(tmpdir(), 'canon-includes-'));
     const check = () =>
-      spawnSync(process.execPath, [command, 'mirror/main.md.txt'], { cwd, encoding: 'utf8' });
+      spawnSync(process.execPath, [command, 'mirror/main.md.mtpl.txt'], { cwd, encoding: 'utf8' });
     try {
       mkdirSync(path.join(cwd, 'mirror'));
-      const source = path.join(cwd, 'main.md.txt');
-      const part = path.join(cwd, 'part.md.txt');
+      const source = path.join(cwd, 'main.md.mtpl.txt');
+      const part = path.join(cwd, 'part.md.mtpl.txt');
       const header = instructionHeader(processing);
-      writeFileSync(source, header + '{% if used %}\n{% include part.md.txt %}\n{% endif %}');
+      writeFileSync(source, header + '{% if used %}\n{% include part.md.mtpl.txt %}\n{% endif %}');
       const body =
-        '<!-- canon-partial: part.md.txt -->\n\nready to copy\n\n<!-- /canon-partial -->';
+        '<!-- canon-partial: part.md.mtpl.txt -->\n\nready to copy\n\n<!-- /canon-partial -->';
       writeFileSync(part, body);
-      symlinkSync(source, path.join(cwd, 'mirror/main.md.txt'));
-      assert.match(check().stderr, /main.md.txt: line \d+: part.md.txt: .*ENOENT/);
-      symlinkSync(part, path.join(cwd, 'mirror/part.md.txt'));
-      assert.match(check().stderr, /part.md.txt: Missing or stale instructions/);
+      symlinkSync(source, path.join(cwd, 'mirror/main.md.mtpl.txt'));
+      assert.match(check().stderr, /main.md.mtpl.txt: line \d+: part.md.mtpl.txt: .*ENOENT/);
+      symlinkSync(part, path.join(cwd, 'mirror/part.md.mtpl.txt'));
+      assert.match(check().stderr, /part.md.mtpl.txt: Missing or stale instructions/);
       writeFileSync(part, instructionHeader('Outdated.') + body);
-      assert.match(check().stderr, /part.md.txt: Missing or stale instructions/);
+      assert.match(check().stderr, /part.md.mtpl.txt: Missing or stale instructions/);
       writeFileSync(part, header + body);
       assert.equal(check().status, 0);
       writeFileSync(part, '# Title\n{% fill %}');
-      assert.match(check().stderr, /line \d+: part.md.txt: line 2: Missing instruction/);
-      writeFileSync(part, '{% include main.md.txt %}');
-      assert.match(check().stderr, /part.md.txt: line 1: .*cannot include/);
-      writeFileSync(source, header + '{% include main.md.txt %}');
+      assert.match(check().stderr, /line \d+: part.md.mtpl.txt: line 2: Missing instruction/);
+      writeFileSync(part, '{% include main.md.mtpl.txt %}');
+      assert.match(check().stderr, /part.md.mtpl.txt: line 1: .*cannot include/);
+      writeFileSync(source, header + '{% include main.md.mtpl.txt %}');
       assert.match(check().stderr, /cannot include/);
     } finally {
       rmSync(cwd, { recursive: true, force: true });
@@ -173,18 +189,44 @@ describe('scripts/validate-template', () => {
   it('should check shared templates and skill links by default', () => {
     const result = spawnSync(process.execPath, [command], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /^templates\/guide\.md\.txt passed$/m);
-    assert.match(result.stdout, /^skills\/task-author\/templates\/bug\.yml\.txt passed$/m);
+    assert.match(result.stdout, /^templates\/guide\.md\.mtpl\.txt passed$/m);
+    assert.match(result.stdout, /^templates\/\.gitignore\.mtpl\.txt passed$/m);
+    assert.match(result.stdout, /^templates\/LICENSE\.mtpl\.txt passed$/m);
+    assert.match(result.stdout, /^skills\/task-author\/templates\/bug\.yml\.mtpl\.txt passed$/m);
+  });
+
+  it('should ignore ordinary text during discovery and reject it as an explicit template', () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'canon-text-'));
+    try {
+      for (const dir of ['templates', 'skills/demo/templates']) {
+        mkdirSync(path.join(cwd, dir), { recursive: true });
+        writeFileSync(path.join(cwd, dir, 'notes.txt'), 'plain text');
+        writeFileSync(path.join(cwd, dir, '.example.md.txt'), '{% if missing %}');
+      }
+      const run = (...files) =>
+        spawnSync(process.execPath, [command, ...files], { cwd, encoding: 'utf8' });
+      const scan = run();
+      assert.equal(scan.status, 0, scan.stderr);
+      assert.equal(scan.stdout, '');
+      const explicit = run('templates/notes.txt');
+      assert.equal(explicit.status, 1);
+      assert.match(explicit.stderr, /Append \.mtpl\.txt/);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   });
 
   it('should scan the calling project even when the validator lives elsewhere', () => {
     const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
     try {
       mkdirSync(path.join(cwd, 'templates'));
-      writeFileSync(path.join(cwd, 'templates/local.md.txt'), '{% if missing %}');
+      writeFileSync(path.join(cwd, 'templates/local.md.mtpl.txt'), '{% if missing %}');
+      mkdirSync(path.join(cwd, 'skills/demo/templates'), { recursive: true });
+      writeFileSync(path.join(cwd, 'skills/demo/templates/.editorconfig.mtpl.txt'), '{% endif %}');
       const result = spawnSync(process.execPath, [command], { cwd, encoding: 'utf8' });
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /local\.md\.txt: line 1: .*endif/);
+      assert.match(result.stderr, /local\.md\.mtpl\.txt: line 1: .*endif/);
+      assert.match(result.stderr, /\.editorconfig\.mtpl\.txt: line 1: .*endif/);
       assert.equal(result.stdout, '');
     } finally {
       rmSync(cwd, { recursive: true, force: true });
@@ -194,18 +236,18 @@ describe('scripts/validate-template', () => {
   it('should report the failing line and renamed link while checking the remaining inputs', () => {
     const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
     try {
-      writeFileSync(path.join(cwd, 'bad.md.txt'), '# Title\n{% if missing %}\ncontent');
-      writeFileSync(path.join(cwd, 'good.md.txt'), instructionHeader(processing) + '# Title');
-      symlinkSync('good.md.txt', path.join(cwd, 'alias.md.txt'));
+      writeFileSync(path.join(cwd, 'bad.md.mtpl.txt'), '# Title\n{% if missing %}\ncontent');
+      writeFileSync(path.join(cwd, 'good.md.mtpl.txt'), instructionHeader(processing) + '# Title');
+      symlinkSync('good.md.mtpl.txt', path.join(cwd, 'alias.md.mtpl.txt'));
       const result = spawnSync(
         process.execPath,
-        [command, 'bad.md.txt', 'alias.md.txt', 'good.md.txt'],
+        [command, 'bad.md.mtpl.txt', 'alias.md.mtpl.txt', 'good.md.mtpl.txt'],
         { cwd, encoding: 'utf8' },
       );
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /bad\.md\.txt: line 2: .*endif/);
-      assert.match(result.stderr, /alias\.md\.txt: .*good\.md\.txt/);
-      assert.equal(result.stdout.trim(), 'good.md.txt passed');
+      assert.match(result.stderr, /bad\.md\.mtpl\.txt: line 2: .*endif/);
+      assert.match(result.stderr, /alias\.md\.mtpl\.txt: .*good\.md\.mtpl\.txt/);
+      assert.equal(result.stdout.trim(), 'good.md.mtpl.txt passed');
     } finally {
       rmSync(cwd, { recursive: true, force: true });
     }

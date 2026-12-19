@@ -1,1 +1,0 @@
-../../../templates/openai.yaml.txt

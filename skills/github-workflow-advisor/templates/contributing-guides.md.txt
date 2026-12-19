@@ -1,1 +1,0 @@
-../../../templates/contributing-guides.md.txt

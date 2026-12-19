@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -30,7 +30,7 @@ bun install --frozen-lockfile --ignore-scripts
 ## Steps
 
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide.
-2. Use the [guide template](../templates/guide.md.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
+2. Use the [guide template](../templates/guide.md.mtpl.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
 3. Follow the template's instructions. Link each output template to the step that uses it. If readers can set up supporting files, add an [Inventory](#inventory) section and refer to it from that step.
 
 ### Check the draft
@@ -51,7 +51,11 @@ bun install --frozen-lockfile --ignore-scripts
 
 Use **Inventory** when the task can create or reconcile supporting files from templates. For example, a guide to writing a test can offer a runner configuration. If the task is to write that configuration itself, link the output template directly in **Steps**. Keep reference material and alternative layouts out of the inventory. A skill can offer to adopt the guide itself separately.
 
-Give readers the prerequisites in **Before you start**. In **Steps**, explain when to consult the table and which project decisions supply template inputs. Keep each destination and its selection rule in one row. A local equivalent can satisfy the requirement even under another name. Explain how to check the result in **Verification**.
+Treat the table as a non-exhaustive set of choices. Include only files this task can reasonably offer to set up. Reading a project setting does not make this task responsible for creating it. Sort rows alphabetically by destination. Say when each file is required or optional and accept effective local or inherited equivalents.
+
+Resolve destinations from the target repository root by default. If the task uses another base, describe it above the table, for example “Destinations are relative to the directory containing `SKILL.md`.” Honor an explicit target directory. Keep template links relative to the document. If setup would require changing a parent project, identify the owner and leave that change separate.
+
+Give readers the prerequisites in **Before you start**. In **Steps**, explain when to consult the table and which project decisions supply template inputs. Explain how to check the result in **Verification**.
 
 ### Links
 
@@ -117,9 +121,9 @@ Comparing releases is an action the writer takes before drafting the entry, so i
 
 ## Verification
 
-Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.txt). Decide which conditions apply and compare any selected partials. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
+Compare the finished guide with **Rules** above and the [guide template](../templates/guide.md.mtpl.txt). Decide which conditions apply and compare any selected partials. Check section order, fixed text and whether the content answers each applicable fill instruction. Keep literal directives and placeholders in examples intact.
 
-For each inventory row, try a project that needs the file, one with an equivalent already in place and one where the condition doesn't apply. Confirm the step selects the right template and that verification catches a missing requirement without demanding optional files.
+For each inventory row, try a project that needs the file, one with an equivalent already in place and one where the condition doesn't apply. Try a nested target with inherited settings and an explicit target directory. Confirm the step selects the right template and that verification catches a missing requirement without demanding optional files.
 
 Test links and images from each destination, including a standalone copy if the guide can be seeded. Check that links to headings land on the intended section.
 

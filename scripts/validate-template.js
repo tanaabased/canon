@@ -4,13 +4,13 @@ import path from 'node:path';
 
 import processing from '../templates/template-instructions.md' with { type: 'text' };
 import { instructionHeader } from '../utils/template-format.js';
-import checkTemplate, { readTemplate } from '../utils/check-template.js';
+import checkTemplate, { readTemplate, templateGlobs } from '../utils/check-template.js';
 
 const instructions = instructionHeader(processing);
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
   process.stdout.write(
-    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check templates/ and skills/*/templates/ under the current directory.\n',
+    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check .mtpl.txt files in templates/ and skills/*/templates/ under the current directory.\n',
   );
   process.exit(0);
 }
@@ -18,7 +18,7 @@ if (inputs.includes('--help')) {
 const root = process.cwd();
 const files = inputs.length
   ? inputs
-  : globSync(['templates/**/*', 'skills/*/templates/**/*'], {
+  : globSync(templateGlobs, {
       cwd: root,
       withFileTypes: true,
     })
@@ -29,7 +29,6 @@ const files = inputs.length
 for (const file of files) {
   try {
     const text = readTemplate(file);
-    if (!inputs.length && !file.endsWith('.txt') && !/{%|%}/.test(text)) continue;
     checkTemplate(file, text, { instructions });
     process.stdout.write(file + ' passed\n');
   } catch (error) {

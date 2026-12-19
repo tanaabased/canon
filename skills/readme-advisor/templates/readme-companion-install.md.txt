@@ -1,1 +1,0 @@
-../../../templates/readme-companion-install.md.txt

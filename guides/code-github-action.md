@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -39,7 +39,7 @@ bun install --frozen-lockfile --ignore-scripts
    | Catalog    | One visible folder per action     | `tanaabased/actions/setup-bun@v1`      | Shared catalog tags                       |
    | Local      | Usually `.github/actions/<name>/` | `./.github/actions/build-dist`         | Caller checkout                           |
 
-2. For composite actions, follow the [action template](../templates/action.yaml.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
+2. For composite actions, follow the [action template](../templates/action.yaml.mtpl.txt) for new metadata and use it to check existing metadata. Keep one file, `action.yaml` or the repository's existing spelling, such as `action.yml` in the Tanaab catalog. Preserve equivalent descriptions and input ordering. Keep the runtime and metadata structure of existing JavaScript and Docker actions.
 3. Check existing callers before changing inputs, outputs or defaults. Implement the steps and [test the candidate](#testing) from a caller’s checkout.
 4. For a public action, check the adjacent `README.md` against the working call. Use the shared README template’s `action` layout when writing that page. A local helper can use its call site as documentation.
 
@@ -47,7 +47,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 ### Layout and runtime
 
-- Prefer a composite action. Keep short shell commands inline and give each `run` step a shell. For substantial logic, prefer Bun with an ESM entrypoint in `scripts/`, helpers in `lib/` and tests in `test/`. Use the host runtime when needed, especially for runtime installers. Keep project pins in `.bun-version`, `packageManager` and any `.tool-versions` aligned.
+- Prefer a composite action. Keep short shell commands inline and give each `run` step a shell. For substantial logic, prefer Bun with an ESM entrypoint in `scripts/`, helpers in `lib/` and tests in `test/`. Use the host runtime when needed, especially for runtime installers. Read project versions from `.bun-version` and `.node-version`. Keep any matching `.tool-versions` entries aligned.
 - In a catalog, reserve visible top-level directories for actions. Put shared helpers in `.lib/` and repository checks in `.github/scripts/`. Compose sibling actions through their public interface using `$/<name>` on supported runners so they follow the same revision. For example, use `$/setup-bun` in the Tanaab catalog and [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) at `v1` from a standalone action. Avoid circular setup dependencies.
 - Resolve bundled files from `"$GITHUB_ACTION_PATH"` and caller files from explicit inputs or the workspace. Actions must work in another checkout without access to the author's dependencies. Run self-contained scripts directly. When dependencies require bundling, ship the entrypoint named by the wrapper and any linked maps at the published ref. Keep package exports aligned when also shipping a package.
 

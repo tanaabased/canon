@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🦉 GitHub Workflow Advisor</h1>
@@ -32,7 +32,7 @@ GitHub Workflow Advisor follows a change from the event that starts a workflow t
 - [Trace permissions](./guides/github-workflow.md#events-and-permissions) across jobs and reusable workflows.
 - [Keep publication jobs on the same commit](./guides/github-workflow.md#release-composition) even when a tag moves.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 

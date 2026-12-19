@@ -1,6 +1,6 @@
 <!--
-canon-template: readme.md.txt
-canon-partials: [readme-skill.md.txt]
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
 <h1 align="center">🧩 Plugin Info</h1>
@@ -32,7 +32,7 @@ Plugin Info reads the inventory from the copy of Canon that supplied the skill.
 - [Find a skill](#usage) by name or list everything shipped with this copy. Your host decides which skills are available in a session.
 - [Request JSON](./SKILL.md#json) to compare inventories across installations.
 
-<!-- canon-partial: readme-skill.md.txt -->
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
 
 ## Formats
 

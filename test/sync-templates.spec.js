@@ -7,7 +7,7 @@ import path from 'node:path';
 import { reconcile } from '../lib/sync-templates.js';
 import { instructionHeader, templateBody } from '../utils/template-format.js';
 
-const name = 'steps.md.txt';
+const name = 'steps.md.mtpl.txt';
 const wrap = (body) =>
   '<!-- canon-partial: ' + name + ' -->\n\n' + body + '\n\n<!-- /canon-partial -->';
 const fixed = wrap('Shared instructions');
@@ -61,7 +61,7 @@ describe('guided template synchronization', () => {
     assert.throws(() => reconcile(fixed.split('<!-- /')[0], [name], parts), /closing/);
     assert.throws(() => reconcile('<!-- /canon-partial -->', [], parts), /Unmatched/);
     assert.throws(() => reconcile(fixed, [], parts), /Unexpected/);
-    assert.throws(() => reconcile(fixed, ['../bad.md.txt'], parts), /Unknown/);
+    assert.throws(() => reconcile(fixed, ['../bad.md.mtpl.txt'], parts), /Unknown/);
     assert.throws(() => reconcile(fixed + '\n' + fixed, [name], parts), /Unexpected/);
   });
 
@@ -99,19 +99,24 @@ describe('guided template synchronization', () => {
     try {
       mkdirSync(path.join(cwd, 'templates'));
       const instructions = 'templates/template-instructions.md';
-      const file = 'templates/example.md.txt';
-      const body = '---\ntitle: {% fill title %}\n---\n{% include steps.md.txt %}\n';
+      const file = 'templates/example.md.mtpl.txt';
+      const body = '---\ntitle: {% fill title %}\n---\n{% include steps.md.mtpl.txt %}\n';
       save(instructions, 'Do the thing.');
       save(file, body);
       save('templates/' + name, fixed);
-      save('templates/raw.yml.txt', '\n\nenabled: true\n');
+      save('templates/raw.yml.mtpl.txt', '\n\nenabled: true\n');
+      save('templates/.bun-version.mtpl.txt', '1.4.x\n');
+      save('templates/LICENSE.mtpl.txt', 'MIT License\n');
+      save('templates/notes.txt', 'Leave this alone.\n');
+      save('templates/.example.md.txt', '{% if unfinished %}');
       assert.equal(run('--check').status, 1);
       assert.equal(read(file), body);
       assert.equal(run().status, 0);
       assert.equal(read(file), instructionHeader(read(instructions)) + body);
       assert.equal(read('templates/' + name), instructionHeader(read(instructions)) + fixed);
       const rendered =
-        '<!--\ncanon-template: example.md.txt\ncanon-partials: [steps.md.txt]\n-->\n' + fixed;
+        '<!--\ncanon-template: example.md.mtpl.txt\ncanon-partials: [steps.md.mtpl.txt]\n-->\n' +
+        fixed;
       save('example.md', rendered);
       save(instructions, 'Follow the new steps.');
       assert.equal(run('--check').status, 1);
@@ -120,11 +125,21 @@ describe('guided template synchronization', () => {
       assert.equal(read('templates/' + name), instructionHeader(read(instructions)) + fixed);
       assert.equal(read('example.md'), rendered);
       assert.equal(
-        read('templates/raw.yml.txt'),
+        read('templates/.bun-version.mtpl.txt'),
+        instructionHeader(read(instructions)) + '1.4.x\n',
+      );
+      assert.equal(
+        read('templates/LICENSE.mtpl.txt'),
+        instructionHeader(read(instructions)) + 'MIT License\n',
+      );
+      assert.equal(
+        read('templates/raw.yml.mtpl.txt'),
         instructionHeader(read(instructions)) + 'enabled: true\n',
       );
       assert.equal(run('--check').status, 0);
       assert.equal(run().stdout, '');
+      assert.equal(read('templates/notes.txt'), 'Leave this alone.\n');
+      assert.equal(read('templates/.example.md.txt'), '{% if unfinished %}');
       for (const leaked of [
         instructionHeader('Copy the body.') + rendered,
         rendered + '\n--- END INSTRUCTIONS ---\n',

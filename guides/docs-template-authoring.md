@@ -6,7 +6,7 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.txt
+canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
@@ -31,7 +31,7 @@ bun --version
 
 ## Steps
 
-1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.txt` to the filename.
+1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.mtpl.txt` to the filename.
 2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the body needs no edits, skip to step 6.
 3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
 4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
@@ -42,7 +42,7 @@ bun --version
 
 ### File format
 
-- Name the file `<base>.<native-extension>.txt`, such as `guide.md.txt`, `openai.yaml.txt` or `notice.txt.txt`. Keep the same name in skill symlinks and links. For a dotfile, give the template a base name such as `project.gitignore.txt` and specify the exact destination `.gitignore` in the consuming guide.
+- Append `.mtpl.txt` to the complete destination filename. For example, use `guide.md.mtpl.txt`, `.gitignore.mtpl.txt`, `LICENSE.mtpl.txt` or `notice.txt.mtpl.txt`. Keep the same name in skill symlinks and links. Remove only the final `.mtpl.txt` when rendering. An explicit destination can override the default name.
 - Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Keep required syntax in the body. Tools that expect the native format must read the body alone.
 - Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
 
@@ -55,16 +55,16 @@ Put the comment first. If front matter, a shebang or another required opening mu
 For example, a repository can rename a copy of this YAML starter without losing its origin.
 
 ```yaml
-# canon-template: config.yml.txt
+# canon-template: config.yml.mtpl.txt
 # canon-partials: []
 blank_issues_enabled: false
 ```
 
-Use the source filename including `.txt` for `canon-template`. Use a YAML list for `canon-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
+Use the source filename including `.mtpl.txt` for `canon-template`. Use a YAML list for `canon-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
 
 ```markdown
 <!--
-canon-template: readme.md.txt
+canon-template: readme.md.mtpl.txt
 canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
 -->
 ```
@@ -115,9 +115,9 @@ Keep punctuation valid for every supported combination. In strict JSON, put an o
 
 ### Partials
 
-A partial supplies part of a file. A parent is any template that includes a partial. Keep the same native extension and `.txt` suffix as the parent when they share a format.
+A partial supplies part of a file. A parent is any template that includes a partial. Keep the same native extension and `.mtpl.txt` suffix as the parent when they share a format.
 
-- Put `{% include part.md.txt %}` on its own line. Give a literal path relative to the template, using forward slashes. Use letters, digits, dots, underscores and hyphens. Keep the file in the same directory or a subdirectory. Avoid URLs, absolute paths, parent traversal and computed names.
+- Put `{% include part.md.mtpl.txt %}` on its own line. Give a literal path relative to the template, using forward slashes. Use letters, digits, dots, underscores and hyphens. Keep the file in the same directory or a subdirectory. Avoid URLs, absolute paths, parent traversal and computed names.
 - Put optional includes inside a condition. Only the selected blocks need to be read during use. Keep the partial at the same revision as the parent. A missing selected file stops the task.
 - A partial can have its own conditions and fills. Reuse the parent's decisions. Keep each condition entirely within one file. A partial can't include another partial.
 - Use `include` when the block belongs in the file you are producing. If a skill needs the block later to edit another document, link to it from the skill instead. Keep the destination's existing file marker when inserting a section.
@@ -125,7 +125,7 @@ A partial supplies part of a file. A parent is any template that includes a part
 
 ### Partial boundaries
 
-Put `<!-- canon-partial: name.md.txt -->` and `<!-- /canon-partial -->` on separate lines around a Markdown partial's body. Use the source filename. Keep leading parent instructions outside the pair. Leave a blank line inside each boundary so the comments don't hide rendered Markdown. Keep the pair in the finished file unless the body disappears. Use native comments where supported. Keep the file-level list even when inline comments aren't possible.
+Put `<!-- canon-partial: name.md.mtpl.txt -->` and `<!-- /canon-partial -->` on separate lines around a Markdown partial's body. Use the source filename. Keep leading parent instructions outside the pair. Leave a blank line inside each boundary so the comments don't hide rendered Markdown. Keep the pair in the finished file unless the body disappears. Use native comments where supported. Keep the file-level list even when inline comments aren't possible.
 
 When a partial changes, find consumers through `canon-partials`. In Canon, sync updates fixed sections in marked Markdown files only when they still match the partial at `HEAD`. Run it before committing the changed partial. Review conflicts by hand. For a partial with directives, review the bounded result and any parent targets against the new instructions. Preserve local values that still satisfy them.
 
@@ -152,16 +152,16 @@ The parent provides defaults and chooses a body.
 {% fill the main benefit %}
 {% endif %}
 {% if the product is an action %}
-{% include action-body.md.txt %}
+{% include action-body.md.mtpl.txt %}
 {% endif %}
 ```
 
-In `action-body.md.txt`, the first two instructions affect the header. Only the body appears at the include.
+In `action-body.md.mtpl.txt`, the first two instructions affect the header. Only the body appears at the include.
 
 ```markdown
 {% parent [title] Use the catalog directory name. %}
 {% parent [overview] Omit. %}
-<!-- canon-partial: action-body.md.txt -->
+<!-- canon-partial: action-body.md.mtpl.txt -->
 
 ## Usage
 
@@ -172,7 +172,7 @@ In `action-body.md.txt`, the first two instructions affect the header. Only the 
 
 ### A required value
 
-The [guide template](../templates/guide.md.txt) keeps the Markdown heading marker. For a changelog guide, the finished heading could be `# Write a changelog entry`.
+The [guide template](../templates/guide.md.mtpl.txt) keeps the Markdown heading marker. For a changelog guide, the finished heading could be `# Write a changelog entry`.
 
 ```markdown
 # {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
@@ -211,11 +211,11 @@ Two skill templates can use the same procedure while keeping the heading in each
 {% if the skill supports normalization %}
 ## Normalize
 
-{% include normalize.md.txt %}
+{% include normalize.md.mtpl.txt %}
 {% endif %}
 ```
 
-For a read-only skill the entire block disappears. For a skill that makes corrections, the author reads `normalize.md.txt` beside the template and inserts its completed instructions.
+For a read-only skill the entire block disappears. For a skill that makes corrections, the author reads `normalize.md.mtpl.txt` beside the template and inserts its completed instructions.
 
 ### A quoted YAML value
 
@@ -278,7 +278,7 @@ short_description: 'Review issues: bugs and features'
 
 ### Check the template
 
-From the project root, set `target` to the template you're checking, for example, `target="$PWD/templates/guide.md.txt"`. Then run the command from the directory containing this guide. You can pass several template paths.
+From the project root, set `target` to the template you're checking, for example, `target="$PWD/templates/guide.md.mtpl.txt"`. Then run the command from the directory containing this guide. You can pass several template paths.
 
 ```sh
 # should check the template name, directives and included files
@@ -313,4 +313,4 @@ If a check fails, correct the source template and retry the failed case on a fre
 
 ## Notes
 
-Codex Tools checks the final extension of linked files. The `.txt` suffix lets a skill link to a YAML template such as `openai.yaml.txt`.
+Codex Tools checks the final extension of linked files. The `.mtpl` part identifies a guided template during discovery. The final `.txt` lets a skill link to a YAML template such as `openai.yaml.mtpl.txt`.

@@ -1,1 +1,0 @@
-../../../templates/readme-standard.md.txt
