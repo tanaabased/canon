@@ -42,13 +42,13 @@ Use one repository and a proposed outcome or an existing milestone. Accept a mil
 
 1. Read [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) in full for every mode. Follow it for scope, issue selection, dependencies and verification.
 2. For an existing target, confirm its identity on GitHub. Check open and closed milestones for an exact title match before creating, renaming or selecting by title. Resolve conflicting or ambiguous matches. Never infer creation from a failed lookup.
-3. Use the request for intent and current GitHub records for state. Treat a Task Decomposer handoff as a proposed outcome. Preserve the source issue, constraints and open questions. Leave its disposition undecided.
+3. Use the request for intent and current GitHub records for state. Treat an issue suggested by Task Author as a proposed outcome. Preserve the source issue, constraints and open questions. Leave its disposition undecided.
 
 ### Select the batch
 
-When inspecting or planning an existing milestone, read all pages of membership, separating issues from pull requests. Limit additional candidates to the agreed scope. Read native `blockedBy` and `blocking` relationships for each affected issue, including external blockers. If the tool omits them, use the [issue dependency endpoints](https://docs.github.com/en/rest/issues/issue-dependencies) or report incomplete coverage. Never infer an empty list from a missing field.
+For a field-only edit, limit the change to the milestone. For all other requests, read [Check issue dependencies](./guides/work-issue-dependencies.md) in full before assessing readiness, planning work or changing relationships. Apply its checks to the combined batch. If the guide is unavailable, report the gap and defer dependency decisions.
 
-For writes, list the exact issues and directed relationships first. Deduplicate by repository and number. Check current assignments, conflicts and dependency paths, including cycles the proposed changes would create together. Limit a field-only edit to the milestone itself.
+Read all pages of existing membership, separating issues from pull requests. Limit additional candidates to the agreed scope. If the tool omits dependencies, use the [issue dependency endpoints](https://docs.github.com/en/rest/issues/issue-dependencies) or report incomplete coverage. For writes, list the exact issues and directed links, deduplicate by repository and number and check current assignments.
 
 ### Execute the requested mode
 
@@ -124,5 +124,4 @@ Return one object with all fields required. Use `mode` (`inspect`, `plan` or `wr
 
 ## Related skills
 
-- `$tanaab-task-author` for creating or revising individual issues.
-- `$tanaab-task-decomposer` for splitting an oversized issue and managing its child relationships.
+- `$tanaab-task-author` for creating, revising or splitting issues into sub-issues.

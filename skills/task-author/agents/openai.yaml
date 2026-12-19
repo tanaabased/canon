@@ -2,8 +2,8 @@
 # canon-partials: []
 interface:
   display_name: 'Task Author'
-  short_description: 'Draft, open or normalize one GitHub issue using local forms.'
+  short_description: 'Inspect, draft, normalize or split issues using local forms.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#db2777'
-  default_prompt: "Use $tanaab-task-author to preview a GitHub issue using the repository's form."
+  default_prompt: 'Use $tanaab-task-author to inspect the selected issue and suggest whether to split it.'

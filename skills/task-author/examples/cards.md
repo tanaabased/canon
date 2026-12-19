@@ -2,6 +2,52 @@
 
 These examples use fictional data from `example/reports`. Each shows a separate request.
 
+## Inspect an issue
+
+> ## 🔎 ISSUE INSPECTION
+>
+> **[example/reports#42](https://github.com/example/reports/issues/42) · Reconcile May costs**
+>
+> - **Recommendation** · Split the draft and the independent review. Each has a separate owner and a checkable result.
+> - **Existing work** · [#43](https://github.com/example/reports/issues/43) covers the draft. The review needs that draft first.
+> - **Constraint** · Approval stays with the parent. Nothing goes to Finance yet.
+>
+> No changes made.
+
+## Preview a split
+
+> ## 📝 SPLIT PREVIEW
+>
+> Keep [example/reports#42](https://github.com/example/reports/issues/42) open and preserve its text and assignee.
+>
+> - **Reuse [#43](https://github.com/example/reports/issues/43)** · Prepare the May draft. Ready to start.
+> - **Create “Check the May draft”** · Use `task.yml`, type Task, blocked by #43. Size 2, Low complexity and Medium impact for a routine check before monthly close.
+>
+> ```markdown
+> ### What needs to be done, and why?
+>
+> Check the May draft against the invoice before approval.
+>
+> ### How will we know it is complete?
+>
+> The totals match or each discrepancy has an explanation.
+>
+> ### What constraints, inputs, or approvals should we know about?
+>
+> Use the approved invoice. Leave delivery to Finance on hold.
+> ```
+>
+> Attach both as sub-issues. No changes made.
+
+## Verify a split
+
+> ## ✅ ISSUE SPLIT
+>
+> [example/reports#42](https://github.com/example/reports/issues/42) stays open for approval. Both sub-issues and their relationship are verified.
+>
+> - **Reused [#43](https://github.com/example/reports/issues/43)** · Prepare the May draft. Ready to start.
+> - **Created [#44](https://github.com/example/reports/issues/44)** · Check the May draft. Size 2, Low complexity, Medium impact. Added #43 as its blocker.
+
 ## Draft a new issue
 
 > ## 📝 ISSUE PREVIEW

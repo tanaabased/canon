@@ -22,7 +22,7 @@
     "capabilities": ["Interactive", "Write"],
     "defaultPrompt": [
       "Use $tanaab-milestone-author to plan a milestone for this repository and identify missing work and issue dependencies.",
-      "Use $tanaab-task-decomposer to decide whether tanaabased/example#12 should remain intact, split into child tasks, or become a project milestone.",
+      "Use $tanaab-task-author to inspect tanaabased/example#12 and preview a split into sub-issues if it would help.",
       "Use $tanaab-task-author to draft one canonical GitHub task from the available evidence without publishing it yet.",
       "Use $tanaab-repo-review to review this repository with the applicable advisors and prioritize fixes in chat.",
       "Use $tanaab-repo-review to compare advisor findings across this workflow. Where do responsibilities overlap or handoffs break?",

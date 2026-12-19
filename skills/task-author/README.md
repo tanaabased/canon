@@ -29,6 +29,7 @@ canon-partials: [readme-skill.md.mtpl.txt]
 Task Author reads the target repository’s issue forms before drafting. It can also bring an existing issue up to date without discarding the reporter’s evidence.
 
 - [Preview a draft](#usage) with its proposed title, body and metadata.
+- [Inspect or split an issue](./guides/work-task-decomposition.md) while keeping its owner and tracking the work through sub-issues.
 - [Use a custom form](#forms) when the repository asks for different information.
 - [Seed missing forms](#seeding) without handing over control of the issue chooser.
 
@@ -36,12 +37,14 @@ Task Author reads the target repository’s issue forms before drafting. It can 
 
 ## Modes
 
-| Mode        | What it does                                            |
-| ----------- | ------------------------------------------------------- |
-| `write`     | Open one issue, seed forms or refresh managed copies.   |
-| `normalize` | Revise one existing issue or fill gaps in its metadata. |
+| Mode        | What it does                                             |
+| ----------- | -------------------------------------------------------- |
+| `inspect`   | Assess an issue, its blockers and whether a split helps. |
+| `write`     | Open one issue, seed forms or refresh managed copies.    |
+| `normalize` | Revise one existing issue or fill gaps in its metadata.  |
+| `decompose` | Create or reuse sub-issues and link real blockers.       |
 
-Use `preview` with either mode to see the proposed result without changing GitHub or the checkout.
+Use `preview` with any mutating mode to see the proposed result without changing GitHub or the checkout.
 
 ## Forms
 
@@ -78,6 +81,12 @@ Use $tanaab-task-author to preview an issue in example/reports using its data re
 # see missing information without overwriting the original report
 Use $tanaab-task-author to preview normalizing issue 42 in example/reports. Preserve reproduction steps and existing labels. Return JSON.
 
+# assess an existing issue without editing it
+Use $tanaab-task-author to inspect example/reports#42. Would splitting help?
+
+# plan a split and check for existing work
+Use $tanaab-task-author to preview decomposing example/reports#42. Show which children can start now.
+
 # see the proposed form changes before approving setup
 Use $tanaab-task-author to preview seeding missing issue forms in example/reports. Show any replacement diffs.
 ```
@@ -86,7 +95,7 @@ To do the work by hand, follow [Create a GitHub issue](./guides/work-task-author
 
 ## Seeding
 
-When you open an issue, the installed skill checks all three [managed forms](./SKILL.md#inventory). It offers to add missing forms and shows a diff before replacing an unmanaged counterpart. You can decline and still file the issue. The active repository form takes precedence, even when a newer copy is available. If no local or inherited form applies and intake allows it, the skill uses a bundled form to draft the issue.
+When you use `write` to open an issue, the installed skill checks all three [managed forms](./SKILL.md#inventory). It offers to add missing forms and shows a diff before replacing an unmanaged counterpart. You can decline and still file the issue. The active repository form takes precedence, even when a newer copy is available. If no local or inherited form applies and intake allows it, the skill uses a bundled form to draft the issue.
 
 Ask to seed forms later or refresh managed copies while preserving compatible edits. The chooser stays under your control and is offered only if missing and a usable form will be available.
 

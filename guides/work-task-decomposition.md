@@ -1,42 +1,43 @@
 ---
 standard: work
 owner: work
-tags: [work, issues, milestones]
+tags: [work, issues, planning]
 status: needs-review
-version: null
 ---
 
-# Decompose a task
+<!--
+canon-template: guide.md.mtpl.txt
+canon-partials: []
+-->
 
-**STANDARD:** [Work](https://github.com/tanaabased/canon/blob/main/standards/work.md)
+# Split an issue into sub-issues
+
+**STANDARD:** [Work](../standards/work.md)
 
 ## Why
 
-Splitting helps when each child can deliver an observable result while the parent still accounts for the whole outcome.
+Keep one issue responsible for the outcome while giving people smaller pieces they can own and verify independently.
+
+## Steps
+
+1. Read the issue, its discussion, linked work and existing relationships. Identify the outcome, completion conditions and constraints in the author's own words. Look for answers in prose and custom questions as well as checklists. Keep unrelated checklists separate.
+2. Decide whether splitting helps. Consider effort, complexity, coordination and whether each piece has a useful result. Keep a single outcome intact when the proposed pieces only describe steps in one fix. Consider a milestone for a release or timebox spanning separate outcomes.
+3. Search for existing issues that deliver each piece. Check their scope, progress, parent and children before proposing reuse. Resolve ambiguous matches. For each gap, choose an available repository form and issue type that fit the work.
+4. Map each completion condition to a child or a check retained on the parent. Give each child a clear result, smaller scope and the constraints it needs. Keep completed work visible. Resolve gaps and overlapping responsibilities.
+5. [Check issue dependencies](./work-issue-dependencies.md) across existing and proposed work. Show the children to reuse or create, any parent edits and the required links. Stop here for a plan.
+6. For an agreed split, create only missing issues using the selected forms. On the parent, add each verified issue as a sub-issue under **Relationships**. Record the agreed dependencies and make any necessary parent edits last.
 
 ## Rules
 
-- Inspect one exact canonical parent plus its metadata, comments, linked work, existing sub-issues, dependencies, and repository task candidates before proposing a split.
-- Work size `13` requires explicit review and Work size `21` normally recommends decomposition; neither threshold authorizes mutation or supports a milestone reframe by itself.
-- Keep every recommendation read-only and return exactly one of keep intact, decompose, or reframe as a project milestone. Leave unsupported classification unresolved.
-- Reframe only when non-size task evidence shows an aggregate outcome or timebox that requires task coverage or membership planning. Preserve exact source-task provenance, bounded milestone outcome, scope, completion conditions, constraints and open questions. Leave the source task unchanged. Use the proposal to plan a milestone before deciding whether to create one or update an existing one.
-- A decomposition requires distinct independently completable canonical children, complete non-overlapping parent-criterion coverage, retained source constraints, one shallow acyclic native relationship graph, and an exact digest-gated plan.
-- Reuse an existing exact task rather than creating a duplicate. Never move a child from another parent, create depth beyond one, or treat preferred ordering as a dependency.
-- Create and verify missing children and relationships in resumable order, then revise the parent into an open outcome rollup without claiming acceptance or completion.
-- Preserve partial success and report completed, failed, and remaining operations. Never delete or detach created work to simulate rollback.
-
-## Applies to
-
-Use this guide when assessing whether one existing task is independently deliverable or needs children or a milestone.
+- Any issue type can be a parent. Review Work size 13 explicitly and normally split size 21, especially at High complexity. Size alone never authorizes a split.
+- Keep one level of children. Check the parent of every candidate, including the issue you want to split. Never move an issue from another parent or nest an existing group. Keep the parent open and preserve its evidence, assignee and milestone. Use GitHub’s sub-issue list instead of copying it into the body.
 
 ## Examples
 
-A size-`21` issue asks for CSV and JSON export. If each format has independent acceptance criteria and can ship separately, map those criteria to two children. If the issue instead describes a release window spanning several outcomes, assess whether that timebox warrants a milestone.
+Finance needs a draft cost report and an independent reconciliation. Reuse the issue for preparing the report. Create a task for checking the totals against the invoice, blocked by the draft. Keep approval on the parent and leave the report unsent.
+
+A difficult bug needs investigation and a regression test for one fix. Keep it intact if neither step delivers a useful outcome on its own.
 
 ## Verification
 
-Trace every parent criterion to exactly one child or to the retained task. After approved writes, re-read the issues and relationships before updating the parent.
-
-## Related material
-
-[Task management contract](https://github.com/tanaabased/canon/blob/main/old/standards/task-management-contract.md) governs task semantics, authorization, publication, and verification.
+Reopen the parent and each child. Confirm membership in both directions, one level of work, coverage of every completion condition, preserved constraints and the [dependency checks](./work-issue-dependencies.md#verification). If a write was interrupted, reconcile saved issues and links before resuming. Leave verified work in place.

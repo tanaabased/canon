@@ -23,15 +23,13 @@ A milestone groups issues in one repository around an outcome or deadline. Plan 
 1. **Describe the outcome.** Start with an idea or open an existing milestone under **Issues → Milestones**. Give it a short title. In the description, say what changes for someone, what's in scope and how you'll know it's delivered. Record important exclusions and open questions.
 2. **Find the work.** Start with current members and any issues the requester named. If needed, narrow a repository search by feature, label or release and set a result limit. Check issue discussions, related pull requests and the delivered behavior. If you're starting from a group of issues, first explain the outcome they share.
 3. **Check coverage.** Match each completion condition to delivered work, an existing issue or a gap. Explain overlaps and uncertain matches. Propose a new issue only for uncovered work. If there's a size budget, total known estimates once per proposed issue and flag missing estimates or tradeoffs.
-4. **Check dependencies.** For each current or proposed member, inspect **Blocked by** and **Blocking** under **Relationships**. Include closed prerequisites and those outside the milestone. Record which relationships already exist, which are missing and what can start now. Explain why each proposed prerequisite is necessary.
+4. [Check issue dependencies](./work-issue-dependencies.md) before recommending an order or changing relationships. Include prerequisites outside the milestone.
 5. **Review the plan.** Show the proposed description, changes to membership, dependencies and unresolved decisions. Stop here if you're planning. You can do this before a milestone exists.
 6. **Save the agreed changes.** Check open and closed milestones for the same title before choosing **New milestone**. If one already exists, decide whether to edit it or choose a different title. Confirm its number and link. On each agreed issue, use **Milestone** to change its assignment and **Relationships** to record agreed dependencies. Check the result after each change.
 
 ## Rules
 
 - Give each issue a reason to belong. Assign only issues in the milestone's repository. A prerequisite can stay outside the milestone. Moving an issue out of another milestone needs an explicit decision. Leave pull requests and unrelated issues alone.
-- Use **Blocked by** only when one issue cannot proceed without the other. Check for existing paths, reversed relationships and cycles before adding a link. A preferred sequence or a shared release is insufficient. A dependency alone doesn't justify applying the `blocked` label.
-- Before calling an issue ready, check why each closed prerequisite was closed. Confirm that the required result exists or the work no longer depends on it. If you can confirm neither, flag the dependency for review even when GitHub shows zero open blockers.
 - Preserve existing description details, state and dates outside the requested change. Set or clear a due date only when agreed. Closing every issue doesn't establish that the outcome shipped.
 
 ## Examples

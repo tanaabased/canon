@@ -12,8 +12,7 @@ This reference is the shared semantic contract for GitHub-backed task authoring.
 
 The initial consumers are:
 
-- **Task Author**, which owns one task and its directly managed values;
-- **Task Decomposer**, which owns keep-intact, decompose, or reframe-as-milestone review plus one approved shallow child-task and relationship lifecycle or one read-only milestone-authoring handoff;
+- **Task Author**, which owns issues, their metadata and splitting them into sub-issues;
 - **GitHub Issue Schema Author**, which owns organization issue types and fields plus repository label definitions;
 - **Milestone Author**, which plans and manages one repository milestone, its issue assignments and agreed dependencies.
 
@@ -263,7 +262,7 @@ For existing tasks, distinguish assessed eligibility from missing evidence: pres
 
 ## Task Lifecycle Operations
 
-Use the guide for the operation at hand: [Create a GitHub issue](../../guides/work-task-authoring.md), [Normalize an incoming task](../../guides/work-task-intake.md), [Decompose a task](../../guides/work-task-decomposition.md), [Plan and create a GitHub milestone](../../guides/work-milestone-authoring.md), [Migrate a fallback task field](../../guides/work-task-field-migration.md).
+Task Author owns intake, normalization and decomposition. Milestone Author owns milestone planning and membership. The current operations and their guides govern those workflows.
 
 ### Completion Pull Request
 

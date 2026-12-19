@@ -2,7 +2,7 @@
 
 Run Canon's bundled commands from the extracted npm tarball on GitHub Actions. The Examples workflow supplies `CANON_TARBALL`, Bun, and Leia's isolated `TMPDIR`.
 
-This scenario exercises the authoring advisors' verification commands, read-only task inspection against a fixture, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
+This scenario exercises the authoring advisors' verification commands, shared issue dependency guidance, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
@@ -83,14 +83,14 @@ for skill in readme-advisor skill-advisor; do
   done
 done
 
-# should inspect a fixture issue with Task Decomposer
-mkdir -p "$TMPDIR/fixture-bin"
-cp ./inspector-gh.sh "$TMPDIR/fixture-bin/gh"
-chmod +x "$TMPDIR/fixture-bin/gh"
-bun_path="$(command -v bun)"
-cd "$TMPDIR"
-PATH="$TMPDIR/fixture-bin" "$bun_path" --no-install "$TMPDIR/package/skills/task-decomposer/scripts/inspect-task-decomposition.js" acme/widgets#7 --json > evidence.json
-jq -e '.status == "ready" and .mutatesGitHub == false and .target.slug == "acme/widgets" and .issue.number == 7 and .issue.title == "fixture parent" and .warnings == []' evidence.json
+# should expose dependency checks directly from both operations in the installed package
+cd "$TMPDIR/package"
+for skill in task-author milestone-author; do
+  file="skills/$skill/guides/work-issue-dependencies.md"
+  test -f "$file" && test ! -L "$file" && cmp guides/work-issue-dependencies.md "$file" || exit 1
+  grep -Fq '](./guides/work-issue-dependencies.md)' "skills/$skill/SKILL.md" || exit 1
+done
+cmp guides/work-task-decomposition.md skills/task-author/guides/work-task-decomposition.md
 
 # should validate an independent publisher and namespace without changing the files
 cd "$TMPDIR/package"

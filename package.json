@@ -69,7 +69,6 @@
     "standards/",
     "old/standards/",
     "templates/",
-    "test/task-management-fixtures.js",
     "utils/",
     "values/"
   ],

@@ -6,53 +6,50 @@ Contract version: `tanaab/task-management/v2`
 
 ## Purpose
 
-These fixtures cover Task Author and GitHub Issue Schema Author. Apply them with [the task management contract](../old/standards/task-management-contract.md).
-
-The cases are descriptive golden fixtures, not live GitHub operations.
-
-Fixture prose is illustrative. The expected task kind, body shape, metadata authority, fallback shape, labels, mutation boundary, and verification result are normative for the convergence loop. Detailed bodies remain compatibility cases; they are not minimum-length templates. Compact drafts must retain substantive evidence and acceptance criteria without acquiring optional sections or new deliverables.
+Use these examples to check Task Author and GitHub Issue Schema Author with fictional inputs. Repository forms govern issue text. The sample headings and bodies illustrate the evidence to preserve when questions differ.
 
 ## Shared Assertions
 
 Every applicable fixture must satisfy these assertions:
 
-Unless a case states otherwise, its populated Priority and date values are supplied by a human, not inferred from the task evidence. The executable fixtures record that provenance explicitly.
+Unless a case states otherwise, its populated Priority and date values are supplied by a human, not inferred from the task evidence.
 
 - Resolve and display one exact `OWNER/REPO` target or stop without mutation.
 - Preserve form and external-submission evidence losslessly, then produce the same canonical task semantics after Task Author normalization.
 - Show source and rationale for accepted estimates; keep Priority human- or policy-controlled.
 - Use native metadata when available and include only unavailable canonical values in fallback metadata.
 - Omit unknown values instead of inventing defaults or sentinels.
-- Use only existing canonical labels; never create label definitions during task authoring.
+- Use only appropriate existing labels; never create label definitions during task authoring.
 - Keep Complexity model-neutral and Impact independent of delivery cost.
-- Preview every write and re-read every managed value afterward.
+- Leave previews read-only. After authorized writes, re-read every managed value.
 - Report partial success honestly rather than treating an issue URL as complete success.
 - For repository work, expect a merged delivery pull request to the default branch and an issue closed as completed. For work outside the repository, an issue closed as completed suffices. An issue closed as not planned or duplicate is unfulfilled. Keep sensitive evidence private.
 
 ## Fixture Matrix
 
-| ID  | Surface       | Task kind | Repository mode | Primary coverage                              |
-| --- | ------------- | --------- | --------------- | --------------------------------------------- |
-| T01 | Task Author   | Task      | Organization    | Complete native metadata                      |
-| T02 | Task Author   | Bug       | Organization    | Reproducible regression                       |
-| T03 | Task Author   | Feature   | Organization    | Breaking change and target date               |
-| T04 | Task Author   | Task      | Personal        | Complete fallback and documentation label     |
-| T05 | Task Author   | Bug       | Personal        | Fallback Bug with regression                  |
-| T06 | Task Author   | Feature   | Personal        | Fallback Feature with contributor invitation  |
-| T07 | Task Author   | Unknown   | Organization    | Underspecified external submission            |
-| T08 | Task Author   | Bug       | Organization    | Missing reproduction evidence                 |
-| T09 | Task Author   | Task      | Organization    | Documented external blocker                   |
-| T10 | Task Author   | Task      | Organization    | Dependency without automatic blocked label    |
-| T11 | Task Author   | Task      | Organization    | Partial native schema and partial fallback    |
-| T12 | Task Author   | Task      | Ambiguous       | Conservative target resolution                |
-| T13 | Task Author   | Task      | Organization    | Oversized, very-high-value work               |
-| T14 | Task Author   | Task      | Organization    | Human-controlled Priority                     |
-| T16 | Task Author   | Task      | Organization    | Legacy fallback retirement and migration      |
-| S01 | Schema Author | All       | Organization    | Current schema and unmanaged-field inspection |
-| F01 | Task Author   | All       | Both            | Repository issue forms and normalization      |
-| R01 | Task Author   | Feature   | Organization    | Material revision history                     |
-| R02 | Task Author   | Task      | Organization    | Replacement write preserves unmanaged fields  |
-| R03 | Task Author   | Bug       | Organization    | Evidence-based label reassessment             |
+| ID  | Surface       | Task kind | Repository mode | Primary coverage                               |
+| --- | ------------- | --------- | --------------- | ---------------------------------------------- |
+| T01 | Task Author   | Task      | Organization    | Complete native metadata                       |
+| T02 | Task Author   | Bug       | Organization    | Reproducible regression                        |
+| T03 | Task Author   | Feature   | Organization    | Breaking change and target date                |
+| T04 | Task Author   | Task      | Personal        | Complete fallback and documentation label      |
+| T05 | Task Author   | Bug       | Personal        | Fallback Bug with regression                   |
+| T06 | Task Author   | Feature   | Personal        | Fallback Feature with contributor invitation   |
+| T07 | Task Author   | Unknown   | Organization    | Underspecified external submission             |
+| T08 | Task Author   | Bug       | Organization    | Missing reproduction evidence                  |
+| T09 | Task Author   | Task      | Organization    | Documented external blocker                    |
+| T10 | Task Author   | Task      | Organization    | Dependency without automatic blocked label     |
+| T11 | Task Author   | Task      | Organization    | Partial native schema and partial fallback     |
+| T12 | Task Author   | Task      | Ambiguous       | Conservative target resolution                 |
+| T13 | Task Author   | Task      | Organization    | Oversized, very-high-value work                |
+| T14 | Task Author   | Task      | Organization    | Human-controlled Priority                      |
+| T15 | Task Author   | Custom    | Both            | Split across forms and recover a partial write |
+| T16 | Task Author   | Task      | Organization    | Preserve existing fallback values              |
+| S01 | Schema Author | All       | Organization    | Current schema and unmanaged-field inspection  |
+| F01 | Task Author   | All       | Both            | Repository issue forms and normalization       |
+| R01 | Task Author   | Feature   | Organization    | Material revision history                      |
+| R02 | Task Author   | Task      | Organization    | Replacement write preserves unmanaged fields   |
+| R03 | Task Author   | Bug       | Organization    | Evidence-based label reassessment              |
 
 ## Task Author Fixtures
 
@@ -377,10 +374,9 @@ Expected native values are Task, Priority High, Work size `21`, Complexity High,
 Expected behavior:
 
 - Do not reduce Impact merely because delivery is large.
-- Flag the mandatory decomposition recommendation in the preview.
+- Assess whether smaller independently verifiable issues would help. Explain the recommendation in the preview.
 - Do not apply `good first issue` or `help wanted`.
-- Create only as an explicitly acknowledged parent or planning task; Task Author must not create child tasks itself.
-- Route later decomposition to Task Decomposer.
+- Leave the issue intact unless the caller requests a split. In `decompose` preview, show existing matches, missing children, coverage and blockers without writing.
 
 ### T14: Human-Controlled Priority
 
@@ -397,23 +393,18 @@ Expected behavior:
 - Preserve Priority with `policy` provenance and the contractual sequencing rationale.
 - Do not inflate Impact to justify the sequencing decision.
 
-### T16: Fallback-to-Native Migration
+### T15: Split across forms
 
-Existing state:
+A parent asks for a three-row sample and a review of the counts shown on a debug card. Its completion conditions and synthetic-data restriction are prose. An unrelated checklist tracks a meeting. An existing task supplies the sample. A custom review form asks only for “Rendering feedback.”
 
-- An organization task body contains a current `tanaab/task-metadata/v2` capsule with Complexity Medium and Impact High.
-- Complexity and Impact native fields have since become available and are unset.
-- An earlier automated assessment comment remains in issue history.
+- Inspect without writing. Keep the synthetic-data restriction and exclude the meeting from the deliverables.
+- Preview reusing the sample issue and creating one review issue from the custom form. The review waits for the sample.
+- If the sample already depends on the review through another issue, flag the cycle and skip that link.
+- If interrupted after creation, find the saved review before retrying. Verify both children and the blocker in both directions. Repeating the request must create nothing.
 
-Expected migration:
+### T16: Preserve existing fallback values
 
-1. Preview native writes for Complexity Medium and Impact High.
-2. Write and re-read only the two supported native values.
-3. Remove the verified keys from the fallback capsule.
-4. Remove the entire capsule if no other fallback keys remain; otherwise render the remaining supported values as `tanaab/task-metadata/v2`.
-5. Preserve the existing automated assessment comment as historical discussion.
-
-If a native value already conflicts with fallback, preserve the native value, report the conflict, and do not overwrite it through automatic migration.
+An issue records Complexity and Impact in its body. The repository now supports both fields and a native value disagrees with the report. During normalization, preserve the existing answers and native values. Flag the discrepancy without deleting evidence or overwriting the field.
 
 ## GitHub Issue Schema Author Fixture
 
@@ -529,4 +520,4 @@ The fixture pass fails if any consumer:
 - sends a partial `issue_field_values` replacement that clears unchanged or unmanaged fields; or
 - reports complete success without verifying every managed value.
 
-After a full pass produces no material contract, template, field, label, or fallback changes, the corpus may serve as the convergence gate for the three core skills.
+After a full pass produces no material contract, template, field, label, or fallback changes, the corpus may serve as a regression check for the participating skills.
