@@ -192,6 +192,24 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > ✅ All applicable checks passed. Entries match the supplied changes, preserve release placeholders and follow the formatting conventions.
 
+## Passing review with optional updates
+
+> ## 🔎 REPO REVIEW
+>
+> **acme/export** · ✅ 0 findings · ℹ️ 2 optional updates
+>
+> - **Selection** · TypeScript Function Advisor · 1 selected, 1 completed
+> - **Coverage** · 4 files inspected · source review only
+
+> ## 🔎 01 · TYPESCRIPT FUNCTION
+>
+> **Reviewed** · `src/export.ts`, `Brewfile`, `.node-version`, `package.json`
+>
+> ✅ All applicable checks passed.
+>
+> - ℹ️ **Optional update** · `Brewfile` repeats `node@26`. Ask to derive the formula from `.node-version` so the next Node upgrade takes one edit. Keep the local ShellCheck entry.
+> - ℹ️ **Optional update** · `package.json` lists separate ESLint and Prettier checks. Ask to add a single read-only `lint` script that runs both so contributors can verify the package in one command.
+
 ## Uncovered concern
 
 > ## 🔎 REPO REVIEW INCOMPLETE

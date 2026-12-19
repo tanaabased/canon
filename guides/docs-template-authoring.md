@@ -22,12 +22,7 @@ If you keep explaining the same edits every time someone copies a file, write a 
 
 Find a working example of the file you want people to produce. If you don't have one, draft one and check it in its native format. A second example can help you spot which parts vary.
 
-The template checker uses only Bun and local files, so you can skip `bun install`. In a Canon checkout, compare the output below with `.bun-version`.
-
-```sh
-# should print the installed runtime version
-bun --version
-```
+The template checker needs Bun and local files only. You can skip `bun install`.
 
 ## Steps
 

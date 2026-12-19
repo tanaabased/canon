@@ -80,7 +80,7 @@ Record the gap and continue independent reviews. Never replace missing checks wi
 
 Read each selected advisor and follow its `review` mode once within the requested scope. Let it find targets, choose guidance and verify its findings. Keep the review read-only. Never run setup, normalization or another repository review.
 
-Retain the files inspected, evidence, exclusions and gaps. Even when checks pass, keep track of decisions other artifacts rely on, who makes them, who consumes them and what verifies them.
+Retain the files inspected, evidence, exclusions, gaps and optional inventory updates, including those from passing reviews. Even when checks pass, keep track of decisions other artifacts rely on, who makes them, who consumes them and what verifies them.
 
 ### Collective review
 
@@ -104,6 +104,8 @@ Compare evidence from different advisors. Trace architecture and test behavior w
 
 Compare actual checks with the original scope. Merge overlapping gaps, including skipped checks reported by advisors. Remove gaps resolved by another advisor covering the same concern. Keep any explicitly requested advisor that could not run visible. Revisit conflicting evidence with the responsible advisors. Distinguish samples from complete reviews. Count each defect once, with its evidence, impact and primary owner. Identify any unresolved ownership decision.
 
+Merge optional updates by effective destination across advisors. Combine compatible suggestions and resolve conflicting advice with the applicable templates and project requirements. If a defect already covers the same change, keep only the defect.
+
 Compare proposed fixes for conflicts. Where one change would resolve several findings, group the affected IDs under that change. Order fixes by dependency and payoff. Correct the source before its consumers and name a focused check for each change. Retain small, supported fixes even when they can ship together. Separate preferences from defects and explain intentional differences worth keeping.
 
 ## Output
@@ -116,12 +118,12 @@ Return the report in chat as separate Markdown cards in the order below. Use tab
 
 Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching [report example](./examples/cards.md) before formatting. Use only the current review's evidence. Leave an unquoted blank line between cards.
 
-Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Show each optional inventory update once in the relevant advisor card, outside numbered fixes and totals.
+Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Use an unordered list in the most relevant advisor card. Start each bullet with ℹ️ **Optional update**. Exclude them from finding IDs, severity totals and numbered fixes.
 
-1. **🔎 REPO REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings.
+1. **🔎 REPO REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings. When optional updates exist, show their distinct count separately, even with zero findings.
 2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.
 3. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked. Give the reason in the coverage card.
-4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, keep the card to the reviewed scope and **✅ All applicable checks passed.** Add at most one short sentence about what passed.
+4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, give the reviewed scope and **✅ All applicable checks passed.** Keep the verdict on its own line above any optional updates.
 5. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
 6. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
 

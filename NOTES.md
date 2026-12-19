@@ -1,183 +1,126 @@
 # CANON NOTES
 
-- updated skill/guide stuff
-  - skill stuff?
-    - templates
-      - operation
-        - json/card output
-        - card skill?
-      - review
+- MIGRATION PASS 1?!??
+  - consolidation and dedupe pass?
+  - when comparing against versions and templates on review definition def make sure upgrading to the latest is listed as an optional finding
 
-      - generic
+  - migrate remaining skills?
+    - consolidate cli to just bun/ts based?
 
-    - codex-tools reference and cloud.config.js/build.config.js?
-    - companion readme.md and openai.yaml?
+- POST MIGRATION REVIEW
+  - audit skill contents
+    - getting them marked as complete?
 
-- task author
-  - consolidate materials?
-  - examples?
-  - changelog entry as acceptance criteria?
+    - schema
+      - truth judgment labels
+      - review custom fields?
+        - which are public
+        - do we need them all?
+    - cards
+      - need markdown card guidance and skill, need github admonitions caveat?
 
-  - how SHUOLD skill injest agent system materials when yaml?
-    - codify .txt workaround
+    - coding
+      - lockfile sucks?
+      - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
 
-  - review and confirm templates
-    - labels ?
-    - template version?
-
-  - seedings/templating/etc
-  - best is to invoke manually via URL? (in the guide?)
-
-  - consolidate/remove needed guidance into issue forms?
-
-- task author follow up
-  - first pass on rest of guide and skills
-
-  - figure out standards format
-    - introduce global standards?
-
-  - standards compliance skill?
-    - works like revewier skill?
-    - global standards docs?
-  - create PR skill?
-  - markdown card skill first?
-  - need markdown card guidance and skill, need github admonitions caveat?
-  - move everything to old folder first
-  - remove completion check?
-  - decision model stuff?
-  - new issue type author?
-  - review custom fields?
-    - which are public
-    - do we need them all?
-    - do we
-  - version management?
-    - metadata versions?
-    - update versions skill?
-
-  - advisor skills for leia tests and reorg
-
-- THINGS TO CODIFY
-  - canon standard?
-    - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
-  - we use github
-  - we use google
-  - advisor skills
-  - operation skills
-
-- reorganize
-  - guidelines around what gets seeded into a repo?
-  - naming and organizaing things standards?
-
-  - CI
-  - CODE
-  - RELEASE
-  - TEST
-  - REVIEW
-
-  - go one by one?
-    - WORK
-      - github?
-      - google workspace?
-    - CODING
-    - TESTING
-    - CI
-    - RELEASES
-    - SKILLS
-
-    - DOCS
-    - REVIEWS
-    - AGENTS
-
-  - libs
-    - templator (so we can consume bad extension files?)
-      - and also get our templates back where they belong?
-    - includer (so we can build md from partials)
-    - seeder/stamper?
-      - seed a as-managed file vs initial seed and then repo owns
-
-  - new guides/skills
-    - database naming guide?
-    - error/warning handling and diagnostics
-    - skill to optimize canon?
-      - use canon contributors docs dog food?
-      - canon consistentcy audit
-    - bug review skill?
-    - new project skill?
-    - standards compliance skill?
-    - create standard skill?
-    - create idea skill?
-    - audit skills for loadability?
-    - find tool or how do? eg a "how do i do this" skill
-
-  - other guide/skill considerations
-    - metadata on when skill is used eg model vs explicit?
-    - guide template
-      - small change to placeholder names?
-    - markdown cards based output for reviewer/workflow skills?
-
-    - do we get context already from them and just need to look for it?
-    - acceptance criteria should suggest to reviewer eg temenos what labels to apply?
-    - canon skill?
-
-    - unit and component tests next to their code for easier labeling?
-    - workflows
+    - testing
+      - code that is documented in readmes should have example as well?
+      - unit and component tests next to their code for easier labeling?
       - conditional guidelines on tests
         - if agent is conditionalizing tests steps then they should be separate workflows?
+        - CONDITIONAL STEPS = SEPARTE WORKFLOWS INSTEAD eg install OPENCLAW
 
-    - CONDITIONAL STEPS = SEPARTE WORKFLOWS INSTEAD eg install OPENCLAW
-
-    - task author
-      - PR post/acceptance criteria for reviews?
-      - better issue and pr create skills?
-
-    - readme badges
-    - nested agents.md?
-    - create guide skill?
-      - guides should link to on the internet content to avoid linking issues?
-      - guides need to be self contained so URLS but what about version mismatches?
-    - individual docs advisor skills?
+    - agent system replacements?
+    - figure out which skills should be model invocable in canon/codex?
+    - metadata on when skill is used eg model vs explicit?
 
     - skills should use upstream tags and owners|standard to fill their metadata
       - current owner becomes scope or namespace or org?
       - gives us a good way to trace ownership and size?
 
-    - new types: advisor|operation|review?
-    - skill colors by type? emojis by tag?
-    - lockfile sucks?
-    - no more tanaab-based, put most important words first
-    - version package skills?
-    - agent system replacements?
-    - figure out which skills should be model invocable in canon/codex?
+    - task author
+      - examples?
+      - review and confirm templates
+        - labels ?
+        - template version?
 
-- fixes
-  - js error handling?
-  - truth judgment labels
-  - before prompt check references?
-  - bun run sync?
-  - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
-  - throw errors as well for missing files?
-  - package a dev version?
-  - code that is documented in readmes should have example as well?
-  - leia test
-    - HUMAN READABLE CLI STUFF
+  - new skills
+    - create PR skill?
+      - changelog entry as acceptance criteria?
+      - acceptance criteria should suggest to reviewer eg temenos what labels to apply?
+      - PR post/acceptance criteria for reviews?
+      - better issue and pr create skills?
 
-- ideas
+    - contributing advisor
+      - source installation
+      - normalize current contributing guide
+      - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
+
+    - agents.md advisor
+      - nested agents.md?
+
+    - advisor skills for leia tests and reorg
+      - HUMAN READABLE CLI STUFF
+
+    - version management?
+      - metadata versions?
+      - update versions skill?
+    - partial extraction skill?
+    - error/warning handling and diagnostics
+    - bug review skill?
+    - new project skill?
+    - temenos skills moved in
+    - find tool or how do? eg a "how do i do this" skill
+
+- STANDARDS
+  - figure out standards format
+    - introduce global standards?
+    - how do definitions work?
+
+  - standards compliance skill?
+    - works like revewier skill?
+    - global standards docs?
+    - standards use defintions
+    - definition extraction skill?
+
+  - define, populate and formalize standards
+  - create standard advisor skill?
+  - standards compliance review skill?
+
+  - canon standard?
+    - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
+  - we use github
+  - we use google
+
+  - globals?
+    - naming and organizaing things standards?
+      - database naming guide?
+
+- IDEAS
+  - homnebrew setup action?
+  - NEW IDEAS
+    - canon review skill?
+      - any howto guides based on last month or so
+      - any package extractions?
+      - any removals?
+      - new skills etc?
+    - ideas audit skill?
+    - clikit?
+    - decisions model stuff?
+      - risk assessement - set test score threshold
+      - score - score each test?
+    - distribute to marketplace from monorepo?
+    - give agents $$$ to explore other things?
+    - formatting package?
+    - when do we extract into a package? skill for that
+    - canon kits (ckits)
+    - decision model stuff?
+
+  - define, populate and formalize ideas
+  - create idea advisor skill?
+
+- VALUES/DEFINITIONS
+  - finish company foundations/values/positioning?
+
   - values:
     - humans at the top of the loop eg you talk to a human
-  - canon review skill?
-    - any howto guides based on last month or so
-    - any package extractions?
-    - any removals?
-    - new skills etc?
-  - skill review skill
-    - portability and cloud codex stuff?
-  - ideas audit skill?
-  - clikit?
-  - finish company foundations/values/positioning?
-  - decisions model stuff?
-    - risk assessement - set test score threshold
-    - score - score each test?
-  - distribute to marketplace from monorepo?
-  - give agents $$$ to explore other things?
-  - formatting package?
-  - when do we extract into a package? skill for that

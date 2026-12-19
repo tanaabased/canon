@@ -69,12 +69,12 @@ explain how recording a change helps someone decide whether to upgrade. %}
 ## Before you start
 
 {% fill a short answer to “What needs to be in place before I can begin?”
-Distinguish required tools and inputs from optional ones. Show how to
-check for them and install only missing dependencies at the owning scope.
-Name the conditions for optional packages. Repeat prerequisites wherever
-readers need them. If a setup command needs files first, link to
-[Inventory](#inventory) and have readers prepare those files before
-running it. Keep other file selection in Steps. Prefer native commands
+Name required tools and inputs. Focus commands on installing missing
+dependencies at the owning scope. State when optional packages apply.
+Include a check only when its result changes the next setup step.
+Keep checks of the finished work in Verification. If a setup command
+needs files first, link to [Inventory](#inventory) and have readers
+prepare those files before running it. Keep other file selection in Steps. Prefer native commands
 to add missing dependencies to existing files.
 
 If setup requires commands, show them in a fenced code block. Default to
@@ -83,8 +83,8 @@ write a lowercase sentence starting with “# should” that describes one
 expected outcome.
 
 ```sh
-# should print the installed runtime version
-bun --version
+# should install dependencies from the committed lockfile
+bun install --frozen-lockfile
 ```
 
 Replace the example with the actual setup commands or omit the block

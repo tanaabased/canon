@@ -22,20 +22,12 @@ A shared setup lets contributors reproduce the same failures they see in CI. Sep
 
 Find the package or project root that supplies the tools. Inspect its manifests, source extensions, test runner and existing checks. Keep working overrides and equivalent commands. Ignore generated files, vendored code and documentation examples when deciding which languages the project owns.
 
-Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run the following command at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
 # should install missing development tools from the root Brewfile
 brew bundle install --file=./Brewfile --no-upgrade
-
-# should show the active Bun version when the project uses Bun
-bun --version
-
-# should show the active Node version when the project uses Node
-node --version
 ```
-
-The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
 
 ## Steps
 
@@ -118,7 +110,7 @@ Running the write command in CI can hide formatting drift by fixing the checkout
 
 ## Verification
 
-Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
+Compare local runtime requirements with CI and package support ranges. The starter selects the Node major and installs the current Bun formula. Use the project’s pinned setup when exact versions are required. Where a patch pin just repeats a development default, consider tracking the major to reduce maintenance. Preserve pins needed for reproducibility and change versions only on request.
 
 Compare the finished configs with the selected template branches and any local overrides. Check that every imported package is declared. From the tooling root, run the following commands or their local equivalents. Skip the final command when the project has no type checker.
 

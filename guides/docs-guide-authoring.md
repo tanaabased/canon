@@ -41,7 +41,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 - Keep one outcome per guide. Split tasks that readers can perform and verify independently. Combine overlapping guides when the same steps and rules cover both.
 - Keep variants together when only the inputs, a few steps or a few rules differ. Split them when readers must repeatedly choose their variant across sections such as setup, steps, examples and verification.
-- Explain when the task is worth doing in **Why**. Put prerequisites and inputs in **Before you start**. Use **Rules** for conditions that determine the right outcome and **Exceptions** for cases where a rule changes.
+- Explain when the task is worth doing in **Why**. Use **Before you start** for prerequisites, inputs and installation. Include a check there only if the result determines what to do next. Use **Rules** for conditions that determine the right outcome and **Exceptions** for cases where a rule changes.
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep selection decisions, essential examples and checks in the guide. Let the template own shared structure and its partials own variant choices. Readers should be able to finish with the guide and its templates. Put instructions for invoking a skill in its README.
 - Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.

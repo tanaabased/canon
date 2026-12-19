@@ -22,20 +22,12 @@ Two parts of a system can pass their own tests and still disagree about a defaul
 
 Identify the supported call and a failure that isolated tests could miss. Check the local runner, setup, loaders and discovery patterns.
 
-Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run the following command at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
 # should install missing development tools from the root Brewfile
 brew bundle install --file=./Brewfile --no-upgrade
-
-# should show the active Bun version when the project uses Bun
-bun --version
-
-# should show the active Node version when the project uses Node
-node --version
 ```
-
-The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
 
 For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
 
@@ -149,9 +141,9 @@ assert.deepEqual(names, ['Jo', 'Sam']);
 
 ## Verification
 
-Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
+Compare local runtime requirements with CI and package support ranges. The starter selects the Node major and installs the current Bun formula. Use the project’s pinned setup when exact versions are required. Where a patch pin just repeats a development default, consider tracking the major to reduce maintenance. Preserve pins needed for reproducibility and change versions only on request.
 
-Check that the project’s commands pick up the effective settings for the component suite. Report missing required setup and any checks it prevents. Skip absent optional files.
+Check that the project’s commands pick up the effective settings for the component suite. Report missing required setup and any checks it prevents. Missing optional files are allowed.
 
 Identify a wrong handoff the assertion would reject. For the report example, returning raw lines would leave whitespace and an empty name. In a disposable copy you can try that mistake, confirm the intended assertion fails, then restore the implementation and rerun. During a read-only review, trace the failure without editing the target.
 

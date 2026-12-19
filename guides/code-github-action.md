@@ -22,20 +22,12 @@ Build an action when several jobs need to do the same thing with one `uses:` ste
 
 Find a real caller. Identify the result it needs, the supported runners, permissions, credentials and any external changes. Check whether an existing action already does the job. Use a reusable workflow when you need to control jobs, runners or approvals. Skip package setup for shell-only actions and entries that share catalog tooling.
 
-Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run only the commands you need at the repository root. For nested packages, reuse shared tools and request root changes separately.
+Reuse a working environment. For local setup, put [Homebrew](https://brew.sh/) on `PATH`. Prepare the root `Brewfile` and applicable runtime files from [Inventory](#inventory) first. Run the following command at the repository root. For nested packages, reuse shared tools and request root changes separately.
 
 ```sh
 # should install missing development tools from the root Brewfile
 brew bundle install --file=./Brewfile --no-upgrade
-
-# should show the active Bun version when the project uses Bun
-bun --version
-
-# should show the active Node version when the project uses Node
-node --version
 ```
-
-The starter selects the Node major and installs the current Bun formula. Check the versions against local requirements. If your shell picks another runtime, try `brew bundle exec --` before the command. If a required pin still differs, use the project’s pinned setup before running dependent checks.
 
 For a Bun project with a committed lockfile, run this at the lockfile root if dependencies are missing.
 
@@ -239,8 +231,8 @@ In a catalog PR, this step tests the published action even after checking out th
 
 ## Verification
 
-- Preserve CI pins and supported ranges. If aligning with Bun `1` or Node `26` would help, report the benefit as an optional update. Change versions only on request.
-- Check that the project’s commands pick up the effective settings for the action. Report missing required setup and any checks it prevents. Skip absent optional files.
+- Compare local runtime requirements with CI and package support ranges. The starter selects the Node major and installs the current Bun formula. Use the project’s pinned setup when exact versions are required. Where a patch pin just repeats a development default, consider tracking the major to reduce maintenance. Preserve pins needed for reproducibility and change versions only on request.
+- Check that the project’s commands pick up the effective settings for the action. Report missing required setup and any checks it prevents. Missing optional files are allowed.
 - Parse the YAML. Trace a documented call through the wrapper and helper to the public result. Use the actual caller for local actions. Check the `uses:` path, permissions, credentials, inputs, defaults, outputs and side effects against the implementation. Preserve documented compatibility inputs even when the action intentionally ignores them.
 - Run the project's tests from the package root in a disposable checkout. For the Tanaab catalog, exercise the [debug checks](https://github.com/tanaabased/actions/blob/main/.github/scripts/check-debug-contract.sh) with the action directory name.
 
