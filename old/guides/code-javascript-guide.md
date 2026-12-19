@@ -41,8 +41,7 @@ export function repositorySlug(repository: Repository): string {
 ## Implementation
 
 - Identify the nearest owning scope and place modules with their callers and keep dependency direction explicit. Preserve cohesive local modules when a split offers no concrete benefit.
-- In a workspace repo, treat each package as an owning scope, consume sibling packages through declared dependencies and public exports, and avoid relative imports into another package's private implementation.
-- Keep aggregate packages thin: depend on leaf workspaces and re-export their public APIs instead of copying their utility implementations.
+- Import packages through declared dependencies and public exports.
 - Treat broader package, module, and Bun-runtime edits as support work for the owned JS or TS surface instead of the default authored pattern.
 - Prefer TypeScript for a new independent implementation. Preserve the owning scope’s language unless migration is explicitly requested. Plain JavaScript can keep bootstrap scripts and directly loaded helpers usable without a build.
 
@@ -60,7 +59,6 @@ export function repositorySlug(repository: Repository): string {
 - Run focused Mocha tests with Bun and check behavior under the declared consumer runtime when it differs.
 - Keep a test when it would fail for a plausible regression in the behavior it claims to protect. Test coherent subsystem wiring through its boundary as a component; Mocha may run both layers. Keep units and components separately selectable when useful, without requiring a new suite for ordinary function composition.
 - Derive the expected result from the contract independently of the code under test. If `--version` promises the package version, assert that its output equals `package.json`’s `version`. A stale version can still pass a SemVer pattern check.
-- In a workspace repo, keep ordinary tests with their package and reserve root tests for intentional cross-package behavior.
 - For package-contract tests, protect declared exports, required payload files, runtime dependencies, and supported consumer entrypoints using the prepared artifact. A source import or whole-file snapshot does not prove those contracts. Retain static payload checks and representative isolated consumer execution for their distinct risks; route CLI or native-host behavior to its owner, and justify additional installs by a consumer failure cheaper checks cannot detect.
 
 Minimal generic example:
@@ -83,7 +81,7 @@ In GitHub Actions, run unit tests in `pr-unit-tests.yml`. Use Bun for developmen
 
 - Confirm physical layout and dependency direction follow the ownership rules above, with a concrete benefit for module extraction.
 - Confirm tests remain flat within their owning scope and are hoisted only with their implementation or for intentional cross-scope coverage.
-- Confirm workspace packages use declared package boundaries, aggregate packages stay thin, and no package reaches into a sibling's private source paths.
+- Check imports for dependencies on private files in other packages.
 - Confirm ESM and Bun defaults were preserved unless the repo or task explicitly requires another path.
 - Confirm direct tests prioritize independently testable utility logic and do not absorb GitHub Action input-helper patterns.
 - Run the repo's narrowest relevant lint, type-check, build, test, or smoke checks for the touched JS or TS surface, then re-inspect the changed boundaries for remaining drift.

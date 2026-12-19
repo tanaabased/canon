@@ -20,7 +20,7 @@ A shared setup lets contributors reproduce the same failures they see in CI. Sep
 
 ## Before you start
 
-Find the package or [workspace root](./code-bun-workspace.md) that supplies the tools. Inspect its manifests, source extensions, test runner and existing checks. Keep working overrides and equivalent commands. Ignore generated files, vendored code and documentation examples when deciding which languages the project owns.
+Find the package or project root that supplies the tools. Inspect its manifests, source extensions, test runner and existing checks. Keep working overrides and equivalent commands. Ignore generated files, vendored code and documentation examples when deciding which languages the project owns.
 
 ## Steps
 

@@ -46,15 +46,6 @@ scope/
 - Do not split cohesive code merely to satisfy a role-folder or one-function-per-file convention.
 - Purpose-named subscopes may repeat this layout when one owner contains multiple independently understandable surfaces.
 
-## Workspace Packages
-
-- In a Bun workspace monorepo, treat `packages/` as a grouping boundary and each workspace package as an owning scope.
-- Keep the workspace root focused on repository coordination, shared development tooling, and cross-package commands. Mark it private instead of making it double as a publishable aggregate package.
-- Choose flat modules or useful role folders independently inside each package. Preserve package entrypoints and paths required by the published contract.
-- Import sibling packages through their declared package names and public exports rather than relative paths into another package's implementation.
-- Keep ordinary tests with their package. Use a monorepo-root `test/` directory only for intentional cross-package behavior.
-- When implementation is genuinely shared across packages, prefer a clearly owned workspace package over loose code at the monorepo root.
-
 ## `bin/` Boundary
 
 - When grouping public or directly human-facing commands by role, use `bin/`.
@@ -116,5 +107,4 @@ scope/
 
 - Preserve paths required by frameworks, generators, package exports and binaries, external tooling, and established consumers. Their contracts take precedence over layout defaults.
 - A repo may keep an established `src/` boundary when it is part of one of those contracts; do not add or remove that boundary solely to distinguish TypeScript from JavaScript.
-- A package manager's workspace directory is an ownership boundary, not another role folder; its child packages still follow the nearest-owner rules above.
 - Code embedded in `templates/` remains owned by the template artifact and should model the target layout rather than being moved into the live scope's role folders.

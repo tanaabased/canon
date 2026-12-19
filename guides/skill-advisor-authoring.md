@@ -45,7 +45,7 @@ Decide whether the skill needs bundled commands before processing the templates.
 
 Check the [scope of the change](../standards/skills.md#primary-guidance) before choosing a guide. Can a contributor request the work, find its review targets, verify the result and adopt the guidance independently? If two tasks have different answers, try separate guides. Give each an advisor when it benefits from its own discovery, review or normalization.
 
-For example, writing a TypeScript function and testing it can be separate requests with different review targets. Running the project’s formatter is a shared check. Keep it in verification wherever it applies. Try the narrowest request against the proposed guide. A contributor writing one function should never have to adopt a workspace setup guide.
+For example, writing a TypeScript function and testing it can be separate requests with different review targets. Running the project’s formatter is a shared check. Keep it in verification wherever it applies. Try the narrowest request against the proposed guide. A contributor writing one function should be able to use the project's formatter without reconfiguring it.
 
 Choose one row before processing the templates. Apply the adoption decision to both `SKILL.md` and `README.md`.
 
