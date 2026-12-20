@@ -117,16 +117,16 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 
 ### Documentation and meta
 
-| Skill                                                                      | Owns                                                          | Guide                                                          |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------- |
-| [`tanaab-changelog-advisor`](./skills/changelog-advisor/README.md)         | `CHANGELOG.md` authoring and maintenance.                     | [Write a changelog entry](./guides/docs-changelog.md)          |
-| [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/)  | Direct file-format checks in the Codex Cloud skill reader.    | —                                                              |
-| [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                 | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)        |
-| [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md) | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)      |
-| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                     | Installed Canon version, author, and shipped skill inventory. | —                                                              |
-| [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)               | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
-| [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                 | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
-| [`tanaab-template-advisor`](./skills/template-advisor/README.md)           | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
+| Skill                                                                              | Owns                                                          | Guide                                                          |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------- |
+| [`tanaab-changelog-advisor`](./skills/changelog-advisor/README.md)                 | `CHANGELOG.md` authoring and maintenance.                     | [Write a changelog entry](./guides/docs-changelog.md)          |
+| [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/README.md) | Direct file-format checks in the Codex Cloud skill reader.    | —                                                              |
+| [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                         | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)        |
+| [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md)         | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)      |
+| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Installed Canon version, author, and shipped skill inventory. | —                                                              |
+| [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)                       | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
+| [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
+| [`tanaab-template-advisor`](./skills/template-advisor/README.md)                   | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
 
 <!-- /canon-partial -->
 

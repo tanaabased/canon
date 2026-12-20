@@ -1,12 +1,6 @@
-export default {
-  copy: [
-    'definitions/**',
-    'guides/**',
-    'old/guides/**',
-    'references/**',
-    'standards/**',
-    'old/standards/**',
-    'templates/**',
-    'values/**',
-  ],
-};
+// canon-template: build.config.js.mtpl.txt
+// canon-partials: []
+
+import render from '../../lib/skill-render.js';
+
+export default { copy: [], render };
