@@ -2,7 +2,7 @@
 
 Run Canon's bundled commands from the extracted npm tarball on GitHub Actions. The Examples workflow supplies `CANON_TARBALL`, Bun, and Leia's isolated `TMPDIR`.
 
-This scenario exercises the authoring advisors' verification commands, shared issue dependency guidance, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
+This scenario exercises the authoring advisors' verification commands, Project Author commands, shared issue dependency guidance, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
@@ -82,6 +82,13 @@ for skill in readme-advisor skill-advisor; do
     test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
   done
 done
+
+# should run both project commands from the installed guide without contacting GitHub
+cd "$TMPDIR/package/skills/project-author/guides"
+cmp "$TMPDIR/package/guides/work-project-authoring.md" work-project-authoring.md
+bun --no-install ../scripts/repository-policy.js --help | grep -F 'inspect OWNER/REPO'
+bun --no-install ../scripts/project-issues.js --help | grep -F 'inspect ORG|OWNER/REPO'
+test ! -d "$TMPDIR/package/skills/github-issue-schema-author"
 
 # should expose dependency checks directly from both operations in the installed package
 cd "$TMPDIR/package"

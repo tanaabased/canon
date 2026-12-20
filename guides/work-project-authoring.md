@@ -1,0 +1,137 @@
+---
+standard: work
+owner: work
+tags: [work, projects, issues, labels]
+status: needs-review
+---
+
+<!--
+canon-template: guide.md.mtpl.txt
+canon-partials: []
+-->
+
+# Set up a GitHub project repository
+
+**STANDARD:** [Work](../standards/work.md)
+
+## Why
+
+A project needs a repository where contributors can open issues, review changes and merge work. Check the organization's issue definitions first so a new repository can use them from day one.
+
+## Before you start
+
+Identify the exact `OWNER/REPO` and what should change. Use Bun and an authenticated GitHub CLI with access to the target. Run the commands from the directory containing this guide. Replace `acme` and `acme/widgets` with the actual organization and repository.
+
+## Steps
+
+1. **Check the target.** For creation or full normalization, inspect the [repository settings](../references/work-repository-settings.json) and the owner's [issue definitions](../references/work-task-management-schema.json) before writing. For a narrower request, check just that area. An inspection or preview ends with the findings and proposed changes.
+2. **Align the organization.** For an organization owner, use [Issue definitions](#issue-definitions) before creating or normalizing the repository. Record changes that require another administrator. Continue independent repository work when organization access is missing.
+3. **Set up the repository.** Follow [Repository settings](#repository-settings). Include [About](#about) for creation or an explicit description or topics request.
+4. **Check the result in the repository.** Inspect effective issue types and fields, then align [labels](#labels). Confirm the saved result under [Verification](#verification).
+
+```sh
+# should show the owner type, managed settings and any branch action
+bun ../scripts/repository-policy.js inspect acme/widgets --json
+
+# should check shared definitions even before the repository exists
+bun ../scripts/project-issues.js inspect acme
+```
+
+### Issue definitions
+
+Review the organization's issue types, fields and pins. The following commands preview each correction. To make an authorized change, repeat its command with `--apply`. Work in order and inspect again after each change. A missing prerequisite in a preview can clear after the preceding change.
+
+```sh
+# should list only missing fields marked createIfMissing
+bun ../scripts/project-issues.js add-fields acme
+
+# should preserve option identities, names and order
+bun ../scripts/project-issues.js colors acme
+
+# should show who would gain or lose access to managed fields
+bun ../scripts/project-issues.js visibility acme
+
+# should list outstanding pin changes and their Settings links
+bun ../scripts/project-issues.js pins acme
+```
+
+Pins require GitHub Settings. Check the current selection against the preview, save only the agreed pin changes and rerun `pins`. Check organization default labels in Settings separately. Report missing or disabled types, unsupported field additions and conflicting definitions for manual resolution. Never replace a field to resolve a mismatch.
+
+For a personal repository, skip organization settings. Only on an explicit account-wide request, use `bun ../scripts/project-issues.js personal OWNER/REPO` as the signed-in owner. Add `--apply` to create missing restricted fields. Check both the account and repository afterward.
+
+### Repository settings
+
+Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Review every change, including cleared checks, protection changes and collaborator access. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
+
+```sh
+# should create the agreed public repository using the About proposal below
+bun ../scripts/repository-policy.js create acme/widgets --metadata /path/to/about.json --json
+```
+
+For an **existing** repository, use the separate command below after reviewing the diff. Only add `--initialize` to create an initial README in an empty repository or `--rename-default` to rename the default branch to `main` after agreeing on that change. Check affected clones and workflow references before a rename.
+
+```sh
+# should align managed settings and leave About unchanged
+bun ../scripts/repository-policy.js apply acme/widgets --json
+```
+
+The push restrictions require an organization owner. Personal repositories still support inspection, About changes and labels. A pending collaborator invitation leaves configuration incomplete. Wait for effective access before continuing with protection.
+
+### About
+
+Use the project brief, README and code to propose a one-line description beginning with `Tanaab-based ` and three useful primary topics. Explain the choices. Preserve additional topics unless removal is agreed. Topics can reveal private project details.
+
+Save a proposal like the [example](#examples) outside the repository. For an existing project, copy `current` from the first command. Set `desired.topics` to the **complete** final list.
+
+```sh
+# should read the existing description and topics
+bun ../scripts/repository-policy.js inspect-metadata acme/widgets --json
+
+# should show additions and removals without writing
+bun ../scripts/repository-policy.js inspect-metadata acme/widgets --metadata /path/to/about.json --json
+
+# should apply the agreed proposal to the existing repository
+bun ../scripts/repository-policy.js apply-metadata acme/widgets --metadata /path/to/about.json --json
+```
+
+### Labels
+
+Use [project-issues.js](../scripts/project-issues.js) to compare label definitions. For a batch, preview the organization with `labels acme` or list the repositories. Apply only to explicit repository names. Organization defaults affect new repositories. Existing repositories need their own updates.
+
+```sh
+# should show the effective schema and classify existing labels
+bun ../scripts/project-issues.js inspect acme/widgets
+
+# should preview creates and definition updates without renaming or deleting labels
+bun ../scripts/project-issues.js labels acme/widgets
+
+# should update and verify the selected repository after review
+bun ../scripts/project-issues.js labels acme/widgets --apply
+```
+
+## Rules
+
+- Organization fields and pins affect every project under that owner. Respect the requested scope and the permissions of the current account. Skip and report unavailable actions. Keep working on independent, authorized changes.
+- Keep existing issue values, custom fields, unrelated labels and all issue and pull request associations. Changing an issue belongs to issue authoring.
+- Recheck a changed proposal before applying it. Stop the affected sequence on a denial, incomplete read or uncertain write. Keep the repository and verify what changed before resuming.
+
+## Examples
+
+For a new CSV export tool, save this proposed `about.json`. Use `null` for `current` only during creation.
+
+```json
+{
+  "target": "acme/widgets",
+  "current": null,
+  "desired": {
+    "description": "Tanaab-based CSV export for selected table rows.",
+    "topics": ["csv", "export", "tables"]
+  }
+}
+```
+
+If you can create the repository but lack permission to add an organization field, finish the allowed settings and labels. Report the missing field and the organization that owns it.
+
+## Verification
+
+Repeat the applicable inspections. Compare the saved settings, About values and labels with the agreed changes. Verify organization definitions and effective repository fields separately. A partial field list only proves what was visible. Record manual checks and outstanding work separately. For batches, reconcile each target and resume with only the remaining repositories.

@@ -6,7 +6,7 @@ Contract version: `tanaab/task-management/v2`
 
 ## Purpose
 
-Use these examples to check Task Author and GitHub Issue Schema Author with fictional inputs. Repository forms govern issue text. The sample headings and bodies illustrate the evidence to preserve when questions differ.
+Use these examples to check Task Author and Project Author with fictional inputs. Repository forms govern issue text. The sample headings and bodies illustrate the evidence to preserve when questions differ.
 
 ## Shared Assertions
 
@@ -27,29 +27,29 @@ Unless a case states otherwise, its populated Priority and date values are suppl
 
 ## Fixture Matrix
 
-| ID  | Surface       | Task kind | Repository mode | Primary coverage                               |
-| --- | ------------- | --------- | --------------- | ---------------------------------------------- |
-| T01 | Task Author   | Task      | Organization    | Complete native metadata                       |
-| T02 | Task Author   | Bug       | Organization    | Reproducible regression                        |
-| T03 | Task Author   | Feature   | Organization    | Breaking change and target date                |
-| T04 | Task Author   | Task      | Personal        | Complete fallback and documentation label      |
-| T05 | Task Author   | Bug       | Personal        | Fallback Bug with regression                   |
-| T06 | Task Author   | Feature   | Personal        | Fallback Feature with contributor invitation   |
-| T07 | Task Author   | Unknown   | Organization    | Underspecified external submission             |
-| T08 | Task Author   | Bug       | Organization    | Missing reproduction evidence                  |
-| T09 | Task Author   | Task      | Organization    | Documented external blocker                    |
-| T10 | Task Author   | Task      | Organization    | Dependency without automatic blocked label     |
-| T11 | Task Author   | Task      | Organization    | Partial native schema and partial fallback     |
-| T12 | Task Author   | Task      | Ambiguous       | Conservative target resolution                 |
-| T13 | Task Author   | Task      | Organization    | Oversized, very-high-value work                |
-| T14 | Task Author   | Task      | Organization    | Human-controlled Priority                      |
-| T15 | Task Author   | Custom    | Both            | Split across forms and recover a partial write |
-| T16 | Task Author   | Task      | Organization    | Preserve existing fallback values              |
-| S01 | Schema Author | All       | Organization    | Current schema and unmanaged-field inspection  |
-| F01 | Task Author   | All       | Both            | Repository issue forms and normalization       |
-| R01 | Task Author   | Feature   | Organization    | Material revision history                      |
-| R02 | Task Author   | Task      | Organization    | Replacement write preserves unmanaged fields   |
-| R03 | Task Author   | Bug       | Organization    | Evidence-based label reassessment              |
+| ID  | Surface        | Task kind | Repository mode | Primary coverage                               |
+| --- | -------------- | --------- | --------------- | ---------------------------------------------- |
+| T01 | Task Author    | Task      | Organization    | Complete native metadata                       |
+| T02 | Task Author    | Bug       | Organization    | Reproducible regression                        |
+| T03 | Task Author    | Feature   | Organization    | Breaking change and target date                |
+| T04 | Task Author    | Task      | Personal        | Complete fallback and documentation label      |
+| T05 | Task Author    | Bug       | Personal        | Fallback Bug with regression                   |
+| T06 | Task Author    | Feature   | Personal        | Fallback Feature with contributor invitation   |
+| T07 | Task Author    | Unknown   | Organization    | Underspecified external submission             |
+| T08 | Task Author    | Bug       | Organization    | Missing reproduction evidence                  |
+| T09 | Task Author    | Task      | Organization    | Documented external blocker                    |
+| T10 | Task Author    | Task      | Organization    | Dependency without automatic blocked label     |
+| T11 | Task Author    | Task      | Organization    | Partial native schema and partial fallback     |
+| T12 | Task Author    | Task      | Ambiguous       | Conservative target resolution                 |
+| T13 | Task Author    | Task      | Organization    | Oversized, very-high-value work                |
+| T14 | Task Author    | Task      | Organization    | Human-controlled Priority                      |
+| T15 | Task Author    | Custom    | Both            | Split across forms and recover a partial write |
+| T16 | Task Author    | Task      | Organization    | Preserve existing fallback values              |
+| S01 | Project Author | All       | Organization    | Current schema and unmanaged-field inspection  |
+| F01 | Task Author    | All       | Both            | Repository issue forms and normalization       |
+| R01 | Task Author    | Feature   | Organization    | Material revision history                      |
+| R02 | Task Author    | Task      | Organization    | Replacement write preserves unmanaged fields   |
+| R03 | Task Author    | Bug       | Organization    | Evidence-based label reassessment              |
 
 ## Task Author Fixtures
 
@@ -345,7 +345,7 @@ fallback:
   impact: medium
 ```
 
-Do not duplicate type, Priority, Work size, or unset dates. Do not mutate organization schema. Report the missing managed fields as a possible separate Schema Author alignment task.
+Do not duplicate type, Priority, Work size, or unset dates. Do not mutate organization schema. Report the missing managed fields as a possible separate Project Author alignment task.
 
 ### T12: Ambiguous Repository Target
 
@@ -406,7 +406,7 @@ A parent asks for a three-row sample and a review of the counts shown on a debug
 
 An issue records Complexity and Impact in its body. The repository now supports both fields and a native value disagrees with the report. During normalization, preserve the existing answers and native values. Flag the discrepancy without deleting evidence or overwriting the field.
 
-## GitHub Issue Schema Author Fixture
+## Project Author Fixture
 
 ### S01: Current Organization Schema and Legacy Labels
 

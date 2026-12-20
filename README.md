@@ -81,14 +81,13 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                        | Owns                                                                        | Guide                                                                                                      |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed Git commit subjects.                                           | [Write an issue-backed commit subject](./guides/work-commit-subject.md)                                    |
-| [`tanaab-github-issue-schema-author`](./skills/github-issue-schema-author/)  | Personal and organization issue fields, organization pins, and repo labels. | —                                                                                                          |
-| [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.                     | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md)                                 |
-| [`tanaab-project-author`](./skills/project-author/)                          | GitHub repository creation, settings, descriptions, and topics.             | —                                                                                                          |
-| [`tanaab-repo-review`](./skills/repo-review/README.md)                       | Compare advisor findings and identify gaps in repository coverage.          | —                                                                                                          |
-| [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.           | [Create an issue](./guides/work-task-authoring.md) · [Split an issue](./guides/work-task-decomposition.md) |
+| Skill                                                                        | Owns                                                                | Guide                                                                                                      |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed Git commit subjects.                                   | [Write an issue-backed commit subject](./guides/work-commit-subject.md)                                    |
+| [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md)                                 |
+| [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)                                   |
+| [`tanaab-repo-review`](./skills/repo-review/README.md)                       | Compare advisor findings and identify gaps in repository coverage.  | —                                                                                                          |
+| [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Create an issue](./guides/work-task-authoring.md) · [Split an issue](./guides/work-task-decomposition.md) |
 
 ### Code and interface authoring
 

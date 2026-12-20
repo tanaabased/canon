@@ -197,4 +197,4 @@ Return one JSON object without a fence or surrounding prose. Include every field
 ## Related skills
 
 - `$tanaab-milestone-author` to plan a milestone across related issues.
-- `$tanaab-github-issue-schema-author` to inspect or change field, type or label definitions.
+- `$tanaab-project-author` to inspect issue definitions or align supported fields and labels.

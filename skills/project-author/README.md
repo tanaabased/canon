@@ -1,0 +1,91 @@
+<!--
+canon-template: readme.md.mtpl.txt
+canon-partials: [readme-skill.md.mtpl.txt]
+-->
+
+<h1 align="center">🤖 Project Author</h1>
+
+<p align="center">
+  <img src="./assets/icon-small.svg" alt="Project Author icon" width="180" />
+</p>
+
+<p align="center">
+  Give every GitHub project the same starting point. Catch missing issue fields, inconsistent labels and changes to branch protection before they get in the way.
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanaabased/canon/releases/latest"><img src="https://img.shields.io/github/v/release/tanaabased/canon?label=STABLE&amp;color=blue" alt="Latest stable Canon release" /></a>
+  <a href="https://github.com/tanaabased/canon/releases"><img src="https://img.shields.io/github/v/release/tanaabased/canon?include_prereleases&amp;sort=date&amp;label=EDGE&amp;color=blue" alt="Latest Canon release including prereleases" /></a>
+  <a href="https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml?query=event%3Apull_request"><img src="https://img.shields.io/github/actions/workflow/status/tanaabased/canon/pr-examples-tests.yml?event=pull_request&amp;label=LEIA" alt="Canon installation and discovery checks" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanaabased/canon/blob/main/docs/installation.md#codex"><img src="https://img.shields.io/badge/CODEX-skill-6f42c1" alt="Install Canon for Codex" /></a>
+  <a href="https://github.com/tanaabased/canon/blob/main/docs/installation.md#openclaw"><img src="https://img.shields.io/badge/OPENCLAW-skill-6f42c1" alt="Install Canon for OpenClaw" /></a>
+</p>
+
+## Overview
+
+Project Author sets up new GitHub repositories and checks existing ones against Canon.
+
+- [Check shared fields](./guides/work-project-authoring.md#issue-definitions) before creating a repository.
+- [Align repository settings](./guides/work-project-authoring.md#repository-settings) and see which changes need an administrator.
+- [Update labels](./guides/work-project-authoring.md#labels) across selected repositories while keeping custom labels.
+
+<!-- canon-partial: readme-skill.md.mtpl.txt -->
+
+## Modes
+
+| Mode        | What it does                                                             |
+| ----------- | ------------------------------------------------------------------------ |
+| `inspect`   | Show differences without changing GitHub.                                |
+| `create`    | Create a public repository with a README, settings, About and labels.    |
+| `normalize` | Align an existing project or just the requested settings or definitions. |
+
+Use `preview` with `create` or `normalize` to see proposed changes first. Full setup checks organization-wide definitions before repository changes.
+
+## Formats
+
+| Format                                | Choose for                           |
+| ------------------------------------- | ------------------------------------ |
+| [Markdown cards](./examples/cards.md) | A summary in chat.                   |
+| [JSON](./SKILL.md#json)               | Structured results for another tool. |
+
+## Usage
+
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or use [direct invocation](#direct-invocation).
+
+Replace `acme/widgets` with your repository. You need Bun, an authenticated GitHub CLI and access to the selected project. Try one read-only prompt at a time.
+
+```text
+# check the project
+Use $tanaab-project-author to inspect acme/widgets and report settings, issue fields and label drift without making changes.
+
+# see the proposed public project and shared changes
+Use $tanaab-project-author to preview creating acme/widgets for exporting selected table rows as CSV.
+
+# compare labels without changing other settings
+Use $tanaab-project-author to preview normalizing only the labels on acme/widgets and return JSON.
+```
+
+To work directly with the commands, follow [Set up a GitHub project repository](./guides/work-project-authoring.md).
+
+## Direct invocation
+
+Replace only `$tanaab-project-author` in a [Usage](#usage) prompt with the text below. Keep `Use` and `to` in place.
+
+```text
+the skill at https://github.com/tanaabased/canon/blob/main/skills/project-author/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
+```
+
+The agent needs access to the source and the target. To use another revision, substitute the URL of [SKILL.md](./SKILL.md) at that branch or tag.
+
+<!-- /canon-partial -->
+
+## Contributors
+
+<a href="https://github.com/tanaabased/canon/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=tanaabased/canon" alt="Contributors" />
+</a>
+
+Made with [contrib.rocks](https://contrib.rocks).

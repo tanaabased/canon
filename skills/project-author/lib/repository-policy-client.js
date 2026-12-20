@@ -1,5 +1,5 @@
 import { flattenGitHubPages } from '../../../lib/run-github-cli.js';
-import canonicalPolicy from '../references/canonical-repository-settings.json' with { type: 'json' };
+import canonicalPolicy from '../../../references/work-repository-settings.json' with { type: 'json' };
 import diffManagedValues from '../utils/diff-managed-values.js';
 import normalizeBranchProtection from '../utils/normalize-branch-protection.js';
 import normalizeRepositoryMetadataPlan from '../utils/normalize-repository-metadata-plan.js';

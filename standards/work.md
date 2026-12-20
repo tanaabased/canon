@@ -10,6 +10,10 @@ status: in-progress
 
 Work governs how we take in, organize, prioritize, deliver, and close work. It covers the systems of record for projects, tasks, milestones, and changes, who can update them, and what counts as completion. Releases owns the decision to publish a completed change.
 
+## Projects
+
+One GitHub repository represents a project. Organization issue definitions apply across projects. Each repository owns its label definitions and can keep additional labels. An issue uses the definitions available in its repository.
+
 ## Issues
 
 An issue owns one outcome. Repository forms define what to ask. Native issue types, fields and labels define what can be assigned. Assigning an existing value and changing its definition are separate decisions. A child issue follows the same conventions as a standalone issue.

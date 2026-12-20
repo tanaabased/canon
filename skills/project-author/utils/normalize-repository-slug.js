@@ -7,7 +7,10 @@
  */
 export default function normalizeRepositorySlug(value) {
   const slug = String(value ?? '').trim();
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(slug)) {
+  if (
+    slug.split('/').some((part) => ['.', '..'].includes(part)) ||
+    !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(slug)
+  ) {
     throw new Error('Repository must use explicit OWNER/REPO form.');
   }
 
