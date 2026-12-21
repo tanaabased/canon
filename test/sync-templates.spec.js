@@ -152,6 +152,12 @@ describe('guided template synchronization', () => {
           assert.equal(read('example.md'), leaked);
         }
       }
+      const missing = rendered.replace(fixed, '').replace('[' + name + ']', '[]');
+      save('example.md', missing);
+      for (const args of [['--check'], []]) {
+        assert.match(run(...args).stderr, /Missing or misplaced required partial steps/);
+        assert.equal(read('example.md'), missing);
+      }
       save('example.md', rendered);
       save('templates/' + name, 'no markers');
       assert.match(run('--check').stderr, /canon-partial/);

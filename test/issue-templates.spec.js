@@ -70,6 +70,22 @@ describe('task author issue forms', () => {
       }
     });
 
+    it(`should track the current template path in Canon's managed ${kind} form`, () => {
+      const file = `templates/${kind}.yml.mtpl.txt`;
+      const form = readFileSync(
+        new URL(`../.github/ISSUE_TEMPLATE/${kind}.yml`, import.meta.url),
+        'utf8',
+      );
+      const version = form.match(/^# version: (\S+)$/m)?.[1];
+      assert.ok(version);
+      const header = config.render[file].values.canon_management({ version });
+      assert.ok(
+        form.startsWith(
+          `# canon-template: ${kind}.yml.mtpl.txt\n# canon-partials: []\n# ${header}\n`,
+        ),
+      );
+    });
+
     it(`should collect ${kind} evidence and leave both estimates optional`, () => {
       const template = new URL(`../templates/${kind}.yml.mtpl.txt`, import.meta.url);
       const bundled = new URL(

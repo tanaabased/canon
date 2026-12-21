@@ -1,3 +1,5 @@
+import { YAML } from 'bun';
+
 export function instructionHeader(source) {
   const instructions = source.replaceAll('\r\n', '\n').trim();
   if (!instructions || /^--- (?:BEGIN|END) /m.test(instructions))
@@ -40,4 +42,14 @@ export function partialBlocks(text, skip = () => false) {
   }
   if (open) throw new Error('Missing closing partial boundary for ' + open[1]);
   return blocks;
+}
+
+export function templateSelections(text) {
+  const marker = text.match(/^(?:---\r?\n[\s\S]*?\r?\n---\s*)?<!--\s*(canon-template:[\s\S]*?)-->/);
+  if (!marker) return;
+  const data = YAML.parse(marker[1]);
+  const names = data['canon-partials'];
+  if (!Array.isArray(names) || names.some((name) => typeof name !== 'string'))
+    throw new Error('Expected an ordered canon-partials list.');
+  return { parent: data['canon-template'], names };
 }

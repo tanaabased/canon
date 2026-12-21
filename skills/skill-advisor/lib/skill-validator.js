@@ -6,7 +6,7 @@ import { markdown } from 'bun';
 import advisorGuide from '../../../utils/advisor-guide.js';
 import { bundledGuides, hasManagementMetadata } from '../../../utils/skill-guides.js';
 import pathExists from '../../../utils/path-exists.js';
-import { skillTypes } from './skill-contract.js';
+import { checkSkillSections, skillTypes } from './skill-contract.js';
 import {
   DEFAULT_SKILL_NAMESPACE,
   DEFAULT_SKILL_ORG,
@@ -135,6 +135,24 @@ async function checkGuide(root, guide, metadata, errors) {
   return fields?.tags;
 }
 
+async function checkCanonVersion(root, version, errors) {
+  if (!(await pathExists(path.join(root, 'build.config.js')))) return;
+  const inventory = path.join(root, 'rendered-files.json');
+  if (await pathExists(inventory)) {
+    try {
+      const files = JSON.parse(await readFile(inventory, 'utf8'));
+      if (!files.some((file) => file.path === 'SKILL.md'))
+        errors.push('Expected SKILL.md in rendered-files.json.');
+    } catch {
+      errors.push('Invalid rendered-files.json.');
+    }
+    if (typeof version !== 'string' || !version.trim() || version === '{{ canon_version }}')
+      errors.push('Expected stamped metadata.version.');
+  } else if (version !== '{{ canon_version }}') {
+    errors.push('Expected {{ canon_version }} in source metadata.version.');
+  }
+}
+
 async function validateSkillMarkdown(root, content, frontmatter, namespace, errors) {
   const type = frontmatter?.metadata?.type;
   const links = new Set(extractRelativeMarkdownLinks(content));
@@ -156,6 +174,11 @@ async function validateSkillMarkdown(root, content, frontmatter, namespace, erro
     errors.push(
       `Expected ${type} sections in template order: ${contract.order.slice(1).join(', ')}.`,
     );
+  }
+  try {
+    checkSkillSections(content, contract, errors);
+  } catch (error) {
+    errors.push(error.message);
   }
   let files = [];
   if (type === 'advisor') {
@@ -328,6 +351,8 @@ export async function validateSkillDir(skillDir, options = {}) {
       publisher === DEFAULT_SKILL_ORG &&
       namespace === DEFAULT_SKILL_NAMESPACE
     ) {
+      if (isPluginSkillContainer(container))
+        await checkCanonVersion(skillPath, frontmatter.metadata.version, errors);
       branding = skillTypes.get(frontmatter.metadata.type);
       if (branding && branding.emoji !== frontmatter.metadata.openclaw?.emoji)
         errors.push(`Expected Canon type emoji ${branding.emoji}.`);

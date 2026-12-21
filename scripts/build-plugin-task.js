@@ -68,11 +68,6 @@ async function packageSkills(root, tracked, revision) {
   const guides = [];
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
-  const shared = tracked.filter((file) =>
-    /^(definitions|guides|old\/(guides|standards)|references|standards|templates|values)\//.test(
-      file,
-    ),
-  );
   const documents = tracked.filter(
     (file) => path.basename(file) === 'SKILL.md' && isSelected(file, cloudConfig.skills),
   );
@@ -85,12 +80,10 @@ async function packageSkills(root, tracked, revision) {
       pathToFileURL(path.join(root, configFile)).href
     );
     guides.push(...skillGuides(root, directory, canon));
-    // An explicit empty list keeps only the skill's own files and materialized links.
-    if (!Array.isArray(config.copy) || config.copy.length > 0) {
-      const missingCopy = shared.find((file) => !isSelected(file, config.copy));
-      if (missingCopy) {
-        throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
-      }
+    if (!Array.isArray(config.copy) || config.copy.length) {
+      throw new Error(
+        `${configFile}: use copy: [] and mirror shared resources with relative symlinks.`,
+      );
     }
     const uncovered = tracked.find(
       (file) =>

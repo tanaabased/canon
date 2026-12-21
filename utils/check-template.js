@@ -91,7 +91,7 @@ export default function checkTemplate(
       )
         fail(start, 'Include one relative template path ending in .mtpl.txt on this line.');
 
-      includes.push({ name, start });
+      includes.push({ name, start, required: !condition });
     } else if (verb === 'if') {
       if (condition !== undefined) fail(start, 'Do not nest conditions.');
       condition = { start, named };
@@ -136,5 +136,5 @@ export default function checkTemplate(
       fail(start, name + ': ' + error.message);
     }
   }
-  return includes.map(({ name }) => name);
+  return includes;
 }

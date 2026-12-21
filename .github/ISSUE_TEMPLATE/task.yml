@@ -1,8 +1,8 @@
 # canon-template: task.yml.mtpl.txt
 # canon-partials: []
 # managed-by: tanaab/canon
-# source: templates/task.yml.txt
-# version: 0.16.0-41-g3e3c091
+# source: templates/task.yml.mtpl.txt
+# version: 0.16.0-89-g7508422
 name: Task
 description: Request a specific piece of work, such as research, maintenance, or a report.
 type: task

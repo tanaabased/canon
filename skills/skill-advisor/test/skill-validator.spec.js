@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { skillTypes } from '../lib/skill-contract.js';
 import { validateSkillDir } from '../lib/skill-validator.js';
 import { readTemplate } from '../../../utils/check-template.js';
-import { templateBody } from '../../../utils/template-format.js';
+import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
+import { templateBody, templateSelections } from '../../../utils/template-format.js';
 import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 
 const advisor = fileURLToPath(new URL('../', import.meta.url));
@@ -65,6 +66,24 @@ describe('skill advisor validation', () => {
     await writeSkill();
     assert.deepEqual(await check(), []);
     assert.deepEqual((await validateSkillDir(advisor)).errors, []);
+  });
+
+  it('should distinguish Canon source versions from distributed skills', async () => {
+    await writeSkill();
+    await writeFile(path.join(dir, 'build.config.js'), await read('build.config.js'));
+    assert.deepEqual(await check(), []);
+    const stamped = example.replace('{{ canon_version }}', '0.20.0');
+    for (const content of [example.replace(/^ {2}version: .*\n/m, ''), stamped]) {
+      await writeSkill(content);
+      assert.match((await check()).join(), /source metadata.version/);
+    }
+    const inventory = path.join(dir, 'rendered-files.json');
+    await writeFile(inventory, '[]');
+    assert.match((await check()).join(), /Expected SKILL.md in rendered-files/);
+    await writeFile(inventory, '[{"path":"SKILL.md"}]');
+    assert.deepEqual(await check(), []);
+    await writeSkill();
+    assert.match((await check()).join(), /stamped metadata.version/);
   });
 
   it('should check links inside an operation guide without inheriting its metadata', async () => {
@@ -168,8 +187,18 @@ describe('skill advisor validation', () => {
         review: ['Modes', 'Scope', 'Method', 'Review', 'Output'],
         generic: ['Modes', 'Workflow'],
       };
+      const source =
+        type === 'advisor' ? await read('SKILL.md') : await read('../repo-review/SKILL.md');
       const body = required[type]
-        .map((heading) => '## ' + heading + '\n\nCheck the issue.')
+        .map((heading) => {
+          const title = '## ' + heading + '\n';
+          if (
+            (type === 'advisor' && ['Modes', 'Review', 'Normalize'].includes(heading)) ||
+            (type === 'review' && heading === 'Modes')
+          )
+            return title + source.split(title)[1].split('\n## ')[0].trimEnd();
+          return title + '\nCheck the issue.';
+        })
         .join('\n\n');
       const header = example
         .split('# Issue Summary')[0]
@@ -178,6 +207,10 @@ describe('skill advisor validation', () => {
         .replace('🤖', contract.emoji);
       let skill = header + '# Issue Summary\n\n' + body;
       if (type === 'advisor') {
+        skill = skill.replace(
+          '# Issue Summary',
+          source.match(/<!--\ncanon-template:[\s\S]*?-->/)[0] + '\n\n# Issue Summary',
+        );
         skill = skill.replace(
           '## Workflow\n\nCheck the issue.',
           '## Workflow\n\nRead the [guide](./guides/issue-summary.md).',
@@ -304,6 +337,33 @@ describe('skill advisor validation', () => {
     );
   }
 
+  it('should reject lost modes and procedures even when their markers disappear', async () => {
+    dir = path.join(root, 'skill-advisor');
+    const host = await read('agents/openai.yaml');
+    const skill = await advisorFixture();
+    await mkdir(path.join(dir, 'guides'), { recursive: true });
+    await writeFile(
+      path.join(dir, 'guides/skill.md'),
+      '---\nstandard: skill\nowner: skill\ntags: [skill, discovery, adoption]\n---\n# Write a skill\n## Rules\nCheck it.',
+    );
+    await writeSkill(skill, host);
+    assert.deepEqual(await check(), []);
+    for (const mode of ['write', 'review', 'normalize']) {
+      const row = skill.split('\n').find((line) => line.startsWith('| `' + mode + '`'));
+      await writeSkill(skill.replace(row, '') + '\n```\n## Modes\n' + row + '\n```\n', host);
+      assert.match((await check()).join(), new RegExp('Missing required mode in Modes: ' + mode));
+    }
+    for (const mode of ['review', 'normalize']) {
+      const name = 'skill-' + mode + '-procedure.md.mtpl.txt';
+      const block = templateBody(await read('templates/' + name)).trim();
+      const missing = skill.replace(block, '');
+      await writeSkill(missing, host);
+      assert.match((await check()).join(), /Expected skill-.*-procedure/);
+      await writeSkill(missing.replace('  - ' + name + '\n', ''), host);
+      assert.match((await check()).join(), /Missing required canon-partials entry/);
+    }
+  });
+
   it('should check every primary guide in Types and reject ambiguous selections', async () => {
     dir = path.join(root, 'skill-advisor');
     const host = await read('agents/openai.yaml');
@@ -411,18 +471,32 @@ describe('skill advisor validation', () => {
     assert.match((await check()).join(), /guide topics/);
   });
 
+  it('should validate every Canon source skill and its build starter', async () => {
+    const marker = templateBody(await read('templates/build.config.js.mtpl.txt')).split('\n\n')[0];
+    for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
+      const directory = path.dirname(path.resolve(advisor, '..', file));
+      const content = await read('../' + file);
+      const { type, version } = parseSkillFrontmatter(content).metadata;
+      assert.equal(templateSelections(content)?.parent, skillTypes.get(type).parent, file);
+      assert.equal(version, '{{ canon_version }}', file);
+      const { errors } = await validateSkillDir(directory);
+      assert.deepEqual(errors, [], file + ': ' + errors.join(', '));
+      const config = await readFile(path.join(directory, 'build.config.js'), 'utf8');
+      assert.ok(config.startsWith(marker + '\n'), file);
+      const build = await import(path.join(directory, 'build.config.js'));
+      assert.deepEqual(build.default.copy, [], file);
+    }
+  });
+
   it('should keep the fixed advisor sections in sync with the advisor template', async () => {
     const template = assembledTemplate('advisor');
     const skill = await read('SKILL.md');
-    const advisors = [
-      skill,
-      await read('../changelog-advisor/SKILL.md'),
-      await read('../github-action-advisor/SKILL.md'),
-      await read('../guide-advisor/SKILL.md'),
-      await read('../markdown-card-advisor/SKILL.md'),
-      await read('../readme-advisor/SKILL.md'),
-      await read('../template-advisor/SKILL.md'),
-    ];
+    const advisors = [];
+    for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
+      const content = await read('../' + file);
+      if (parseSkillFrontmatter(content).metadata.type === 'advisor') advisors.push(content);
+    }
+    assert.ok(advisors.length);
     function section(text, heading) {
       return text
         .split('## ' + heading + '\n')[1]
