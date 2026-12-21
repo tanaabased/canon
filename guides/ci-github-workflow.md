@@ -65,13 +65,11 @@ Choose files for the results the project needs. An additional gate can have its 
 
 ### Release composition
 
-Use `release.published` when publication of a reviewed GitHub Release is the approval step. Rehearse preparation and native dry runs on pull requests without publication credentials or external writes.
+Use the [release policy](../standards/releases.md) to identify the approval event and destinations. For a reviewed GitHub Release, trigger on `release.published`. Rehearse preparation and native dry runs on pull requests without publication credentials.
 
-Give each destination its own job, credentials and retry boundary. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub`, `publish-plugin` / `Publish Codex plugin` and `publish-repo` / `Publish repo`. Treat repository synchronization as a peer destination.
+Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub`, `publish-plugin` / `Publish Codex plugin` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
 
-Check out the event SHA with full history in every publication job. Pass the tested artifact through to publication. Check which destinations succeeded before retrying a partial release.
-
-For npm trusted publishing, verify the repository, workflow filename, runner, client and registry permissions for both publication and channel updates. Grant `id-token: write` to the publishing job. Check the [publish-npm contract](https://github.com/tanaabased/actions/blob/main/publish-npm/README.md) before removing token inputs. Keep token authentication where the registry or client requires it. Preserve credentials still needed by other destinations.
+Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. Rehearse with its native dry run. There is no separate validation hook between stamping and sync.
 
 ## Examples
 

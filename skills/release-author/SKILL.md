@@ -31,9 +31,8 @@ Use this skill to assess release readiness without changes, or to prepare a rele
 Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
 
 - **Always:** [Verification Boundaries](./old/standards/verification-boundaries.md).
-- **Before assessing readiness or preparing a release:** [Release approval](./old/standards/release-composition.md#release-approval).
+- **Before assessing readiness or preparing a release:** [Releases](./standards/releases.md).
 - **Before assessing or preparing release text:** [Documentation Standards](./old/standards/docs-authoring.md) and [changelog entry guide](./guides/docs-changelog.md).
-- **Before selecting npm channels:** [Release Destinations — npm Release Channels](./references/release-destinations.md#npm-release-channels).
 - **Before authoring issue-backed commits:** [Commit Subjects](./guides/work-commit-subject.md).
 
 ## When to Use
@@ -112,9 +111,9 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 3. Inspect the root package, any workspace manifests, relevant package versions, matching tags, `CHANGELOG.md`, and `.github/workflows/release.yml`.
 4. Use `$tanaab-changelog-advisor` to update the unreleased changelog entries when they are incomplete for the upcoming release.
 5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./guides/work-commit-subject.md) for issue-backed commits.
-6. Choose the release tag: explicit user version wins; otherwise default to patch, use minor for meaningful user or developer additions, and reserve major for explicit or unusually large incompatible changes.
+6. Choose the release tag using [Versions and approval](./standards/releases.md#versions-and-approval).
 7. Confirm the proposed tag does not already exist on the remote before creating the release.
-8. Select GitHub status independently of the tag. Honor an explicit status choice; otherwise default a SemVer prerelease tag such as `v1.0.0-beta.2` to GitHub prerelease and any other tag to regular Latest. Never invent a prerelease suffix automatically, and reject a request to make a GitHub prerelease Latest.
+8. Apply the explicit GitHub status or use the [channel defaults](./standards/releases.md#channels). Explain the expected npm channel when applicable.
 9. Extract the release body from the current unreleased changelog block, preserving useful `###` subsections and bullets while stripping the tokenized release heading.
 10. Create the GitHub Release draft with `gh release create <tag> --target <target-branch> --title <tag> --draft --notes-file <file>`. Add `--prerelease --latest=false` for a GitHub prerelease, `--latest` for regular Latest, or `--latest=false` for regular non-Latest, regardless of SemVer syntax.
 11. Read back the draft's target branch, draft flag, title, prerelease flag, and body source with `gh release view <tag> --json targetCommitish,isDraft,name,isPrerelease,body`. A draft cannot report `isLatest: true`; record the selected Latest intent for the publication handoff. After publication, verify the resulting GitHub `isLatest` and `isPrerelease` fields through the release node in GraphQL (the `gh release view` JSON fields do not include `isLatest`). If publication is left to a human, make this a handoff check rather than claiming it was already verified.
@@ -123,7 +122,6 @@ Resolve intent before acting: readiness questions and next-tag verification foll
 
 - For release preparation, draft is the default because publication is the review gate that triggers repos using `release.published`.
 - Use tag and title equality exactly: `v0.2.1` tag means `v0.2.1` title.
-- SemVer tags supply only the default GitHub status: ordinary tags default to regular Latest, and prerelease-suffixed tags default to GitHub prerelease and non-Latest. An explicit GitHub status choice overrides that default; no first-release exception applies. See [npm publishing signals](./references/release-destinations.md#npm-release-channels) for how published GitHub status selects npm tags.
 - [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md) owns release-time package stamping; its project-specific commands stamp additional manifests after the draft is published.
 - For `prepare-release`-backed repos, the release tag should be the semver-valid value consumed by `github.event.release.tag_name`.
 - Do not assume that the single-package `prepare-release` contract covers multiple publishable workspaces; require explicit repo-local release wiring before using it for that shape.
