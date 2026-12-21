@@ -139,6 +139,7 @@ test -n "$(./dist/my-script.sh --version)"
 - Run targeted `shellcheck` or the closest equivalent when the repo maintains shell as a real surface.
 - Confirm failures are actionable and destructive or nonsensical targets are rejected early.
 - Confirm Leia-backed examples stay focused on observable shell contract behavior and keep one scenario per README.
+- When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
 - Run each changed scenario using the repository’s installed Leia version.
 - Confirm PowerShell coverage remains portable or opportunistic unless Windows CI was explicitly requested; if requested, confirm the workflow uses a versioned Windows runner label rather than `windows-latest`.
 

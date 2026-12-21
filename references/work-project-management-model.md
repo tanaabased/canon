@@ -38,6 +38,12 @@ A GitHub Projects board is optional. A linked pull request can close its issue w
 | Blocking                   | Dependencies or `blocked` label      | None          | Use dependencies for GitHub task blockers and document external blockers                    |
 | Classification and intake  | Canonical repository labels          | None          | Use the approved vocabulary without duplicating issue type, fields, state, or relationships |
 
+### Fallback values
+
+Use the [task estimation criteria](./work-task-estimation.md) and the keys above. Native values take precedence. Keep Work size distinct from GitHub's Effort field. Type, fields and labels are separate from GitHub Projects board configuration.
+
+A change to the meaning or representation of `tanaab/task-metadata/v2` requires a new version. Compare native, partial and fallback cases against the [fixture corpus](./work-task-management-fixtures.md) when changing Task Author or Project Author.
+
 ## Organization schema
 
 The [task management schema](./work-task-management-schema.json) specifies the managed fields, options, colors, issue types, and type pinning. Managed fields are visible to organization members and repository collaborators with read access or greater. Single-select option colors project Tanaab brand and status colors onto GitHub’s fixed palette.

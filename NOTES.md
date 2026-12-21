@@ -1,9 +1,33 @@
 # CANON NOTES
 
-- FINISH MIGRATION 1
-  - start from status report?
-
 - POST MIGRATION REVIEW
+  - STANDARDS
+    - figure out standards format
+      - introduce global standards?
+      - how do definitions work?
+
+    - standards compliance skill?
+      - works like revewier skill?
+      - global standards docs?
+      - standards use defintions
+      - definition extraction skill?
+
+    - define, populate and formalize standards
+    - create standard advisor skill?
+    - standards compliance review skill?
+
+    - canon standard?
+      - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
+    - we use github
+    - we use google
+
+    - documentatin voice?
+    - globals?
+      - naming and organizaing things standards?
+        - database naming guide?
+
+  - clean up old material
+
   - bundled guide check
 
   - consolidate cli to just bun/ts based?
@@ -39,6 +63,7 @@
     - metadata on when skill is used eg model vs explicit?
 
     - skills
+      - skills should separate out testing?
       - should use upstream tags and owners|standard to fill their metadata?
       - current owner becomes scope or namespace or org?
       - gives us a good way to trace ownership and size?
@@ -53,33 +78,8 @@
     - do a pass on setup deps for all skills?
       - codex tools, clawhub etc?
 
-- STANDARDS
-  - figure out standards format
-    - introduce global standards?
-    - how do definitions work?
-
-  - standards compliance skill?
-    - works like revewier skill?
-    - global standards docs?
-    - standards use defintions
-    - definition extraction skill?
-
-  - define, populate and formalize standards
-  - create standard advisor skill?
-  - standards compliance review skill?
-
-  - canon standard?
-    - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
-  - we use github
-  - we use google
-
-  - documentatin voice?
-  - globals?
-    - naming and organizaing things standards?
-      - database naming guide?
-
 - NEW SKILLS
-  - repo release skill
+  - repo release skill or merge into release author?
   - clawhub release skill
 
   - create PR skill?

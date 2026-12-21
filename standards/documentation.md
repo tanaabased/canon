@@ -1,7 +1,7 @@
 ---
 id: docs
 tags: [docs, readme, changelog, markdown, vitepress, templating, api]
-status: todo
+status: in-progress
 ---
 
 # Documentation
@@ -10,12 +10,22 @@ status: todo
 
 Documentation governs what a reader needs to know, where to put that information, and how we express it. It covers the choice to add, update, or remove a README, guide, reference, or other explanation.
 
-## Notes to organize
+## Documentation style
 
-### Migration candidates
+Follow explicit user direction, then the target repository's house style, then this default. Apply the same voice across contributors. Read any voice guide the repository selects.
 
-Open questions for Canon #144. Exclude these proposals from compliance checks.
+- Lead with what the reader can do or needs to know. Use familiar words, active verbs, normal sentence capitalization and exact product names. Name the tool performing the action.
+- Use short paragraphs, lists for steps and tables for lookup. Explain the consequence of a failure and the next supported action. Distinguish configured, accepted, executed and verified outcomes.
+- Use backticks for literal commands, flags, identifiers, paths, package names and version ranges. Preserve code, directives, quotes, link targets, release history and required formats. In code comments, including JSDoc and fenced examples, use lowercase prose and uppercase proper names. Preserve literal identifiers and required tags exactly.
 
-- **Reader need and placement.** Compare archived Docs Authoring and the README guide with VitePress pages and generated API references. What change in a reader’s task justifies new text? Keep one maintained explanation where readers can find it. Permit a brief local instruction when a portable guide must stand alone. Edit the source of generated content.
-- **Comment casing.** Compare Inline Code and API Docs with source comments, JSDoc and fenced examples. Should ordinary comment prose be lowercase in all three? Preserve literal names, commands, directives and tags. Revisit the archived all-caps rule for proper names separately. Testing owns behavior labels.
-- **Links.** Which links let readers follow the same instructions in a checkout, a packaged skill and a portable copy? A moved guide can break all three. Check the destination from each reader’s starting point.
+## Reader need and placement
+
+Add or move text only for an unmet reader task, decision or concrete mistake. Check existing help, docs, schemas, diagnostics and examples first. Correct inaccurate claims and leave clear passages alone. A code change alone needs no new prose or justification.
+
+Keep installation, configuration, use, recovery and consequential limitations in product documentation. Maintain complete references where readers need lookup. Update generated material through its source. Keep implementation invariants with the code and scenario-specific rationale with the executable example that demonstrates it. Leave temporary debugging and validation history in the pull request.
+
+Give each explanation one maintained home. Prefer a correction, deletion or contextual link to another copy. Preserve navigation when moving content. Repeat the minimum needed for standalone use in a portable guide.
+
+## Compatibility and links
+
+Describe the project's actual support commitments. Link to maintained upstream guidance and check that the installed release supports the behavior. Read current versions from project declarations. State a minimum or range when it affects a decision. Preserve pins for reproducibility, release history, audit evidence and versioned portable resources. Check relative links from each supported location.

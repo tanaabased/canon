@@ -97,7 +97,7 @@ Use the boundary each assertion exercises, even in a mixed file. A component can
 
 Keep the test with the subsystem, using the existing suite's language and conventions. Reserve root-level coverage for root-owned behavior or intentional cross-package tests. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
 
-If separate selection is useful, choose patterns that avoid double execution. A broad `**/*.spec.ts` pattern also matches `**/*.component.spec.ts`. Check the exclusions as well as the includes. Check any platform-specific suite separately. A test that asserts file permissions may belong in a native OS suite even when the rest of the subsystem is portable. Keep existing build and fixture preparation when running a subset.
+If separate selection is useful, choose patterns that avoid double execution. A broad `**/*.spec.ts` pattern also matches `**/*.component.spec.ts`. Check the exclusions as well as the includes. Check any platform-specific suite separately. A test that asserts file permissions may belong in a native OS suite even when the rest of the subsystem is portable. For expensive suites, allow focused selection through the existing runner. Preserve build and fixture preparation for subsets and full coverage at the designated gate.
 
 ## Examples
 

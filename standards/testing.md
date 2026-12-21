@@ -26,7 +26,7 @@ A product can need several levels. Test a CLI's option precedence in isolation, 
 
 Derive expectations from the contract independently of the implementation and mocked answers. Keep a case when it exposes a meaningful failure that other checks miss at a reasonable cost. Preserve distinct safety and failure paths when consolidating tests. A new function alone doesn't require a new test.
 
-Use the project's effective suite. For new JavaScript and TypeScript units and non-framework components, prefer Mocha and `node:assert/strict`. Name Mocha cases and executable scenario assertions with a lowercase `should` phrase describing the expected behavior. Keep setup comments distinct where the runner allows it.
+Use the project's effective suite. For new JavaScript and TypeScript units and non-framework components, prefer Mocha and `node:assert/strict`. Use `c8` when coverage reporting or enforcement is needed. Name Mocha cases and executable scenario assertions with a lowercase `should` phrase describing the expected behavior. Keep setup comments distinct where the runner allows it.
 
 ## Consumer runtime
 
@@ -34,10 +34,14 @@ Test the prepared artifact outside the source checkout under the runtime promise
 
 Use the smallest check that proves the claim for each supported interface. A Bun test harness can launch a Node CLI. The CLI must actually run under Node for that result to establish Node compatibility. Keep runtime setup with the workflow and concrete checks with the product guide.
 
-## Notes to organize
+## Selecting checks
 
-### Migration candidates
+Run the narrowest reliable checks for the affected behavior and consumers. Broaden when a separate risk, repository rule or request calls for it. Preserve required gates. Reuse results until the relevant inputs change. Honor explicit selections and report zero matches. Distinguish focused local results, full suites and hosted runs.
 
-Open questions for Canon #144. Exclude these proposals from compliance checks.
+Judge each assertion by what it proves. A parsed workflow can establish permissions and a package listing can establish file presence. Neither proves the program runs. Retain static checks for concrete gaps in existing validation. Avoid snapshots of incidental wording, ordering or implementation details.
 
-- **Evidence.** Compare Verification Boundaries and Recorded Responses. Which claims require a fixture or an installed host? A package listing cannot prove a plugin loads. Retain narrow structural checks for exact invariants. Distinguish local results, recorded evidence and hosted runs.
+A replay verifies local handling of recorded data. It cannot establish current provider compatibility, model judgment or host behavior. Exercise each supported adapter when shared configuration can be interpreted differently, including omitted, explicit, invalid and unavailable inputs.
+
+## Keeping useful coverage
+
+Before removing a check, identify the failure it catches. Preserve meaningful protection for identity, authorization, destinations, duplicate effects, uncertain outcomes, protocol and platform differences. Retire redundant or obsolete cases and explain any deliberate gap when the cost exceeds the risk. Resolve conflicting expectations against the intended contract. Speed alone cannot determine value.

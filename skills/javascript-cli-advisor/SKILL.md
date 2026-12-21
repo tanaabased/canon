@@ -72,7 +72,7 @@ Find command names in `package.json` bin mappings, workspace manifests, document
 
 Compare the source and shipped entrypoints with their package metadata, supported runtime and examples. Treat generated files as evidence and correct their source. Check for duplicated option logic, overloaded entrypoints, misplaced internals and stale public claims. Preserve aligned behavior. Extract a parser or renderer when it removes conflicting implementations. Split commands only for distinct public interfaces.
 
-Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Apply the [preferred tool assessment](./old/standards/tool-selection.md#preferred-tool-assessment) to Leia and `run-leia` where applicable. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
+Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
 
 ## Review
 

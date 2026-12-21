@@ -74,6 +74,7 @@ Use the package that owns the site build unless a different directory is specifi
 ### Page and theme
 
 - Prefer VitePress 1 and SCSS for new sites. Extend the existing theme locally. For a new Tanaab site, start with [Tanaab Theme](https://github.com/tanaabased/theme). For other sites, consider [Default Plus](https://github.com/lando/vitepress-theme-default-plus). Preserve an established project theme.
+- Check the active theme, base theme, local registrations and existing pages for reusable components before adding page-specific code. Keep a one-off demo local only when removing the page would also remove the need for it.
 - Use styled Markdown, semantic HTML and existing accessible components before adding wrappers or CSS. Keep one-off content with the page. Put repeated layouts, branded treatments and shared styles in the theme. Use existing tokens and keep overrides local.
 - Configure plugins and register site-specific components in the site or local theme. When a change affects the defaults or public imports of a theme used by other sites, make it in the theme package and verify it from a consumer. Keep reusable interaction, keyboard behavior and accessibility in the component. Avoid defining widgets in Markdown or forking a theme to change one page.
 

@@ -79,11 +79,13 @@ Use the package that owns the source file unless another target directory was sp
 
 Distinguish missing values from valid values such as `0`, `false` or an empty string. Apply defaults only where the contract allows them. Preserve synchronous and asynchronous failure behavior, including rejection, cancellation and recovery where applicable.
 
-In TypeScript, give public inputs and results explicit types. Narrow uncertain external values from `unknown` before use. Prefer inference for clear locals. In JavaScript, keep the same runtime checks and use JSDoc where the contract would otherwise be unclear. Types alone cannot validate data from a file or request.
+In TypeScript, give public inputs and results explicit types. Narrow uncertain external values from `unknown` before use. Prefer inference for clear locals. In JavaScript, keep the same runtime checks and use [JSDoc](./docs-code-comments.md#api-comments) where the contract would otherwise be unclear. Types alone cannot validate data from a file or request.
 
 ### Effects and mutation
 
 Prefer `const` and a short sequence of transformations. Preserve caller-owned values by default. Copy only what must change, including nested values if necessary. If callers rely on an in-place update or a returned reference, preserve that behavior and document it.
+
+For deep merges with explicit array strategies, consider [`@tanaab/merge` 1.x](https://github.com/tanaabased/merge/blob/main/README.md). It mutates its target and `replace` merges arrays by index. Check those semantics against the caller's expectations. Use ordinary spread for shallow composition.
 
 Keep filesystem, clock, network and environment access at the edge. Pass the relevant data into a decision when it can be tested independently. A small adapter can perform its own I/O. Introduce an extra abstraction only when it helps isolate an actual dependency.
 

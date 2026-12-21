@@ -26,13 +26,17 @@ A sub-issue owns part of its parent’s outcome. A milestone groups issues aroun
 
 Work size 13 warrants an explicit assessment of whether to split. Size 21 normally calls for a split. Complexity informs the decision. The deciding factor is whether smaller results can be assigned and verified independently. Estimates never authorize changes.
 
+## Authority and evidence
+
+Use the explicitly selected repository and issue, or verify one unambiguous project binding. A directory name alone cannot identify a GitHub target. Drafts and previews are read-only. A clear instruction can authorize the specified change without a second confirmation. Assignment, implementation, schema changes and publication each need authority for that effect.
+
+Keep credentials, private context and restricted values out of public text and reports. Use the project's private reporting route for sensitive vulnerabilities. Preserve useful evidence in a safe form.
+
+Verify the result at the exact target. Report partial and uncertain outcomes separately. Reconcile an uncertain write before retrying. Never widen permissions or change definitions to compensate for a failed update.
+
 ## Completion
 
 - When work requires a repository change, the task is complete once the linked pull request has merged into the default branch and the issue is closed as completed.
 - When work requires no repository change, closing the issue as completed is enough.
 
-### Migration candidates
-
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Authority and completion.** Compare the project mapping, Task Management Contract and the completion notes above. What evidence should task intake, project changes and PR handoffs preserve when an effect is uncertain? Check the exact target before retrying. Keep provider commands with each operation and preserve the path for work without a repository change.
+Closing an issue as a duplicate or as not planned does not establish delivery. A queued check or an accepted request alone cannot prove completion.

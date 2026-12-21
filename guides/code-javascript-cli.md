@@ -150,6 +150,7 @@ test -n "$(my-cli --version)"
 - Confirm help output, version output, and maintained examples remain the primary documentation surface for user-facing CLI behavior.
 - Confirm help output, including dimmed optional usage placeholders and dimmed displayed default annotations, plus env precedence, repeatable-option behavior, and `SCRIPT_VERSION` shape match [the output conventions](./code-cli-output.md) when those surfaces changed.
 - Confirm Leia-backed examples stay focused on observable CLI contract behavior and keep one scenario per README.
+- When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
 - Run each changed scenario using the repository’s installed Leia version.
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.

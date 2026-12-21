@@ -4,7 +4,7 @@ Canon 0.20 moves existing guidance into a form that a person can use from a repo
 
 ## 0.20.0-beta.1 — Ready to pilot
 
-Complete all nine [standards](../standards/): Agents, CI, Coding, Documentation, Releases, Reviews, Skills, Testing, and Work. For each domain, a reader should be able to identify the choices Tanaab makes, where they apply, and which guides carry them out. Reconcile the existing decisions in [the archive](../old/standards/) before marking each standard `complete`.
+Review the [standards](../standards/), including the global naming and project conventions. For each domain, a reader should be able to identify the choices Tanaab makes, where they apply, and which guides carry them out. Check the decisions against their downstream consumers before marking each standard `complete`.
 
 Choose the guides and skills by walking through ordinary changes on the critical repositories. Canon and Agent System are useful first pilots. Add a product repository such as devtool to check whether the same guidance works outside plugin maintenance. Confirm the critical repo list before judging coverage. Aim for a usable path on most of that list.
 
@@ -17,13 +17,13 @@ Choose the guides and skills by walking through ordinary changes on the critical
 | Maintain an action or workflow | Include GitHub Action Advisor for changes to an action itself. Use GitHub Workflow Advisor and the pull-request checks guide for the workflow that runs tests. Exercise both sides on a representative change.                                            |
 | Package and release a change   | Include Codex Plugin Advisor, Release Author, and the guides for the plugin and its release workflow. Retain Cloud Reader Format Probe to check what the packaged skill can actually read.                                                                |
 
-Start each guide from its archived counterpart where one exists. Promote a stub from [todo](../todo/) into [guides](../guides/) when it is ready for review. A beta advisor ships with a reviewed, complete guide. Operations can use the relevant guides while keeping their execution steps in the skill. Prefer Agent System for supported work and preserve a usable path for contributors working without it.
+Promote a stub from [todo](../todo/) into [guides](../guides/) when it is ready for review. A beta advisor ships with a reviewed, complete guide. Operations can use the relevant guides while keeping their execution steps in the skill. Prefer Agent System for supported work and preserve a usable path for contributors working without it.
 
 Beta 1 is ready when the standards are accepted and the proposed pilot changes can run against the beta package. Check one advisor from first use through adoption, then make a second edit from the seeded guide. Check packaged guide access in Codex and OpenClaw. Vue Advisor, VitePress Docs Advisor, and most review skills can keep their existing behavior during this pilot.
 
 ## 0.20.0-beta.2 — Use it on real changes
 
-Use the beta on ordinary work in the selected repositories. Record where someone had to supply missing guidance, correct an agent, or recover a convention from an archived file. Fix those gaps first. Include a repository with its own contributor guidance so that adoption and a requested refresh both exercise local decisions.
+Use the beta on ordinary work in the selected repositories. Record where someone had to supply missing guidance, correct an agent, or recover a missing convention from project history. Fix those gaps first. Include a repository with its own contributor guidance so that adoption and a requested refresh both exercise local decisions.
 
 ## 0.20.0 — Reach parity
 

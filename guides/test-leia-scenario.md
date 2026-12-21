@@ -235,6 +235,8 @@ grep -E 'items: cli one,cli-two$' <<< "$output"
 
 ## Verification
 
+When recommending a runner or action change, [check the installed and compatible releases](../standards/reviews.md#tool-recommendations) of Leia or `run-leia`.
+
 For a safe local Bash scenario, run the selected README from the project root. Replace `items` with the actual scenario directory. Use the approved CI job when local execution is restricted.
 
 ```sh

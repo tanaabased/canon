@@ -12,6 +12,20 @@ This standard defines how advisors, operations and reviewers assess work, includ
 
 Report what you inspected, any coverage gaps and the evidence, impact and proposed correction for each finding. Review leaves the target unchanged. Normalization requires authorization and verification.
 
+## Verification
+
+State what was sampled, what could not be checked and how that limits the conclusion. Trust an owning operation's verified result for the effects it covers. Check again for an unmet criterion, a known defect, an explicit request or a consequential risk such as a silently dropped field. For delayed visibility, bound retries and distinguish a pending result from a failed write. A successful publication alone cannot prove installation or runtime activation.
+
+## Tool recommendations
+
+Assess only tools relevant to the requested work. Recommend a missing preferred tool or a newer compatible release when it offers a concrete benefit. Explain when behavior, compatibility, an intentional pin or migration cost warrants keeping the current choice.
+
+For version claims, distinguish what the project runs, the latest compatible release and the latest available release. Check actual usage, lockfiles and action refs against runtime and platform requirements. A declared range, a moving tag or a passing minimum version check alone cannot establish freshness.
+
+Use registry or release evidence for the selected channel, stable by default. Reuse each lookup within the review and cite the source and date. Respect offline requests. Mark missing evidence as unverified. Treat an incompatible upgrade as a separate migration.
+
+Group current tools together. For each proposed adoption or update, name the owner, current and proposed versions or usage, benefit, smallest change and targeted check. A recommendation grants no permission to install, edit lockfiles, migrate or publish.
+
 ## Standards compliance
 
 Set `global: true` in a standard’s front matter when every standards compliance review should consider it. Omit the field otherwise. The standard’s **Scope** determines which decisions apply to each target. Keep this flag on the standard alone.
@@ -21,12 +35,3 @@ Set `global: true` in a standard’s front matter when every standards complianc
 3. Apply only relevant rules and their exceptions. Exclude proposals under **Notes to organize**. A standard with only a scope and notes supplies no requirements yet. If rules conflict, cite both and explain the decision needed. Report missing guidance as a coverage gap and continue independent checks.
 
 For example, a review of Work guidance checks commit subjects against Work and considers Naming and Projects. It can check how the guide names a command without inspecting every other command in the project.
-
-## Notes to organize
-
-### Migration candidates
-
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Coverage.** Compare the archived Review Standard and Review Reports with advisor reviews and Repo Review. How should samples, unavailable inputs and skipped checks constrain a conclusion? Reuse evidence across concerns while retaining what each actually checked. Reserve collective comparisons for reviews with several contributors.
-- **Tool recommendations.** Compare the archived preferred tool assessment with CLI and plugin reviews. When a recommendation hinges on freshness, distinguish installed, compatible and available versions. Otherwise a routine review can recommend a breaking upgrade. Keep offline evidence visibly limited and avoid a registry sweep for an unrelated change.

@@ -68,9 +68,10 @@ Destinations are relative to the package that owns the component, tests or docs 
 
 - Prefer native controls. Keep accessible names, keyboard behavior, focus and announced state consistent with what users see. Give related controls and panels unique IDs across instances.
 - Use `<template>`, `<script setup>` and, when needed, `<style scoped lang="scss">` in that order. In TypeScript use `lang="ts"`, typed props and emits, and `import type` for types. Keep existing JavaScript components in JavaScript.
+- Keep templates declarative. Move computed state and helpers into the script. Use JSX or render functions when the project or behavior calls for them.
 - Reuse theme tokens and classes. Keep component-specific layout and state styles local. Extract shared behavior into a composable or child component when the same responsibility recurs.
 - Cancel or ignore stale async results after a newer request or unmount. Clean up listeners and timers. Keep essential interactions usable if an enhancement fails.
-- Match the [playground schema](https://github.com/tanaabased/component-playground/blob/main/docs/reference.md) to the public component. Use real prop names, types, defaults and enum choices. Use text slots for plain content and reserve HTML slots for trusted examples. Document events and other behavior the controls cannot demonstrate.
+- Match the [playground schema](https://github.com/tanaabased/component-playground/blob/main/docs/reference.md) to the public component. Use real prop names, types, defaults and enum choices. Use text slots for plain content and reserve HTML slots for trusted examples. Document events and other behavior the controls cannot demonstrate. Try boolean and enum choices. Link new pages from the component index or sidebar.
 
 ## Examples
 
@@ -189,4 +190,8 @@ bunx vitepress build docs
 
 Open the page in a browser. Change the label to `Delivery` and edit the slot text. Check that the preview and generated usage agree, then paste the usage into another view that imports the component. Confirm the same result there. Reset the playground and check the defaults.
 
+For asynchronous behavior, finish controlled requests out of order and unmount while a request is pending. Check that stale results cannot change the visible state.
+
 Tab to each button and use Enter and Space. Check visible focus, the expanded state and that only the associated panel opens. A jsdom test cannot establish browser layout or keyboard behavior.
+
+For a published library, [build a consumer against the candidate tarball](./release-vue-library.md#consumer-build) to check public imports and styles.

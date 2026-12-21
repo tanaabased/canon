@@ -75,25 +75,7 @@ Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/
 
 ### Pull request lint gate
 
-A Bun project with a declared runtime, a lockfile and a `lint` script can run this as `.github/workflows/pr-linter.yml`. A failing lint command identifies the failing gate without waiting for the unit test matrix.
-
-```yaml
-name: Lint
-on:
-  pull_request:
-
-permissions:
-  contents: read
-
-jobs:
-  lint:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: tanaabased/actions/setup-bun@v1
-      - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bun run lint
-```
+Use the [lint and unit test examples](./ci-pull-request-checks.md#examples) when a Bun project runs those commands independently. A lint failure can then surface without waiting for the unit test matrix.
 
 ### Action test matrix
 

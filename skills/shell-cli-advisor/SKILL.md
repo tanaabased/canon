@@ -72,7 +72,7 @@ Find maintained Bash and PowerShell commands and wrappers from documented invoca
 
 Compare arguments, quoted spaces, empty values, option precedence, exit status, native streams, logging, help, version and safety guards across the supported platforms. Check for stale paths and duplicated branches. Preserve intentional platform differences, extract testable units and keep internals behind wrappers. Avoid style-only rewrites.
 
-Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Apply the [preferred tool assessment](./old/standards/tool-selection.md#preferred-tool-assessment) to Leia and `run-leia` where applicable. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
+Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
 
 ## Review
 

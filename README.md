@@ -26,7 +26,7 @@ canon-partials: [readme-catalog.md.mtpl.txt]
 
 ## Overview
 
-Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project. During migration, some skills still use the [previous standards](./old/standards/) and [previous guides](./old/guides/).
+Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project.
 
 - [Audit a project](./skills/repo-review/README.md#usage) for gaps between the README and the code.
 - [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.

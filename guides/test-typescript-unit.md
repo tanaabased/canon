@@ -82,7 +82,7 @@ When the risk is how real modules cooperate, use a component test. For a Vue int
 
 ### Assertions
 
-Check order, identity, mutation, exact wording or call counts only when the contract depends on them. For example, when a function promises to return the original array, use strict reference equality. A copy with identical contents would pass a deep comparison. A formatting function can own exact output. Its callers can check the relevant error code or context. For a reported version, compare with the declared version instead of a release literal or a pattern that accepts any version.
+Check order, identity, mutation, exact wording or call counts only when the contract depends on them. For example, when a function promises to return the original array, use strict reference equality. A copy with identical contents would pass a deep comparison. A formatting function can own exact output. Its callers can check the relevant error code or context. For a reported version, compare with the declared version instead of a release literal or a pattern that accepts any version. Use synthetic versions for propagation tests.
 
 Test the decision your adapter makes, such as whether to retry a failed call. Supply a controlled clock and assert the requested deadline instead of sleeping. Leave the dependency's own behavior matrix to its maintainers.
 

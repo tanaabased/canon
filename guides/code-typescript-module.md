@@ -84,13 +84,15 @@ Point editors and CI at the same configuration. Commit changes to the configurat
 ### Placement
 
 - Keep small capabilities flat. A single-purpose package can own its implementation and tests at the root. Preserve paths required by frameworks, package exports and established callers. TypeScript alone doesn't require a new `src/` directory.
-- Add role directories only when useful. Use `bin/` for user commands, `scripts/` for automation, `lib/` for orchestration, `utils/` for independent helpers and a local `test/` for grouped suites. A focused spec can live next to the source.
+- Add role directories only when useful. Use `bin/` for user commands, `scripts/` for automation, `lib/` for orchestration, `utils/` for independent helpers and a local `test/` for grouped suites. A focused spec can live next to the source. Move tests with the implementation. Keep grouped tests flat unless a distinct suite or fixture needs its own scope.
+- Keep import-only modules out of command directories. Directly executable scripts need a shebang and executable mode. Where root scripts distinguish internal commands from automation, use `-cli` and `-task` respectively before the source extension. Preserve established paths and tool conventions.
 - Move shared code only as far as its nearest common owner. Look for independent consumers or a shared contract that benefits from one implementation. Similar-looking code with different reasons to change can stay separate.
 
 ### Dependencies
 
 - Keep entrypoints thin. Let the outer layer choose host services and pass them into reusable code. Importing a parser should not start a command, read credentials or require a plugin host.
 - Use declared dependencies and public exports across package boundaries. Within a package, use direct local imports when routing them back through the public entrypoint would create a cycle. Investigate cycles for actual initialization failures or coupling before proposing a split.
+- Use existing lint rules for consequential import boundaries. Allow narrow exceptions where an entrypoint wires independent modules together. Use `node:` for supported Node built-ins.
 - Prefer static imports for dependencies the build must include. Follow the package's resolution conventions. Unless tooling specifies otherwise, group built-ins, third-party and local imports in that order, separating groups with a blank line and sorting each by binding name.
 
 ### Public interface
