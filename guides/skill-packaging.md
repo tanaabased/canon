@@ -73,6 +73,16 @@ export const canon = {
 };
 ```
 
+### Management metadata
+
+A managed copy of `guides/docs-changelog.md` distributed with Canon `0.20.0` keeps its original source path even if installed as `contributors/changelog.md`. Add these fields to its existing front matter.
+
+```yaml
+managed-by: tanaab/canon
+source: guides/docs-changelog.md
+version: '0.20.0'
+```
+
 ## Verification
 
 - Confirm the build configuration resolves its renderer and entrypoints from the target skill. Leave plugin-wide discovery settings unchanged.

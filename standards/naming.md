@@ -2,7 +2,7 @@
 id: naming
 global: true
 tags: [naming, terminology, identifiers, filenames]
-status: in-progress
+status: needs-review
 ---
 
 <!--
@@ -14,15 +14,18 @@ canon-partials: []
 
 ## Scope
 
-Readers should be able to find a command, package or file by the name they saw in the docs.
+Use names people can recognize in a catalog, a command and its documentation.
 
-- Files and public identifiers.
-- Catalogs, command help and documentation.
-- Repositories, packages and installed plugins.
+- **Names.** Check the [conventions for each surface](#names) before choosing an identifier.
+- **Renames.** Trace [who uses a name](#files-and-identifiers) and preserve [required spellings](#required-spellings).
+
+This global standard applies wherever a project names a file, package, plugin or public interface.
 
 ## Names
 
 <!-- canon-section: inventory -->
+
+Apply these conventions to new names. Check [required spellings](#required-spellings) before changing an existing name.
 
 | Surface             | Use                                                                         | Skills                                                                                                                                                                            | Guides                                                                                                                                             |
 | ------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -36,11 +39,11 @@ Readers should be able to find a command, package or file by the name they saw i
 
 <!-- canon-section: rules -->
 
-- Choose the shortest name that identifies the responsibility to its users.
-- Trace callers, links, generated copies and distributed artifacts before renaming an identifier. A display name can change independently of a public import or command.
+- **Name the responsibility.** Choose the shortest name that tells users what the thing does.
+- **Trace a rename to its callers.** Check imports, links, generated copies and distributed artifacts. Changing a display name need not change a public import or command.
 
 ## Required spellings
 
 <!-- canon-section: exceptions -->
 
-- Keep filenames and identifiers required by a host, framework, language or established surrounding convention. Preserve `SKILL.md` and published entrypoints.
+- **Preserve established names.** Keep filenames and identifiers required by a host, framework, language or surrounding convention. This includes `SKILL.md` and published entrypoints.

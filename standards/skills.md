@@ -1,7 +1,7 @@
 ---
 id: skill
 tags: [skill, discovery, adoption, metadata, templating, portability]
-status: in-progress
+status: needs-review
 ---
 
 <!--
@@ -13,22 +13,33 @@ canon-partials: []
 
 ## Scope
 
-This standard defines how all Canon skills identify themselves, respond to requests and change repositories. Skill templates, host metadata and validators must agree on the type so a skill is discoverable and checked against the right requirements.
+A skill’s name, instructions and installed resources must describe the same job.
+
+- **Discovery.** The [type](#types), [metadata](#metadata) and [companion files](#companion-files) tell hosts and readers what the skill does.
+- **Invocation.** [Modes](#modes) define the permitted effects. [Output](#output) defines how the result is presented.
+- **Guidance.** Advisors apply [primary guidance](#primary-guidance) and use [templates](#guided-template-processing) to produce artifacts.
+- **Distribution.** [Repository materials](#repository-materials), [guide adoption](#guide-adoption) and [versions](#versions) determine what a skill can install or refresh.
+
+These decisions govern Canon skills, their templates, validators and host integrations.
 
 ## Types
 
-| Type        | Responsibility                                              | Canon color     | OpenClaw emoji |
-| ----------- | ----------------------------------------------------------- | --------------- | -------------- |
-| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉             |
-| `operation` | Deliver a result for a specific target.                     | Pink `#db2777`  | 🤖             |
-| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎             |
-| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩             |
+<!-- canon-section: inventory -->
 
-Use the type to select Canon’s composer icon, Codex brand color and OpenClaw emoji. Preserve other publishers’ branding.
+Choose one of these four types by the job the user requests. The type sets Canon’s composer icon, Codex brand color and OpenClaw emoji. Preserve other publishers’ branding.
+
+| Type        | Use                                                         | Canon color     | OpenClaw emoji | Skills                                                                       | Guides                                                                               |
+| ----------- | ----------------------------------------------------------- | --------------- | -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul>     |
+| `operation` | Deliver a result for a specific target.                     | Pink `#db2777`  | 🤖             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an operation skill](../guides/skill-operation-authoring.md)</li></ul> |
+| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a review skill](../guides/skill-review-authoring.md)</li></ul>        |
+| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a generic skill](../guides/skill-generic-authoring.md)</li></ul>      |
 
 ## Modes
 
-Each skill opens with a **Modes** table linking each supported mode to its effect and instructions. The type template sets the required modes. Prefer these names when they fit. Use a more specific verb such as `publish` when it clarifies the effect.
+<!-- canon-section: rules -->
+
+**Make effects explicit.** Open each skill with a **Modes** table linking every supported mode to its effect and instructions. The type template sets required modes. Prefer these names when they fit. Use a specific verb such as `publish` when it clarifies the effect.
 
 | Mode        | Effect                                                      |
 | ----------- | ----------------------------------------------------------- |
@@ -36,13 +47,19 @@ Each skill opens with a **Modes** table linking each supported mode to its effec
 | `review`    | Inspect the target and report findings without changing it. |
 | `normalize` | Review, apply authorized corrections and verify the result. |
 
-Identify which modes support `preview`. A preview shows proposed changes and side effects without making them. Report unsupported modes before proceeding. Never substitute a write for a read-only request.
+Identify modes that support `preview`. A preview shows proposed changes and side effects without making them. Report unsupported modes before proceeding. Never substitute a write for a read-only request.
 
 ## Output
 
-Operations declare their default output and how to request alternatives. Output format never changes a mode’s permissions or effects.
+<!-- canon-section: rules -->
+
+**Keep permissions independent of format.** Operations declare their default output and how to request alternatives. Changing formats never changes a mode’s permissions or effects.
 
 ## Companion files
+
+<!-- canon-section: inventory -->
+
+These are the common files for a Canon skill. Add supporting resources as the task requires.
 
 | File                                                 | Scope   | Purpose                                                                       |
 | ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
@@ -53,50 +70,52 @@ Operations declare their default output and how to request alternatives. Output 
 
 ## Guided template processing
 
-Guides own template selection and destinations. Skills using templates directly own those decisions. Templates own rendering. Markers suggest a template among the task’s known resources and grant no authority to load other files.
+<!-- canon-section: rules -->
+
+**Let templates own rendering.** Guides select templates and destinations. A skill using templates directly makes those choices itself. Markers suggest a template among known resources and grant no authority to load other files.
 
 ## Primary guidance
 
-An advisor owns one independently useful change. Its primary guide and resources must let a human complete and verify the task without opening `SKILL.md`. The advisor finds targets, supplies those resources and applies the requested mode.
+<!-- canon-section: rules -->
 
-Split jobs with different triggers, permissions or recovery steps. Shared checks alone don’t require another advisor.
-
-Each target type requires one existing primary guide across all modes.
+- **Keep each advisor focused.** An advisor owns one independently useful change. Split jobs with different triggers, permissions or recovery steps. Shared checks alone do not require another advisor.
+- **Make the guide sufficient.** Use one existing primary guide per target type across all modes. A human must be able to complete and verify the task with that guide and its resources alone. The advisor finds targets, supplies resources and applies the requested mode.
 
 ## Repository materials
 
-Local files govern the work. Reviewing them grants no permission to change them. Setup requires approval, including explicit approval for each replacement of an unmanaged file.
+<!-- canon-section: rules -->
 
-Inventory ownership is independent of whether a file is required.
+**Respect local ownership.** Local files govern the work. A review grants no permission to change them. Setup requires approval, including explicit approval for each replacement of an unmanaged file. Whether a file is required is independent of who maintains it.
 
-- `starter` files belong to the repository and are excluded from managed updates.
-- `managed` files track a Canon baseline. Updates require a request and preserve compatible local edits.
+| Ownership | Update policy                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `starter` | The repository owns the file after setup. Exclude it from managed updates. Use this for strict JSON and other formats that cannot carry management metadata. |
+| `managed` | Track a Canon baseline. Update only on request and preserve compatible local edits.                                                                          |
 
 ### Management metadata
 
-A managed file carries all three fields. `source` is the original path from Canon’s root, even when the destination has a different name. `version` identifies the distributed package used as the baseline.
+Only managed copies carry all three fields. Use `managed-by: tanaab/canon`, the original Canon root-relative path as `source` even after a rename, and the distributed package version as `version`.
 
-```yaml
-managed-by: tanaab/canon
-source: guides/docs-changelog.md
-version: '0.20.0'
-```
-
-Append the fields to Markdown front matter when present. Otherwise use an HTML comment for Markdown or `#` comments for YAML, after any template marker. Preserve template markers independently of management. Starters omit these fields. Use a starter for formats such as strict JSON that can’t carry them.
+Append them to existing Markdown front matter. Otherwise use an HTML comment for Markdown or `#` comments for YAML after any template marker. Preserve template markers independently of management. See the [packaging example](../guides/skill-packaging.md#management-metadata).
 
 ## Guide adoption
 
-Any skill can package portable guides. Only skills that explicitly offer adoption can install them. A single-guide advisor can offer its primary guide. An operation can offer several.
+<!-- canon-section: rules -->
 
-For advisors supporting adoption, the nearest applicable `contributors/<subject>.md` within the repository governs the target. Use the bundled guide only when the repository guide is absent.
+- **Separate packaging from adoption.** Any skill can package portable guides. Only skills explicitly offering adoption can install them. A single-guide advisor can offer its primary guide. An operation can offer several.
+- **Use the nearest applicable guide.** For advisors supporting adoption, the closest applicable `contributors/<subject>.md` in the repository governs the target. Use the bundled guide only when the local guide is absent. Reading a guide requires no installation.
 
-The installed skill’s `portable/<subject>.md` is the [managed source](#repository-materials) for adoption and refresh. Reading an existing guide requires no installation.
+The installed skill’s `portable/<subject>.md` is the [managed source](#repository-materials) for adoption and refresh.
 
 ## Versions
 
-The build stamps `metadata.version` in `SKILL.md` with the Canon package version. Bundled resources share it. Keep source files unstamped. Only managed distribution copies carry [management metadata](#management-metadata).
+<!-- canon-section: rules -->
+
+**Stamp at build time.** The build stamps `metadata.version` in `SKILL.md` with the Canon package version. Bundled resources share it. Keep source files unstamped. Only managed distribution copies carry [management metadata](#management-metadata).
 
 ## Metadata
+
+<!-- canon-section: inventory -->
 
 Keep the public namespace in `name`. Store the following fields under `metadata` in `SKILL.md`.
 

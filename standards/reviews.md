@@ -1,7 +1,7 @@
 ---
 id: review
 tags: [review, audit, architecture, optimization, standards]
-status: in-progress
+status: needs-review
 ---
 
 <!--
@@ -13,26 +13,52 @@ canon-partials: []
 
 ## Scope
 
-This standard defines how advisors, operations and reviewers assess work, including Canon itself. The domain under review owns the criteria. Use the same evidence and reporting standards whether someone requests one concern or a whole repository.
+A review should tell readers what they can rely on and what still needs attention.
+
+- **Coverage.** Choose the [review](#review-types) that owns the question and distinguish [findings](#findings) from gaps.
+- **Evidence.** Check [verification](#verification) and [tool recommendations](#tool-recommendations) before proposing a change.
+
+These decisions apply to advisors, operations and reviewers, including reviews of Canon itself. The domain under review owns the criteria.
+
+## Review types
+
+<!-- canon-section: inventory -->
+
+Use these reviews for common questions. A skill can also define a review for a specific target.
+
+| Review               | Use                                                                                         | Skills                                                                             | Guides                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Advisor review       | Check one kind of artifact against its guide and applicable resources.                      |                                                                                    | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul> |
+| Repository review    | Combine applicable advisor reviews and check decisions shared across the selected surfaces. | <ul><li>[$tanaab-repo-review](../skills/repo-review/README.md)</li></ul>           |                                                                                  |
+| Standards compliance | Check shared decisions against the guidance and artifacts that apply them.                  | <ul><li>[$tanaab-standards-review](../skills/standards-review/README.md)</li></ul> |                                                                                  |
 
 ## Findings
 
-Report what you inspected, any coverage gaps and the evidence, impact and proposed correction for each finding. Review leaves the target unchanged. Normalization requires authorization and verification.
+<!-- canon-section: rules -->
+
+- **Keep reviews read-only.** Report proposed changes. Normalization requires authorization and verification.
+- **Show the evidence.** State the scope, sample and limits. For each finding, identify the evidence, impact and proposed correction. Count a shared cause once and name all affected targets.
+- **Separate gaps from defects.** Explain what could not be verified and how it limits the result. Continue independent checks. Report optional improvements separately from violations.
 
 ## Verification
 
-State what was sampled, what could not be checked and how that limits the conclusion. Trust an owning operation's verified result for the effects it covers. Check again for an unmet criterion, a known defect, an explicit request or a consequential risk such as a silently dropped field. For delayed visibility, bound retries and distinguish a pending result from a failed write. A successful publication alone cannot prove installation or runtime activation.
+<!-- canon-section: rules -->
+
+- **Verify the claim.** A successful publication alone cannot prove installation or activation. Reuse an owning operation’s verified result for the effects it covers.
+- **Recheck for a reason.** Check again for an unmet criterion, known defect, explicit request or consequential risk such as a silently dropped field. Bound retries for delayed visibility and distinguish a pending result from a failed one.
 
 ## Tool recommendations
 
-Assess only tools relevant to the requested work. Recommend a missing preferred tool or a newer compatible release when it offers a concrete benefit. Explain when behavior, compatibility, an intentional pin or migration cost warrants keeping the current choice.
+<!-- canon-section: rules -->
 
-For version claims, distinguish what the project runs, the latest compatible release and the latest available release. Check actual usage, lockfiles and action refs against runtime and platform requirements. A declared range, a moving tag or a passing minimum version check alone cannot establish freshness.
+- **Recommend a concrete benefit.** Assess only relevant tools. Explain why a preferred tool or newer compatible release would help, or why compatibility, behavior, an intentional pin or migration cost favors the current choice.
+- **Compare like with like.** Distinguish the running version, latest compatible release and latest available release. Check actual usage, lockfiles and action refs. A range, moving tag or passing minimum check alone cannot establish freshness.
+- **Make recommendations actionable.** For each change, name the owner, current and proposed usage or versions, benefit, smallest change and targeted check. A recommendation grants no permission to install, change lockfiles, migrate or publish.
 
-Use registry or release evidence for the selected channel, stable by default. Reuse each lookup within the review and cite the source and date. Respect offline requests. Mark missing evidence as unverified. Treat an incompatible upgrade as a separate migration.
-
-Group current tools together. For each proposed adoption or update, name the owner, current and proposed versions or usage, benefit, smallest change and targeted check. A recommendation grants no permission to install, edit lockfiles, migrate or publish.
+Use dated registry or release evidence for the selected channel, stable by default. Reuse each lookup within a review and group current tools together. Honor offline requests and mark missing evidence as unverified. Treat an incompatible upgrade as a separate migration.
 
 ## Standards compliance
 
-Use `tanaab-standards-review` to check whether Canon's guides, skills and other consumers follow the decisions that govern them, including applicable global standards.
+<!-- canon-section: rules -->
+
+- **Check the governing decisions together.** Use [$tanaab-standards-review](../skills/standards-review/README.md) to compare consumers with their governing standards, including applicable global standards.

@@ -1,7 +1,7 @@
 ---
 id: docs
 tags: [docs, readme, changelog, markdown, vitepress, templating, api, standards]
-status: in-progress
+status: needs-review
 ---
 
 <!--
@@ -13,23 +13,31 @@ canon-partials: []
 
 ## Scope
 
-Documentation governs what a reader needs to know, where to put that information, and how we express it. It covers the choice to add, update, or remove a README, guide, reference, or other explanation. A guide, its templates and the help shown by a skill should lead readers to the same instructions.
+Write documentation that helps readers complete a task or make a decision.
+
+- **Content.** [Reader need](#reader-need-and-placement) determines what to add, where it lives and when to remove it.
+- **Presentation.** Use the [documentation style](#documentation-style) and [tools](#documentation-tools) to present the same decision consistently.
+- **Accuracy.** Check [compatibility and links](#compatibility-and-links) against what readers can actually use.
+
+These decisions apply to project documentation, templates, examples, code comments and help shown by tools and skills.
 
 ## Documentation style
 
-Follow explicit user direction, then the target repository's house style, then this default. Apply the same voice across contributors. Read any voice guide the repository selects.
+<!-- canon-section: rules -->
 
-- Lead with what the reader can do or needs to know. Use familiar words, active verbs, normal sentence capitalization and exact product names. Name the tool performing the action.
-- Use short paragraphs, lists for steps and tables for lookup. Explain the consequence of a failure and the next supported action. Distinguish configured, accepted, executed and verified outcomes.
-- Use backticks for literal commands, flags, identifiers, paths, package names and version ranges. Preserve code, directives, quotes, link targets, release history and required formats. In code comments, including JSDoc and fenced examples, use lowercase prose and uppercase proper names. Preserve literal identifiers and required tags exactly.
+Check [which style applies](#local-conventions) before using these defaults.
+
+- **Lead with the reader’s task.** Use familiar words, active verbs, normal sentence capitalization and exact product names. Name the tool performing the action.
+- **Make the next step clear.** Use short paragraphs, lists for steps and tables for lookup. Explain the consequence of a failure and the next supported action. Distinguish configured, accepted, executed and verified outcomes.
+- **Keep literals exact.** Use backticks for commands, flags, identifiers, paths, package names and version ranges. Preserve code, directives, quotes, link targets, release history and required formats. Use lowercase prose and uppercase proper names in code comments, including JSDoc. Preserve required identifiers and tags.
 
 ## Reader need and placement
 
-Add or move text only for an unmet reader task, decision or concrete mistake. Check existing help, docs, schemas, diagnostics and examples first. Correct inaccurate claims and leave clear passages alone. A code change alone needs no new prose or justification.
+<!-- canon-section: rules -->
 
-Keep installation, configuration, use, recovery and consequential limitations in product documentation. Maintain complete references where readers need lookup. Update generated material through its source. Keep implementation invariants with the code and scenario-specific rationale with the executable example that demonstrates it. Leave temporary debugging and validation history in the pull request.
-
-Give each explanation one maintained home. Prefer a correction, deletion or contextual link to another copy. Preserve navigation when moving content. Repeat the minimum needed for standalone use in a portable guide.
+- **Write to fill a gap.** Check existing help, docs, schemas, diagnostics and examples first. Add or move text for an unmet task, decision or concrete mistake. A code change alone needs no new explanation.
+- **Put information where readers need it.** Cover installation, configuration, use, recovery and consequential limitations in product docs. Keep implementation invariants with code, scenario rationale with executable examples and temporary debugging and validation history in the pull request.
+- **Maintain one source.** Correct the existing explanation or link to it. Preserve navigation when moving content. Keep complete references for lookup and update generated material through its source.
 
 ## Documentation tools
 
@@ -43,4 +51,14 @@ Give each explanation one maintained home. Prefer a correction, deletion or cont
 
 ## Compatibility and links
 
-Describe the project's actual support commitments. Link to maintained upstream guidance and check that the installed release supports the behavior. Read current versions from project declarations. State a minimum or range when it affects a decision. Preserve pins for reproducibility, release history, audit evidence and versioned portable resources. Check relative links from each supported location.
+<!-- canon-section: rules -->
+
+- **Describe supported behavior.** Verify the installed release and project declarations. State a minimum or range when it changes a decision. Preserve pins for reproducibility, release history, audit evidence and versioned portable resources.
+- **Check the reader’s path.** Link to maintained upstream guidance. Verify relative links from every supported location, including distributed copies.
+
+## Local conventions
+
+<!-- canon-section: exceptions -->
+
+- **Follow the applicable style.** Explicit user direction takes precedence, followed by the target repository’s house style and then this default. Read any voice guide the repository selects.
+- **Keep portable guides usable.** Repeat the minimum needed for a standalone task when a link alone would leave the reader without the instructions.

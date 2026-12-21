@@ -13,19 +13,27 @@ canon-partials: []
 
 ## Scope
 
-This standard governs version selection, approval, distribution and recovery. Release authors, workflow maintainers and publishers must agree on the revision, version and destinations so that approving one release cannot deliver another.
+A release must deliver the revision and version the publisher approved.
+
+- **Approval.** Choose the [version and revision](#versions-and-approval) and distinguish a draft from permission to publish.
+- **Distribution.** Map published status to [channels](#channels) and each product to its [destinations](#destinations).
+- **Recovery.** Verify [delivery](#delivery-and-recovery) separately at each destination before retrying.
+
+These decisions apply to release authors, workflows and publishers, including projects that publish several packages or serve multiple hosts.
 
 ## Versions and approval
 
-- Use Semantic Versioning as a guide. Favor a patch for fixes, a minor for meaningful additions and a major for breaking changes. Honor an explicit valid version. Use `v<semver>` for the GitHub tag and title and the unprefixed version in the package. Never invent a prerelease suffix.
-- Use the default branch unless another target is specified. For multiple publishable packages, establish which packages ship, whether versions are shared or independent and how tags identify them. A private workspace root does not determine their versions.
-- Readiness assessment is read-only. Identify the revision inspected and report missing or stale evidence. Prepare a draft by default. Publishing the reviewed GitHub Release authorizes deployment through `release.published` unless the project defines another approval gate.
+<!-- canon-section: rules -->
+
+- **Version the change.** Use Semantic Versioning as a guide. Favor a patch for fixes, a minor for meaningful additions and a major for breaking changes. Honor an explicit valid version. Use `v<semver>` for GitHub tags and titles and the unprefixed version in packages. Never invent a prerelease suffix.
+- **Identify what ships.** Use the default branch unless another target is specified. For multiple packages, establish which ones ship, whether versions are shared or independent and how tags identify them. A private workspace root does not determine their versions.
+- **Separate readiness from approval.** Assess readiness without writing. Identify the revision inspected and report missing or stale evidence. Prepare a draft by default. Publishing the reviewed GitHub Release authorizes deployment through `release.published` unless the project defines another gate.
 
 ## Channels
 
-The version, GitHub release status and npm distribution tags answer different questions. A suffix suggests a default when drafting. It never overrides an explicit status or selects the npm channel for a published GitHub Release.
+<!-- canon-section: rules -->
 
-Use GitHub prerelease by default for a prerelease version and regular Latest otherwise. A GitHub prerelease cannot be Latest. Apply the **published** status even on the first release.
+**Publish by status.** A version suffix suggests a default when drafting. It never overrides an explicit status or selects the npm channel for a published GitHub Release. Default to GitHub prerelease for a prerelease version and regular Latest otherwise. A prerelease cannot be Latest.
 
 | GitHub status       | npm distribution                    | Example                                  |
 | ------------------- | ----------------------------------- | ---------------------------------------- |
@@ -33,25 +41,28 @@ Use GitHub prerelease by default for a prerelease version and regular Latest oth
 | Regular, non-Latest | Update only `edge`                  | `v1.9.3` published without Latest        |
 | Prerelease          | Update only `edge`                  | `v2.0.0` marked as a prerelease          |
 
-`latest` is the default installation channel. An edge-only release leaves it unchanged, even if it is unset. Outside a GitHub release event, `publish-npm` falls back to version syntax (prerelease to `edge`, otherwise `latest`). Honor documented custom channel names and sync settings.
+Apply this mapping even on the first release. An edge-only release leaves the default installation channel `latest` unchanged, even when unset. Honor documented custom channel names and sync settings.
 
 ## Destinations
 
-Choose destinations per package. A GitHub Release can approve delivery to several of them.
+<!-- canon-section: inventory -->
 
-| Product                                    | Default destination                                                                     |
-| ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Published JavaScript or TypeScript package | npm under `@tanaab` for Tanaab packages                                                 |
-| Codex plugin                               | npm only. Preserve documented archive exceptions.                                       |
-| Native OpenClaw plugin                     | Both npm and ClawHub                                                                    |
-| GitHub Action                              | Repository tags and optionally Marketplace. Publish to npm only for a separate package. |
-| Committed release files and updated refs   | Repository synchronization                                                              |
+Choose the default destinations for each package. One GitHub Release can approve delivery to several destinations.
 
-For a package that supports both hosts, publish once to npm and once to ClawHub. Preserve each host’s native identity. Document any exception to these defaults with the installation path it serves.
+| Product                                    | Use                                                                                         | Skills                                                                                           | Guides                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Published JavaScript or TypeScript package | Publish Tanaab packages to npm under `@tanaab`.                                             | <ul><li>[$tanaab-npm-release-advisor](../skills/npm-release-advisor/README.md)</li></ul>         | <ul><li>[Configure npm releases](../guides/release-npm-package.md)</li></ul>    |
+| Codex plugin                               | Publish to npm only. Preserve documented archive exceptions.                                | <ul><li>[$tanaab-codex-plugin-advisor](../skills/codex-plugin-advisor/README.md)</li></ul>       | <ul><li>[Build a Codex plugin](../guides/code-codex-plugin.md)</li></ul>        |
+| Native OpenClaw plugin                     | Publish to npm and ClawHub.                                                                 | <ul><li>[$tanaab-openclaw-plugin-advisor](../skills/openclaw-plugin-advisor/README.md)</li></ul> | <ul><li>[Build an OpenClaw plugin](../guides/code-openclaw-plugin.md)</li></ul> |
+| GitHub Action                              | Use repository tags and optionally Marketplace. Publish to npm only for a separate package. | <ul><li>[$tanaab-github-action-advisor](../skills/github-action-advisor/README.md)</li></ul>     | <ul><li>[Build a GitHub Action](../guides/code-github-action.md)</li></ul>      |
+| Committed release files and updated refs   | Synchronize the repository independently of registry publication.                           | <ul><li>[$tanaab-release-author](../skills/release-author/README.md)</li></ul>                   | <ul><li>[Prepare a GitHub Release](../guides/release-preparation.md)</li></ul>  |
+
+For one package supporting both plugin hosts, publish once to npm and once to ClawHub. Preserve each host’s native identity. Document exceptions with the installation path they serve.
 
 ## Delivery and recovery
 
-- Each destination owns its credentials, verification and retries. Repository synchronization is a peer destination. A moved tag must never change the source for another job or retry.
-- Build independently from the original release commit. Align version, manifests, runtime entries, contents and compatibility across destinations. Registry names and host IDs may differ.
-- Rehearse preparation and native dry runs on pull requests without publication credentials or external writes. Each archive publisher must publish the exact artifact it validated in its own release job.
-- Distinguish rehearsal, publication and installation. Rely on the publisher's completion checks. After partial delivery, inspect what succeeded and recover only the missing work from the original commit. A failed job may have published a package before a channel update failed.
+<!-- canon-section: rules -->
+
+- **Build from the approved commit.** Each destination builds independently from the original release commit, even if a tag moves. Align versions, manifests, runtime entries, contents and compatibility. Registry names and host IDs may differ.
+- **Publish what passed.** Rehearse preparation and native dry runs on pull requests without publication credentials or external writes. Each archive publisher must publish the exact artifact it validated in its release job.
+- **Recover each destination independently.** Each destination owns its credentials, verification and retries. Distinguish rehearsal, publication and installation. Check what succeeded and recover only missing work from the original commit. A failed job may already have published the package.

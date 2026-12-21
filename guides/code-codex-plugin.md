@@ -68,6 +68,7 @@ Use the requested directory or the plugin root. Select only the applicable start
 - Preserve the marketplace identity, native name and skill namespace independently of the npm scope. When both formats exist, verify which settings the host reads from each. Keep any compatibility overlay consistent.
 - The installed plugin must work without checkout files, development dependencies or an install script. Use `PLUGIN_ROOT` for shipped files and `PLUGIN_DATA` for writable state where the host provides them. Keep cache ownership selectors such as `managedPaths` separate from the npm file list. Keep injected context small and free of secrets.
 - For tools and hooks, follow [host ownership](../standards/agents.md#plugin-runtime-ownership). Take identity and permissions from the verified invocation. Keep user choices explicit and bind retries to the original target. Use host lifecycle events even when optional progress records are missing.
+- Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 
 ### Distribution
 

@@ -58,7 +58,7 @@ Use the selected package directory unless another target was specified. Reuse it
 - Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Preserve third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
 - Stamp before building generated files. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside npm preparation.
 - For workspaces, prepare each publishable package at its own root using its assigned version. Inspect and exercise each tarball separately. Keep explicit workspace orchestration.
-- Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. Preserve equivalent tooling and intentional exceptions.
+- Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. Outside a GitHub release event, `publish-npm` falls back to the version suffix. Prereleases go to `edge` and other versions go to `latest`. Preserve equivalent tooling and intentional exceptions.
 - If delivery fails, check the package version and channel state before retrying. If only the tag update failed, repair that tag with authorization. Never republish an existing version.
 
 ## Examples

@@ -1,7 +1,7 @@
 ---
 id: work
 tags: [work, issues, milestones, projects, pull-requests, planning, labels, commits]
-status: in-progress
+status: needs-review
 ---
 
 <!--
@@ -15,13 +15,16 @@ canon-partials: []
 
 We track work in GitHub so everyone can tell what’s ready, what’s blocked and what’s done.
 
-- How we organize projects, tasks, milestones and changes.
-- Who can change a record and what evidence to keep.
-- When a task counts as complete.
+- **Planning.** Choose the [record](#records), describe the [task](#task-metadata) and identify [relationships](#relationships) between outcomes.
+- **Delivery.** Check [authority](#authority-and-evidence) before making a change and [completion evidence](#completion) before reporting it done.
+
+These decisions govern people and agents planning, changing or closing work across Tanaab projects.
 
 ## Records
 
 <!-- canon-section: inventory -->
+
+Use these GitHub records for project work. A GitHub Projects board can display work across repositories. Each task’s state stays with its issue.
 
 | Record                                                   | Use                                                                                                                                     | Skills                                                                             | Guides                                                                                                                                                                 |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,25 +37,24 @@ We track work in GitHub so everyone can tell what’s ready, what’s blocked an
 
 <!-- canon-section: rules -->
 
-- Repository forms define what to ask. GitHub issue types, fields and labels determine what the project can assign. Native values take precedence over suggestions and fallback metadata.
-- Estimates describe work and uncertainty. Priority and dates need human direction or established policy. Estimates never authorize changes.
+- **Use the project’s definitions.** Repository forms determine what to ask. GitHub issue types, fields and labels determine what the project can assign. Native values take precedence over suggestions and fallback metadata.
+- **Separate estimates from commitments.** Estimates describe work and uncertainty. Priority and dates need human direction or established policy. An estimate never authorizes a change.
 
 ## Relationships
 
 <!-- canon-section: rules -->
 
-- A child task owns part of the parent’s outcome. A blocker supplies a result another task needs. Neither parentage nor milestone membership implies a dependency.
-- Assess a split explicitly at work size 13. Normally split at 21. Consider complexity and whether the smaller outcomes can be assigned and verified independently.
+- **Split by outcome.** A child task owns an independently assignable and verifiable part of its parent’s outcome. Assess a split explicitly at work size 13 and normally split at 21. Consider complexity as well as size.
+- **Require a real dependency.** A blocker supplies a result another task needs. Parentage, milestone membership and preferred order alone do not establish dependencies. Check proposed links together with existing ones and reject self-links and cycles.
 
 ## Authority and evidence
 
 <!-- canon-section: rules -->
 
-- Use the explicitly selected repository and issue or verify one unambiguous project binding. A directory name alone is insufficient.
-- Previews and proposed text are read-only. Creating or updating a draft on GitHub requires authorization for that write. A clear instruction can authorize a specific effect without a second confirmation.
-- Distinguish assigning existing values from changing their definitions. Assignment, implementation, schema changes and publication each need authority for that effect.
-- Keep credentials, private context and restricted values out of public text and reports. Use the project’s private reporting route for sensitive vulnerabilities. Preserve safe evidence.
-- Verify the exact target. Report partial and uncertain outcomes separately. Reconcile uncertain writes before retrying. Never widen permissions or change definitions to compensate for a failed update.
+- **Confirm the target.** Use the selected repository and issue or verify one unambiguous project binding. A directory name alone is insufficient.
+- **Match authority to the effect.** Previews and proposed text are read-only. Writing a GitHub draft, assigning values, changing definitions, implementing work and publishing each require authority for that effect. A clear instruction can authorize it without a second confirmation.
+- **Protect private information.** Keep credentials, private context and restricted values out of public text and reports. Use the project’s private reporting route for sensitive vulnerabilities. Preserve safe evidence.
+- **Verify before retrying.** Check the exact target and report partial and uncertain outcomes separately. Reconcile an uncertain write before retrying. Never widen permissions or change definitions to compensate for a failed update.
 
 ## Completion
 

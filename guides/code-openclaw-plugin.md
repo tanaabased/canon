@@ -70,6 +70,7 @@ Use the requested directory or the plugin root. Select only the starters the plu
 - Keep the native ID distinct from the npm scope, ClawHub owner and listing. Use the supported registry specifier for installation and the plugin ID for configuration, enablement and inspection. Stamp a declared manifest version from the package release.
 - Use public `openclaw/plugin-sdk/*` imports and injected runtime APIs. An exported type or use by a bundled plugin alone cannot establish support for an external plugin. Keep registration thin and isolate testable decisions from host state.
 - Follow [host ownership](../standards/agents.md#plugin-runtime-ownership). Resolve caller and workspace from the verified invocation. Expose real task choices, preserve targets during retries and let authorized work proceed without optional progress records.
+- Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 - Route diagnostics through the closest injected `PluginLogger`. Preserve levels and routing. When the logger lacks attribution, prefix once with the resolved `api.id` minus one leading `openclaw-`, for example `[devguard] watcher: ...`. Keep credentials, styling and command results out of diagnostics.
 
 ### Commands
