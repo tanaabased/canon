@@ -58,18 +58,18 @@ The guide must stand alone across its scope. Put the rule, relevant example, and
 
 Consider advisors for root `AGENTS.md` and `CONTRIBUTING.md` when their broader authoring responsibilities are defined. Those would be natural owners for how each file incorporates a guide. The worked wrappers describe the root edits directly while those advisors are proposals.
 
-Split an advisor when two parts can be adopted or customized independently for different work. Vue component behavior and its tests belong together. A Vue library's exports belong with Vue, while configuring an npm release is useful across JavaScript, Vue, and plugin repositories. A guide that depends on several other reads to explain an ordinary change is a reason to revisit its scope.
+Split an advisor when two parts can be adopted or customized independently for different work. Vue component behavior and its tests belong together. Configuring an npm release is useful across JavaScript, Vue and plugin repositories. A guide that depends on several other reads to explain an ordinary change is a reason to revisit its scope.
 
 ### First two advisors
 
 These two pilots now live in the advisor catalog. Each wrapper reads a relative symlink to its companion guide. The table shows sample root entries for an adopting repository.
 
-| Surface                           | Changelog                                                        | Vue                                                                                        |
-| --------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Agent workflow                    | [Changelog advisor](../skills/changelog-advisor/SKILL.md)        | [Vue advisor](../skills/vue-advisor/SKILL.md)                                              |
-| Guide seeded into `contributors/` | [Writing changelog entries](../guides/docs-changelog.md)         | [Working on Vue components](../old/guides/code-vue-guide.md)                               |
-| `CONTRIBUTING.md` link text       | Writing and checking unreleased changelog entries                | Changing a Vue component, its tests, or its library exports                                |
-| `AGENTS.md` entry                 | Before editing `CHANGELOG.md`, read `contributors/changelog.md`. | Before changing Vue components, their tests, or their exports, read `contributors/vue.md`. |
+| Surface                           | Changelog                                                        | Vue                                                                                           |
+| --------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Agent workflow                    | [Changelog advisor](../skills/changelog-advisor/SKILL.md)        | [Vue advisor](../skills/vue-advisor/SKILL.md)                                                 |
+| Guide seeded into `contributors/` | [Writing changelog entries](../guides/docs-changelog.md)         | [Build a Vue component](../guides/code-vue-component.md)                                      |
+| `CONTRIBUTING.md` link text       | Writing and checking unreleased changelog entries                | Changing a Vue component, its tests or its playground                                         |
+| `AGENTS.md` entry                 | Before editing `CHANGELOG.md`, read `contributors/changelog.md`. | Before changing Vue components, their tests or their playgrounds, read `contributors/vue.md`. |
 
 ## Starting catalog and intended destinations
 
@@ -103,7 +103,7 @@ The subject tag describes the work. The outlines below describe each guide’s s
 | JavaScript (retired) · [module setup](../guides/code-typescript-module.md#inventory)                                        | `code`      | Modules and workspaces · JS and TS implementation · Lint, formatting, and type checks · Unit and subsystem tests                                      |
 | [`javascript-cli-advisor`](../skills/javascript-cli-advisor/SKILL.md) · [guide](../old/guides/code-javascript-cli-guide.md) | `code`      | Commands and flags · Help, streams, and errors · Package entrypoint · Testing the shipped executable                                                  |
 | [`shell-cli-advisor`](../skills/shell-cli-advisor/SKILL.md) · [guide](../old/guides/code-shell-cli-guide.md)                | `code`      | Commands and flags · Help, streams, and errors · Wrappers, quoting, and exit status · Shell-specific tests                                            |
-| [`vue-advisor`](../skills/vue-advisor/SKILL.md) · [guide](../old/guides/code-vue-guide.md)                                  | `code`      | Component API and accessible behavior · Rendering and styling · Usage examples · Component tests · Library exports and consumer checks                |
+| [`vue-advisor`](../skills/vue-advisor/SKILL.md) · [guide](../guides/code-vue-component.md)                                  | `code`      | Component API and accessible behavior · Rendering and styling · Component Playground examples · Component tests                                       |
 | [`github-action-advisor`](../skills/github-action-advisor/SKILL.md) · [guide](../guides/code-github-action.md)              | `code`      | Action inputs and outputs · Metadata and runtime entrypoint · Committed build · Smoke test through `uses: ./` · Release refs                          |
 | [`codex-plugin-advisor`](../skills/codex-plugin-advisor/SKILL.md) · [guide](../guides/code-codex-plugin.md)                 | `code`      | Manifest and discovery · Bundled skills and resources · Package contents · Installation checks · Host-specific delivery                               |
 | [`openclaw-plugin-advisor`](../skills/openclaw-plugin-advisor/SKILL.md) · [guide](../guides/code-openclaw-plugin.md)        | `code`      | Manifest and configuration · SDK registration and runtime behavior · Plugin tests · Package and installed-runtime checks · Registry-specific delivery |
