@@ -20,7 +20,7 @@ A linked change tells reviewers where to find the work. Acceptance evidence tell
 
 ## Steps
 
-1. Start with the [issue](./work-task-authoring.md), discussion and linked work. Identify the outcome, constraints, responsible project and evidence needed for each acceptance criterion. Resolve gaps before making changes that depend on them.
+1. Start with the [issue](./work-task-authoring.md), discussion and linked work. Identify the outcome, constraints, responsible project and evidence needed for each acceptance criterion. Inspect the affected work and propose an approach and a way to verify it. Resolve open decisions before making changes that depend on them.
 2. For a repository change, use the [commit convention](./work-commit-subject.md) and link the delivery pull request to the issue through a closing reference or development link. Keep it in draft while implementation is underway.
 3. Fill the [completion pull request template](../templates/task-completion-pull-request.md). Map each criterion to a check, artifact or safe external result. Omit unused sections. Mark the change ready when it can be assessed.
 4. Check [completion](../standards/work.md#completion) against the actual issue state and merge target. For work outside the repository, verify the outcome and close the issue as completed when authorized.

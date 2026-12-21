@@ -109,12 +109,3 @@ Keep the public namespace in `name`. Store the following fields under `metadata`
 ### Tags
 
 Advisors inherit `standard`, `owner` and `tags` only from bundled primary guides. Copy them for one guide. For several, require agreement on `standard` and `owner`, including whether each is present, and combine the tags without duplicates. Keep the standard ID first when assigned.
-
-## Notes to organize
-
-### Migration candidates
-
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Invocation.** Compare the Codex presentation template, Cloud Reader Format Probe and the OpenClaw discovery example. Which jobs should match an ordinary request, require an explicit request by purpose, or require a named invocation? Check installed visibility, selection and delegation separately. Hiding an advisor can remove Repo Review coverage. Invocation alone grants no write permission.
-- **Adoption during renames.** Compare the previous advisor format with Guide adoption above. How should a renamed or split advisor discover an earlier contributor path without silently replacing local decisions or creating competing guides? Test both contributor links, nested targets, refusal and a requested refresh. Leave the old copy intact until the repository chooses a transition.

@@ -40,13 +40,12 @@ for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source }
   const directory = path.dirname(file);
   const skill = await readFile(path.join(root, directory, 'SKILL.md'), 'utf8');
   const { metadata } = parseSkillFrontmatter(skill);
-  // Legacy skills still use owner for the publisher.
-  if (metadata?.org === 'tanaab')
-    assert.equal(
-      metadata.version,
-      packedInfo.package.version,
-      directory + ': incorrect skill version.',
-    );
+  assert.equal(metadata?.org, 'tanaab', directory + ': incorrect skill publisher.');
+  assert.equal(
+    metadata.version,
+    packedInfo.package.version,
+    directory + ': incorrect skill version.',
+  );
   plans.push(...skillGuides(source, directory, canon, true));
 }
 processGuides(

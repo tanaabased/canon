@@ -27,14 +27,14 @@
 
 <!-- canon-partial: skill-update-materials.md.mtpl.txt -->
 
-Use existing files during ordinary work. Never prompt for updates. On request, use the same base and ownership as setup. Confirm each destination before editing. A template marker or version alone does not establish management.
+Use existing files without update prompts. On explicit request, confirm destinations using setup's scope and ownership. A marker or version alone cannot establish management.
 
-For a supported, explicitly requested starter edit, prefer a native command for dependency changes. Otherwise render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
+For supported starter edits, prefer native dependency commands. Otherwise render on a copy. Propose only necessary changes, preserve local choices, verify approved edits and retain repository ownership.
 
-For a requested managed refresh, skip starters and unmanaged files.
+Refresh only requested managed files. Skip starters and unmanaged files. If any check or render fails, or edits conflict, skip the file unchanged and explain why.
 
-1. Check the local file and new distribution copy for `managed-by: tanaab/canon`, the same expected `source` and a `version`. Confirm the new copy matches the installed version. Recover the baseline for the recorded version. If any check fails, preserve the file and explain why.
-2. Compare the baseline, local file and new copy in their destination format. For guided templates, render both versions with their respective instructions and inputs. If either cannot be rendered, skip that file and explain why. Compare only finished bodies. Use finished files such as portable guides directly, even when they contain template examples.
-3. Merge compatible local edits. If changes conflict, leave the affected file untouched and explain what needs a decision. Verify the result before recording the new version. Skip unchanged files.
+1. Verify local and distributed copies carry `managed-by: tanaab/canon`, matching expected `source` and a `version`. Check the distribution against the installed version. Recover the recorded baseline.
+2. Compare baseline, local file and distribution in destination format. Render both template versions with their own inputs and instructions. Compare finished bodies only. Use finished files directly, even portable guides containing template examples.
+3. Merge compatible local edits. Skip unchanged files. Verify before recording the new version.
 
 <!-- /canon-partial -->

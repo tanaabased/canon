@@ -74,7 +74,6 @@ Decide whether to offer [setup for supporting files](../standards/skills.md#repo
 - Check neighboring skills for contradictory instructions, missing handoffs and obsolete callers.
 - Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
 - Follow the [inheritance rules](../standards/skills.md#tags) for `standard`, `owner` and `tags`. If primary guides disagree on the standard or owner, resolve the scope before filling the template.
-- When migrating, move a legacy publisher from `owner` to `org`. Check tag consumers before removing legacy tags.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve custom host settings. Include a remote prompt only when the agent can work from source.
 
 ### Artwork
@@ -127,22 +126,18 @@ The reviewer has no boundary for the search or way to spot missing entries.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
-- In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
+- Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
 - Before changing a skill's preferred tool, check the [evidence for the recommendation](../standards/reviews.md#tool-recommendations) and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
 - For inventory support, try a missing requirement, a working starter with a useful template change, an intentional override and an unreadable file. Expect a defect, an optional update, no finding and a coverage gap, respectively. Confirm preview writes nothing and a declined setup leaves existing files intact. Verify that guide adoption and file setup can be accepted independently.
 - Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker, then try refreshing a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
 
-For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 
 ```sh
 # should validate the skill files and local links
 bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
-
-Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.
 
 ## Related material
 

@@ -58,7 +58,6 @@ Distinguish a required setup offer from a prerequisite. For example, Task Author
 - Start the description with the action, target and distinguishing trigger. Check the collection for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
-- When migrating, move a legacy publisher from `owner` to `org`. Recheck the scope if several standards seem to govern the job. Check tag consumers before removing legacy tags.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Assign [metadata](../standards/skills.md#metadata) for the operation's own job. Using a guide to format output doesn't add its tags.
 - Include a remote prompt only when the agent can work from source.
 
@@ -185,22 +184,18 @@ This description could trigger for almost any repository task.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
-- In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
+- Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
 - Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
 - For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
 - Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.
 - When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try accepting and declining a proposed replacement of a matching file without management metadata. Try a requested refresh with compatible local edits and then a conflict. Confirm managed refreshes leave starters untouched. If the operation supports starter edits, test a separate request that preserves local settings.
 
-For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 
 ```sh
 # should validate the skill files and local links
 bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
-
-Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.
 
 ## Related material
 

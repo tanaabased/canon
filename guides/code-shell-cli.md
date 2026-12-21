@@ -72,10 +72,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Version reporting
 
-- For releasable or user-facing CLIs that may be stamped by release automation, keep one injection-friendly top-level `SCRIPT_VERSION` declaration or assignment line in the entrypoint.
-- In shell CLIs, prefer a single top-level `SCRIPT_VERSION=...` or `$SCRIPT_VERSION = ...` assignment that resolves environment override first, then git metadata, then an unreleased fallback such as `0.0.0-unreleased`.
-- When help text mentions a version flag, describe that it reports the current script version rather than presenting the resolved version as a default.
-- Treat `SCRIPT_VERSION` as internal release metadata rather than a documented environment contract unless a repo explicitly opts into that behavior.
+For [release stamping](./code-cli-output.md#version-surface), use one top-level `SCRIPT_VERSION=...` or `$SCRIPT_VERSION = ...` assignment. Prefer an environment override, then Git metadata, then a fallback such as `0.0.0-unreleased`.
 
 ### Documentation
 
@@ -87,24 +84,13 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Testing
 
-- Prefer Leia-backed example scenarios when the main risk is observable shell CLI behavior such as output, file mutation, permissions, exit status, or wrapper behavior.
-- Keep one README scenario per observable shell flow and assert the user-facing contract instead of internal implementation details.
-- Use a [Leia](https://github.com/lando/leia) scenario for observable behavior through the actual command or installed host. Keep setup local to the example and assert the effect a user depends on.
-- Consider adding `examples/AGENTS.md` separately when the suite needs durable examples-local editing rules.
-- Use the shared testing layers to keep isolated decisions and bounded subsystems below installed shell CLI flows in Leia. Retain `shellcheck` and PowerShell parse checks for their named static invariants; they do not establish runtime behavior.
-- Preserve distinct quoting, argument forwarding, exit propagation, permissions, cleanup, and supported-shell behavior when consolidating scenarios. Test pure decisions cheaply; justify installed or platform runs by shell/OS behavior fakes cannot establish. Replaying the same wrapper path without a different contract or snapshotting incidental help formatting is low value; parser correctness and host-shell guarantees are not substitutes for the wrapper's own effects.
+Test pure decisions locally. Use ShellCheck and PowerShell parse checks for static errors. Exercise the shipped command in Leia for quoting, argument forwarding, streams, exit status, file effects, permissions and cleanup. Test PowerShell output in a pipeline. Repeat a flow across shells or platforms when their behavior differs. Avoid incidental help snapshots.
 
-Follow [Write a Leia scenario](./test-leia-scenario.md) for setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Keep machine-changing scenarios in isolated CI by default.
+For [multiple commands](./code-cli-output.md#multiple-commands), check routing and option scope. Keep one observable flow per `examples/<scenario>/README.md`. Follow [Write a Leia scenario](./test-leia-scenario.md) for local setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Run machine-changing scenarios in isolated CI by default.
 
 ### GitHub Actions
 
-- Use the preferred `run-leia` action after caller-owned preparation, with explicit scenarios, shell, retry, and stdin inputs.
-- Run the tests above in the `.github/workflows/pr-examples-tests.yml` path when the shell CLI needs CI-backed scenario coverage.
-- Keep the workflow centered on preparing the shipped entrypoint, exposing it on `PATH`, and running one Leia README per matrix entry.
-- Do not infer Windows CI support from a PowerShell entrypoint, wrapper, or template. Add a Windows runner only when the user or repository policy explicitly requests it, and then use a supported versioned label rather than `windows-latest`.
-- Keep this as an automation projection of the shell CLI test contract, not as general workflow-topology ownership.
-
-Use the [scenario workflow example](../examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
+For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Put the shipped entrypoint on `PATH`. Add a Windows runner only when requested by the user or repository policy, using a supported versioned label. A PowerShell command alone doesn't require Windows CI.
 
 ## Examples
 
@@ -133,14 +119,10 @@ test -n "$(./dist/my-script.sh --version)"
 
 ## Verification
 
-- Run available static or parse checks, smoke help and version output, verify each scenario can run against the shipped command, and execute the relevant Leia scenarios.
-- Confirm help output, version output, logging text, and error text remain the primary documentation surface for user-facing shell behavior.
-- Confirm help output, including dimmed optional usage placeholders and dimmed displayed default annotations, plus stream usage and version-reporting shape match [the output conventions](./code-cli-output.md) when those surfaces changed.
-- Run targeted `shellcheck` or the closest equivalent when the repo maintains shell as a real surface.
-- Confirm failures are actionable and destructive or nonsensical targets are rejected early.
-- Confirm Leia-backed examples stay focused on observable shell contract behavior and keep one scenario per README.
+- Run the applicable syntax and static checks below. Try help and version output. Verify changed placeholders, defaults, streams, logs and version reporting against the [output conventions](./code-cli-output.md).
+- Check that failures explain what to do and reject invalid or destructive targets before acting.
+- Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
 - When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
-- Run each changed scenario using the repository’s installed Leia version.
 - Confirm PowerShell coverage remains portable or opportunistic unless Windows CI was explicitly requested; if requested, confirm the workflow uses a versioned Windows runner label rather than `windows-latest`.
 
 When PowerShell is available, parse the changed script and run `PSScriptAnalyzer` if the project uses it. Exercise `-Help`, `-Version`, `-Debug` and explicit overrides with `pwsh -NoProfile`.

@@ -98,7 +98,7 @@ describe('skill advisor validation', () => {
     }
   });
 
-  it('should require a filled-in readme for a migrated skill', async () => {
+  it('should require a filled-in readme for a skill', async () => {
     await writeSkill();
     const file = path.join(dir, 'README.md');
     assert.deepEqual((await validateSkillDir(advisor)).warnings, []);
@@ -591,16 +591,18 @@ describe('skill advisor validation', () => {
     }
   });
 
-  it('should keep legacy publisher tags separate from current editorial ownership', async () => {
+  it('should reject retired skill types and publisher metadata without skipping README checks', async () => {
     const legacy = example.replace(
       / {2}type: operation[\s\S]*? {2}openclaw:/,
       '  type: integration\n  owner: tanaab\n  tags: [tanaab, integration, work]\n  openclaw:',
     );
-    await writeSkill(legacy, companion.replace('#db2777', '#123456'));
+    await writeSkill(legacy);
     await rm(path.join(dir, 'README.md'));
-    assert.deepEqual(await check(), []);
-    await writeSkill(legacy.replace('integration, work', 'integration, pirog'));
-    assert.match((await check()).join(), /Legacy tags/);
+    const errors = (await check()).join();
+    assert.match(errors, /metadata.org/);
+    assert.match(errors, /metadata.type/);
+    assert.match(errors, /metadata.status/);
+    assert.match(errors, /README.md/);
   });
 
   it('should ignore yaml notes, multiline author comments and fenced headings', () => {

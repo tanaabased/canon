@@ -10,7 +10,6 @@ import { skillTypes } from './skill-contract.js';
 import {
   DEFAULT_SKILL_NAMESPACE,
   DEFAULT_SKILL_ORG,
-  SKILL_ORG_IDS,
   getSkillNamespacePrefix,
   isPluginSkillContainer,
   stripSkillNamespace,
@@ -41,7 +40,6 @@ function isRelativePath(value) {
   return Boolean(trimmed) && !path.isAbsolute(trimmed) && !/^[a-z]+:\/\//i.test(trimmed);
 }
 
-const legacyTypes = new Set(['generic', 'advisor', 'workflow', 'integration', 'coding', 'meta']);
 const statuses = new Set(['todo', 'in-progress', 'needs-review', 'complete']);
 
 function isId(value) {
@@ -76,29 +74,12 @@ function validateFrontmatter(frontmatter, { namespace, publisher, expectedType }
     return;
   }
   const { type, org, standard, owner, tags, status, openclaw } = metadata;
-  const legacy =
-    !['org', 'standard', 'status'].some((key) => Object.hasOwn(metadata, key)) &&
-    SKILL_ORG_IDS.includes(owner) &&
-    legacyTypes.has(type);
   if (expectedType && type !== expectedType) errors.push(`Expected skill type ${expectedType}.`);
   if (type === 'advisor' && !String(name).endsWith('-advisor'))
     errors.push('An advisor name must end in -advisor.');
   errors.push(...validateOpenClawMetadata(openclaw));
   if (!Array.isArray(tags) || !tags.every(isId) || new Set(tags).size !== tags.length) {
     errors.push('metadata.tags must be a list of unique kebab-case IDs.');
-  }
-  if (legacy) {
-    if (owner !== publisher) errors.push(`Expected legacy owner ${publisher}.`);
-    if (
-      Array.isArray(tags) &&
-      (!tags.includes(owner) ||
-        !tags.includes(type) ||
-        tags.some((tag) => SKILL_ORG_IDS.includes(tag) && tag !== owner) ||
-        !tags.some((tag) => tag !== owner && tag !== type))
-    ) {
-      errors.push('Legacy tags must include the selected publisher, type and a separate category.');
-    }
-    return 'legacy';
   }
   if (org !== publisher) errors.push(`Expected metadata.org to be ${publisher}.`);
   if (!skillTypes.has(type))
@@ -107,7 +88,6 @@ function validateFrontmatter(frontmatter, { namespace, publisher, expectedType }
   if (standard !== undefined && (!isId(standard) || tags?.[0] !== standard))
     errors.push('metadata.standard must be a kebab-case ID and the first tag.');
   if (owner !== undefined && !isId(owner)) errors.push('metadata.owner must be a domain ID.');
-  return 'current';
 }
 
 async function checkLinks(root, source, targets, errors) {
@@ -155,15 +135,10 @@ async function checkGuide(root, guide, metadata, errors) {
   return fields?.tags;
 }
 
-async function validateSkillMarkdown(root, content, frontmatter, format, namespace, errors) {
+async function validateSkillMarkdown(root, content, frontmatter, namespace, errors) {
   const type = frontmatter?.metadata?.type;
   const links = new Set(extractRelativeMarkdownLinks(content));
   await checkLinks(root, path.join(root, 'SKILL.md'), links, errors);
-  if (format === 'legacy') {
-    if (!extractTopLevelSkillHeadings(content).includes('## Workflow'))
-      errors.push('Missing legacy Workflow section.');
-    return;
-  }
   const readme = path.join(root, 'README.md');
   const usage = (await pathExists(readme)) ? await readFile(readme, 'utf8') : '';
   if (!usage.trim()) errors.push('Missing or empty skill README.md.');
@@ -330,7 +305,7 @@ export async function validateSkillDir(skillDir, options = {}) {
   const skillPath = path.resolve(skillDir);
   const errors = [];
   let branding;
-  const publisher = resolveSkillOrg(options.org === undefined ? options.owner : options.org);
+  const publisher = resolveSkillOrg(options.org);
   const namespace = normalizeSkillNamespace(options.namespace);
   const container = await resolveSkillContainer(skillPath, options.container);
   const skillFile = path.join(skillPath, 'SKILL.md');
@@ -342,15 +317,14 @@ export async function validateSkillDir(skillDir, options = {}) {
       skillContent ? 'SKILL.md frontmatter is missing or malformed.' : 'Missing SKILL.md.',
     );
   } else {
-    const format = validateFrontmatter(
+    validateFrontmatter(
       frontmatter,
       { namespace, publisher, expectedType: options.expectedType },
       errors,
     );
-    await validateSkillMarkdown(skillPath, skillContent, frontmatter, format, namespace, errors);
+    await validateSkillMarkdown(skillPath, skillContent, frontmatter, namespace, errors);
     if (
-      format === 'current' &&
-      frontmatter.metadata.org === DEFAULT_SKILL_ORG &&
+      frontmatter.metadata?.org === DEFAULT_SKILL_ORG &&
       publisher === DEFAULT_SKILL_ORG &&
       namespace === DEFAULT_SKILL_NAMESPACE
     ) {

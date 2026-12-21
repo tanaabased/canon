@@ -57,7 +57,6 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 - Start the description with the action, target and distinguishing trigger. Check the collection for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
-- When migrating, move a legacy publisher from `owner` to `org`. Recheck the scope if several standards seem to govern the job. Check tag consumers before removing legacy tags.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🔎 `#ffb000` for this type.
 - Include a remote prompt only when the agent can work from source.
 
@@ -125,20 +124,16 @@ One page can't establish coverage of an entire repository.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
-- In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
+- Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
 - For delegated checks, try a broad request, a narrow selection and an unavailable source. Verify that the report distinguishes sampled evidence from full coverage. State whether you traced the instructions yourself or tested them with an independent model. Confirm the review respects the selected scope and still reports independent results. Check each supported output against the same evidence.
 
-For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 
 ```sh
 # should validate the skill files and local links
 bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
-
-Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.
 
 ## Related material
 

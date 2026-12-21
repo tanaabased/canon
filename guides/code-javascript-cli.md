@@ -83,10 +83,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Version reporting
 
-- For releasable or user-facing CLIs that may be stamped by release automation, keep one injection-friendly top-level `SCRIPT_VERSION` declaration or assignment line in the entrypoint.
-- In Bun or JavaScript CLIs, prefer `let SCRIPT_VERSION;` plus fallback initialization from git metadata or a hardcoded default when unstamped source still needs a usable `--version` value.
-- When help text mentions a version flag, describe that it reports the current script version rather than presenting the resolved version as a default.
-- Treat `SCRIPT_VERSION` as internal release metadata rather than a documented environment contract unless a repo explicitly opts into that behavior.
+For [release stamping](./code-cli-output.md#version-surface), prefer `let SCRIPT_VERSION;` in the entrypoint. If the build leaves it unset, use Git metadata or a fixed fallback for `--version`.
 
 Set the build target explicitly. Use Node for a typical npm executable or Bun when promised to consumers. The build must emit the matching shebang and executable permissions without changing the source.
 
@@ -100,24 +97,15 @@ Set the build target explicitly. Use Node for a typical npm executable or Bun wh
 
 ### Testing
 
-- Prefer Leia-backed example scenarios when the main risk is observable CLI behavior such as help output, exit status, file effects, or release-shaped entrypoint behavior.
-- Keep one example flow per `examples/<scenario>/README.md` and assert the user-facing CLI contract rather than internal parser details.
-- Use a [Leia](https://github.com/lando/leia) scenario for observable behavior through the actual command or installed host. Keep setup local to the example and assert the effect a user depends on.
-- Consider adding `examples/AGENTS.md` separately when the suite needs durable examples-local editing rules.
-- Use the shared testing layers: keep parser decisions in units and command wiring with injected external services in bounded components. Leia owns installed CLI product flows; reuse the existing runner for internal coverage.
-- When the CLI ships as a built artifact, run Leia against its executable entrypoint outside the checkout under the declared consumer runtime. For Node targets, avoid Bun overrides that redirect the executable’s shebang.
-- Retain distinct option/precedence, stdin, exit-status, stream, and file-effect contracts after consolidation. Parser edge cases belong in cheaper focused tests; installed cases must expose an entrypoint, packaging, or consumer-runtime failure those tests cannot catch. Repeated help snapshots or an install per parser permutation add little evidence unless the rendered text or installation difference is itself contractual.
+Test parser decisions and option precedence in units. Use component tests for command wiring with injected services. Keep the existing runner for those checks.
 
-Follow [Write a Leia scenario](./test-leia-scenario.md) for setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Keep machine-changing scenarios in isolated CI by default.
+Use Leia to catch failures specific to the entrypoint, packaging or runtime. Run built executables outside the checkout under the declared consumer runtime. For Node, avoid Bun overrides that redirect the shebang. Cover distinct stdin, stream, help, exit status and file effects. Repeat installations or snapshot help only when those differences matter to callers.
+
+For [multiple commands](./code-cli-output.md#multiple-commands), check routing and option scope. Keep one observable flow per `examples/<scenario>/README.md`. Follow [Write a Leia scenario](./test-leia-scenario.md) for local setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Run machine-changing scenarios in isolated CI by default.
 
 ### GitHub Actions
 
-- Use the preferred `run-leia` action after caller-owned preparation, with explicit scenarios, shell, retry, and stdin inputs.
-- Run the tests above in the `.github/workflows/pr-examples-tests.yml` path when the CLI needs CI-backed scenario coverage.
-- Keep the workflow centered on preparing the built CLI artifact, placing it on `PATH`, and running one Leia README per matrix entry. Use `setup-bun` for the harness and build; add `setup-node` when the CLI targets Node.
-- Keep this as an automation projection of the package-level CLI test contract, not as general workflow-topology ownership.
-
-Use the [scenario workflow example](../examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
+For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Build the executable, put it on `PATH` and use `setup-bun` for the build and harness. Add `setup-node` for Node targets.
 
 ## Examples
 
@@ -143,15 +131,10 @@ test -n "$(my-cli --version)"
 
 ## Verification
 
-- Build the entrypoint, smoke help and version output, verify each scenario can run against the shipped command, run Leia-backed scenarios, and type-check when the repository owns TypeScript.
-- Confirm source entrypoints use `#!/usr/bin/env bun`, built entrypoints use the declared consumer runtime shebang, and package `bin` resolves to the shipped artifact.
-- Confirm any shipped JavaScript or TypeScript CLI remains `bun build`-friendly and does not depend on source-tree-only loading patterns.
-- Confirm TypeScript CLI source passes the repo's type-check command before treating a successful Bun build as complete validation.
-- Confirm help output, version output, and maintained examples remain the primary documentation surface for user-facing CLI behavior.
-- Confirm help output, including dimmed optional usage placeholders and dimmed displayed default annotations, plus env precedence, repeatable-option behavior, and `SCRIPT_VERSION` shape match [the output conventions](./code-cli-output.md) when those surfaces changed.
-- Confirm Leia-backed examples stay focused on observable CLI contract behavior and keep one scenario per README.
+- Build with Bun and run the project's type check for TypeScript. Verify the source uses `#!/usr/bin/env bun`, the built executable names the consumer runtime and the package’s `bin` works outside the checkout.
+- Try help, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and `SCRIPT_VERSION` against the [output conventions](./code-cli-output.md).
+- Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
 - When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
-- Run each changed scenario using the repository’s installed Leia version.
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.
 

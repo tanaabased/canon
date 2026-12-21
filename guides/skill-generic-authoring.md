@@ -54,7 +54,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 - Start the description with the action, target and distinguishing trigger. Check the collection for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
-- When migrating, move a legacy publisher from `owner` to `org`. Leave `standard` and `owner` out when unassigned. A supporting guide for formatting results doesn't determine the skill's subject. Check tag consumers before removing legacy tags.
+- Leave `standard` and `owner` out when unassigned. A supporting guide for formatting results doesn't determine the skill's subject.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🧩 `#748a81` for this type.
 - Include a remote prompt only when the agent can work from source.
 
@@ -92,20 +92,16 @@ The instruction changes future replies beyond the requested one.
 
 ## Verification
 
-- Compare `SKILL.md`, `README.md` and `agents/openai.yaml` with **Rules** and the three templates in **Steps**. Check the applicable conditions, included content, fixed text and filled values. Confirm the README and Codex prompts use the public name and request a supported mode.
-- In a test workspace, try the README request and confirm the host selects the right skill.
-- Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
+- Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
 - Try a similar request outside the skill's scope. For the voice example, check that the requested reply preserves facts and that the next reply returns to the usual voice.
 - Before changing a tool recommendation, check the upstream evidence and the cost of switching.
 
-For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
+For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 
 ```sh
 # should validate the skill files and local links
 bun ../scripts/validate-skill.js --skill-dir "$target"
 ```
-
-Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the comparisons above and report the skipped check.
 
 ## Related material
 

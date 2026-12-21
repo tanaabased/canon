@@ -207,13 +207,17 @@ describe('Canon guide distribution', () => {
     });
   }
 
-  it('should honor explicit exports during migration without scanning legacy copies', () => {
+  it('should check every bundled guide even when publisher metadata is missing', () => {
     writeFileSync(path.join(local, 'SKILL.md'), skill.replace('org: tanaab', 'owner: tanaab'));
-    writeFileSync(path.join(local, 'guides/legacy.md'), '# Old guide');
-    assert.deepEqual(skillGuides(root, directory), []);
-    assert.deepEqual(skillGuides(root, directory, canon), [
-      { directory, file: 'guides/demo.md', source: 'guides/docs-demo.md', portable: true },
-    ]);
+    writeFileSync(path.join(local, 'guides/unlinked.md'), '# Unlinked guide');
+    for (const config of [undefined, canon]) {
+      assert.throws(() => skillGuides(root, directory, config), /unlinked.md: expected a symlink/);
+    }
+  });
+
+  it('should reject a missing skill entrypoint', () => {
+    rmSync(path.join(local, 'SKILL.md'));
+    assert.throws(() => skillGuides(root, directory, canon), /missing SKILL.md/);
   });
 
   it('should reject invalid declarations and missing resources without copying them', () => {

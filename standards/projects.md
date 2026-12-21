@@ -20,11 +20,3 @@ Keep work with the smallest scope that owns it. A single-purpose library can kee
 Move a resource to the nearest common owner when independent consumers share it, it defines a shared contract or it verifies how several capabilities work together. Check that the move reduces duplication or conflicting decisions. Keep a fixture used by one capability with that capability.
 
 Make instructions reachable from the project entrypoint. A root README can link to shared documentation or directly to the relevant component README. Keep one maintained copy of each instruction.
-
-## Notes to organize
-
-### Migration candidates
-
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Materials outside the repository.** Where should someone start to find the current design or campaign brief? Compare a link to the maintained original with a copy that can fall behind. Check whether the intended readers can follow the link.

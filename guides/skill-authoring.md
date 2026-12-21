@@ -30,3 +30,13 @@ A skill saves you from explaining the same job to an agent every time. Choose th
 ## Examples
 
 To check a changelog entry against its guide, use the `review` mode of the changelog advisor. Checking whether the changelog, release notes and published package agree calls for a `review`. Publishing the release is an `operation`.
+
+## Verification
+
+For every skill type, use the selected guide's **Rules** and templates to check `SKILL.md`, `README.md` and `agents/openai.yaml`. Check conditional sections, includes, fixed text and filled values.
+
+- Match the folder to the public name. Follow local links and check both images.
+- Confirm the README and Codex prompts name the skill and request a supported mode. Try the README request in a test workspace and confirm the host selects the intended skill.
+- For Canon plugin builds, [verify the packaged resources](./skill-packaging.md#verification), including the renderer and entrypoints.
+
+For other publishers or layouts, pass explicit options to the selected guide’s validator command, for example `--org pirog --namespace piro --container codex-plugin`. Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the manual checks and report the skipped command.

@@ -15,7 +15,7 @@ export default function parseValidateSkillArgs(argv) {
     }
     if (
       arg.startsWith('--') &&
-      !['--skill-dir', '--type', '--org', '--owner', '--namespace', '--container'].includes(arg)
+      !['--skill-dir', '--type', '--org', '--namespace', '--container'].includes(arg)
     ) {
       throw new Error(`Unknown option: ${arg}`);
     }
@@ -30,8 +30,5 @@ export default function parseValidateSkillArgs(argv) {
     index += 1;
   }
 
-  if (parsed.owner && parsed.org && parsed.owner !== parsed.org) {
-    throw new Error('--owner is a legacy alias for --org. Supply one publisher.');
-  }
   return parsed;
 }

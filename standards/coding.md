@@ -74,11 +74,3 @@ Keep host registration, startup and optional adapters separate from reusable log
 ## JavaScript and TypeScript checks
 
 Prefer ESLint for code quality and standalone Prettier for formatting. Use `allowJs` for gradual adoption in mixed projects. Type checking covers TypeScript and any JavaScript included in the project’s type configuration. A successful build alone may leave type errors undetected. The project or shared package supplying the tools owns their configuration.
-
-## Notes to organize
-
-### Migration candidates
-
-Open questions for Canon #144. Exclude these proposals from compliance checks.
-
-- **Command behavior.** Compare CLI Style with both CLI guides. Which rules for help, JSON, diagnostics, argument forwarding and exit status must hold across native commands and wrappers so callers can pipe or automate them? Preserve a wrapped tool’s own contract. Keep parser examples with each runtime.

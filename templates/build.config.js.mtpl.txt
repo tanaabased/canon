@@ -50,9 +50,7 @@ export default {
   entrypoints: [{% fill quoted paths to the runnable scripts relative
 to this skill, separated by commas. Exclude import-only helpers. %}],
 {% endif %}
-  copy: [{% fill leave empty for skill-local files and symlinks.
-Preserve required legacy copy patterns as quoted, comma-separated
-paths until their consumers migrate. %}],
+  copy: [],
   render: {% fill targets when additional resources need build-time
 rendering, otherwise render %},
 };

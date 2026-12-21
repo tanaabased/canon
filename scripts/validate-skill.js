@@ -43,7 +43,7 @@ async function main() {
     container: options.container,
     expectedType: options.type,
     namespace: options.namespace,
-    org: options.org ?? options.owner,
+    org: options.org,
   });
   writeLine(process.stdout, formatSkillValidationReport(result));
   return result.errors.length === 0;

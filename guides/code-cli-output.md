@@ -84,9 +84,13 @@ People read help and progress messages in a terminal. Scripts consume results an
 - Derive human and machine renderers from the same normalized result so fields, ordering, and success or failure state do not drift between modes.
 - Preserve the command's exit-status contract independently of output mode; machine-readable output must not turn failures into success or hide a child command's exit status.
 
+### Multiple commands
+
+Show global options in the main help and command options under their command. For example, `items --verbose add --name pen` passes the global verbosity setting to the `add` handler. Reject `items list --name pen` if only `add` accepts `--name`. Check each supported entrypoint on its target platforms. An unknown command should produce a useful error and exit nonzero without running a handler.
+
 ### Shell wrappers
 
-When a shell wrapper delegates to another command, preserve argument boundaries, including quoted spaces and empty arguments, and propagate the command’s exit status. Preserve these behaviors on each supported shell when changing the wrapper or its tests.
+When a shell wrapper delegates to another command, preserve argument boundaries, including quoted spaces and empty arguments, and forward the child’s output streams and exit status. Preserve these behaviors on each supported shell when changing the wrapper or its tests.
 
 ### Implementation notes
 

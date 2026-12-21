@@ -36,7 +36,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 ## Rules
 
-- Use `copy: []` for skill-local files and symlinks. Keep existing shared copy patterns until their readers migrate.
+- Use `copy: []` for skill-local files and symlinks.
 - Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve guided template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
 - Reserve scripts for repeatable computation or precise sequences of effects. Keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests.
 
