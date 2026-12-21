@@ -1,0 +1,9 @@
+# canon-template: openai.yaml.mtpl.txt
+# canon-partials: []
+interface:
+  display_name: 'Standard Advisor'
+  short_description: 'Write and check shared Canon standards.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-standard-advisor to review standards/work.md for unclear decisions, exceptions and ownership.'

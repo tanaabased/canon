@@ -280,6 +280,7 @@ describe('Canon guide distribution', () => {
       'guide-advisor',
       'markdown-card-advisor',
       'milestone-author',
+      'standard-advisor',
       'template-advisor',
     ]) {
       const skillRoot = path.resolve(import.meta.dir, '../skills', id);
@@ -316,14 +317,16 @@ describe('Canon guide distribution', () => {
     }
   });
 
-  it('should mirror authoring resources without adopting either guide', () => {
+  it('should mirror authoring resources without adopting internal guides', () => {
     const checkout = realpathSync(path.join(import.meta.dir, '..'));
-    for (const kind of ['guide', 'template']) {
+    for (const kind of ['guide', 'standard', 'template']) {
       const directory = 'skills/' + kind + '-advisor';
       const plans = skillGuides(checkout, directory);
-      assert.equal(plans.length, 1);
-      assert.equal(plans[0].source, 'guides/docs-' + kind + '-authoring.md');
-      assert.ok(!plans[0].portable);
+      const primary = plans.find((plan) => plan.file === 'guides/' + kind + '.md');
+      assert.equal(primary?.source, 'guides/docs-' + kind + '-authoring.md');
+      assert.ok(plans.every((plan) => !plan.portable));
+      const supporting = plans.filter((plan) => plan !== primary).map((plan) => plan.source);
+      assert.deepEqual(supporting, kind === 'standard' ? ['guides/docs-guide-authoring.md'] : []);
     }
     for (const name of readdirSync(path.join(checkout, 'standards')).filter((f) =>
       f.endsWith('.md'),

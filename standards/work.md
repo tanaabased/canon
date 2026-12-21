@@ -33,7 +33,9 @@ Work size 13 warrants an explicit assessment of whether to split. Size 21 normal
 
 ## Authority and evidence
 
-Use the explicitly selected repository and issue, or verify one unambiguous project binding. A directory name alone cannot identify a GitHub target. Drafts and previews are read-only. A clear instruction can authorize the specified change without a second confirmation. Assignment, implementation, schema changes and publication each need authority for that effect.
+Use the explicitly selected repository and issue, or verify one unambiguous project binding. A directory name alone cannot identify a GitHub target.
+
+Previews and proposed text are read-only. Creating or updating a draft on GitHub requires authorization for that write. A clear instruction can authorize the specified change without a second confirmation. Assignment, implementation, schema changes and publication each need authority for that effect.
 
 Keep credentials, private context and restricted values out of public text and reports. Use the project's private reporting route for sensitive vulnerabilities. Preserve useful evidence in a safe form.
 

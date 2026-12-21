@@ -127,6 +127,7 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Installed Canon version, author, and shipped skill inventory. | —                                                              |
 | [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)                       | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
+| [`tanaab-standard-advisor`](./skills/standard-advisor/README.md)                   | Writing and checking shared Canon standards.                  | [Write a Canon standard](./guides/docs-standard-authoring.md)  |
 | [`tanaab-template-advisor`](./skills/template-advisor/README.md)                   | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
 | [`tanaab-vitepress-docs-advisor`](./skills/vitepress-docs-advisor/README.md)       | Site pages, navigation, local setup and docs migration.       | [Build a VitePress site](./guides/docs-vitepress.md)           |
 
