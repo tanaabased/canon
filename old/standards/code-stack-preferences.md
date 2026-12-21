@@ -69,7 +69,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 - Apply [Validation Selection](./verification-boundaries.md#validation-selection) when choosing local checks and [verification boundaries](./verification-boundaries.md) for additional post-success checks.
 - Strict units avoid real filesystem, subprocess, network, credential, and timing dependencies. Inject those boundaries; extract cohesive decisions into `utils/` when that simplifies the code rather than forcing every function out of its owner.
 - Components can cover a subsystem smaller than a library and need not be UI components. Allow small isolated filesystem, socket, or process fixtures when that native contract is the subject. Inject incidental dependencies, keep external services fake, and keep installed functional loops in end-to-end coverage.
-- End-to-end coverage includes bounded installed integration, such as importing one public package API in an isolated consumer, as well as multi-system journeys such as installation through service restart and recovery. Choose the smaller flow that establishes the supported contract; use deterministic model fixtures when model judgment is not the contract. Follow [Leia policy](../guides/test-writing-leia-scenarios.md) for execution and artifact isolation.
+- End-to-end coverage includes bounded installed integration, such as importing one public package API in an isolated consumer, as well as multi-system journeys such as installation through service restart and recovery. Choose the smaller flow that establishes the supported contract; use deterministic model fixtures when model judgment is not the contract. Follow [Leia policy](../../guides/test-leia-scenario.md) for execution and artifact isolation.
 - Choose the smallest layer that detects the regression. Composing functions does not require another suite; expose separately selectable fast units and components when their cost or boundary makes that useful. Use disjoint discovery patterns if splitting commands, such as `feature/*.spec.js` and `feature/*.component.js`, without another runner or mandatory component suite.
 - For expensive component suites, provide practical selection of coherent files or groups through the existing runner, preserving required build and fixture preparation. Select by affected contracts and consumers, including shared runtime adapters where applicable. Prefer explicit selection before adding a dependency-based selector; keep full coverage in its designated gate.
 - Classify [evidence per assertion](./verification-boundaries.md#evidence-and-static-checks), including in mixed suites. Lint, schema, build, packaging, and publication checks retain their distinct contracts; they do not require a fourth suite or establish runtime behavior by themselves.
@@ -87,7 +87,7 @@ The shared behavioral model has three layers. Classify by the boundary exercised
 
 Exercise the installed entrypoint under the runtime promised to consumers. A Bun development check alone cannot establish Node compatibility. When a tool must run under Bun, select it explicitly. Keep `--bun` out of Node compatibility checks because it can redirect child `node` calls.
 
-Use the [Leia authoring guide](../guides/test-writing-leia-scenarios.md) for operational scenarios.
+Use the [Leia authoring guide](../../guides/test-leia-scenario.md) for operational scenarios.
 
 ## Shell and Scripting Exceptions
 

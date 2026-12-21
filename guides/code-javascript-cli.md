@@ -108,7 +108,7 @@ Set the build target explicitly. Use Node for a typical npm executable or Bun wh
 - When the CLI ships as a built artifact, run Leia against its executable entrypoint outside the checkout under the declared consumer runtime. For Node targets, avoid Bun overrides that redirect the executable’s shebang.
 - Retain distinct option/precedence, stdin, exit-status, stream, and file-effect contracts after consolidation. Parser edge cases belong in cheaper focused tests; installed cases must expose an entrypoint, packaging, or consumer-runtime failure those tests cannot catch. Repeated help snapshots or an install per parser permutation add little evidence unless the rendered text or installation difference is itself contractual.
 
-Follow [Writing a Leia scenario](../old/guides/test-writing-leia-scenarios.md) for Leia 2.x setup and [invocation](../old/guides/test-writing-leia-scenarios.md#leia-version-script-and-invocation). Start with the [scenario README](../templates/leia-markdown-example-readme.md) and optional [editing guidance](../templates/leia-examples-agents.md). Keep machine-changing scenarios in isolated CI by default.
+Follow [Write a Leia scenario](./test-leia-scenario.md) for setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Keep machine-changing scenarios in isolated CI by default.
 
 ### GitHub Actions
 
@@ -117,7 +117,7 @@ Follow [Writing a Leia scenario](../old/guides/test-writing-leia-scenarios.md) f
 - Keep the workflow centered on preparing the built CLI artifact, placing it on `PATH`, and running one Leia README per matrix entry. Use `setup-bun` for the harness and build; add `setup-node` when the CLI targets Node.
 - Keep this as an automation projection of the package-level CLI test contract, not as general workflow-topology ownership.
 
-Use the [scenario workflow example](../old/examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
+Use the [scenario workflow example](../examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
 
 ## Examples
 

@@ -59,6 +59,7 @@
     "bin/",
     "lib/",
     "definitions/",
+    "examples/ci-good-leia-pr-workflow.yml.md",
     "guides/",
     "old/guides/",
     "references/",

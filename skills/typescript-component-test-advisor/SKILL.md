@@ -164,6 +164,7 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 ## Related skills
 
+- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
 - `$tanaab-typescript-unit-test-advisor` for an isolated decision.
 - `$tanaab-typescript-module-advisor` for the implementation that connects the collaborators.
 - `$tanaab-vue-advisor` for Vue rendering and interaction tests.

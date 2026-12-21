@@ -156,6 +156,7 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 ## Related skills
 
+- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
 - `$tanaab-github-action-advisor` for action metadata, implementation and caller test steps.
 - `$tanaab-npm-release-advisor` for tarball contents, registry channels and trusted publishing setup.
 - `$tanaab-release-author` for release readiness, tag selection and draft preparation.

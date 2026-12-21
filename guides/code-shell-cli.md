@@ -94,7 +94,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 - Use the shared testing layers to keep isolated decisions and bounded subsystems below installed shell CLI flows in Leia. Retain `shellcheck` and PowerShell parse checks for their named static invariants; they do not establish runtime behavior.
 - Preserve distinct quoting, argument forwarding, exit propagation, permissions, cleanup, and supported-shell behavior when consolidating scenarios. Test pure decisions cheaply; justify installed or platform runs by shell/OS behavior fakes cannot establish. Replaying the same wrapper path without a different contract or snapshotting incidental help formatting is low value; parser correctness and host-shell guarantees are not substitutes for the wrapper's own effects.
 
-Follow [Writing a Leia scenario](../old/guides/test-writing-leia-scenarios.md) for Leia 2.x setup and [invocation](../old/guides/test-writing-leia-scenarios.md#leia-version-script-and-invocation). Start with the [scenario README](../templates/leia-markdown-example-readme.md) and optional [editing guidance](../templates/leia-examples-agents.md). Keep machine-changing scenarios in isolated CI by default.
+Follow [Write a Leia scenario](./test-leia-scenario.md) for setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Keep machine-changing scenarios in isolated CI by default.
 
 ### GitHub Actions
 
@@ -104,7 +104,7 @@ Follow [Writing a Leia scenario](../old/guides/test-writing-leia-scenarios.md) f
 - Do not infer Windows CI support from a PowerShell entrypoint, wrapper, or template. Add a Windows runner only when the user or repository policy explicitly requests it, and then use a supported versioned label rather than `windows-latest`.
 - Keep this as an automation projection of the shell CLI test contract, not as general workflow-topology ownership.
 
-Use the [scenario workflow example](../old/examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
+Use the [scenario workflow example](../examples/ci-good-leia-pr-workflow.yml.md) with [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/README.md). The action manages temporary state and cleanup. The caller provides setup, artifacts and isolation. Preserve any behavior the action's inputs cannot express.
 
 ## Examples
 

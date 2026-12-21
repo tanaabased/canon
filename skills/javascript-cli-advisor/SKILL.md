@@ -164,6 +164,7 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 ## Related skills
 
+- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
 - `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.

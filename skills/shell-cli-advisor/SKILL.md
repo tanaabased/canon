@@ -164,5 +164,6 @@ Include the proposed document edits in the adoption offer. Check both documents 
 
 ## Related skills
 
+- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
 - `$tanaab-javascript-cli-advisor` for building JavaScript and TypeScript CLI entrypoints, parsers, help, and package artifacts with Bun.
 - `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.

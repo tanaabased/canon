@@ -2,7 +2,7 @@
 
 This file applies Tanaab's Leia usage policy to `examples/**`. Scenario README files are executable specs that may run in CI and mutate hosted runners.
 
-Use the upstream `leia-scenarios` skill when available, following this policy and repository execution restrictions. Otherwise, consult [Leia's scenario documentation](https://github.com/lando/leia/blob/main/ADVANCED.md) for syntax and harness behavior. Use documentation matching the project's installed version. The agent plugin is optional; it does not replace the project's CLI dependency.
+Follow the repository's execution restrictions. Use `tanaab-leia-advisor` when available to write or review a scenario. For syntax and harness behavior, consult [Leia's scenario documentation](https://github.com/lando/leia/blob/main/ADVANCED.md) for the project's installed CLI version.
 
 ## General Style
 

@@ -1,28 +1,24 @@
 ---
 standard: test
 owner: test
-tags: [test]
+tags: [test, fixtures]
 status: needs-review
-version: null
 ---
+
+<!--
+canon-template: guide.md.mtpl.txt
+canon-partials: []
+-->
 
 # Record and refresh a test fixture
 
-**STANDARD:** [Testing](https://github.com/tanaabased/canon/blob/main/standards/testing.md)
+**STANDARD:** [Testing](../standards/testing.md)
 
 ## Why
 
 A recorded response can catch a mismatch between a test double and the real producer while keeping routine checks offline.
 
-## Rules
-
-- **Observed captures** come from an identified producer and retain the contract-relevant response after sanitization.
-- **Derived cases** deliberately alter or synthesize inputs for edge conditions, such as a missing field or invalid type. Label the change and its purpose; don't present it as observed producer behavior.
-- **Unsupported assumptions** have neither captured evidence nor an established contract. Keep them unverified rather than making a plausible fake their evidence.
-
-Replace only the external boundary being mocked. Exercise the local production parser, mapper, or request builder where that contract matters, keeping production command construction, arguments, and the product flow under test intact. Loading a recording after bypassing that code proves little about its handling of the real response.
-
-Keep replay deterministic and offline. Missing fixtures, unexpected requests, or mismatched arguments must fail clearly rather than fall back to a live provider or silently accept new output. Prefer semantic assertions over incidental prose or formatting, retaining exact formatting when it is the contract.
+Use this policy when correctness depends on an external CLI, SDK, RPC, or native-tool response shape, or when mock-AI tests in Codex or OpenClaw projects use recorded responses or approval-style expectations. Prioritize recordings after a relevant version or interface change or a regression caused by an incorrect fake. Prefer simple deterministic inputs when recordings add no fidelity the test needs; don't require captures for every dependency or ordinary synthetic unit fixture.
 
 ## Steps
 
@@ -36,12 +32,22 @@ Ordinary CI tests may replay committed, reviewed fixtures, but must not refresh 
 
 Keep fixtures flat under the nearest owning test or scenario, following existing ownership rules. Retain only the sanitized evidence and provenance needed to understand or refresh them; don't accumulate raw transcripts or a second fixture catalog. [Agent System's recorded CLI workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/DEVELOPMENT.md#recorded-cli-fixtures) demonstrates separate candidate capture, provenance inspection, acceptance, and live comparison while preserving JSON text and paginated nesting. Its repository-specific commands and setup aren't a universal requirement.
 
-Use [verification boundaries](https://github.com/tanaabased/canon/blob/main/old/standards/verification-boundaries.md#recorded-evidence) when reporting what a replay establishes.
+## Rules
 
-## Applies to
+- **Observed captures** come from an identified producer and retain the contract-relevant response after sanitization.
+- **Derived cases** deliberately alter or synthesize inputs for edge conditions, such as a missing field or invalid type. Label the change and its purpose; don't present it as observed producer behavior.
+- **Unsupported assumptions** have neither captured evidence nor an established contract. Keep them unverified rather than making a plausible fake their evidence.
 
-Use this policy when correctness depends on an external CLI, SDK, RPC, or native-tool response shape, or when mock-AI tests in Codex or OpenClaw projects use recorded responses or approval-style expectations. Prioritize recordings after a relevant version or interface change or a regression caused by an incorrect fake. Prefer simple deterministic inputs when recordings add no fidelity the test needs; don't require captures for every dependency or ordinary synthetic unit fixture.
+Replace only the external boundary being mocked. Exercise the local production parser, mapper, or request builder where that contract matters, keeping production command construction, arguments, and the product flow under test intact. Loading a recording after bypassing that code proves little about its handling of the real response.
+
+Keep replay deterministic and offline. Missing fixtures, unexpected requests, or mismatched arguments must fail clearly rather than fall back to a live provider or silently accept new output. Prefer semantic assertions over incidental prose or formatting, retaining exact formatting when it is the contract.
+
+A passing replay establishes how the local code handles the recorded contract. It cannot prove current provider compatibility, live model judgment or installed host behavior. Exercise the installed host separately when that integration matters. Reserve live calls for claims that existing evidence cannot establish.
 
 ## Examples
 
 For a paginated review CLI, an observed fixture could retain sanitized JSON text with two page arrays, a string `state`, and a nested `user.login`, alongside the source argv and CLI version. Replay those pages through the production review parser. A copy that removes `user` to test rejection is a derived negative case; label the intentional deletion rather than claiming the CLI emitted it. This is an illustrative pair, not an actual capture.
+
+## Verification
+
+Run the affected test offline with the accepted fixture. Confirm it exercises the production boundary and checks an independently expected result. In a disposable copy, remove the fixture or change the expected request. Replay must fail without contacting the provider or updating the approved files. Verify that the saved data and provenance contain no secrets or private values.

@@ -88,7 +88,7 @@ Use the boundary each assertion exercises, even in a mixed file. A component can
 
 ### Fixtures and evidence
 
-- Keep real internal decisions in the path. A fake service supplies a response or records an effect. It must leave the code under test responsible for making the decision.
+- Keep real internal decisions in the path. A fake service supplies a response or records an effect. When an external response shape matters, [record and refresh a test fixture](./test-recorded-responses.md). It must leave the code under test responsible for making the decision.
 - Use a real temporary directory, socket or child process when its native behavior is the point. Isolate resources per test. Register cleanup immediately after acquisition with a teardown hook or a `finally` block so a failed assertion leaves no files, handles or child processes behind. Control incidental time and avoid fixed sleeps.
 - Check meaningful results. For a file update, read back the file and check any required preservation of content or mode. For a rejected request, check the protected effect never happened. Assert call order or exact messages only when the contract requires them.
 - Preserve distinct safety, recovery and compatibility checks. Shrink fixtures and remove redundant permutations before extending timeouts. Move isolated edge cases into unit tests when the wiring adds no evidence.
