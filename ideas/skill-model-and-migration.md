@@ -107,7 +107,7 @@ The subject tag describes the work. The outlines below describe each guide’s s
 | [`codex-plugin-advisor`](../skills/codex-plugin-advisor/SKILL.md) · [guide](../old/guides/code-codex-plugin-guide.md)          | `code`      | Manifest and discovery · Bundled skills and resources · Package contents · Installation checks · Host-specific delivery                               |
 | [`openclaw-plugin-advisor`](../skills/openclaw-plugin-advisor/SKILL.md) · [guide](../old/guides/code-openclaw-plugin-guide.md) | `code`      | Manifest and configuration · SDK registration and runtime behavior · Plugin tests · Package and installed-runtime checks · Registry-specific delivery |
 | [`github-workflow-advisor`](../skills/github-workflow-advisor/SKILL.md) · [guide](../guides/ci-github-workflow.md)             | `ci`        | Events and permissions · Jobs, matrices, and reusable workflows · Required checks · Verifying workflow changes                                        |
-| [`npm-release-advisor`](../skills/npm-release-advisor/SKILL.md) · [guide](../old/guides/release-npm-release-guide.md)          | `release`   | Release source and channel · Prepare and pack · Verify the tarball · GitHub Actions publication and retry                                             |
+| [`npm-release-advisor`](../skills/npm-release-advisor/SKILL.md) · [guide](../guides/release-npm-package.md)                    | `release`   | Release source and channel · Prepare and pack · Verify the tarball · GitHub Actions publication and retry                                             |
 
 ### Choosing sections and owners
 
