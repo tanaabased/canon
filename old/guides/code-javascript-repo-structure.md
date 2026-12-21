@@ -15,7 +15,7 @@ Use this reference for Bun- or Node-based JavaScript and TypeScript repositories
 - A thin single-surface repository may use the repository root as its owning scope.
 - A skill, package, app, plugin, or independent product surface should normally own its code beneath its own directory.
 - Code shared by multiple sibling scopes may move to their nearest common owner only after it passes the hoisting test.
-- Carry ownership changes through the affected consumers and representations using [Optimization Operations](../../references/optimization-operations.md); moving a file alone does not establish the new boundary.
+- When moving a responsibility, update its callers, tests, examples and generated outputs. Verify the public behavior before removing the old path.
 - Do not hide structured code beneath an extra generic directory when the owner is already clear.
 - Do not introduce a generic `src/` directory merely because a scope uses TypeScript. Preserve `src/` when an existing framework, external contract, package tool, or established repo convention requires it.
 
@@ -41,7 +41,7 @@ scope/
 ```
 
 - Create only the role folders the scope actually needs.
-- Before adding an abstraction or permanent command, apply the [upkeep guidance in Optimization Operations](../../references/optimization-operations.md); a place in this layout does not justify a new tool.
+- Before adding a shared abstraction or command, compare the cost of a recurring change across callers with the cost of maintaining the shared interface, tests and documentation.
 - Keep executable entrypoints thin. Extract modules when they clarify responsibility, isolate effects, or provide demonstrated reuse or testability; use a local module, `lib/`, or `utils/` as appropriate to the scope.
 - Do not split cohesive code merely to satisfy a role-folder or one-function-per-file convention.
 - Purpose-named subscopes may repeat this layout when one owner contains multiple independently understandable surfaces.

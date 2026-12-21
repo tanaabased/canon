@@ -83,7 +83,7 @@ Omit unavailable channels. If only prereleases exist, show `EDGE`. Keep provider
 
 Give readers one safe task they can try and tell them what success looks like. If **Usage** already does this, keep it there. Use **Quickstart** for a shared first run or when readers would otherwise have to piece together instructions. Link to installation first if needed. Keep the examples together without subheadings. After the first check, show two or three useful things readers can try from **Overview** when the product offers them.
 
-An action can show a working workflow. A skill can show prompts with comments describing the expected results. A collection without a shared first run can link each item to its own example. Give prerequisites before the commands and put short comments above the lines they explain.
+An action can show a working workflow. A skill can show prompts with comments describing the expected results. A collection without a shared first run can link each item to its own example. Put prerequisites and critical warnings before a command block so readers see them before copying it. Use short comments above the lines they explain.
 
 ### Choose where installation belongs
 

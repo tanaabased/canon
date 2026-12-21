@@ -38,7 +38,7 @@ The template checker needs Bun and local files only. You can skip `bun install`.
 ### File format
 
 - Append `.mtpl.txt` to the complete destination filename. For example, use `guide.md.mtpl.txt`, `.gitignore.mtpl.txt`, `LICENSE.mtpl.txt` or `notice.txt.mtpl.txt`. Keep the same name in skill symlinks and links. Remove only the final `.mtpl.txt` when rendering. An explicit destination can override the default name.
-- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`. Keep required syntax in the body. Tools that expect the native format must read the body alone.
+- Leave fixed text and other tools' placeholders intact, including GitHub Actions expressions such as `${{ matrix.os }}`, Vue bindings such as `{{ resolvedTitle }}` and release tokens such as `{{ UNRELEASED_VERSION }}`. Keep required syntax in the body. Tools that expect the native format must read the body alone.
 - Keep fixed quotes and indentation in the template. Explain how to escape special characters or indent multiline values when the file format requires it.
 
 ### Template markers

@@ -129,7 +129,7 @@ One page can't establish coverage of an entire repository.
 - In a test workspace, try the README request and confirm the host selects the right skill.
 - Match the folder to the public name. Follow local links and confirm both images exist. For Canon plugin builds, confirm `build.config.js` resolves the renderer and any entrypoints, then [verify the packaged resources](./skill-packaging.md#verification).
 - Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
-- For delegated checks, try a narrow selection and an unavailable source. Confirm the review respects the selected scope and still reports independent results. Check each supported output against the same evidence.
+- For delegated checks, try a broad request, a narrow selection and an unavailable source. Verify that the report distinguishes sampled evidence from full coverage. State whether you traced the instructions yourself or tested them with an independent model. Confirm the review respects the selected scope and still reports independent results. Check each supported output against the same evidence.
 
 For the optional structural check, set `target` from the project root, for example, `target="$PWD/skills/example"`. Then run the command from the directory containing this guide. For a different publisher or layout, pass the project settings explicitly, for example `--org pirog --namespace piro --container codex-plugin`.
 

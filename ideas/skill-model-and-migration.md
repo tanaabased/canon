@@ -1,6 +1,6 @@
 # Skill model and migration
 
-A contributor with only a clone should have the same guidance for making a change as an agent with Canon installed. This proposal records the design for the skill migration in [Canon #144](https://github.com/tanaabased/canon/issues/144). The current [Skill Standard](../old/standards/skill-standard.md) governs existing skills while the new shapes are tried.
+A contributor with only a clone should have the same guidance for making a change as an agent with Canon installed. This proposal records the design for the skill migration in [Canon #144](https://github.com/tanaabased/canon/issues/144). The [Skills standard](../standards/skills.md) governs the current catalog.
 
 ## Skill types
 
@@ -97,7 +97,7 @@ The subject tag describes the work. The outlines below describe each guide’s s
 | Advisor                                                                                                              | Primary tag | Contributor guide sections in reading order                                                                                                           |
 | -------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`changelog-advisor`](../skills/changelog-advisor/SKILL.md) · [guide](../guides/docs-changelog.md)                   | `docs`      | Selecting changes · Unreleased heading and entries · Checking entries against release history                                                         |
-| [`readme-advisor`](../skills/readme-advisor/SKILL.md) · [guide](../old/guides/docs-readme-guide.md)                  | `docs`      | Reader and primary task · README mode and section order · Companion guides · Checking examples and links                                              |
+| [`readme-advisor`](../skills/readme-advisor/SKILL.md) · [guide](../guides/docs-readme.md)                            | `docs`      | Reader and primary task · README mode and section order · Companion guides · Checking examples and links                                              |
 | [`vitepress-theme-advisor`](../skills/vitepress-theme-advisor/SKILL.md) · [guide](../guides/code-vitepress-theme.md) | `code`      | Theme contract · Layouts, registration and styles · Consumer checks                                                                                   |
 | [`vitepress-docs-advisor`](../skills/vitepress-docs-advisor/SKILL.md) · [guide](../guides/docs-vitepress.md)         | `docs`      | Pages and navigation · Site setup and docs migration · Building the site and checking page reachability                                               |
 | JavaScript (retired) · [module setup](../guides/code-typescript-module.md#inventory)                                 | `code`      | Modules and workspaces · JS and TS implementation · Lint, formatting, and type checks · Unit and subsystem tests                                      |

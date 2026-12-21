@@ -69,7 +69,7 @@ Use the [release policy](../standards/releases.md#destinations) to select destin
 
 Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
 
-Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. Rehearse with its native dry run. There is no separate validation hook between stamping and sync.
+Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. When preparing committed build artifacts, use `PREPARE_RELEASE_VERSION` for version inputs before building. For a moving major alias, set `sync-tags` to the approved alias and supply `sync-token` from the repository’s release secret. Rehearse with the native dry run. There is no separate validation hook between stamping and sync.
 
 ## Examples
 
