@@ -4,6 +4,8 @@
   - start from status report?
 
 - POST MIGRATION REVIEW
+  - bundled guide check
+
   - consolidate cli to just bun/ts based?
     - shell for simple single OS commands?
     - show full color CLI stuff?
