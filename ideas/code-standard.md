@@ -24,7 +24,7 @@ Follow [Coding](../standards/coding.md#language-and-runtime) for language and ru
 
 ## Command-line tools
 
-A wrapper that forwards arguments and returns the underlying program’s exit status is a good shell command. A command that reads several config files, resolves option precedence, and reports validation errors has logic worth testing independently. Use JavaScript or TypeScript for that logic. Both implementations follow the same conventions for help, output, and errors. [CLI conventions](../old/guides/code-cli-style.md) · [Shell CLI guide](../old/guides/code-shell-cli-guide.md) · [JavaScript CLI guide](../old/guides/code-javascript-cli-guide.md)
+A wrapper that forwards arguments and returns the underlying program’s exit status is a good shell command. A command that reads several config files, resolves option precedence, and reports validation errors has logic worth testing independently. Use JavaScript or TypeScript for that logic. Both implementations follow the same conventions for help, output, and errors. [CLI conventions](../guides/code-cli-output.md) · [Shell CLI guide](../guides/code-shell-cli.md) · [JavaScript CLI guide](../guides/code-javascript-cli.md)
 
 ## Components and sites
 

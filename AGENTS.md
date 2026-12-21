@@ -65,7 +65,7 @@
 - Use [Projects](./standards/projects.md) for capability ownership and hoisting. Use the [module guide](./guides/code-typescript-module.md) for JavaScript and TypeScript boundaries and the [component test guide](./guides/test-typescript-component.md) to verify how collaborators work together.
 - Use the [function guide](./guides/code-typescript-function.md) for individual JavaScript and TypeScript implementations and the [unit test guide](./guides/test-typescript-unit.md) for isolated behavior.
 - Apply [Documentation Standards](./old/standards/docs-authoring.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
-- Shared CLI, README, and frontend preference canon lives in `old/guides/code-cli-style.md`, [the README guide](./old/guides/docs-readme-guide.md), and [frontend defaults](./old/standards/code-stack-preferences.md#frontend-defaults).
+- Shared CLI, README, and frontend preference canon lives in [the CLI output guide](./guides/code-cli-output.md), [the README guide](./old/guides/docs-readme-guide.md), and [frontend defaults](./old/standards/code-stack-preferences.md#frontend-defaults).
 - Apply the module placement rules in every code-bearing scope, including individual skills, together with the Canon conventions below.
 - In Canon, put maintainer commands in `bin/`, including those CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
 - Put commands shared by a guide and its skill in root `scripts/`. [Mirror each entrypoint](./guides/skill-packaging.md) inside the skill so the guide can show one command for both readers. A Bun script can wrap that same entrypoint.

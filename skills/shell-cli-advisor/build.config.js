@@ -1,12 +1,5 @@
-export default {
-  copy: [
-    'definitions/**',
-    'guides/**',
-    'old/guides/**',
-    'references/**',
-    'standards/**',
-    'old/standards/**',
-    'templates/**',
-    'values/**',
-  ],
-};
+import render from '../../lib/skill-render.js';
+
+export const canon = { portableGuides: ['guides/shell-cli.md'] };
+
+export default { copy: [], render };
