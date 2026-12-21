@@ -1,15 +1,17 @@
 # CANON NOTES
 
-- MIGRATION PASS 1?!??
-  - consolidation and dedupe pass?
-  - when comparing against versions and templates on review definition def make sure upgrading to the latest is listed as an optional finding
-
-  - migrate remaining skills?
-    - consolidate cli to just bun/ts based?
+- FINISH MIGRATION 1
+  - start from status report?
 
 - POST MIGRATION REVIEW
+  - consolidate cli to just bun/ts based?
+    - shell for simple single OS commands?
+    - show full color CLI stuff?
+
   - audit skill contents
     - getting them marked as complete?
+
+    - changelog, add sections guidance defualt to unreleased scope but allow for full changelog style review if requested?
 
     - schema
       - truth judgment labels
@@ -34,9 +36,11 @@
     - figure out which skills should be model invocable in canon/codex?
     - metadata on when skill is used eg model vs explicit?
 
-    - skills should use upstream tags and owners|standard to fill their metadata
+    - skills
+      - should use upstream tags and owners|standard to fill their metadata?
       - current owner becomes scope or namespace or org?
       - gives us a good way to trace ownership and size?
+      - in catalog or explicitly invoked?
 
     - task author
       - examples?
@@ -44,33 +48,8 @@
         - labels ?
         - template version?
 
-  - new skills
-    - create PR skill?
-      - changelog entry as acceptance criteria?
-      - acceptance criteria should suggest to reviewer eg temenos what labels to apply?
-      - PR post/acceptance criteria for reviews?
-      - better issue and pr create skills?
-
-    - contributing advisor
-      - source installation
-      - normalize current contributing guide
-      - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
-
-    - agents.md advisor
-      - nested agents.md?
-
-    - advisor skills for leia tests and reorg
-      - HUMAN READABLE CLI STUFF
-
-    - version management?
-      - metadata versions?
-      - update versions skill?
-    - partial extraction skill?
-    - error/warning handling and diagnostics
-    - bug review skill?
-    - new project skill?
-    - temenos skills moved in
-    - find tool or how do? eg a "how do i do this" skill
+    - do a pass on setup deps for all skills?
+      - codex tools, clawhub etc?
 
 - STANDARDS
   - figure out standards format
@@ -95,6 +74,31 @@
   - globals?
     - naming and organizaing things standards?
       - database naming guide?
+
+- NEW SKILLS
+  - create PR skill?
+    - changelog entry as acceptance criteria?
+    - acceptance criteria should suggest to reviewer eg temenos what labels to apply?
+    - PR post/acceptance criteria for reviews?
+    - better issue and pr create skills?
+
+  - contributing advisor
+    - source installation
+    - normalize current contributing guide
+    - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
+
+  - agents.md advisor
+    - nested agents.md?
+
+  - advisor skills for leia tests and reorg
+    - HUMAN READABLE CLI STUFF
+
+  - partial extraction skill?
+  - error/warning handling and diagnostics
+  - bug review skill?
+  - new project skill?
+  - temenos skills moved in
+  - find tool or how do? eg a "how do i do this" skill
 
 - IDEAS
   - homnebrew setup action?
