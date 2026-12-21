@@ -29,9 +29,9 @@ for skill in "${retired[@]}"; do
 done
 mkdir -p "$cached/node_modules/local-sentinel"
 printf '%s\n' 'consumer-owned' > "$cached/node_modules/local-sentinel/marker"
-rm "$cached/old/standards/plugin-runtime-contracts.md" "$cached/skills/repo-review/examples/cards.md"
+rm "$cached/standards/agents.md" "$cached/skills/repo-review/examples/cards.md"
 bun run --cwd ../.. codex-tools cache sync --repo-root "$TMPDIR/package" --codex-home "$TMPDIR/codex" --cache-path "$cached" --missing-target create
-cmp "$TMPDIR/package/old/standards/plugin-runtime-contracts.md" "$cached/old/standards/plugin-runtime-contracts.md"
+cmp "$TMPDIR/package/standards/agents.md" "$cached/standards/agents.md"
 cmp "$TMPDIR/package/skills/repo-review/examples/cards.md" "$cached/skills/repo-review/examples/cards.md"
 for skill in "${retired[@]}"; do
   test ! -e "$cached/skills/$skill" || exit 1

@@ -71,11 +71,15 @@
   - we use github
   - we use google
 
+  - documentatin voice?
   - globals?
     - naming and organizaing things standards?
       - database naming guide?
 
 - NEW SKILLS
+  - repo release skill
+  - clawhub release skill
+
   - create PR skill?
     - changelog entry as acceptance criteria?
     - acceptance criteria should suggest to reviewer eg temenos what labels to apply?

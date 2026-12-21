@@ -26,7 +26,7 @@
 --- END INSTRUCTIONS ---
 
 # canon-template: release-tests.yml.mtpl.txt
-# canon-partials: [npm-release-steps.yml.mtpl.txt]
+# canon-partials: {% fill a YAML list with release-package-steps.yml.mtpl.txt once per selected job in order. Choose at least one destination from the package's release policy. %}
 
 name: Release Tests
 
@@ -34,10 +34,21 @@ on:
   pull_request:
 
 jobs:
+{% if the package ships to npm %}
   publish-npm:
     name: Rehearse npm release
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
-{% include npm-release-steps.yml.mtpl.txt %}
+{% include release-package-steps.yml.mtpl.txt %}
+{% endif %}
+{% if the native OpenClaw plugin ships to ClawHub %}
+  publish-clawhub:
+    name: Rehearse ClawHub release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+{% endif %}

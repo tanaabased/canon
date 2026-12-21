@@ -14,6 +14,8 @@ tags:
   - shell
   - powershell
   - plugins
+  - codex
+  - openclaw
 status: in-progress
 ---
 

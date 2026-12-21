@@ -36,4 +36,4 @@ When another repository needs to invoke the same operation, a reusable action ca
 
 ## Host plugins
 
-Use the host plugin interface when the feature depends on something the host supplies, such as a Codex hook or an OpenClaw command registration. Keep parsing and other independently useful logic in ordinary modules. The host adapter owns registration and the verified identity and workspace for the call. [Codex plugin guide](../old/guides/code-codex-plugin-guide.md) · [OpenClaw plugin guide](../old/guides/code-openclaw-plugin-guide.md)
+Use the host plugin interface when the feature depends on something the host supplies, such as a Codex hook or an OpenClaw command registration. Keep parsing and other independently useful logic in ordinary modules. The host adapter owns registration and the verified identity and workspace for the call. [Codex plugin guide](../guides/code-codex-plugin.md) · [OpenClaw plugin guide](../guides/code-openclaw-plugin.md)

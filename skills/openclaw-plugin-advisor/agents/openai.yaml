@@ -1,7 +1,9 @@
+# canon-template: openai.yaml.mtpl.txt
+# canon-partials: []
 interface:
   display_name: 'OpenClaw Plugin Advisor'
-  short_description: 'Tanaab-based guidance for OpenClaw plugins.'
+  short_description: 'Check OpenClaw plugin registration and packaged code.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-openclaw-plugin-advisor for implementing OpenClaw plugin manifests, SDK registration, commands, package checks, and registry delivery.'
+  default_prompt: 'Use $tanaab-openclaw-plugin-advisor to review this native OpenClaw plugin for mismatches between its manifest, registration and built entries.'

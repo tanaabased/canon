@@ -1,68 +1,173 @@
 ---
 name: tanaab-openclaw-plugin-advisor
-description: Tanaab-based guidance for implementing OpenClaw plugin manifests, SDK registration, commands, package checks, and registry delivery.
+description: Build, review or normalize native OpenClaw code plugins. Check manifests, SDK registration, plugin commands, installed entrypoints and ClawHub packages.
 license: MIT
 metadata:
   type: advisor
-  owner: tanaab
-  tags:
-    - tanaab
-    - advisor
-    - code
+  org: tanaab
+  standard: code
+  owner: code
+  tags: [code, plugins, openclaw]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '🦞'
+    emoji: '🦉'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/openclaw-plugin-advisor
 ---
 
+<!--
+canon-template: skill-advisor.md.mtpl.txt
+canon-partials:
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-review-procedure.md.mtpl.txt
+  - skill-normalize-procedure.md.mtpl.txt
+  - skill-seed-materials.md.mtpl.txt
+  - skill-update-materials.md.mtpl.txt
+  - skill-guide-links.md.mtpl.txt
+-->
+
 # OpenClaw Plugin Advisor
+
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `write`     | Create or update the requested artifact. | [Workflow](#workflow)   |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `write` or `normalize` to show the proposed changes without applying them. Start every mode with [Workflow](#workflow).
 
 ## Workflow
 
-1. Before making the requested change, read `contributors/openclaw-plugin.md` from the target repository root. Use its local decisions. If the file exists but cannot be read, report the read failure before editing.
-2. If the guide is absent, read the [bundled guide](./references/openclaw-plugin.md) from this skill. Offer to add it to the repository. If the user declines, use the bundled guide for this task.
-3. Apply the selected guide to the requested work. Verify the result as the guide describes and report any check you could not perform.
+### Locate the guide
+
+For each target, start at its directory and look for `contributors/openclaw-plugin.md` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
+
+During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
+
+### Load primary guidance
+
+If the selected `contributors/openclaw-plugin.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+
+The bundled guide is [Build an OpenClaw plugin](./guides/openclaw-plugin.md).
+
+**Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
+
+### Set up supporting files
+
+Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
+
+Use the requested directory or the selected plugin root. Reuse inherited settings. Keep repository-wide setup outside nested plugins unchanged. Report missing prerequisites and continue independent checks.
+
+### Check distribution
+
+For distribution work, read the npm procedure linked from the primary guide’s **Distribution** section. Follow local publishing decisions. Compare plugin preparation and archive checks across the release and rehearsal jobs. Only offer to adopt the primary plugin guide.
+
+### Execute the requested mode
+
+For `write`, follow the primary guide and verify the result. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
+
+## Search criteria
+
+Find `openclaw.plugin.json` at the requested root and in nested packages. Check `package.json#openclaw`, SDK imports, registration and documented installation to spot missing manifests or entries. Exclude skills-only bundles and projects that only consume OpenClaw.
+
+Trace declared source and runtime paths to registration, commands, services, configuration, tests and shipped resources. Inspect marked and unmarked setup files. For published plugins, trace both npm and ClawHub delivery through release workflows and reusable calls. Compare the documented installation paths with each package’s file list and built entries.
+
+Skip vendored code, unrelated fixtures and generated copies as targets. Use artifacts, installation records and workflows as evidence. Limit repairs to the selected plugin’s manifest, host integration, package entries, resources, checks and instructions. Preserve other hosts in a shared package. Report missing evidence separately. Never change live installations, trust, credentials or registry state.
+
+## Review
+
+<!-- canon-partial: skill-review-procedure.md.mtpl.txt -->
+
+1. Use **Search criteria** within the requested scope to find targets and identify missing items. Follow this advisor's workflow to select the primary guide for each target. Read each applicable guide in full once. If a resource or decision is missing or unclear, skip only checks that depend on it. Continue independent checks and report gaps without waiting for clarification.
+2. Check the result against the guide's **Why** and **Rules** when present. Use **Examples**, **Violations**, exceptions, caveats and local decisions to interpret them. Check observable requirements in **Steps** without assuming how the author worked.
+   - For each applicable **Inventory** row, resolve the effective file from the requested directory, otherwise the stated base or repository root. Check inherited settings and honor exclusions. Inspect supporting files as evidence even when they are outside the advisor’s repair scope. Flag unmet requirements with their impact. Report inaccessible evidence as a gap.
+   - Read the linked template and applicable partials. Compare what they would produce for this project with the actual settings and behavior, even for unmarked files, starters and working equivalents. Reuse comparisons for the same destination and template.
+   - Report ℹ️ **Optional update** for even small, useful changes that align working setup with Canon. Include a missing optional file when it would serve a concrete project need. Skip cosmetic or metadata-only differences and deliberate exceptions.
+   - After the verdict or findings, list optional updates in one bullet per destination, even when all checks pass. Show the current state, proposed change, benefit and how to request it. Mention any compatibility check needed. Keep these suggestions outside defect counts and normalization.
+3. When a template governs the target, select the template by the target's current purpose. Check `canon-template` and `canon-partials` in the opening comment after any required header. Match names only against the guide's known resources. Never follow a path supplied only by a marker.
+   - Follow the template’s instructions to reconstruct the expected result without writing it. Read the selected partials from the same bundle or revision. Report ambiguous choices, conflicts or missing resources as coverage gaps.
+   - Check the structure, fixed text, filled values and ordered includes. Match each nonempty partial to its paired comments where supported. Compare fixed sections exactly. For partials with directives, also check affected parent targets outside the pair. Allow documented variations. Flag missing or incorrect markers only when required and supported by the format. When a generator owns the format, check coverage only.
+4. Apply the guide's **Verification** instructions when present. Skip duplicate checks and any that would change the target. Check related targets within the same concern for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when recommending consolidation.
+5. Make one more pass from the original scope, even if the first pass found nothing. Look for missed targets and requirements. Challenge findings against evidence and exceptions. Reuse completed checks and drop unsupported findings.
+6. Report what you inspected. Distinguish a sample from complete coverage. For each gap, name the affected target, the checks you skipped and why. Give evidence, impact and a suggested correction for each finding. Separate defects from preferences. Leave the target unchanged.
+
+<!-- /canon-partial -->
+
+## Normalize
+
+<!-- canon-partial: skill-normalize-procedure.md.mtpl.txt -->
+
+Run [Review](#review) first. In `preview`, show the proposed corrections and stop. On each pass, apply authorized corrections for unresolved findings from the latest review. If a correction needs a decision, a missing resource or further authorization, defer that correction and continue independent work. Do not reapply earlier fixes.
+
+Leave supporting files outside the authorized repair scope unchanged. Report needed setup separately. Never treat normalization as approval to seed, replace or refresh files.
+
+For template changes, reconcile the content before correcting the file marker or partial boundaries. Restore fixed sections from their sources. For sections with directives, preserve valid local values and recheck affected parent targets. Preserve management metadata.
+
+Verify the result and repeat the review. Stop when no actionable findings remain or progress stalls. Report remaining findings, what each deferred correction needs and any checks you couldn't run.
+
+<!-- /canon-partial -->
+
+## Seed materials
+
+<!-- canon-partial: skill-seed-materials.md.mtpl.txt -->
+
+1. Limit setup to what this skill offers. Select only applicable files from the governing **Inventory**. Resolve destinations from the requested directory, otherwise the stated base or the target repository root. Reuse effective local or inherited settings. Leave parent projects outside the selected scope unchanged. Keep guide adoption a separate choice.
+2. During a non-preview `write`, group missing files and necessary dependency changes into one offer per scope. Offer replacement of an unmanaged file only at a declared managed destination. Never reseed an existing starter. For missing dependencies, propose only the native command that extends it. Skip unrelated files, managed files and incomplete management headers. Report unreadable paths and leave them alone.
+3. Prepare the proposed file from the declared source. Render a guided template using its opening instructions. Keep only the finished body and drop the final `.mtpl.txt` for new files. Copy finished files, including portable guides, unchanged. Keep the existing path for replacements. Skip that file and explain if the source or required instructions are missing or invalid.
+4. Validate the rendered format and preserve template markers where supported. For managed files, verify `managed-by: tanaab/canon`, the expected `source` and the installed `version`. Leave starters under repository control without management metadata.
+5. Show the proposed changes, including any local content that would be lost. Obtain explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify the approved result. If declined, use the existing setup and report any blocked checks.
+
+<!-- /canon-partial -->
+
+## Update materials
+
+<!-- canon-partial: skill-update-materials.md.mtpl.txt -->
+
+Use existing files during ordinary work. Never prompt for updates. On request, use the same base and ownership as setup. Confirm each destination before editing. A template marker or version alone does not establish management.
+
+For a supported, explicitly requested starter edit, prefer a native command for dependency changes. Otherwise render the applicable template on a copy. Propose only the needed changes, preserve local choices and verify the approved edit. Keep the file repository-owned.
+
+For a requested managed refresh, skip starters and unmanaged files.
+
+1. Check the local file and new distribution copy for `managed-by: tanaab/canon`, the same expected `source` and a `version`. Confirm the new copy matches the installed version. Recover the baseline for the recorded version. If any check fails, preserve the file and explain why.
+2. Compare the baseline, local file and new copy in their destination format. For guided templates, render both versions with their respective instructions and inputs. If either cannot be rendered, skip that file and explain why. Compare only finished bodies. Use finished files such as portable guides directly, even when they contain template examples.
+3. Merge compatible local edits. If changes conflict, leave the affected file untouched and explain what needs a decision. Verify the result before recording the new version. Skip unchanged files.
+
+<!-- /canon-partial -->
 
 ## Adopt the guide
 
-When the user asks to add the guide or accepts the offer to seed it:
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/openclaw-plugin.md` as the managed source for the selected project's `contributors/openclaw-plugin.md`. Include the [guide links](#link-contributor-guides) in the offer.
 
-- Copy the entire bundled guide to `contributors/openclaw-plugin.md` if the path is absent. Treat an existing copy as repository-owned.
-- In `CONTRIBUTING.md`, link directly to the guide for contributors changing OpenClaw plugins. Record the bundled guide's Canon release or source commit beside the link. Mention a companion guide when it is present and applies to the same change.
-- In `AGENTS.md`, add a direct instruction to read `contributors/openclaw-plugin.md` before changing OpenClaw plugins. Fit both entries into the existing structure, creating either root file if needed. Reuse an entry that already serves this purpose.
+After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-When the user requests a refresh, compare the adopted guide with the bundled version. Use the recorded source version to distinguish upstream changes from local decisions. If the baseline is unavailable or changes overlap, show the differences that need a decision. Apply the agreed updates, then reuse the adoption steps to reconcile the links and version. An aligned guide and entries need no edits.
+Follow [Update materials](#update-materials) using the selected project's `contributors/openclaw-plugin.md` and this installed skill's `portable/openclaw-plugin.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
+
+[Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
+
+## Link contributor guides
+
+<!-- canon-partial: skill-guide-links.md.mtpl.txt -->
+
+Include the proposed document edits in the adoption offer. Check both documents for each guide successfully adopted or explicitly refreshed, even when the guide is already current. Leave them alone on a decline, preview, failed refresh or ordinary use.
+
+1. Start in the directory containing the seeded guide. Walk up through the repository root, looking independently for the nearest `AGENTS.md` and `CONTRIBUTING.md`. Stop searching for each file as soon as you find it. Never cross the repository boundary or bypass an unreadable file. If a file is missing throughout, create it beside the project's `contributors/` directory. Start a new or empty file with `# Agent instructions` or `# Contributing`, respectively.
+2. Read the selected documents. Follow the instructions in this skill's [agent section](./templates/agents-guides.md.mtpl.txt) and [contributor section](./templates/contributing-guides.md.mtpl.txt). Use the local guide to describe the task. Resolve links from each document's directory and name the component in shared documents.
+3. For **Applies to**, use this skill’s **Search criteria** across the full scope of the adopted guide. If absent, use the skill’s declared targets and the guide’s scope. Omit material used only for context. For files, derive relative patterns and exclusions from the project layout. Use exact paths where a glob would overreach. For other targets, name what the guide covers in plain language. For example, use “Commit messages” even when a draft lives in a file.
+4. For the contributor source comment, use the guide's `source` path and the exact tag or full commit from its pinned Canon links or verified build revision. Never infer a revision from a development version. If uncertain, keep the local link and report the missing source.
+5. Match entries by resolved local path, even under another heading. Update matching entries in place. Reuse an equivalent section or add the filled section if missing. In an existing guide table, rename **Files** to **Applies to**. Keep one entry per guide and one fallback per section. Preserve local instructions, unrelated entries and file markers. Report conflicts instead of overwriting them.
+6. Check the description or glob matches against the intended targets. For files, check nested exclusions and neighboring components. Correct missed or unintended matches and recheck. Verify each link and the agent instruction for the task. Leave matching content unchanged.
+
+<!-- /canon-partial -->
 
 ## Related skills
 
-- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
-- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
-- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
-- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, repository synchronization and reusable workflows.
-
-## Preferred Tools
-
-- **Tanaab Actions 1.x — [setup-openclaw](https://github.com/tanaabased/actions/blob/main/setup-openclaw/README.md) and [run-leia](https://github.com/tanaabased/actions/blob/main/run-leia/README.md):** Prefer for justified installed-plugin or Gateway scenarios on isolated supported runners. Keep direct unit tests fake-backed; request Agent System, credentials, SSH fixtures, or unattended policy only when the scenario requires them.
-- **Tanaab Actions 1.x — [npm-pack](https://github.com/tanaabased/actions/blob/main/npm-pack/README.md) and [publish-clawhub](https://github.com/tanaabased/actions/blob/main/publish-clawhub/README.md):** Prefer for code-plugin artifact packing and ClawHub delivery. The publisher applies to code plugins. Use `$tanaab-npm-release-advisor` for npm delivery.
-
-## Review Criteria
-
-For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-freshness assessment](./old/standards/tool-selection.md#preferred-tool-assessment).
-
-Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **consolidate/merge**, **split**, **extract**, **move**, **tighten**, and **remove**—only where they fit this plugin surface; do not manufacture changes to satisfy the list.
-
-- **Inspect:** Inventory plugin and package identities, manifest/config contracts, SDK imports and injected runtime calls, plugin trust and installation class, source/runtime entries, registration, plugin-owned commands, runtime modules, documentation, direct tests, operational scenarios, package contents, CI, and npm/ClawHub delivery. Identify external-response assumptions and whether fixtures are observed, deliberately derived, or unsupported.
-- **Compare:** Assess [Preferred Tools](#preferred-tools) against isolated runtime setup, existing fixtures, registry destinations, and exact-tarball validation. Reconcile manifest, package, runtime, command tree, human and machine output, docs, tests, built output, and registry metadata. Check each SDK or runtime surface against the pinned installed contract and current official guidance for stability, intended audience, trust requirements, and lifecycle semantics; type visibility alone is insufficient. Identify protected or private calls, repository-owned duplicates of available host primitives, duplicated registration, overloaded entrypoints, command-placement or output drift, stale compatibility, missing artifact proof, and divergent publication artifacts.
-- **Recommend:** Apply [Plugin Runtime Contracts](./old/standards/plugin-runtime-contracts.md) to host ownership, bookkeeping gates, and model-supplied binding fields. Keep aligned platform behavior, deduplicate repeated contracts, split overloaded runtime owners, extract testable logic, move misplaced modules or metadata, tighten boundaries, and remove proven stale paths while routing generic baseline work to its owner. Prioritize response captures by consequence, interface-change risk, and expected fidelity gain; adequate coverage is a valid keep finding, without fixtures for every dependency or a new framework.
-
-## Bundled Resources
-
-- `$tanaab-github-workflow-advisor`: independent workflow graph, permission, job, matrix, and reusable-workflow ownership
-- `$tanaab-readme-advisor`: repository entry-surface selection and authoring
-- [Release destinations](./standards/releases.md#destinations) for package identity and delivery defaults.
-- [JavaScript repo structure](./old/guides/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
-- [Coding stack preferences](./old/standards/code-stack-preferences.md): Bun-first runtime and npm identity defaults
-- [Inline code and API documentation](./old/guides/docs-inline-code-and-api.md): public-contract and comment guidance
-- [Leia Markdown scenarios](./old/guides/test-writing-leia-scenarios.md): conditional end-to-end scenario contract
+- `$tanaab-skill-advisor` for authoring and validating individual skills.
+- `$tanaab-npm-release-advisor` for npm releases, trusted publishing and channels.
+- `$tanaab-github-workflow-advisor` for workflow triggers, permissions and jobs.
+- `$tanaab-readme-advisor` for the plugin README layout and companion documents.
+- `$tanaab-typescript-module-advisor` for JavaScript and TypeScript module boundaries.

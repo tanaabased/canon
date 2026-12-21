@@ -101,8 +101,13 @@ Show commands in fenced code blocks. Default to sh unless the commands
 require another shell. Above each instruction, write a lowercase sentence
 starting with “# should” that describes one expected outcome.
 
-Link each output template here and give its destination. If the task
-offers other supporting files, link to [Inventory](#inventory) at
+Link each output template here and give its destination. For paired
+release workflows, point to the publishing job in Examples and the
+pull request rehearsal in Verification instead. Name the workflow path
+and trigger beside each job and link to its full template. Match the
+rendered jobs and distinguish rehearsal evidence from live results.
+
+If the task offers supporting files, link to [Inventory](#inventory) at
 the step that selects them. Check for local equivalents first. Identify
 the evidence for fills, tell readers to follow each selected template's
 instructions and explain how to continue when optional setup is skipped. %}

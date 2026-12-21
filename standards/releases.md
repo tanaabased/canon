@@ -34,13 +34,15 @@ Use GitHub prerelease by default for a prerelease version and regular Latest oth
 
 Choose destinations per package. A GitHub Release can approve delivery to several of them.
 
-| Product                                    | Default destination                                                                           |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Published JavaScript or TypeScript package | npm under `@tanaab` for Tanaab packages                                                       |
-| Codex plugin                               | Complete npm package with its native plugin identity. Preserve documented archive exceptions. |
-| OpenClaw plugin                            | npm, ClawHub or both, according to the supported installation paths                           |
-| GitHub Action                              | Repository tags and optionally Marketplace. Publish to npm only for a separate package.       |
-| Committed release files and updated refs   | Repository synchronization                                                                    |
+| Product                                    | Default destination                                                                     |
+| ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Published JavaScript or TypeScript package | npm under `@tanaab` for Tanaab packages                                                 |
+| Codex plugin                               | npm only. Preserve documented archive exceptions.                                       |
+| Native OpenClaw plugin                     | Both npm and ClawHub                                                                    |
+| GitHub Action                              | Repository tags and optionally Marketplace. Publish to npm only for a separate package. |
+| Committed release files and updated refs   | Repository synchronization                                                              |
+
+For a package that supports both hosts, publish once to npm and once to ClawHub. Preserve each host’s native identity. Document any exception to these defaults with the installation path it serves.
 
 ## Delivery and recovery
 

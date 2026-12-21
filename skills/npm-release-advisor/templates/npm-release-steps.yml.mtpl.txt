@@ -1,1 +1,0 @@
-../../../templates/npm-release-steps.yml.mtpl.txt

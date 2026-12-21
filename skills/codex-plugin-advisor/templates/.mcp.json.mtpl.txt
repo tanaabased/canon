@@ -1,0 +1,1 @@
+../../../templates/.mcp.json.mtpl.txt

@@ -26,7 +26,7 @@
 --- END INSTRUCTIONS ---
 
 # canon-template: release.yml.mtpl.txt
-# canon-partials: [npm-release-steps.yml.mtpl.txt]
+# canon-partials: {% fill a YAML list with release-package-steps.yml.mtpl.txt once per selected job in order. Choose at least one destination from the package's release policy. %}
 
 name: Release
 
@@ -35,6 +35,7 @@ on:
     types: [published]
 
 jobs:
+{% if the package ships to npm %}
   publish-npm:
     name: Publish npm
     runs-on: ubuntu-24.04
@@ -42,8 +43,24 @@ jobs:
       contents: read
       id-token: write
     steps:
-{% include npm-release-steps.yml.mtpl.txt %}
+{% include release-package-steps.yml.mtpl.txt %}
       - name: Publish npm
         uses: tanaabased/actions/publish-npm@v1
         with:
           tarball: ${{ steps.pack.outputs.tarball-path }}
+{% endif %}
+{% if the native OpenClaw plugin ships to ClawHub %}
+  publish-clawhub:
+    name: Publish ClawHub
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+      - name: Publish ClawHub
+        uses: tanaabased/actions/publish-clawhub@v1
+        with:
+          tarball: ${{ steps.pack.outputs.tarball-path }}
+          owner: {% fill the same ClawHub publisher handle used for the dry run %}
+          clawhub-token: ${{ secrets.{% fill the repository's ClawHub publishing secret name, e.g. CLAWHUB_TOKEN. Never insert its value. %} }}
+{% endif %}

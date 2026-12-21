@@ -31,7 +31,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 1. Name the result the reader needs. Check existing guides for the same task. Compare the task with **Scope** in the [standards](../standards/) and identify who maintains the guide.
 2. Use the [guide template](../templates/guide.md.mtpl.txt) for `guides/<name>.md`. Use the selected standards’ front matter for metadata. Use the same standard for the front matter and credit, or omit both when no single standard applies.
-3. Follow the template's instructions. Link each output template to the step that uses it. If readers can set up supporting files, add an [Inventory](#inventory) section and link it where readers first need those files.
+3. Follow the template's instructions. In the step that uses an output template, link to the template or the worked example that supplies it. If readers can set up supporting files, add an [Inventory](#inventory) section and link it where readers first need those files.
 
 ### Check the draft
 
@@ -49,7 +49,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 ### Inventory
 
-Use **Inventory** when the task can create or reconcile supporting files from templates. For example, a guide to writing a test can offer a runner configuration. If the task is to write that configuration itself, link the output template directly in **Steps**. Keep reference material and alternative layouts out of the inventory. A skill can offer to adopt the guide itself separately.
+Use **Inventory** when the task can create or reconcile supporting files from templates. For example, a guide to writing a test can offer a runner configuration. If the task is to write that configuration itself, treat it as the output in **Steps**. Keep reference material and alternative layouts out of the inventory. A skill can offer to adopt the guide itself separately.
 
 List applicable supporting files in the primary guide even when a supporting guide explains setup. Both guides can list the same destination. Link both rows to the same template so readers can start from either guide.
 

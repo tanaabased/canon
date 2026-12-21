@@ -27,19 +27,10 @@ For a new name on npm, a maintainer can [stage the first candidate](https://docs
 ## Steps
 
 1. Select the publishable package and check its [manifest](#inventory). Confirm the [version strategy and destinations](../standards/releases.md) before automating a workspace release.
-2. For one public npm package at the root of a Bun project, follow the [workflow templates](#workflows). Use the same preparation commands, build output and archive checks in both.
-3. For existing workflows, compare a rendered copy and merge only the npm job or steps. Preserve existing filenames, gates and other destinations. Keep the live job off pull request triggers.
+2. Use the [release job](#release-job) for a published GitHub Release and the [rehearsal job](#pull-request-rehearsal) for pull requests. Both sections link to the full workflow templates. Follow the template instructions for the selected destinations.
+3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve filenames, gates and other destinations. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
 4. Rehearse on a pull request. Put the approved workflow in the GitHub repository before connecting it on npm. A release event isn't needed to save the connection.
-5. On npmjs.com, open the package’s **Settings → Trusted Publisher → GitHub Actions**. Apply the settings below for each package, then [verify the delivery path](#verification).
-
-### Workflows
-
-Both destinations are relative to the repository root. Choose the template by the workflow’s purpose, even when the project uses another filename.
-
-| Destination                           | Template                                                     | Purpose                                                                           |
-| ------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `.github/workflows/release-tests.yml` | [release-tests.yml](../templates/release-tests.yml.mtpl.txt) | Rehearse on pull requests. Stop after the dry run without publishing credentials. |
-| `.github/workflows/release.yml`       | [release.yml](../templates/release.yml.mtpl.txt)             | Publish the verified archive on `release.published`.                              |
+5. On npmjs.com, open the package’s **Settings → Trusted Publisher → GitHub Actions**. Apply the [trusted publisher settings](#trusted-publisher) for each package, then [verify the delivery path](#verification).
 
 ### Trusted publisher
 
@@ -72,17 +63,119 @@ Use the selected package directory unless another target was specified. Reuse it
 
 ## Examples
 
-A library that ships a root manifest and compiled files under `dist/` packs the root. A build that writes the complete package to `dist/`, including its own manifest, uses this step instead.
+### Release job
+
+Add this job under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt). Only the publishing job needs an OIDC token.
+
+This example ships a public package from the root of a Bun project. Replace the example scripts with the package’s own checks. Here, `check:tarball` accepts the archive path and runs the [consumer check](#package-consumption). If the complete manifest and package live in `dist/`, set `package-directory: dist` on both packing steps. Compiled files alone in `dist/` still use the root manifest.
 
 ```yaml
-- name: Pack prepared package
-  id: pack
-  uses: tanaabased/actions/npm-pack@v1
-  with:
-    package-directory: dist
+publish-npm:
+  name: Publish npm
+  runs-on: ubuntu-24.04
+  permissions:
+    contents: read
+    id-token: write
+  steps:
+    - name: Checkout release source
+      uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+    - name: Install Node.js
+      uses: tanaabased/actions/setup-node@v1
+    - name: Install Bun
+      uses: tanaabased/actions/setup-bun@v1
+    - name: Install dependencies
+      run: bun install --frozen-lockfile --ignore-scripts
+    - name: Validate source
+      run: |
+        bun run lint
+        bun run test
+    - name: Prepare release
+      uses: tanaabased/actions/prepare-release@v1
+      with:
+        commands: |
+          bun run format:write
+    - name: Validate prepared files
+      run: |
+        bun run format:check
+    - name: Pack prepared package
+      id: pack
+      uses: tanaabased/actions/npm-pack@v1
+    - name: Check packed package
+      env:
+        TARBALL: ${{ steps.pack.outputs.tarball-path }}
+      run: |
+        bun run check:tarball "$TARBALL"
+    - name: Dry-run npm publication
+      uses: tanaabased/actions/publish-npm@v1
+      with:
+        tarball: ${{ steps.pack.outputs.tarball-path }}
+        dry-run: true
+    - name: Publish npm
+      uses: tanaabased/actions/publish-npm@v1
+      with:
+        tarball: ${{ steps.pack.outputs.tarball-path }}
 ```
 
 ## Verification
+
+### Pull request rehearsal
+
+Add this job under `jobs:` in `.github/workflows/release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/release-tests.yml.mtpl.txt). The synthetic version lets the job rehearse release preparation before a tag exists. It must finish at the native dry run with read-only permissions and no publishing credentials.
+
+```yaml
+publish-npm:
+  name: Rehearse npm release
+  runs-on: ubuntu-24.04
+  permissions:
+    contents: read
+  steps:
+    - name: Checkout release source
+      uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+    - name: Install Node.js
+      uses: tanaabased/actions/setup-node@v1
+    - name: Install Bun
+      uses: tanaabased/actions/setup-bun@v1
+    - name: Install dependencies
+      run: bun install --frozen-lockfile --ignore-scripts
+    - name: Validate source
+      run: |
+        bun run lint
+        bun run test
+    - name: Prepare release
+      uses: tanaabased/actions/prepare-release@v1
+      with:
+        version: v9.9.9-ci.${{ github.event.pull_request.head.sha }}
+        release-date: '2026-01-01T00:00:00Z'
+        release-url: ${{ github.event.pull_request.html_url }}
+        commands: |
+          bun run format:write
+    - name: Validate prepared files
+      run: |
+        bun run format:check
+    - name: Pack prepared package
+      id: pack
+      uses: tanaabased/actions/npm-pack@v1
+    - name: Check packed package
+      env:
+        TARBALL: ${{ steps.pack.outputs.tarball-path }}
+      run: |
+        bun run check:tarball "$TARBALL"
+    - name: Dry-run npm publication
+      uses: tanaabased/actions/publish-npm@v1
+      with:
+        tarball: ${{ steps.pack.outputs.tarball-path }}
+        dry-run: true
+```
+
+Check that the same tarball path reaches inspection and the dry run within each job. In the release job, publication must use that same archive. A pull request tests its own candidate. Repacking after validation discards that evidence.
+
+### Package consumption
 
 For an ESM library, set `TARBALL` to the absolute archive path and `PACKAGE_NAME` to the expected public import. Run this check in a disposable environment.
 
@@ -95,7 +188,10 @@ npm install --prefix "$consumer" --ignore-scripts --no-audit --no-fund "$TARBALL
 (cd "$consumer" && node --input-type=module -e 'await import(process.argv[1])' "$PACKAGE_NAME")
 ```
 
-- Inspect the packed manifest, name, version, dependencies, exports, binaries, required files and exclusions. Install the candidate outside the checkout and exercise the promised imports and commands under their declared runtimes. For a plugin, run the host's checks on the extracted package.
-- Trace the archive path from packing through inspection, the native dry run and publication. Repacking after a successful check invalidates its evidence. A rehearsal checks its own archive and must never reach a live publishing step.
-- Check a regular release without Latest status as well as a Latest release and a prerelease. Verify the chosen tags against the [channel table](../standards/releases.md#channels).
-- Record which checks ran. A dry run cannot confirm registry authorization. If settings or release results are unavailable, report exactly what remains unverified. Use the next approved release to confirm live behavior.
+Inspect the packed manifest, name, version, dependencies, exports, binaries, required files and exclusions. Exercise the promised imports and commands under their declared runtimes. For a plugin, run the host's checks on the extracted package.
+
+### Live publication
+
+Check the [trusted publisher settings](#trusted-publisher) against the actual owner, repository and workflow filename. A local import proves the package loads. A successful rehearsal also proves the publisher accepted the candidate in dry-run mode. Neither proves registry authorization.
+
+Use evidence from an approved release to confirm the published version and distribution tags. Check the [channel table](../standards/releases.md#channels) for Latest, regular non-Latest and prerelease cases. Report unavailable settings or missing live results as unverified. Never trigger publication solely to verify setup.

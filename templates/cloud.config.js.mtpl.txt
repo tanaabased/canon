@@ -29,7 +29,7 @@
 // canon-partials: []
 
 export default {
-  skills: '{% fill the plugin-root-relative glob for tracked skill manifests.
+  skills: '{% fill the repository-relative glob for tracked skill manifests.
 Use skills/*/SKILL.md for Canon’s layout. Check which files match and
 preserve any other configured plugin settings on updates. %}',
 };

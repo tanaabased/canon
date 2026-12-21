@@ -65,9 +65,9 @@ Choose files for the results the project needs. An additional gate can have its 
 
 ### Release composition
 
-Use the [release policy](../standards/releases.md) to identify the approval event and destinations. For a reviewed GitHub Release, trigger on `release.published`. Rehearse preparation and native dry runs on pull requests without publication credentials.
+Use the [release policy](../standards/releases.md#destinations) to select destinations for each package. Put each publishing job in `.github/workflows/release.yml` on `release.published` and its rehearsal in `.github/workflows/release-tests.yml` on `pull_request`. Reuse equivalent workflows. Rehearse preparation and native dry runs without publication credentials.
 
-Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub`, `publish-plugin` / `Publish Codex plugin` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
+Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
 
 Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. Rehearse with its native dry run. There is no separate validation hook between stamping and sync.
 
