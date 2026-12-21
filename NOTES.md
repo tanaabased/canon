@@ -107,6 +107,7 @@
   - find tool or how do? eg a "how do i do this" skill
 
 - IDEAS
+  - kits as a special canon thing?
   - homnebrew setup action?
   - NEW IDEAS
     - canon review skill?
