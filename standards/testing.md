@@ -4,11 +4,16 @@ tags: [test, javascript, typescript, unit, component, leia, integration, fixture
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Testing
 
 ## Scope
 
-Testing governs which risks need coverage, which test approach and tools fit them, and what a passing result establishes. CI owns when those tests run and which results gate a change.
+Testing governs which risks need coverage, which test approach and tools fit them, and what a passing result establishes. Test authors and reviewers need to distinguish evidence of an isolated decision from evidence that an installed product works. CI owns when those tests run and which results gate a change.
 
 ## Choose the test boundary
 

@@ -4,11 +4,16 @@ tags: [ci, github-actions, workflows, checks]
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # CI
 
 ## Scope
 
-CI governs the platform and workflows that run automated checks. It covers triggers, runners, permissions, credentials, and which checks are independent gates. Testing owns what each test must prove.
+CI governs the platform and workflows that run automated checks. It covers triggers, runners, permissions, credentials, and which checks are independent gates. Workflow authors and maintainers of repository rules must agree on check names so a required result can reach its gate. Testing owns what each test must prove.
 
 ## Check identity
 

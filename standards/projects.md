@@ -5,13 +5,18 @@ tags: [project, layout, ownership, hoisting, discoverability]
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Projects
 
 ## Scope
 
 This standard covers how to organize a [project](../definitions/project.md) around what it does. It governs where the work for a capability belongs, when several capabilities need a shared resource, and how people find what they need. These decisions apply to documentation, designs, and other project materials as well as code.
 
-Work owns how we track the project and its tasks. Coding owns language and tooling choices. Documentation owns what readers need and how to present it.
+For example, a project index must lead readers to the instructions maintained by each component. Work owns how we track the project and its tasks. Coding owns language and tooling choices. Documentation owns what readers need and how to present it.
 
 ## Organize by capability
 

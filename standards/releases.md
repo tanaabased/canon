@@ -4,6 +4,11 @@ tags: [release, packaging, publishing, npm, clawhub, distribution]
 status: needs-review
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Releases
 
 ## Scope

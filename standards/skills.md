@@ -4,11 +4,16 @@ tags: [skill, discovery, adoption, metadata, templating, portability]
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Skills
 
 ## Scope
 
-This standard defines how all Canon skills identify themselves, respond to requests and change repositories.
+This standard defines how all Canon skills identify themselves, respond to requests and change repositories. Skill templates, host metadata and validators must agree on the type so a skill is discoverable and checked against the right requirements.
 
 ## Types
 

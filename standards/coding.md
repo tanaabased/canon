@@ -21,11 +21,16 @@ tags:
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Coding
 
 ## Scope
 
-Coding governs the languages, runtimes, frameworks, and tools we choose to implement and maintain software. It covers how we structure code and when an existing project or consumer environment calls for a different choice. This includes how we build plugins for Codex and OpenClaw.
+Coding governs the languages, runtimes, frameworks, and tools we choose to implement and maintain software. It covers how we structure code and when an existing project or consumer environment calls for a different choice. This includes how we build plugins for Codex and OpenClaw. Package authors, build workflows and plugin hosts need compatible runtime choices so the shipped entrypoint loads.
 
 ## Tool selection
 
@@ -47,7 +52,13 @@ Use documented public contracts, release policy and explicit decisions to determ
 
 ## Frontend defaults
 
-Prefer Vue 3 for components, VitePress 1 for documentation sites and SCSS for component and theme styling. Use plain CSS when requested or when the toolchain requires it. Keep established project choices where they meet the need.
+Keep established project choices where they meet the need.
+
+| Use                        | Default                                                        |
+| -------------------------- | -------------------------------------------------------------- |
+| Components                 | Vue 3                                                          |
+| Documentation sites        | VitePress 1                                                    |
+| Component and theme styles | SCSS, or plain CSS when requested or required by the toolchain |
 
 ## Package identity
 

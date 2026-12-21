@@ -4,6 +4,11 @@ tags: [work, issues, milestones, projects, pull-requests, planning, labels, comm
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Work
 
 ## Scope
@@ -40,3 +45,18 @@ Verify the result at the exact target. Report partial and uncertain outcomes sep
 - When work requires no repository change, closing the issue as completed is enough.
 
 Closing an issue as a duplicate or as not planned does not establish delivery. A queued check or an accepted request alone cannot prove completion.
+
+## Consumers
+
+| Decision       | Where to check                                           | What can go wrong                                                                 |
+| -------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Issue metadata | Project Author, Task Author and the issue form templates | A form requires a value the project cannot assign.                                |
+| Relationships  | Task decomposition and milestone planning                | Grouping tasks creates a false blocker.                                           |
+| Completion     | Task lifecycle guidance and delivery reports             | A report calls a task complete while the required change is still awaiting merge. |
+
+## Definitions
+
+- [Project](../definitions/project.md)
+- [Task](../definitions/task.md)
+- [Project milestone](../definitions/project-milestone.md)
+- [Change](../definitions/change.md)

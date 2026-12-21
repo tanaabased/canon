@@ -1,0 +1,91 @@
+--- BEGIN INSTRUCTIONS ---
+1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
+   Use the requested destination or strip the final `.mtpl.txt` from the name.
+   For a partial, work in the including template. For updates, work on
+   a copy and preserve local edits.
+
+2. If there are no directives, you're done. Otherwise, look for these:
+
+   - `include` inserts a partial from a path relative to this template.
+   - `parent` overrides a named choice in the main template.
+   - `if` and `endif` surround text to keep when the condition holds.
+   - `fill` tells you what value to put in its place.
+
+3. Choose the includes first. Read only those partials at the same revision.
+   Use only the body after each partial's END INSTRUCTIONS. Apply its
+   parent instructions, even above the include, then insert the remaining
+   body. Stop on missing, invalid, nested or conflicting includes or
+   unclear targets.
+
+4. Resolve conditions consistently, then replace each entire fill. Ask for
+   missing values. Keep fixed text, examples and other tools' placeholders.
+
+5. Remove directives and target labels. Keep paired comments around nonempty
+   partials. Check the source marker and list selected includes in order,
+   even empty ones. Verify the result in its native format.
+--- END INSTRUCTIONS ---
+
+---
+id: {% fill the existing stable domain ID or a new unique kebab-case ID,
+e.g. code for Coding. Confirm an ambiguous ID with the domain owner. %}
+{% if every standards compliance review must consider this domain regardless of the requested topic %}
+global: true
+{% endif %}
+tags: {% fill a YAML list of unique kebab-case topics. Start with the id above.
+Include topics downstream guides can select. Keep IDs already in use unless
+their consumers are being migrated. %}
+status: {% fill the standard's own editorial status. Use todo for a stub,
+in-progress while drafting, needs-review for a reviewable draft or a
+decision due for review, and complete only after acceptance. %}
+---
+
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
+# {% fill the domain name, e.g. Coding %}
+
+## Scope
+
+{% fill which decisions this standard owns, where they apply and where
+another domain takes over. Name the independent consumers and the
+consequence of disagreement here or under Consumers. For a global
+standard, make it clear when a target has no relevant decision. %}
+
+## {% fill the first concern, e.g. Frontend defaults %}
+
+{% fill the adopted decisions for this concern. Repeat the heading and
+body for each additional concern. Keep existing anchors where possible.
+Use Rules for a short set of related requirements when no more specific
+heading helps. Keep proposals out of the decisions.
+
+State when the decision applies, what a reviewer can observe and whether
+it is required or preferred. Put an exception beside its decision and
+say what applies instead. Use prose or bullets for rules, or a table
+when readers compare choices. For tools, show the use, adopted tool
+and conditions for an alternative. Number outcomes only when their
+order matters across consumers. Leave task instructions to guides. %}
+{% if one exception changes decisions in several sections %}
+
+## Exceptions
+
+{% fill each shared exception once. Identify the affected decisions,
+the condition that triggers it and the alternative that applies. %}
+{% endif %}
+{% if the scope alone leaves readers unsure where to check a decision %}
+
+## Consumers
+
+{% fill the most useful places to check each decision and the evidence
+they should agree on. Name a guide, skill, reference or other consumer
+by its responsibility. Include a template when it independently fixes
+a value or structure. Give examples without maintaining a file registry. %}
+{% endif %}
+{% if several shared terms need a lookup in one place %}
+
+## Definitions
+
+{% fill a short list of links to the relevant files in ../definitions/.
+Use the terms as link text. Omit terms already linked where used. %}
+{% endif %}

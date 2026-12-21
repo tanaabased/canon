@@ -152,6 +152,15 @@ describe('guided template synchronization', () => {
           assert.equal(read('example.md'), leaked);
         }
       }
+      save('example.md', rendered);
+      mkdirSync(path.join(cwd, 'standards'));
+      save('standards/example.md', instructionHeader('Copy the body.') + rendered);
+      assert.match(
+        run('--check').stderr,
+        /standards\/example\.md: line 1: Leaked template instructions/,
+      );
+      save('standards/example.md', rendered);
+      assert.equal(run('--check').status, 0);
       const missing = rendered.replace(fixed, '').replace('[' + name + ']', '[]');
       save('example.md', missing);
       for (const args of [['--check'], []]) {

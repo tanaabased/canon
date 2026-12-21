@@ -4,11 +4,18 @@ tags: [agents, codex, openclaw, codex-cloud, automation, voice]
 status: in-progress
 ---
 
+<!--
+canon-template: standard.md.mtpl.txt
+canon-partials: []
+-->
+
 # Agents
 
 ## Scope
 
-This standard covers how people and agents work together at Tanaab. It governs which roles we delegate, when an agent works autonomously, whose identity and permissions it uses, and which models, hosts, and infrastructure suit that work.
+This standard covers how people and agents work together at Tanaab. It governs which roles we delegate, when an agent works autonomously, whose identity and permissions it uses, and which models, hosts, and infrastructure suit that work. Plugin authors and automation operators must preserve the same authority when a task crosses hosts.
+
+## Hosts
 
 Pirog uses OpenAI’s Codex as a personal assistant. For autonomous team roles, we use OpenClaw on Mac minis. Use [Agent Box](https://github.com/tanaabased/agentbox#quickstart) for host setup and health checks. Consult [Agent System](https://github.com/tanaabased/openclaw-agent-system) for workspace binding, agent registration and [automations](https://github.com/tanaabased/openclaw-agent-system#automations).
 
