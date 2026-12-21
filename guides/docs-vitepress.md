@@ -59,21 +59,22 @@ Start with a map of existing files and headings, proposed destinations, incoming
 
 Use the package that owns the site build unless a different directory is specified. For example, a root package that builds `docs/` owns the setup at the root. Reuse inherited settings. A page edit alone needs no new setup files.
 
-| Destination          | Template                                                       | When needed                                                           | Ownership |
-| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                       | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.         | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                      | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | At the repository root when Homebrew supplies development tools.      | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For site-owned linting. Select Vue only for actual Vue lint targets.  | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required in the package that declares site dependencies and commands. | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the site owns its Prettier settings.                             | `starter` |
+| Destination          | Template                                                       | When needed                                                                 | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For site-owned linting. Select Vue only for actual Vue lint targets.        | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required in the package that declares site dependencies and commands.       | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the site owns its Prettier settings.                                   | `starter` |
 
 ## Rules
 
 ### Page and theme
 
 - Prefer VitePress 1 and SCSS for new sites. Extend the existing theme locally. For a new Tanaab site, start with [Tanaab Theme](https://github.com/tanaabased/theme). For other sites, consider [Default Plus](https://github.com/lando/vitepress-theme-default-plus). Preserve an established project theme.
+- Use language tags on fenced code blocks so VitePress can highlight them with Shiki. Reuse the site’s syntax theme in interactive examples.
 - Check the active theme, base theme, local registrations and existing pages for reusable components before adding page-specific code. Keep a one-off demo local only when removing the page would also remove the need for it.
 - Use styled Markdown, semantic HTML and existing accessible components before adding wrappers or CSS. Keep one-off content with the page. Put repeated layouts, branded treatments and shared styles in the theme. Use existing tokens and keep overrides local.
 - Configure plugins and register site-specific components in the site or local theme. When a change affects the defaults or public imports of a theme used by other sites, make it in the theme package and verify it from a consumer. Keep reusable interaction, keyboard behavior and accessibility in the component. Avoid defining widgets in Markdown or forking a theme to change one page.

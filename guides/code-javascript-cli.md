@@ -29,8 +29,14 @@ brew bundle install --file=./Brewfile --no-upgrade
 # should restore the project's dependencies at the lockfile root
 bun install --frozen-lockfile
 
-# should add the libraries used by the Bun starter to the owning package
-bun add ansis debug yargs-parser
+# should add argument parsing when using the starter’s parser
+bun add yargs-parser
+
+# should add styling when using the starter’s colors
+bun add ansis
+
+# should add diagnostics when using a debug namespace
+bun add debug
 
 # should add type checking for a TypeScript CLI when missing
 bun add --dev typescript @types/bun
@@ -42,8 +48,8 @@ bun add --dev @lando/leia@^2
 ## Steps
 
 1. Identify the public entrypoint, supported arguments, environment variables, streams and exit codes. Follow [Design command-line output](./code-cli-output.md) for help, colors, logging, version reporting, option precedence and machine-readable results.
-2. Adapt the [Bun starter](../templates/bun-cli.js) when creating a command. For TypeScript, add types at parser, environment and runtime boundaries while keeping the same observable behavior. Reuse existing commands where possible.
-3. Set the command name, debug namespace, version fallback, defaults, environment mapping, repeatable options and runner. Keep help aligned with the parser. Use `package.json` to point `bin` at the executable consumers receive.
+2. Reuse an existing command or adapt the [Bun starter](../templates/bun-cli.js). Keep only the options, environment variables, helpers and dependencies the command uses. For example, drop the sample `--item` flag and its list handling unless the command accepts repeated values.
+3. Set the command name, version fallback, defaults and runner. Match help to the parser and any debug namespace to the command. For TypeScript, type the parser, environment and runtime boundaries without changing behavior. In `package.json`, point `bin` at the executable consumers receive.
 4. Build for the declared runtime and [test the shipped command](#verification) outside the source tree.
 
 ## Inventory
@@ -58,7 +64,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise show up in Git.             | `starter` |
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                          | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                    | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                   | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                         | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on CLI files. Respect existing ESM and CommonJS boundaries.              | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.                | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for CLI files and lacks shared settings.                    | `starter` |
@@ -77,7 +83,8 @@ Use the directory that owns the command unless another scope was requested. Reus
 - Put package CLI entrypoints in `bin/`, automation entrypoints in `scripts/`, orchestration in `lib/`, helpers in `utils/`, and flat tests in `test/` within the owning scope.
 - Retain Bun source shebangs and let the build emit the consumer runtime shebang and target.
 - Prefer static imports and avoid source-layout assumptions when the CLI is meant to ship as a `bun build` artifact.
-- Preserve the existing source language unless the repo or user selects TypeScript; Bun may execute a `.ts` entrypoint directly, while shipped build artifacts should keep their declared JavaScript output contract.
+- Prefer TypeScript for new CLIs that span operating systems, expose multiple commands or need complex logic. Preserve the existing language unless a conversion is requested.
+- Bun can run a `.ts` entrypoint directly. Keep the declared JavaScript output contract for shipped builds.
 - Directly executed files need a shebang and the executable bit. Keep scripts without a shebang non-executable.
 - In Bun CLIs, prefer one shared styling mechanism for both semantic colors and branded colors so calling code only deals with style names, not raw ANSI escapes.
 

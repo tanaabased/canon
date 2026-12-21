@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/github-workflow.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/github-workflow.md': 'portable/github-workflow.md' }],
+};
 
 export default { copy: [], render };

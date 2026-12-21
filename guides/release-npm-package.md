@@ -55,7 +55,7 @@ Use the selected package directory unless another target was specified. Reuse it
 
 ## Rules
 
-- Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Preserve third-party scopes. For a rename, reconcile workspace dependencies, aliases, overrides and consumers before refreshing the lockfile.
+- Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Preserve third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
 - Stamp before building generated files. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside npm preparation.
 - For workspaces, prepare each publishable package at its own root using its assigned version. Inspect and exercise each tarball separately. Keep explicit workspace orchestration.
 - Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. Preserve equivalent tooling and intentional exceptions.

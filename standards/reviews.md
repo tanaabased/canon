@@ -1,6 +1,6 @@
 ---
 id: review
-tags: [review, audit, architecture, optimization]
+tags: [review, audit, architecture, optimization, standards]
 status: in-progress
 ---
 
@@ -35,11 +35,4 @@ Group current tools together. For each proposed adoption or update, name the own
 
 ## Standards compliance
 
-Only adopted decisions supply criteria. Use Scope to decide applicability and Definitions to interpret terms. Consumer examples help locate evidence. A proposal or a scope-only draft supplies no requirements.
-
-1. Select targets within the request. For a domain, start with its guides and skills. Trace their templates, examples and other consumers. Include top-level documents and references that apply the decision directly. For a global standard or a whole-catalog review, start with every target in scope.
-2. Match the target’s `standard` to the catalog by `id`. Its `owner` maintains the material and may differ. Check additional decisions that govern the kind of artifact or a shared resource. When metadata is absent, use the target’s purpose, references and the standards’ scopes.
-3. Consider every standard marked `global: true` in the full catalog even when filtering by domain, owner or tag. Keep the selected targets. Check each applicable decision once per target. Resolve mirrors to their source and check a distributed copy separately when the result can differ.
-4. Compare the observable result with the decision and its exceptions. Cite the standard heading and the consumer evidence. Respect justified departures from defaults. If rules conflict, cite both and explain the decision needed. Report missing or ambiguous guidance as a coverage gap and continue independent checks.
-
-For example, a Work review checks Task Author’s issue handling against Work and its skill metadata against Skills. Naming and Projects apply to relevant names and file placement. This does not bring unrelated skills into scope.
+Use `tanaab-standards-review` to check whether Canon's guides, skills and other consumers follow the decisions that govern them, including applicable global standards.

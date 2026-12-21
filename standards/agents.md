@@ -19,6 +19,14 @@ This standard covers how people and agents work together at Tanaab. It governs w
 
 Pirog uses OpenAI’s Codex as a personal assistant. For autonomous team roles, we use OpenClaw on Mac minis. Use [Agent Box](https://github.com/tanaabased/agentbox#quickstart) for host setup and health checks. Consult [Agent System](https://github.com/tanaabased/openclaw-agent-system) for workspace binding, agent registration and [automations](https://github.com/tanaabased/openclaw-agent-system#automations).
 
+## Plugin tools
+
+<!-- canon-section: inventory -->
+
+| Tool                                                               | Use                                                                               | Skills                                                                                     | Guides                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [`@tanaab/codex-tools`](https://github.com/tanaabased/codex-tools) | Check a Codex plugin’s installed cache against its source and sync it on request. | <ul><li>[$tanaab-codex-plugin-advisor](../skills/codex-plugin-advisor/README.md)</li></ul> | <ul><li>[Build a Codex plugin](../guides/code-codex-plugin.md)</li></ul> |
+
 ## Delegated tools
 
 Preserve the host’s selected identity, workspace and permissions when an agent delegates work to a tool or script. Check access through the requested operation. A successful read establishes only read access. Report a denial through the selected tool. Changing credentials, executables or transports to bypass that denial can cause a different account to act.

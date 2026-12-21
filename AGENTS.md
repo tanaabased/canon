@@ -57,7 +57,7 @@
 
 - Before retiring a file, reconcile its guidance with the current owner. Check remaining readers, skill links and package contents.
 - Keep `definitions/`, `guides/`, `ideas/`, `standards/`, `references/`, `prompts/`, `bin/`, `scripts/`, `templates/`, and `values/` flat by default.
-- Use [Write a Canon standard](./guides/docs-standard-authoring.md) for shared decisions in `standards/`. Follow [Standards compliance](./standards/reviews.md#standards-compliance) to check affected consumers.
+- Use [Write a Canon standard](./guides/docs-standard-authoring.md) for shared decisions in `standards/`. Use [Standards Review](./skills/standards-review/SKILL.md) to check affected consumers.
 - For files in root `guides/`, `references/`, and `ideas/` with a clear primary standard, use `<id>-<subject>` in kebab-case. Omit skill types such as `advisor`. Use a descriptive name when ownership is shared or still open. Keep required filenames such as `README.md`.
 - Preserve file formats and annotated starter suffixes such as `-example.yml.md`. Apply the convention as files are audited. When renaming a shared path, update its readers and skill-local links and check published links before retiring the old path.
 - Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
@@ -65,7 +65,7 @@
 - Use [Projects](./standards/projects.md) for capability ownership and hoisting. Use the [module guide](./guides/code-typescript-module.md) for JavaScript and TypeScript boundaries and the [component test guide](./guides/test-typescript-component.md) to verify how collaborators work together.
 - Use the [function guide](./guides/code-typescript-function.md) for individual JavaScript and TypeScript implementations and the [unit test guide](./guides/test-typescript-unit.md) for isolated behavior.
 - Use the [documentation inventory](./references/docs-inventory.md) to find affected surfaces. Follow the [code comments guide](./guides/docs-code-comments.md) for inline and API documentation.
-- Shared CLI, README, and frontend preference canon lives in [the CLI output guide](./guides/code-cli-output.md), [the README guide](./guides/docs-readme.md), and [frontend defaults](./standards/coding.md#frontend-defaults).
+- Shared CLI, README, and frontend preference canon lives in [the CLI output guide](./guides/code-cli-output.md), [the README guide](./guides/docs-readme.md), and [frameworks](./standards/coding.md#frameworks) and [styling](./standards/coding.md#styling).
 - Apply the module placement rules in every code-bearing scope, including individual skills, together with the Canon conventions below.
 - In Canon, put maintainer commands in `bin/`, including those CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
 - Put commands shared by a guide and its skill in root `scripts/`. [Mirror each entrypoint](./guides/skill-packaging.md) inside the skill so the guide can show one command for both readers. A Bun script can wrap that same entrypoint.

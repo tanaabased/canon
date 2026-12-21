@@ -10,7 +10,7 @@ canon-template: guide.md.mtpl.txt
 canon-partials: []
 -->
 
-# Build a Bash or PowerShell CLI
+# Build a shell CLI
 
 **STANDARD:** [Coding](../standards/coding.md)
 
@@ -20,14 +20,11 @@ A wrapper can change what runs by dropping an empty argument or hiding a failing
 
 ## Before you start
 
-Identify the supported runtimes, callers, existing commands and shipped files. Reuse the project's tooling and [setup files](#inventory). Run only the commands needed for this change.
+Identify the supported runtimes, callers, existing commands and shipped files. Reuse the project's tooling and [setup files](#inventory). For Bash and `sh`, add `brew "shellcheck"` to the root `Brewfile` unless the project already supplies ShellCheck. Run only the commands needed for this change.
 
 ```sh
 # should install missing system tools from the repository root
 brew bundle install --file=./Brewfile --no-upgrade
-
-# should install ShellCheck for Bash development on Homebrew
-brew install shellcheck
 
 # should add Leia to a project that needs installed command scenarios
 bun add --dev @lando/leia@^2
@@ -38,7 +35,7 @@ For PowerShell changes use the supported `pwsh` version where available. A shell
 ## Steps
 
 1. Identify the public entrypoint, supported arguments, environment variables, streams and exit codes. Follow [Design command-line output](./code-cli-output.md) for help, colors, logging, version reporting, option precedence and machine-readable results.
-2. Adapt the [Bash starter](../templates/bash-cli.sh) or copy the fenced source from the [PowerShell starter](../references/powershell-cli-example.ps1.md). Set the name, description, version fallback, help, environment mapping, argument handling and main runner for the actual command.
+2. For `sh` and `zsh`, use the target shell’s syntax and built-ins. For Bash and PowerShell, adapt the [Bash starter](../templates/bash-cli.sh) or the [PowerShell example](../references/powershell-cli-example.ps1.md). Keep only the options, environment variables, helpers and dependencies the command uses. Match the name, description, version fallback, help and runner to the actual command.
 3. Preserve quoting, empty arguments and child status through wrappers. Validate destructive targets before performing any action. Keep platform-specific paths distinct when their behavior differs.
 4. [Verify the shipped command](#verification) on the shells the project supports.
 
@@ -52,7 +49,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 | `.editorconfig`  | [.editorconfig](../templates/.editorconfig.mtpl.txt)   | Optional at the repository root when setting up consistent editing for CLI files.           | `starter` |
 | `.gitattributes` | [.gitattributes](../templates/.gitattributes.mtpl.txt) | Optional at the repository root when CLI files need explicit checkout or line-ending rules. | `starter` |
 | `.gitignore`     | [.gitignore](../templates/.gitignore.mtpl.txt)         | Optional when untracked build outputs or compiler state would otherwise show up in Git.     | `starter` |
-| `Brewfile`       | [Brewfile](../templates/Brewfile.mtpl.txt)             | Required at the repository root for local setup through Homebrew.                           | `starter` |
+| `Brewfile`       | [Brewfile](../templates/Brewfile.mtpl.txt)             | Required at the repository root for core and project-specific system tools.                 | `starter` |
 | `package.json`   | [package.json](../templates/package.json.mtpl.txt)     | Only when this project owns the Leia harness.                                               | `starter` |
 
 ## Rules
@@ -63,7 +60,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Implementation
 
-- Keep thin process wrappers in shell. Move complex structured data handling into testable code when the shell no longer fits the implementation.
+- Prefer shell for simple, single-command scripts and wrappers targeting one operating system. For new complex, multi-command or cross-platform CLIs, prefer TypeScript. Move complex structured data handling into testable code when the shell no longer fits the implementation.
 - Directly executed files need a shebang and the executable bit. Keep scripts without a shebang non-executable.
 - In shell, prefer `tty_*` helpers or variables such as `tty_tp`, `tty_ts`, `tty_dim`, `tty_bold`, `tty_green`, `tty_red`, and `tty_yellow`.
 - In PowerShell CLIs, prefer one small local helper layer that exposes the shared style names `bold`, `dim`, `green`, `red`, `yellow`, `tp`, and `ts` while still using conventional PowerShell parameters such as `-Force` and `-Help`.
@@ -84,7 +81,7 @@ For [release stamping](./code-cli-output.md#version-surface), use one top-level 
 
 ### Testing
 
-Test pure decisions locally. Use ShellCheck and PowerShell parse checks for static errors. Exercise the shipped command in Leia for quoting, argument forwarding, streams, exit status, file effects, permissions and cleanup. Test PowerShell output in a pipeline. Repeat a flow across shells or platforms when their behavior differs. Avoid incidental help snapshots.
+Test pure decisions locally. Check syntax with the target shell. Exercise the shipped command in Leia for quoting, argument forwarding, streams, exit status, file effects, permissions and cleanup. Test PowerShell output in a pipeline. Repeat a flow across shells or platforms when their behavior differs. Avoid incidental help snapshots.
 
 For [multiple commands](./code-cli-output.md#multiple-commands), check routing and option scope. Keep one observable flow per `examples/<scenario>/README.md`. Follow [Write a Leia scenario](./test-leia-scenario.md) for local setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Run machine-changing scenarios in isolated CI by default.
 
@@ -127,11 +124,17 @@ test -n "$(./dist/my-script.sh --version)"
 
 When PowerShell is available, parse the changed script and run `PSScriptAnalyzer` if the project uses it. Exercise `-Help`, `-Version`, `-Debug` and explicit overrides with `pwsh -NoProfile`.
 
-For a Bash command, substitute its path and run the applicable static checks.
+Run the syntax check for the command’s interpreter. Use ShellCheck for Bash and `sh`.
 
 ```sh
 # should check Bash syntax and common shell mistakes
 bash -n bin/command.sh && shellcheck bin/command.sh
+
+# should check POSIX shell syntax and portability
+sh -n bin/command.sh && shellcheck -s sh bin/command.sh
+
+# should check zsh syntax
+zsh -n bin/command.zsh
 ```
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.

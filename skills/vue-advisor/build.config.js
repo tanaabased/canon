@@ -3,6 +3,6 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/vue.md'] };
+export const canon = { externalize: ['standards/*.md', { 'guides/vue.md': 'portable/vue.md' }] };
 
 export default { copy: [], render };

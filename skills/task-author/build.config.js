@@ -15,4 +15,6 @@ for (const kind of ['bug', 'feature', 'task']) {
   };
 }
 
+export const canon = { externalize: ['standards/*.md'] };
+
 export default { copy: [], render: targets };

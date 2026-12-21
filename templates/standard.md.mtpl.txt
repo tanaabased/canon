@@ -48,44 +48,79 @@ canon-partials: []
 
 ## Scope
 
-{% fill which decisions this standard owns, where they apply and where
-another domain takes over. Name the independent consumers and the
-consequence of disagreement here or under Consumers. For a global
-standard, make it clear when a target has no relevant decision. %}
+{% fill one sentence introducing the domain and its purpose. %}
 
-## {% fill the first concern, e.g. Frontend defaults %}
-
-{% fill the adopted decisions for this concern. Repeat the heading and
-body for each additional concern. Keep existing anchors where possible.
-Use Rules for a short set of related requirements when no more specific
-heading helps. Keep proposals out of the decisions.
-
-State when the decision applies, what a reviewer can observe and whether
-it is required or preferred. Put an exception beside its decision and
-say what applies instead. Use prose or bullets for rules, or a table
-when readers compare choices. For tools, show the use, adopted tool
-and conditions for an alternative. Number outcomes only when their
-order matters across consumers. Leave task instructions to guides. %}
-{% if one exception changes decisions in several sections %}
-
-## Exceptions
-
-{% fill each shared exception once. Identify the affected decisions,
-the condition that triggers it and the alternative that applies. %}
+{% if a short list clarifies the scope or helps readers navigate %}
+- **{% fill a topic, e.g. System dependencies %}.** {% fill one sentence
+  explaining the choice with a link to its section. Repeat this bullet
+  for other useful topics. Avoid restating the opening sentence. %}
 {% endif %}
-{% if the scope alone leaves readers unsure where to check a decision %}
 
-## Consumers
+{% fill one sentence stating where those decisions and exceptions
+apply. Account for global scope when relevant. Omit lists of other
+owners and exclusions. %}
+{% if a shared prerequisite governs the whole domain %}
 
-{% fill the most useful places to check each decision and the evidence
-they should agree on. Name a guide, skill, reference or other consumer
-by its responsibility. Include a template when it independently fixes
-a value or structure. Give examples without maintaining a file registry. %}
+## {% fill the prerequisite, e.g. Homebrew %}
+
+<!-- canon-section: rules -->
+
+{% fill the shared requirement. Link the source or setup instructions.
+Include a single example command only when it illustrates the common
+entrypoint. Keep task-specific installation steps in the guides. %}
 {% endif %}
-{% if several shared terms need a lookup in one place %}
+
+## {% fill the first inventory title, e.g. Languages %}
+
+<!-- canon-section: inventory -->
+
+{% fill a short statement of whether the choices are exhaustive or
+preferred, and when alternatives are allowed. Omit when a shared rule
+already covers the inventory. %}
+
+| {% fill the kind of item, e.g. Language, Runtime or Record %} | Use | Skills | Guides |
+| --- | --- | --- | --- |
+| {% fill an adopted item, linking a definition or template when useful %} | {% fill what to use it for and when %} | {% fill related skills %} | {% fill related guides %} |
+
+{% fill additional rows as needed. Use representative links relative
+to the standard. In Skills use the public name with $ and link to its
+README. In Guides link the title to the guide. Format each populated
+cell in these two columns as an unordered list, e.g.
+<ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul>.
+Leave cells empty when no direct match exists. Omit a Skills or Guides
+column when it has no direct matches in the entire table. A passing
+mention or incidental use does not qualify. Repeat the entire H2,
+comment and table for distinct inventories. Keep existing anchors where
+possible. Link setup instructions instead of copying them. %}
+
+## {% fill the first rules title, e.g. Compatibility %}
+
+<!-- canon-section: rules -->
+
+{% fill the shared constraints on those choices. Start each bullet
+with a short bold principle, then state the action or outcome a reader
+can check. Use a decision table for comparisons or numbered outcomes
+when order matters across consumers. Distinguish requirements from
+defaults. Keep local exceptions beside the rule. Repeat the H2, marker
+and content for each distinct set. Keep proposals and procedures out.
+Aim for about five rules in total. At ten, check for overlap or
+task-specific detail. Keep every necessary decision. %}
+{% if an exception applies to several choices or rules %}
+
+## {% fill a descriptive title for the exception group %}
+
+<!-- canon-section: exceptions -->
+
+{% fill a list or table identifying the affected rule, the condition
+and the permitted alternative. Start each bullet with a short bold
+summary. Repeat the H2, marker and content for distinct groups. Aim
+for five or fewer exceptions. At ten, check for overlap. Keep every
+necessary exception. %}
+{% endif %}
+{% if several terms need a lookup beyond the links in the inventories and rules %}
 
 ## Definitions
 
-{% fill a short list of links to the relevant files in ../definitions/.
-Use the terms as link text. Omit terms already linked where used. %}
+{% fill links to the relevant entries in ../definitions/. Omit terms
+already linked where used. %}
 {% endif %}

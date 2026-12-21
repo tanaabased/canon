@@ -25,7 +25,7 @@ canon-partials: [readme-skill.md.mtpl.txt]
 
 ## Overview
 
-Shell CLI Advisor checks Bash and PowerShell commands through the interfaces callers use.
+Shell CLI Advisor checks Bash, zsh, sh and PowerShell commands through the interfaces callers use.
 
 - [Adapt a starter](./guides/shell-cli.md#steps) to the command and supported shell.
 - [Preserve arguments and exit status](./guides/shell-cli.md#argument-forwarding) through a wrapper.
@@ -37,7 +37,7 @@ Shell CLI Advisor checks Bash and PowerShell commands through the interfaces cal
 
 | Mode        | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `write`     | Create or update a Bash or PowerShell CLI or wrapper.              |
+| `write`     | Create or update a shell CLI or wrapper.                           |
 | `review`    | Report defects and gaps without editing the repository.            |
 | `normalize` | Correct confirmed problems in the selected files and recheck them. |
 
@@ -61,7 +61,7 @@ Use $tanaab-shell-cli-advisor to preview normalizing this shell command’s diag
 Use $tanaab-shell-cli-advisor to refresh contributors/shell-cli.md and flag conflicts.
 ```
 
-To do the work by hand, follow [Build a Bash or PowerShell CLI](./guides/shell-cli.md).
+To do the work by hand, follow [Build a shell CLI](./guides/shell-cli.md).
 
 ## Seeding
 
@@ -69,7 +69,7 @@ When you ask the installed advisor to write a file, it can offer to add the guid
 
 | File                                               | Purpose                           | Management                |
 | -------------------------------------------------- | --------------------------------- | ------------------------- |
-| `contributors/shell-cli.md`                        | Build a Bash or PowerShell CLI.   | Canon-managed             |
+| `contributors/shell-cli.md`                        | Build a shell CLI.                | Canon-managed             |
 | [Setup inventory](./guides/shell-cli.md#inventory) | Set up the command and its tests. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

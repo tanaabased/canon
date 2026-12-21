@@ -57,13 +57,13 @@ Keep the supported host range in `peerDependencies.openclaw` when the plugin rel
 
 Use the requested directory or the plugin root. Select only the starters the plugin needs. Reuse effective local or inherited settings. Root-only rows apply when the plugin owns the repository root. Leave shared setup outside a nested plugin unchanged.
 
-| Destination     | Template                                             | When needed                                                          | Ownership |
-| --------------- | ---------------------------------------------------- | -------------------------------------------------------------------- | --------- |
-| `.bun-version`  | [.bun-version](../templates/.bun-version.mtpl.txt)   | At the repository root for Bun development.                          | `starter` |
-| `.node-version` | [.node-version](../templates/.node-version.mtpl.txt) | At the repository root for Node development or npm packaging.        | `starter` |
-| `Brewfile`      | [Brewfile](../templates/Brewfile.mtpl.txt)           | At the repository root for Homebrew setup.                           | `starter` |
-| `package.json`  | [package.json](../templates/package.json.mtpl.txt)   | Required for native package metadata, dependencies and entrypoints.  | `starter` |
-| `tsconfig.json` | [tsconfig.json](../templates/tsconfig.json.mtpl.txt) | For type-checked sources without an effective project configuration. | `starter` |
+| Destination     | Template                                             | When needed                                                                 | Ownership |
+| --------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| `.bun-version`  | [.bun-version](../templates/.bun-version.mtpl.txt)   | At the repository root for Bun development.                                 | `starter` |
+| `.node-version` | [.node-version](../templates/.node-version.mtpl.txt) | At the repository root for Node development or npm packaging.               | `starter` |
+| `Brewfile`      | [Brewfile](../templates/Brewfile.mtpl.txt)           | Required at the repository root for core and project-specific system tools. | `starter` |
+| `package.json`  | [package.json](../templates/package.json.mtpl.txt)   | Required for native package metadata, dependencies and entrypoints.         | `starter` |
+| `tsconfig.json` | [tsconfig.json](../templates/tsconfig.json.mtpl.txt) | For type-checked sources without an effective project configuration.        | `starter` |
 
 ## Rules
 

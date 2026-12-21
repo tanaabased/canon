@@ -30,11 +30,17 @@
 
 import render from '{% fill the relative import from this skill to the
 plugin’s shared skill renderer, normally ../../lib/skill-render.js %}';
-{% if this skill distributes portable guides %}
+{% if the skill bundles standards or externalizes Markdown links %}
 
 export const canon = {
-  portableGuides: [{% fill unique quoted skill-relative guides/*.md paths
-for the guides intended for distribution, separated by commas %}],
+  externalize: [
+    {% fill skill-relative rules. Include 'standards/*.md' for bundled
+standards. A string rewrites links in place. For each guide offered for
+adoption, map its local path to a separate copy, e.g.
+{ 'guides/demo.md': 'portable/demo.md' }. Map a glob to
+'portable/{basename}' only when every match should ship. Use {path}
+to preserve subdirectories below the glob prefix. %}
+  ],
 };
 {% endif %}
 {% if additional resources need build-time rendering %}

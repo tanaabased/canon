@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/vitepress-theme.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/vitepress-theme.md': 'portable/vitepress-theme.md' }],
+};
 
 export default { copy: [], render };

@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/npm-release.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/npm-release.md': 'portable/npm-release.md' }],
+};
 
 export default { copy: [], render };

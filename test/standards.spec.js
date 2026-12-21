@@ -3,6 +3,7 @@ import { globSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 import { checkGuideLinks } from '../lib/guide-validation.js';
+import { skillResources, renderResource } from '../lib/portable-guides.js';
 import extractHeadings from '../utils/extract-top-level-skill-headings.js';
 import parseFrontmatter from '../utils/parse-skill-frontmatter.js';
 import { templateSelections } from '../utils/template-format.js';
@@ -15,6 +16,7 @@ describe('Canon standards', () => {
     const ids = new Set();
     for (const file of globSync('standards/*.md', { cwd: root })) {
       const text = read(file);
+      checkGuideLinks(root, file, text);
       const fields = parseFrontmatter(text);
       assert.match(fields.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, file);
       assert.ok(!ids.has(fields.id), file);
@@ -35,12 +37,17 @@ describe('Canon standards', () => {
     }
   });
 
-  it('should resolve each bundled standard and its links to the same Canon sources', () => {
+  it('should keep each standard linked to its source and resolve local resources after rendering', async () => {
     for (const mirror of globSync('skills/*/standards/*.md', { cwd: root })) {
       const file = path.join('standards', path.basename(mirror));
       const skill = path.join(root, path.dirname(path.dirname(mirror)));
       assert.equal(realpathSync(path.join(root, mirror)), path.join(root, file), mirror);
-      checkGuideLinks(root, file, read(file), { root: skill, file });
+      const { canon } = await import(path.join(skill, 'build.config.js'));
+      const plan = skillResources(root, path.relative(root, skill), canon).find(
+        (entry) => entry.file === file,
+      );
+      const rendered = renderResource(root, plan, 'a'.repeat(40));
+      checkGuideLinks(root, file, rendered, { root: skill, file });
     }
   });
 });

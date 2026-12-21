@@ -26,7 +26,7 @@ People read help and progress messages in a terminal. Scripts consume results an
 
 ## Rules
 
-- Keep Bash, PowerShell, and Bun CLIs visually consistent where runtime conventions allow it.
+- Keep shell and Bun CLIs visually consistent where runtime conventions allow it.
 - Color only the key action, target, or status word rather than whole sentences.
 - Keep semantic status colors separate from brand accent colors.
 - Preserve readable output when color is unavailable or disabled.
@@ -59,7 +59,7 @@ People read help and progress messages in a terminal. Scripts consume results an
 - Use standalone env-var prose only when there is no exact option equivalent or the behavior is otherwise non-obvious.
 - Back `--version` with a single `SCRIPT_VERSION` variable or an explicitly aligned equivalent rather than duplicating the reported version across helpers and help text.
 - Treat `--version` / `-Version` as a reporting flag, not as an option with a displayed default value.
-- Use the same precedence order across Bash and Bun CLIs: explicit CLI option, environment variable override, then auto-detected or hardcoded default.
+- Use the same precedence order across Bash, zsh, sh and Bun CLIs: explicit CLI option, environment variable override, then auto-detected or hardcoded default.
 - For repeatable options, accept repeated CLI flags such as `--item a --item b` and represent environment defaults as comma-separated values such as `TANAAB_ITEM=a,b`.
 - When a repeatable CLI option is provided at least once, it should replace the env-sourced list rather than append to it implicitly.
 - When help output shows a computed or resolved default annotation, render the `[default: ...]` fragment in `dim` styling, but do not show a default annotation for version-reporting flags.
@@ -67,8 +67,8 @@ People read help and progress messages in a terminal. Scripts consume results an
 
 ### Logging rules
 
-- In Bash and Bun CLIs, write normal command output to `stdout`.
-- In Bash and Bun CLIs, write warnings, debug output, and failures to `stderr` when they are diagnostic rather than primary tool output.
+- In Bash, zsh, sh and Bun CLIs, write normal command output to `stdout`.
+- In Bash, zsh, sh and Bun CLIs, write warnings, debug output, and failures to `stderr` when they are diagnostic rather than primary tool output.
 - In PowerShell CLIs, prefer native streams: `Write-Output` for primary output, `Write-Host` or `Write-Information` for display-only status text, `Write-Warning` for warnings, `Write-Debug` for debug output, and `Write-Error` plus `exit` or `throw` for failures.
 - Use semantic colors for status labels such as `warn`, `error`, or `done`.
 - Use `tp` on the key verb in an action message and `ts` on the key target or destination.
@@ -94,6 +94,7 @@ When a shell wrapper delegates to another command, preserve argument boundaries,
 
 ### Implementation notes
 
+- For saved commands, use a stable launcher or the configured `PATH`. Respect deliberate executable pins and check runtime compatibility before accessing operational state.
 - Files meant for direct execution should start with a shebang and be committed executable.
 - Do not mark repo-authored files executable unless they actually start with a shebang.
 - Respect terminal color controls such as `NO_COLOR` and `FORCE_COLOR` when the chosen helper layer supports them.

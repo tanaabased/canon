@@ -3,6 +3,11 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/typescript-unit-test.md'] };
+export const canon = {
+  externalize: [
+    'standards/*.md',
+    { 'guides/typescript-unit-test.md': 'portable/typescript-unit-test.md' },
+  ],
+};
 
 export default { copy: [], render };

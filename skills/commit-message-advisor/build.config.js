@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/commit-message.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/commit-message.md': 'portable/commit-message.md' }],
+};
 
 export default { copy: [], render };

@@ -53,16 +53,16 @@ bun add --dev eslint-plugin-vue vue-eslint-parser
 
 Destinations are relative to the package that owns the component, tests or docs unless marked as repository root. Reuse inherited settings. Adding a component to an existing app rarely requires new configuration.
 
-| Destination          | Template                                                       | When needed                                                              | Ownership |
-| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                          | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.            | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                         | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | At the repository root when Homebrew supplies development tools.         | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components. | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | When the package owns component, test or docs dependencies.              | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                             | `starter` |
-| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | When this package owns TypeScript settings.                              | `starter` |
+| Destination          | Template                                                       | When needed                                                                 | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components.    | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | When the package owns component, test or docs dependencies.                 | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                                | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | When this package owns TypeScript settings.                                 | `starter` |
 
 ## Rules
 

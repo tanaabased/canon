@@ -50,15 +50,15 @@ bun add --dev sass
 
 Destinations are relative to the selected theme package unless marked as repository root. Reuse inherited configuration. A demo site's own settings belong to that site.
 
-| Destination          | Template                                                       | When needed                                                              | Ownership |
-| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                          | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.            | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                         | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | At the repository root when Homebrew supplies development tools.         | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components. | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required for a packaged theme. Include all public entrypoints.           | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                             | `starter` |
+| Destination          | Template                                                       | When needed                                                                 | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components.    | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required for a packaged theme. Include all public entrypoints.              | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                                | `starter` |
 
 ## Rules
 
@@ -71,12 +71,12 @@ Destinations are relative to the selected theme package unless marked as reposit
 
 ### Extend a base theme
 
-In a theme package's `index.js`, add a component without replacing the base layout. Include `Notice.vue` and `theme.css` in the package alongside this file.
+In a theme package's `index.js`, add a component without replacing the base layout. Include `Notice.vue` and `theme.scss` in the package alongside this file.
 
 ```js
 import DefaultTheme from 'vitepress/theme';
 import Notice from './Notice.vue';
-import './theme.css';
+import './theme.scss';
 
 export default {
   extends: DefaultTheme,
@@ -86,7 +86,7 @@ export default {
 };
 ```
 
-For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. This example ships uncompiled Vue and CSS. Include the package in the consumer's `.vitepress/config.mjs` so Vite processes those files during server rendering.
+For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. The package ships Vue and SCSS source, so install `sass` in the consuming site and include the package in its `.vitepress/config.mjs` for server rendering.
 
 ```js
 export default {

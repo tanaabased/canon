@@ -5,10 +5,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { runCLI } from '@tanaab/codex-tools';
-import { Glob } from 'bun';
 
 import { collectPluginInfo } from '../lib/plugin-info.js';
-import { skillGuides, processGuides } from '../lib/portable-guides.js';
+import { skillResources, processResources } from '../lib/portable-guides.js';
 import guideRevision from '../utils/guide-revision.js';
 import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
 
@@ -35,7 +34,13 @@ assert.equal(openClaw.id, packedInfo.plugin.id, 'OpenClaw and Codex plugin IDs m
 assert.equal(openClaw.version, packedInfo.package.version, 'OpenClaw and npm versions must match.');
 const source = await realpath('.');
 const plans = [];
-for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source })) {
+const tracked = execFileSync('git', ['ls-files', '--cached', '-z'], {
+  cwd: source,
+  encoding: 'utf8',
+})
+  .split('\0')
+  .filter(Boolean);
+for (const file of tracked.filter((file) => path.matchesGlob(file, 'skills/*/build.config.js'))) {
   const { canon } = await import(pathToFileURL(path.join(source, file)).href);
   const directory = path.dirname(file);
   const skill = await readFile(path.join(root, directory, 'SKILL.md'), 'utf8');
@@ -46,14 +51,10 @@ for (const file of new Glob('skills/*/build.config.js').scanSync({ cwd: source }
     packedInfo.package.version,
     directory + ': incorrect skill version.',
   );
-  plans.push(...skillGuides(source, directory, canon, true));
+  plans.push(...skillResources(source, directory, canon, true, tracked));
 }
-processGuides(
-  root,
-  plans,
-  process.env.CANON_SOURCE_REVISION ?? guideRevision(source),
-  packedInfo.package.version,
-);
+const revision = process.env.CANON_SOURCE_REVISION ?? guideRevision(source);
+processResources(root, plans, revision, packedInfo.package.version, false, source);
 assert.deepEqual(openClaw.skills, ['./skills'], 'OpenClaw must expose the shared skills.');
 const pluginInfo = execFileSync(
   process.execPath,

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { checkSourceGuide } from '../lib/guide-validation.js';
-import { skillGuides } from '../lib/portable-guides.js';
+import { skillResources } from '../lib/portable-guides.js';
 
 const root = realpathSync(path.join(import.meta.dir, '..'));
 const inputs = process.argv.slice(2);
@@ -21,7 +21,7 @@ if (!inputs.length || inputs.includes('--help')) {
         if (realpathSync(config) !== config)
           throw new Error('Expected a regular Canon build config.');
         const { canon } = await import(pathToFileURL(config).href);
-        if (!skillGuides(root, target, canon).length)
+        if (!skillResources(root, target, canon).some((plan) => plan.guide))
           throw new Error('No current or declared guides to check.');
       } else throw new Error('Expected a Canon guide or skill directory.');
       process.stdout.write(input + ' passed\n');

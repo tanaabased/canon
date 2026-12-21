@@ -46,7 +46,7 @@ Use the package that owns the examples unless a different target was requested. 
 | Destination          | Template                                                 | When to use                                                                   | Ownership |
 | -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
 | `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)       | At the repository root when the project selects Bun for Leia.                 | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)               | At the repository root for local setup through Homebrew.                      | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)               | Required at the repository root for core and project-specific system tools.   | `starter` |
 | `examples/AGENTS.md` | [Editing guidance](../templates/leia-examples-agents.md) | Only when example authors need durable instructions beyond the root guidance. | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)       | When setting up the Leia script or development dependency.                    | `starter` |
 

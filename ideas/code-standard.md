@@ -20,7 +20,7 @@
 
 ## Modules and packages
 
-Follow [Coding](../standards/coding.md#language-and-runtime) for language and runtime selection and [project checks](../standards/coding.md#javascript-and-typescript-checks). For example, adding YAML validation to a JavaScript library can be an ordinary JavaScript change.
+Follow [Coding](../standards/coding.md#languages) for language and runtime selection and [project checks](../guides/code-typescript-module.md#project-checks). For example, adding YAML validation to a JavaScript library can be an ordinary JavaScript change.
 
 ## Command-line tools
 

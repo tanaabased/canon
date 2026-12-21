@@ -2,7 +2,7 @@
 # canon-partials: []
 interface:
   display_name: 'Shell CLI Advisor'
-  short_description: 'Build and test Bash and PowerShell CLIs.'
+  short_description: 'Build and test Bash, zsh, sh and PowerShell CLIs.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'

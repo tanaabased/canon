@@ -19,7 +19,7 @@ import { promisify } from 'node:util';
 import { runCLI } from '@tanaab/codex-tools';
 import { file as bunFile } from 'bun';
 
-import { skillGuides, processGuides } from '../lib/portable-guides.js';
+import { skillResources, processResources, rewriteResources } from '../lib/portable-guides.js';
 import guideRevision from '../utils/guide-revision.js';
 import stampDevelopmentVersion from '../lib/stamp-development-version.js';
 
@@ -65,7 +65,7 @@ async function trackedFiles(root, label) {
 }
 
 async function packageSkills(root, tracked, revision) {
-  const guides = [];
+  const resources = [];
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
   const documents = tracked.filter(
@@ -79,7 +79,7 @@ async function packageSkills(root, tracked, revision) {
     const { default: config, canon } = await import(
       pathToFileURL(path.join(root, configFile)).href
     );
-    guides.push(...skillGuides(root, directory, canon));
+    resources.push(...skillResources(root, directory, canon, false, tracked));
     if (!Array.isArray(config.copy) || config.copy.length) {
       throw new Error(
         `${configFile}: use copy: [] and mirror shared resources with relative symlinks.`,
@@ -94,13 +94,14 @@ async function packageSkills(root, tracked, revision) {
       throw new Error(`${configFile}: command must match entrypoints: ${uncovered}`);
     }
   }
+  rewriteResources(root, resources, revision);
   await step('package skills with Codex Tools', async () => {
     const status = await runCLI(['cloud', 'package', configPath]);
     if (status !== 0) throw new Error(`Skill packaging failed (exit ${status}).`);
   });
-  await step('prepare portable guides', async () => {
+  await step('prepare externalized copies', async () => {
     const { version } = await bunFile(path.join(root, 'package.json')).json();
-    processGuides(root, guides, revision, version, true);
+    processResources(root, resources, revision, version, true);
   });
 }
 

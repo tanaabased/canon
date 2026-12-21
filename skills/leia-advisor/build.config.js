@@ -3,6 +3,6 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/leia.md'] };
+export const canon = { externalize: ['standards/*.md', { 'guides/leia.md': 'portable/leia.md' }] };
 
 export default { copy: [], render };

@@ -1,6 +1,6 @@
 ---
 name: tanaab-shell-cli-advisor
-description: Write, review or normalize Bash and PowerShell CLIs and wrappers, including quoting, argument forwarding, exit status, streams, help and shell safety.
+description: Write, review or normalize Bash, zsh, sh and PowerShell CLIs and wrappers, including quoting, argument forwarding, exit status, streams, help and shell safety.
 license: MIT
 metadata:
   type: advisor
@@ -50,7 +50,7 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 
 If the selected `contributors/shell-cli.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Build a Bash or PowerShell CLI](./guides/shell-cli.md).
+The bundled guide is [Build a shell CLI](./guides/shell-cli.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
@@ -68,7 +68,7 @@ For `write`, follow the primary guide and verify the result. For template-based 
 
 ## Search criteria
 
-Find maintained Bash and PowerShell commands and wrappers from documented invocations, executable bits, shebangs, `*.sh`, `*.bash` and `*.ps1` paths. Include extensionless commands, sourced helpers and the matching interaction tests. Distinguish public entrypoints from internal automation. Follow the delegated executable for evidence without widening a wrapper repair to its internals.
+Find maintained Bash, zsh, sh and PowerShell commands and wrappers from documented invocations, executable bits, shebangs, `*.sh`, `*.bash`, `*.zsh` and `*.ps1` paths. Include extensionless commands, sourced helpers and the matching interaction tests. Distinguish public entrypoints from internal automation. Follow the delegated executable for evidence without widening a wrapper repair to its internals.
 
 Compare arguments, quoted spaces, empty values, option precedence, exit status, native streams, logging, help, version and safety guards across the supported platforms. Check for stale paths and duplicated branches. Preserve intentional platform differences, extract testable units and keep internals behind wrappers. Avoid style-only rewrites.
 

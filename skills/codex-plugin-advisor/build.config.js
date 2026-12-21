@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/codex-plugin.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/codex-plugin.md': 'portable/codex-plugin.md' }],
+};
 
 export default { copy: [], render };

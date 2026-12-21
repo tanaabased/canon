@@ -168,6 +168,6 @@ Show proposed document edits in the adoption offer. Check both documents after e
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
 - `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-shell-cli-advisor` for changing Bash and PowerShell commands, wrappers, argument handling, streams, and shell safety.
+- `$tanaab-shell-cli-advisor` for shell commands, wrappers, argument handling, streams and shell safety.
 - `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
 - `$tanaab-github-workflow-advisor` for workflow structure and repository synchronization.

@@ -67,7 +67,7 @@ Use the package that owns the component suite unless another target directory wa
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage, generated reports or test caches would otherwise show up in Git.          | `starter` |
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                        | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                  | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                 | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                       | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on the suite. Only select Vue for actual Vue lint targets.             | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the suite needs dependencies, preparation or distinct component commands.           | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for component tests and lacks shared settings.            | `starter` |

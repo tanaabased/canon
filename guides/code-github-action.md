@@ -63,7 +63,7 @@ Use the action’s package unless another target directory was specified. Skip s
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional for temporary outputs. Keep shipped bundles tracked.                                  | `starter` |
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                     | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                              | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                    | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when ESLint checks action code.                                                       | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when action scripts need dependencies, build commands or tests.                       | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for action files and lacks shared settings.            | `starter` |

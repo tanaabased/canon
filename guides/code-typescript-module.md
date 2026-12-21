@@ -67,7 +67,7 @@ Use the package that owns the module unless another target directory was specifi
 | `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise show up in Git.            | `starter` |
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                         | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                   | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for local setup through Homebrew.                                  | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                        | `starter` |
 | `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on modules. Respect existing ESM and CommonJS boundaries.               | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.               | `starter` |
 | `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for module files and lacks shared settings.                | `starter` |
@@ -79,7 +79,9 @@ Use the package that owns the module unless another target directory was specifi
 
 Configure checks at the package or workspace that owns them. Match file patterns and globals to the sources and tests it maintains. Preserve local exclusions and exceptions. For example, a Vue snippet in documentation alone doesn’t require a Vue lint configuration. Use `.mjs` for ES module configs in a CommonJS package.
 
-Point editors and CI at the same configuration. Commit changes to the configuration, manifest and lockfile together.
+Point editors and CI at the same configuration. For gradual adoption, use `allowJs` to include JavaScript alongside TypeScript. Check types explicitly even when the build succeeds.
+
+Use the root `.bun-version` and `.node-version` files for development and CI. Record the major of each runtime in use by default. Preserve intentional pins. Declare dependencies in the owning `package.json`. Commit configuration, manifest and lockfile changes together, including `bun.lock` for Bun projects. Keep existing `.tool-versions` entries aligned with the project’s runtime files. CI can pin a compatible release.
 
 ### Placement
 
@@ -98,6 +100,7 @@ Point editors and CI at the same configuration. Commit changes to the configurat
 ### Public interface
 
 - Keep types with their owner. Use `import type` and `export type` for type-only references. Check that types crossing a package boundary are available to consumers. A type reference can couple packages without loading code at runtime.
+- Use the documented contract, release policy and explicit decisions to assess compatibility. A version label alone cannot establish it. Preserve supported behavior unless the breaking change and migration are authorized. For experimental interfaces, update callers together and drop abandoned aliases.
 - Keep public exports deliberate. For example, a runtime call to `merge()` can succeed even when removing the exported `Merge` type breaks downstream TypeScript callers. Re-export the underlying implementation where appropriate. Preserve return identity, mutation, error handling and option forwarding across wrappers. Trace an explicit nondefault value all the way to the receiving module. A caller using only defaults can hide a dropped option. Keep existing build workarounds until a consumer check shows they can be removed.
 - In JavaScript, preserve the same runtime contract. Use JSDoc for non-obvious public behavior when it helps callers.
 

@@ -3,6 +3,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { portableGuides: ['guides/openclaw-plugin.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/openclaw-plugin.md': 'portable/openclaw-plugin.md' }],
+};
 
 export default { copy: [], render };

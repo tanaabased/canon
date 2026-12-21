@@ -13,52 +13,54 @@ canon-partials: []
 
 ## Scope
 
-Work governs how we take in, organize, prioritize, deliver, and close work. It covers the systems of record for projects, tasks, milestones, and changes, who can update them, and what counts as completion. Releases owns the decision to publish a completed change.
+We track work in GitHub so everyone can tell what’s ready, what’s blocked and what’s done.
 
-## Projects
+- How we organize projects, tasks, milestones and changes.
+- Who can change a record and what evidence to keep.
+- When a task counts as complete.
 
-One GitHub repository represents a project. Organization issue definitions apply across projects. Each repository owns its label definitions and can keep additional labels. An issue uses the definitions available in its repository.
+## Records
 
-## Issues
+<!-- canon-section: inventory -->
 
-An issue owns one outcome. Repository forms define what to ask. Native issue types, fields and labels define what can be assigned. Assigning an existing value and changing its definition are separate decisions. A child issue follows the same conventions as a standalone issue.
+| Record                                                   | Use                                                                                                                                     | Skills                                                                             | Guides                                                                                                                                                                 |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Project](../definitions/project.md)                     | One GitHub repository per project. Organization definitions apply across projects. Each project owns its labels and can add local ones. | <ul><li>[$tanaab-project-author](../skills/project-author/README.md)</li></ul>     | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>                                                                            |
+| [Task](../definitions/task.md)                           | Each task owns one outcome and its state, recorded in a GitHub issue. Child tasks follow the same conventions.                          | <ul><li>[$tanaab-task-author](../skills/task-author/README.md)</li></ul>           | <ul><li>[Create a GitHub issue](../guides/work-task-authoring.md)</li><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul>             |
+| [Project milestone](../definitions/project-milestone.md) | Group tasks by outcome or timebox.                                                                                                      | <ul><li>[$tanaab-milestone-author](../skills/milestone-author/README.md)</li></ul> | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li><li>[Check issue dependencies](../guides/work-issue-dependencies.md)</li></ul> |
+| [Change](../definitions/change.md)                       | Deliver repository work through a linked [pull request](../templates/task-completion-pull-request.md).                                  |                                                                                    | <ul><li>[Take a task from intake to completion](../guides/work-task-lifecycle.md)</li></ul>                                                                            |
 
-Estimates describe the work and its uncertainty. Priority and dates require human direction or established policy. Native values take precedence over suggestions and fallback metadata. Restricted values stay out of public text.
+## Task metadata
+
+<!-- canon-section: rules -->
+
+- Repository forms define what to ask. GitHub issue types, fields and labels determine what the project can assign. Native values take precedence over suggestions and fallback metadata.
+- Estimates describe work and uncertainty. Priority and dates need human direction or established policy. Estimates never authorize changes.
 
 ## Relationships
 
-A sub-issue owns part of its parent’s outcome. A milestone groups issues around a broader outcome or timebox. A blocker identifies a result another issue needs before work can proceed. Neither grouping implies a dependency.
+<!-- canon-section: rules -->
 
-Work size 13 warrants an explicit assessment of whether to split. Size 21 normally calls for a split. Complexity informs the decision. The deciding factor is whether smaller results can be assigned and verified independently. Estimates never authorize changes.
+- A child task owns part of the parent’s outcome. A blocker supplies a result another task needs. Neither parentage nor milestone membership implies a dependency.
+- Assess a split explicitly at work size 13. Normally split at 21. Consider complexity and whether the smaller outcomes can be assigned and verified independently.
 
 ## Authority and evidence
 
-Use the explicitly selected repository and issue, or verify one unambiguous project binding. A directory name alone cannot identify a GitHub target.
+<!-- canon-section: rules -->
 
-Previews and proposed text are read-only. Creating or updating a draft on GitHub requires authorization for that write. A clear instruction can authorize the specified change without a second confirmation. Assignment, implementation, schema changes and publication each need authority for that effect.
-
-Keep credentials, private context and restricted values out of public text and reports. Use the project's private reporting route for sensitive vulnerabilities. Preserve useful evidence in a safe form.
-
-Verify the result at the exact target. Report partial and uncertain outcomes separately. Reconcile an uncertain write before retrying. Never widen permissions or change definitions to compensate for a failed update.
+- Use the explicitly selected repository and issue or verify one unambiguous project binding. A directory name alone is insufficient.
+- Previews and proposed text are read-only. Creating or updating a draft on GitHub requires authorization for that write. A clear instruction can authorize a specific effect without a second confirmation.
+- Distinguish assigning existing values from changing their definitions. Assignment, implementation, schema changes and publication each need authority for that effect.
+- Keep credentials, private context and restricted values out of public text and reports. Use the project’s private reporting route for sensitive vulnerabilities. Preserve safe evidence.
+- Verify the exact target. Report partial and uncertain outcomes separately. Reconcile uncertain writes before retrying. Never widen permissions or change definitions to compensate for a failed update.
 
 ## Completion
 
-- When work requires a repository change, the task is complete once the linked pull request has merged into the default branch and the issue is closed as completed.
-- When work requires no repository change, closing the issue as completed is enough.
+<!-- canon-section: rules -->
 
-Closing an issue as a duplicate or as not planned does not establish delivery. A queued check or an accepted request alone cannot prove completion.
+| Work                 | Required evidence                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| Repository change    | The linked pull request merged into the default branch and the issue closed as completed. |
+| No repository change | The issue closed as completed.                                                            |
 
-## Consumers
-
-| Decision       | Where to check                                           | What can go wrong                                                                 |
-| -------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Issue metadata | Project Author, Task Author and the issue form templates | A form requires a value the project cannot assign.                                |
-| Relationships  | Task decomposition and milestone planning                | Grouping tasks creates a false blocker.                                           |
-| Completion     | Task lifecycle guidance and delivery reports             | A report calls a task complete while the required change is still awaiting merge. |
-
-## Definitions
-
-- [Project](../definitions/project.md)
-- [Task](../definitions/task.md)
-- [Project milestone](../definitions/project-milestone.md)
-- [Change](../definitions/change.md)
+Closing as duplicate or not planned, queuing a check or accepting a request cannot establish delivery.

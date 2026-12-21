@@ -2,11 +2,17 @@
 
 - POST MIGRATION REVIEW
   - STANDARDS
+    - coding:
+      clarify bun vs shell cli
+
     - figure out standards format
       - introduce global standards?
       - how do definitions work?
+      - does each standard fulfill its scope?
 
     - standards compliance skill?
+      - review scope?
+      - suggest hoisting?
       - works like revewier skill?
       - global standards docs?
       - standards use defintions
@@ -26,8 +32,7 @@
       - naming and organizaing things standards?
         - database naming guide?
 
-  - clean up old material
-
+- SKILL
   - bundled guide check
 
   - consolidate cli to just bun/ts based?
@@ -52,6 +57,7 @@
       - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
 
     - testing
+      - MOCKAI?
       - code that is documented in readmes should have example as well?
       - unit and component tests next to their code for easier labeling?
       - conditional guidelines on tests

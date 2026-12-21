@@ -31,4 +31,7 @@ jobs:
           test -L "$companion"
           test ! -e dist/.git
           test ! -L "dist/$companion"
-          cmp "standards/coding.md" "dist/$companion"
+          cmp standards/coding.md dist/standards/coding.md
+          grep -Fq '](../guides/' "$companion"
+          revision=$(bun -e "import guideRevision from './utils/guide-revision.js'; console.log(guideRevision(process.cwd()))")
+          grep -Fq "https://github.com/tanaabased/canon/blob/$revision/guides/" "dist/$companion"
