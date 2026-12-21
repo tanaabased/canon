@@ -10,6 +10,4 @@ Validate the prepared package in isolation from the source checkout. Resolve the
 
 ## Publication
 
-Each destination may build and pack independently from the shared release commit. Check that its package delivers the expected manifest, runtime contents, and declared compatibility for that version. For each registry, run its publication dry run on the prepared tarball and publish the exact tarball validated in that release job. Report installation, discovery, or activation as verified only when the corresponding host behavior was exercised.
-
-Consult [Release Destinations](../../references/release-destinations.md) to choose where to publish and [Release Composition](./release-composition.md) to wire its job. Use `tanaab-codex-plugin-advisor` or `tanaab-openclaw-plugin-advisor` for host-specific manifest, packaging, and installation checks.
+Follow [Releases](../../standards/releases.md) for destinations, approval and artifact verification. Use `tanaab-codex-plugin-advisor` or `tanaab-openclaw-plugin-advisor` for host-specific installation checks.

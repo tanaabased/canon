@@ -1,7 +1,9 @@
+# canon-template: openai.yaml.mtpl.txt
+# canon-partials: []
 interface:
   display_name: 'npm Release Advisor'
-  short_description: 'Tanaab-based guidance for npm releases.'
+  short_description: 'Check npm packages, release workflows and channels.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'
-  default_prompt: 'Use $tanaab-npm-release-advisor for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.'
+  default_prompt: 'Use $tanaab-npm-release-advisor to review this package’s npm release workflow and flag unverified publisher settings.'

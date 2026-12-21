@@ -107,4 +107,4 @@ Use the [Leia authoring guide](../guides/test-writing-leia-scenarios.md) for ope
 
 - Apply the [Vue component](../guides/code-vue-guide.md), [VitePress site](../guides/code-vitepress-guide.md), and [README](../guides/docs-readme-guide.md) guides when changing those surfaces.
 - Use [JavaScript repo structure](../guides/code-javascript-repo-structure.md) for code layout and [function data flow](../guides/code-javascript-guide.md#modules-and-functions) for implementation.
-- For packaging, consult [release destinations](../../references/release-destinations.md) and use `tanaab-npm-release-advisor` for npm deployment. Use `tanaab-github-workflow-advisor` for workflow layout and gate names.
+- For packaging, consult [release destinations](../../standards/releases.md#destinations) and use `tanaab-npm-release-advisor` for npm deployment. Use `tanaab-github-workflow-advisor` for workflow layout and gate names.

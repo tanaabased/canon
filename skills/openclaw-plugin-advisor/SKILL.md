@@ -39,8 +39,8 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
 - `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
-- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.
+- `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
+- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, repository synchronization and reusable workflows.
 
 ## Preferred Tools
 
@@ -61,7 +61,7 @@ Use the shared operation lenses—**keep**, **reconcile**, **deduplicate**, **co
 
 - `$tanaab-github-workflow-advisor`: independent workflow graph, permission, job, matrix, and reusable-workflow ownership
 - `$tanaab-readme-advisor`: repository entry-surface selection and authoring
-- [Release destinations](./references/release-destinations.md): shared product-surface-to-release-destination routing
+- [Release destinations](./standards/releases.md#destinations) for package identity and delivery defaults.
 - [JavaScript repo structure](./old/guides/code-javascript-repo-structure.md): owning scopes, role directories, test placement, and hoisting
 - [Coding stack preferences](./old/standards/code-stack-preferences.md): Bun-first runtime and npm identity defaults
 - [Inline code and API documentation](./old/guides/docs-inline-code-and-api.md): public-contract and comment guidance

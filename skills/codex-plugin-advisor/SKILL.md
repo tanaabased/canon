@@ -37,8 +37,8 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 ## Related skills
 
 - `$tanaab-skill-advisor` for creating and validating bundled skills.
-- `$tanaab-npm-release-advisor` for preparing and checking the npm tarball, release channel, trusted publication, and repository synchronization.
-- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.
+- `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
+- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, repository synchronization and reusable workflows.
 
 ## Preferred Tools
 
@@ -56,5 +56,4 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 
 ## Bundled Resources
 
-- [./references/release-destinations.md](./references/release-destinations.md): package identity and destination defaults
-- [./references/release-bun-npm-workflow-example.yml.md](./references/release-bun-npm-workflow-example.yml.md): shared npm publication workflow
+- [Release destinations](./standards/releases.md#destinations) for package identity and delivery defaults.
