@@ -9,6 +9,8 @@ tags:
   - functions
   - modules
   - vue
+  - vitepress
+  - themes
   - bun
   - cli
   - shell

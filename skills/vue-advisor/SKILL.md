@@ -39,7 +39,8 @@ When the user requests a refresh, compare the adopted guide with the bundled ver
 - `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
 - `$tanaab-typescript-unit-test-advisor` for isolated helper tests. Keep rendered interactions in the Vue suite.
 - `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-vitepress-advisor` for editing VitePress pages, navigation, site config, and local subthemes.
+- `$tanaab-vitepress-docs-advisor` for VitePress pages, navigation and local site wiring.
+- `$tanaab-vitepress-theme-advisor` for theme layouts, component registration and public style exports.
 - `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
 - `$tanaab-github-workflow-advisor` for workflow structure and repository synchronization.
 
@@ -62,7 +63,6 @@ For [Preferred Tools](#preferred-tools), apply the [shared adoption and version-
 - [./references/component-example.vue.md](./references/component-example.vue.md): fallback generic Vue component SFC for projects without local component precedents
 - [./templates/example-component.md](./templates/example-component.md): fallback VitePress component docs page for projects without local docs page precedents
 - [./old/standards/code-stack-preferences.md#frontend-defaults](./old/standards/code-stack-preferences.md#frontend-defaults): shared Vue 3, and SCSS defaults
-- [./old/guides/code-vitepress-guide.md](./old/guides/code-vitepress-guide.md): shared rules for VitePress Markdown page UI and embedded component boundaries
 - [./old/standards/code-stack-preferences.md](./old/standards/code-stack-preferences.md): shared frontend stack defaults
 - [./references/bun-pr-build-checks-example.yml.md](./references/bun-pr-build-checks-example.yml.md): lint and production-build workflow
 - [./templates/vitest.config.js](./templates/vitest.config.js): isolated component-test discovery

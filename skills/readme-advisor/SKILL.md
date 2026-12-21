@@ -157,5 +157,5 @@ Include the proposed document edits in the adoption offer. Check both documents 
 ## Related skills
 
 - `$tanaab-github-action-advisor` when the action implementation or metadata needs a change.
-- `$tanaab-vitepress-advisor` for site pages, navigation and configuration.
+- `$tanaab-vitepress-docs-advisor` for site pages, navigation and configuration.
 - `$tanaab-changelog-advisor` for changes to release history.

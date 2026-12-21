@@ -19,7 +19,7 @@ Choose the guides and skills by walking through ordinary changes on the critical
 
 Start each guide from its archived counterpart where one exists. Promote a stub from [todo](../todo/) into [guides](../guides/) when it is ready for review. A beta advisor ships with a reviewed, complete guide. Operations can use the relevant guides while keeping their execution steps in the skill. Prefer Agent System for supported work and preserve a usable path for contributors working without it.
 
-Beta 1 is ready when the standards are accepted and the proposed pilot changes can run against the beta package. Check one advisor from first use through adoption, then make a second edit from the seeded guide. Check packaged guide access in Codex and OpenClaw. Vue Advisor, VitePress Advisor, and most review skills can keep their existing behavior during this pilot.
+Beta 1 is ready when the standards are accepted and the proposed pilot changes can run against the beta package. Check one advisor from first use through adoption, then make a second edit from the seeded guide. Check packaged guide access in Codex and OpenClaw. Vue Advisor, VitePress Docs Advisor, and most review skills can keep their existing behavior during this pilot.
 
 ## 0.20.0-beta.2 — Use it on real changes
 

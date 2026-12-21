@@ -28,7 +28,7 @@ A wrapper that forwards arguments and returns the underlying program’s exit st
 
 ## Components and sites
 
-Vue owns reusable behavior. VitePress owns the page that presents it, its place in navigation, and the site theme. For a component playground, change the Vue component to add an interaction; change the VitePress page to put an existing playground beside its usage example. Keep component-specific styling with the component and site-wide styling in the subtheme. [Vue guide](../old/guides/code-vue-guide.md) · [VitePress guide](../old/guides/code-vitepress-guide.md)
+Vue owns reusable behavior. The site owns the page that presents it, its place in navigation and local overrides. A [reusable theme](../guides/code-vitepress-theme.md) owns the layouts, global registrations and styles it offers to consumers. For a component playground, change the Vue component to add an interaction; change the VitePress page to put an existing playground beside its usage example. Keep component-specific styling with the component and site-wide styling in the subtheme. [Vue guide](../old/guides/code-vue-guide.md) · [VitePress guide](../guides/docs-vitepress.md)
 
 ## GitHub Actions
 

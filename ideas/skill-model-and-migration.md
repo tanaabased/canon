@@ -98,7 +98,8 @@ The subject tag describes the work. The outlines below describe each guide’s s
 | --------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`changelog-advisor`](../skills/changelog-advisor/SKILL.md) · [guide](../guides/docs-changelog.md)                          | `docs`      | Selecting changes · Unreleased heading and entries · Checking entries against release history                                                         |
 | [`readme-advisor`](../skills/readme-advisor/SKILL.md) · [guide](../old/guides/docs-readme-guide.md)                         | `docs`      | Reader and primary task · README mode and section order · Companion guides · Checking examples and links                                              |
-| [`vitepress-advisor`](../skills/vitepress-advisor/SKILL.md) · [guide](../old/guides/code-vitepress-guide.md)                | `docs`      | Pages and navigation · Components and theme · Building the site and checking page reachability                                                        |
+| [`vitepress-theme-advisor`](../skills/vitepress-theme-advisor/SKILL.md) · [guide](../guides/code-vitepress-theme.md)        | `code`      | Theme contract · Layouts, registration and styles · Consumer checks                                                                                   |
+| [`vitepress-docs-advisor`](../skills/vitepress-docs-advisor/SKILL.md) · [guide](../guides/docs-vitepress.md)                | `docs`      | Pages and navigation · Site setup and docs migration · Building the site and checking page reachability                                               |
 | JavaScript (retired) · [module setup](../guides/code-typescript-module.md#inventory)                                        | `code`      | Modules and workspaces · JS and TS implementation · Lint, formatting, and type checks · Unit and subsystem tests                                      |
 | [`javascript-cli-advisor`](../skills/javascript-cli-advisor/SKILL.md) · [guide](../old/guides/code-javascript-cli-guide.md) | `code`      | Commands and flags · Help, streams, and errors · Package entrypoint · Testing the shipped executable                                                  |
 | [`shell-cli-advisor`](../skills/shell-cli-advisor/SKILL.md) · [guide](../old/guides/code-shell-cli-guide.md)                | `code`      | Commands and flags · Help, streams, and errors · Wrappers, quoting, and exit status · Shell-specific tests                                            |
@@ -108,6 +109,11 @@ The subject tag describes the work. The outlines below describe each guide’s s
 | [`openclaw-plugin-advisor`](../skills/openclaw-plugin-advisor/SKILL.md) · [guide](../guides/code-openclaw-plugin.md)        | `code`      | Manifest and configuration · SDK registration and runtime behavior · Plugin tests · Package and installed-runtime checks · Registry-specific delivery |
 | [`github-workflow-advisor`](../skills/github-workflow-advisor/SKILL.md) · [guide](../guides/ci-github-workflow.md)          | `ci`        | Events and permissions · Jobs, matrices, and reusable workflows · Required checks · Verifying workflow changes                                        |
 | [`npm-release-advisor`](../skills/npm-release-advisor/SKILL.md) · [guide](../guides/release-npm-package.md)                 | `release`   | Release source and channel · Prepare and pack · Verify the tarball · GitHub Actions publication and retry                                             |
+
+### VitePress follow-ups
+
+- Try migrating a README and its companions into a real site. Compare the routes, landing page, task pages and references with an existing site before extracting shared page or navigation templates.
+- Audit the [plugin authoring candidates](./code-vitepress-plugin.md) before adding a separate advisor.
 
 ### Choosing sections and owners
 

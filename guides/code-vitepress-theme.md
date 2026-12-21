@@ -1,0 +1,147 @@
+---
+standard: code
+owner: code
+tags: [code, frontend, vitepress, themes]
+status: needs-review
+---
+
+<!--
+canon-template: guide.md.mtpl.txt
+canon-partials: []
+-->
+
+# Build a VitePress theme
+
+**STANDARD:** [Coding](../standards/coding.md)
+
+## Why
+
+A theme lets several sites share a layout, components and visual defaults. Its own demo can work through relative imports even when the published package is missing a stylesheet or a public entrypoint. Check the theme through the imports a consuming site will use.
+
+## Before you start
+
+Identify the sites that will use the theme, their VitePress and Vue versions, and which defaults each site can override. For a change that belongs to one site, start in its local `.vitepress/theme/` directory. Extract a package when other sites need the same behavior or the theme has its own release cycle.
+
+Reuse the project's tools and lockfile. For Bun projects, select missing [setup files](#inventory) and run only the applicable commands.
+
+```sh
+# should install missing system tools from the repository root
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should restore the committed dependencies from the lockfile root
+bun install --frozen-lockfile --ignore-scripts
+
+# should add development hosts to a new VitePress 1 theme package
+bun add --dev vitepress@1 vue@3
+
+# should compile SCSS when the theme uses it
+bun add --dev sass
+```
+
+## Steps
+
+1. List the public imports consumers need. Start with the theme entrypoint. Add a config helper, base theme, components or style tokens only when sites use them independently. Check existing imports before renaming or removing an export.
+2. [Extend the existing theme](https://vitepress.dev/guide/extending-default-theme) for shared changes. Prefer a layout slot over replacing a whole layout. For a [custom layout](https://vitepress.dev/guide/custom-theme), render page content and retain the navigation and accessibility features readers rely on.
+3. Register shared components through the theme's `enhanceApp` hook. Load common styles once. Keep component behavior with the component and expose stable names for Markdown authors.
+4. If sites share build settings, export a separate configuration helper. Identify which settings replace defaults and which combine with them. Keep the site's title, URLs, navigation and content in the consumer.
+5. Declare the public paths, dependencies and files in the theme package. Prepare any generated output. [Pack the theme and build a separate site](#verification) using only its public imports.
+
+## Inventory
+
+Destinations are relative to the selected theme package unless marked as repository root. Reuse inherited configuration. A demo site's own settings belong to that site.
+
+| Destination          | Template                                                       | When needed                                                              | Ownership |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                          | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.            | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                         | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | At the repository root when Homebrew supplies development tools.         | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components. | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required for a packaged theme. Include all public entrypoints.           | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                             | `starter` |
+
+## Rules
+
+- Preserve the base theme's initialization exactly once. Use `extends` or explicitly call the base hook before local registration. Await asynchronous work. Keep browser-only operations out of server rendering.
+- Keep the configuration import usable without loading browser styles or Vue files. Preserve explicit overrides, including `false` and empty lists. Test the intended order for merged settings such as `head`.
+- Scope shared styles and expose documented tokens. Keep the base theme usable without optional branded styles when a separate base entrypoint promises that behavior.
+- Declare runtime dependencies where consumers resolve them. Document compatible host versions and any required style processor. Check that every exported path and its transitive assets ship with the package.
+
+## Examples
+
+### Extend a base theme
+
+In a theme package's `index.js`, add a component without replacing the base layout. Include `Notice.vue` and `theme.css` in the package alongside this file.
+
+```js
+import DefaultTheme from 'vitepress/theme';
+import Notice from './Notice.vue';
+import './theme.css';
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('TeamNotice', Notice);
+  },
+};
+```
+
+For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. This example ships uncompiled Vue and CSS. Include the package in the consumer's `.vitepress/config.mjs` so Vite processes those files during server rendering.
+
+```js
+export default {
+  vite: { ssr: { noExternal: ['theme-probe'] } },
+};
+```
+
+Check that the default navigation still works and the component renders with the theme's styles. If every site needs the same setting, include it in the theme's configuration helper.
+
+### Consume Tanaab Theme
+
+[Tanaab Theme](https://github.com/tanaabased/theme) exposes its configuration separately from its layout and components. With the `0.5.0` package and VitePress `1.6.3`, use the following files in a separate test site.
+
+In `.vitepress/theme/index.js`, load the installed theme.
+
+```js
+export { default } from '@tanaabased/theme';
+```
+
+In `.vitepress/config.mjs`, supply an absolute URL for the inherited feeds. The package imports SCSS, so let Vite process it during server rendering. Use the consuming site's own URL.
+
+```js
+import { defineConfig } from '@tanaabased/theme/config';
+
+export default defineConfig({
+  title: 'Pilot',
+  baseUrl: 'https://docs.example.org/',
+  themeConfig: { siteTitle: 'Pilot' },
+  vite: { ssr: { noExternal: ['@tanaabased/theme'] } },
+});
+```
+
+In `index.md`, exercise the global registration without importing the component directly.
+
+```md
+# Consumer
+
+<TMSBox>Theme probe</TMSBox>
+```
+
+## Verification
+
+Run the theme's lint, tests and required build steps. From the prepared package directory, pack the files consumers will receive. Stop on a failed command. Set `SITE` to the absolute path of a disposable consumer outside the theme checkout with the intended host versions and test pages.
+
+```sh
+# should pack the prepared theme without invoking release scripts
+archive=$(npm pack --ignore-scripts --silent)
+
+# should install the archive into the separate consumer
+npm install --prefix "${SITE:?set the consumer directory}" --ignore-scripts --no-audit --no-fund "$PWD/$archive"
+
+# should render the consumer using its installed VitePress version
+(cd "$SITE" && bunx --no-install vitepress build .)
+```
+
+- Confirm the consumer resolves the installed package without aliases into the checkout. Exercise each promised public import. Check the final build status, including feed and other post-build tasks.
+- Inspect the generated HTML and CSS. For the Tanaab example, expect a `.tms-box` containing “Theme probe”, the site's title and feed URLs under the configured origin. An unresolved component tag or missing styles is a failure even if the build succeeds.
+- Preview the built site. Check navigation, layout slots, keyboard interaction and browser console errors after a reload and a client-side route change. Verify inherited behavior and one consumer override. Record any checks you could not run.
