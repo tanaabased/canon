@@ -1,6 +1,6 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-- Replaced `$tanaab-project-review`, `$tanaab-architecture-review` and `$tanaab-testing-review` with `$tanaab-repo-review`. It compares advisor findings and flags checks the available advisors cannot perform. [#144](https://github.com/tanaabased/canon/issues/144)
+- Combined `$tanaab-architecture-review` and `$tanaab-testing-review` into `$tanaab-project-review`, which now compares advisor findings and reports coverage gaps. [#144](https://github.com/tanaabased/canon/issues/144)
 
 ## v0.16.0 - [November 21, 2026](https://github.com/tanaabased/canon/releases/tag/v0.16.0)
 

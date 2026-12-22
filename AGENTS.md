@@ -95,7 +95,7 @@
 - Apply the shared [commit-subject convention](./guides/work-commit-subject.md) when authoring issue-backed commits.
 - When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
 - Call out ambiguity directly when two skills claim overlapping ownership.
-- Before rolling a new canon release, invoke `tanaab-repo-review` for a read-only review of the whole repository and check the recommended order of fixes.
+- Before rolling a new canon release, invoke `$tanaab-project-review` for a read-only review of the whole repository and check the recommended order of fixes.
 - Treat repository review findings and release readiness as separate conclusions. Reconcile the unreleased changelog against the latest versioned tag and run `tanaab-release-author` independently.
 
 ## Validation

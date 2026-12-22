@@ -52,7 +52,7 @@ Try one prompt at a time.
 Use $tanaab-plugin-info to show the loaded Canon version and skill count.
 
 # check for a particular skill
-Use $tanaab-plugin-info to check whether this copy ships tanaab-repo-review and show its description.
+Use $tanaab-plugin-info to check whether this copy ships tanaab-project-review and show its description.
 
 # get the complete inventory
 Use $tanaab-plugin-info to return the full plugin information as JSON.

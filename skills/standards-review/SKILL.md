@@ -77,7 +77,7 @@ Use one inventory of the following locations where present. Include explicit tar
 | Root files, `docs/`, `.github/`                      | Project instructions, documentation, configuration, forms and workflows                  |
 | `definitions/`, `values/`                            | Shared meaning and context. Check these as consumers only where a decision governs them. |
 
-Follow references into code, tests and other resources when they determine the result. Exclude proposals, dependencies and disposable output. Treat linked skills and guides as leads. Allow empty cells and omitted columns when no direct skill or guide applies. Look for direct uses even without metadata or a backlink.
+Follow references into code, tests and other resources when they determine the result. Exclude proposals, dependencies and disposable output. Treat linked skills and guides as leads wherever they appear. Empty cells and omitted columns are valid. Look for direct uses even without metadata or a backlink.
 
 When a target reveals an additional governing standard, check that standard’s scope before using it. Keep the original target set.
 
@@ -94,7 +94,8 @@ Read the `<!-- canon-section: inventory -->` comment below a descriptive H2 as t
 | `inventory`  | Compare actual choices and uses with each applicable row. Treat named consumers as leads. A preferred choice alone does not prohibit alternatives. |
 | `rules`      | Check the required outcomes, defaults and ordering against observable results.                                                                     |
 | `exceptions` | Apply shared exceptions and any conditions beside the original decision before judging differences.                                                |
-| Definitions  | Resolve linked terms where used. Distinguish the domain concept from its provider representation.                                                  |
+
+Compare terms throughout the selected material with the relevant entries in `definitions/`, even when unlinked. Flag conflicting meanings. For example, a task owns its outcome and a GitHub issue records it. In standards, suggest a missing link at the first use of a defined concept as a minor fix. Skip ordinary uses of the same word.
 
 For unmarked or mislabeled sections, use only unambiguous decisions. Report uncertain interpretations as gaps. Never infer a requirement from an example, a caveat or a list of consumers.
 
@@ -137,4 +138,4 @@ For a clean review, use a brief summary with the checks passed. When no consumer
 ## Related skills
 
 - Use `tanaab-standard-advisor` to write, review or normalize the standard itself.
-- Use `tanaab-repo-review` to review project artifacts through available advisors.
+- Use `$tanaab-project-review` to review project artifacts through available advisors.

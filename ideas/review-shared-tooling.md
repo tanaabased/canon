@@ -12,7 +12,7 @@ Keep this skill available by explicit invocation on both hosts. Codex supports `
 
 ## What would justify extraction?
 
-During [Repo Review](../skills/repo-review/SKILL.md#collective-review), identify the callers, the behavior they need to share, and a change each caller would otherwise have to make. Check whether an existing skill, action, package, or host already provides it. Describe what consumers could delete and which choices they would keep. Weigh that saving against installation, upgrades, compatibility, and maintenance. A separate repo makes sense when someone can own its releases and consumers can adopt them independently.
+During [Project Review](../skills/project-review/SKILL.md#collective-review), identify the callers, the behavior they need to share, and a change each caller would otherwise have to make. Check whether an existing skill, action, package, or host already provides it. Describe what consumers could delete and which choices they would keep. Weigh that saving against installation, upgrades, compatibility, and maintenance. A separate repo makes sense when someone can own its releases and consumers can adopt them independently.
 
 This could become a question in [Reviews](../standards/reviews.md). The domain that owns a decision would still name the adopted tool, link to it, and say when to use it. For example, a branding standard could point to Theme for shared visual assets. The [Repo Kit proposal](./code-repo-kit.md) would belong to Coding. Domain pages could introduce first-party tools at the decision they support, without maintaining another package inventory.
 

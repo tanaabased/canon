@@ -17,7 +17,7 @@ These proposals can wait until [the migration](https://github.com/tanaabased/can
 
 - **Project and pull request work.** Look for recurring gaps in project creation, bug assessment, PR preparation, changelog evidence, [test discovery](./review-pr-test-discovery.md), [test labeling](./work-pr-test-labeling.md) and [reviewer handoffs](./review-pull-request.md). Compare current Canon, Agent System and reviewer responsibilities before adding skills or moving team-specific workflows into Canon.
 - **VitePress.** Pilot a README and companion migration on a real site. Compare routes, landing pages and references before extracting navigation templates. Evaluate [plugin candidates](./code-vitepress-plugin.md) separately.
-- **New advisors.** Save the request and the missing check when Repo Review repeatedly finds an uncovered concern. Try extending existing guidance or supplying an example before adding another catalog entry.
+- **New advisors.** Save the request and the missing check when Project Review repeatedly finds an uncovered concern. Try extending existing guidance or supplying an example before adding another catalog entry.
 
 ## Company foundations
 

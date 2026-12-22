@@ -2,7 +2,7 @@
 id: project
 global: true
 tags: [project, layout, ownership, hoisting, discoverability]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -14,36 +14,54 @@ canon-partials: []
 
 ## Scope
 
-Organize a [project](../definitions/project.md) so people can find everything they need to change a capability.
+This is how we establish, organize and maintain [projects](../definitions/project.md) at Tanaab.
 
-- **Placement.** Use [ownership](#ownership) to decide what stays local and what belongs in a shared location.
-- **Discovery.** [Organize by capability](#organize-by-capability) and give readers a route from the project entrypoint to each part.
+- **GitHub.** Start with our [tools and repository defaults](#github).
+- **Boundaries.** Decide [when to start a project](#boundaries) and when to extend an existing one.
+- **Organization.** [Group work by capability](#organize-by-capability) and decide what to share.
 
-This global standard applies to code, tests, documentation, designs and other project materials.
+These decisions and [exceptions](#exceptions) apply to code, tests, documentation, designs and other materials across all Tanaab projects.
 
-## Ownership
+## GitHub
 
 <!-- canon-section: inventory -->
 
-Use these scopes to choose a location. A project needs only the scopes its work calls for.
+Each project has one GitHub repository. We use these tools across projects. [Work](./work.md#records) covers how we track [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
 
-| Scope              | Use                                                                                                                 | Skills                                                                                               | Guides                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Project            | Keep project-wide work at the root. A single-purpose library can keep its implementation and tests there.           | <ul><li>[$tanaab-typescript-module-advisor](../skills/typescript-module-advisor/README.md)</li></ul> | <ul><li>[Design a TypeScript or JavaScript module](../guides/code-typescript-module.md)</li></ul> |
-| Capability         | Keep the files for one capability together. Each action in a catalog can own its implementation, tests and README.  | <ul><li>[$tanaab-github-action-advisor](../skills/github-action-advisor/README.md)</li></ul>         | <ul><li>[Build a GitHub Action](../guides/code-github-action.md)</li></ul>                        |
-| Shared resource    | Use the nearest common owner for a shared contract, an integration check or material used by independent consumers. | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul>                         | <ul><li>[Package a Canon skill](../guides/skill-packaging.md)</li></ul>                           |
-| Project entrypoint | Link to the instructions maintained by each component.                                                              | <ul><li>[$tanaab-readme-advisor](../skills/readme-advisor/README.md)</li></ul>                       | <ul><li>[Write a README](../guides/docs-readme.md)</li></ul>                                      |
+| Tool                                    | Use                                                    |
+| --------------------------------------- | ------------------------------------------------------ |
+| [`gh`](https://cli.github.com/)         | Manage GitHub repositories from the terminal.          |
+| [`git`](https://git-scm.com/)           | Track changes and maintain version history.            |
+| [GitHub](https://github.com/tanaabased) | Host repositories, coordinate work and review changes. |
+
+We use two Canon skills to set up and review projects.
+
+- **Set up or normalize a project.** [`$tanaab-project-author`](../skills/project-author/README.md) applies our [standard settings](../guides/work-project-authoring.md#repository-settings) for repository features, merges, branch protection and collaborator access. It can create a project, inspect an existing one or update selected settings, descriptions, topics, labels and issue definitions. For instructions, see [Set up a GitHub project repository](../guides/work-project-authoring.md).
+- **Review project contents.** [`$tanaab-project-review`](../skills/project-review/README.md) runs Canon advisors on the whole checkout or selected paths. It reports findings, conflicts across capabilities and gaps in coverage.
+
+## Boundaries
+
+<!-- canon-section: rules -->
+
+- **Put adoption first.** Give a product, tool or library its own repository when it has strong potential for adoption beyond its original project. This takes priority over the convenience of shared tooling or releases. Give it a name and a README that help people find, evaluate and use it on its own.
+- **Make it portable.** Give consumers a small public interface and keep implementation details with the project that owns them. For example, [tanaabased/merge](https://github.com/tanaabased/merge) publishes `@tanaab/merge` so each consumer can choose when to upgrade.
+- **Make ownership transferable.** Someone taking over a project should be able to build, test and release it without maintaining unrelated products or gaining access to them.
+- **Keep tightly coupled work together.** If routine changes would require coordinated pull requests, keep the work in one project. In [tanaabased/openclaw-agent-system](https://github.com/tanaabased/openclaw-agent-system), a tool and its configuration schema can change in the same pull request.
+- **Consider the cost of ownership.** Weigh the upkeep of separate projects against the cost of making every contributor navigate, test and release unrelated work. A shared repository makes sense when the collection itself is what we maintain and release, as with the versioned action catalog in [tanaabased/actions](https://github.com/tanaabased/actions).
 
 ## Organize by capability
 
 <!-- canon-section: rules -->
 
-- **Start flat.** Use the smallest scope that owns the work. Group related files when that makes a change easier to find and verify.
-- **Share for a reason.** Move work to a common owner only when that reduces duplication or prevents conflicting decisions. Similar code can stay separate when it changes for different reasons.
-- **Make local instructions discoverable.** Keep one maintained source for each instruction. Link to it from the project entrypoint, directly or through a component index.
+- **Start flat.** For a small, single-purpose project, keep implementation files and tests directly at the root. Add directories when grouping files makes a change easier to find and verify.
+- **Keep related work together.** Group files by the capability they implement, test or document.
+- **Apply the same rules inside a component.** Treat an independently usable component’s directory as its own root. For example, `setup-bun/README.md` can have its own [companion guides](../guides/docs-readme.md#choose-a-companion-type) in `setup-bun/docs/`.
+- **Hoist with purpose.** Move a shared resource to the nearest common owner when independent consumers need to stay in sync and sharing simplifies maintenance. Reconsider its location when only one consumer remains.
+- **Make local instructions easy to find.** Link from the [root README](../guides/docs-readme.md#choose-a-type) to the maintained instructions for each component, directly or through an index.
 
-## Required paths
+## Exceptions
 
 <!-- canon-section: exceptions -->
 
-- **Honor the interface.** Keep a path required by a host, tool or public interface even when another location would put related files closer together.
+- **Keep project-wide concerns at the root.** The main `README.md`, shared configuration and infrastructure such as `.github/` belong at the repository root even when implementation lives in component directories.
+- **Honor the interface.** Preserve paths required by a host, tool or public interface. For example, GitHub Actions workflows stay in `.github/workflows/` even when they test just one component.

@@ -1,10 +1,10 @@
-# Repo Review cards
+# Project Review cards
 
 Each report uses a fictional checkout. The Package advisor illustrates a project-specific check of archive contents against the declared file list. Each blockquote is a separate card.
 
 ## Full review
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 PROJECT REVIEW
 >
 > **acme/export** · Improvements recommended. The CSV can silently reorder selected rows.
 >
@@ -127,7 +127,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Only the collective review finds a defect
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 PROJECT REVIEW
 >
 > **acme/reports** · ⚠️ 1 improvement · The published package omits the offline help page.
 >
@@ -179,7 +179,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## One advisor, no findings
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 PROJECT REVIEW
 >
 > **acme/export** · No findings
 >
@@ -194,7 +194,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Passing review with optional updates
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 PROJECT REVIEW
 >
 > **acme/export** · ✅ 0 findings · ℹ️ 2 optional updates
 >
@@ -212,7 +212,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Uncovered concern
 
-> ## 🔎 REPO REVIEW INCOMPLETE
+> ## 🔎 PROJECT REVIEW INCOMPLETE
 >
 > **acme/export** · No advisor reviewed the requested tests.
 >
@@ -227,7 +227,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Partial coverage
 
-> ## 🔎 REPO REVIEW INCOMPLETE
+> ## 🔎 PROJECT REVIEW INCOMPLETE
 >
 > **acme/export** · ⚠️ 1 improvement · Flag compatibility remains unverified.
 >
@@ -265,7 +265,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## No matching advisors
 
-> ## 🔎 REPO REVIEW INCOMPLETE
+> ## 🔎 PROJECT REVIEW INCOMPLETE
 >
 > **acme/export** · No advisor matched the requested filters.
 >
@@ -280,7 +280,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Nothing applicable
 
-> ## 🔎 REPO REVIEW
+> ## 🔎 PROJECT REVIEW
 >
 > **acme/site** · No applicable actions.
 >
@@ -289,7 +289,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 ## Unreadable target
 
-> ## ❌ REPO REVIEW FAILED
+> ## ❌ PROJECT REVIEW FAILED
 >
 > The requested `export/` directory isn't present in this checkout. No files were reviewed.
 >

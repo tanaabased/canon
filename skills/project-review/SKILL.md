@@ -1,6 +1,6 @@
 ---
-name: tanaab-repo-review
-description: Review a repository or selected paths with Canon advisors. Compare their results for conflicts, duplicated responsibilities and missing handoffs. Report what the available advisors could not check.
+name: tanaab-project-review
+description: Review a project's repository or selected paths with Canon advisors. Audit code, documentation, tests and configuration. Report conflicts, duplicated responsibilities and gaps in advisor coverage.
 license: MIT
 metadata:
   type: review
@@ -12,7 +12,7 @@ metadata:
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🔎'
-    homepage: https://github.com/tanaabased/canon/tree/main/skills/repo-review
+    homepage: https://github.com/tanaabased/canon/tree/main/skills/project-review
 ---
 
 <!--
@@ -22,7 +22,7 @@ canon-partials:
   - skill-output.md.mtpl.txt
 -->
 
-# Repo Review
+# Project Review
 
 ## Modes
 
@@ -120,13 +120,13 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching 
 
 Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Use an unordered list in the most relevant advisor card. Start each bullet with ℹ️ **Optional update**. Exclude them from finding IDs, severity totals and numbered fixes.
 
-1. **🔎 REPO REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings. When optional updates exist, show their distinct count separately, even with zero findings.
+1. **🔎 PROJECT REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings. When optional updates exist, show their distinct count separately, even with zero findings.
 2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.
 3. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked. Give the reason in the coverage card.
 4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, give the reviewed scope and **✅ All applicable checks passed.** Keep the verdict on its own line above any optional updates.
 5. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
 6. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
 
-When gaps remain, lead with **🔎 REPO REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ REPO REVIEW FAILED** with the cause and recovery step.
+When gaps remain, lead with **🔎 PROJECT REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ PROJECT REVIEW FAILED** with the cause and recovery step.
 
 <!-- /canon-partial -->

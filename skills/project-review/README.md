@@ -3,10 +3,10 @@ canon-template: readme.md.mtpl.txt
 canon-partials: [readme-skill.md.mtpl.txt]
 -->
 
-<h1 align="center">🔎 Repo Review</h1>
+<h1 align="center">🔎 Project Review</h1>
 
 <p align="center">
-  <img src="./assets/icon-small.svg" alt="Repo Review icon" width="180" />
+  <img src="./assets/icon-small.svg" alt="Project Review icon" width="180" />
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ canon-partials: [readme-skill.md.mtpl.txt]
 
 ## Overview
 
-Repo Review checks a repository or selected paths against the available Canon advisors. It reports findings in chat and leaves the checkout unchanged.
+Project Review checks a project’s repository or selected paths against the available Canon advisors. It reports findings in chat and leaves the checkout unchanged.
 
 - [Narrow the review](./SKILL.md#select-advisors) to a subject, a directory or named advisors.
 - [Review a single concern](./SKILL.md#individual-review) using the selected advisor’s own checks.
@@ -44,27 +44,27 @@ Try one request at a time. Replace the sample directory and advisor names as nee
 
 ```text
 # compare documentation across the repository
-Use $tanaab-repo-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.
+Use $tanaab-project-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.
 
 # see which tests the available advisors can assess
-Use $tanaab-repo-review to review the export tests for lost rows. Show any checks the advisors could not perform.
+Use $tanaab-project-review to review the export tests for lost rows. Show any checks the advisors could not perform.
 
 # check a single component
-Use $tanaab-repo-review to check export/ with README Advisor only.
+Use $tanaab-project-review to check export/ with README Advisor only.
 
 # check an action against its documented usage
-Use $tanaab-repo-review to compare export/ with GitHub Action Advisor and README Advisor. Which examples would fail?
+Use $tanaab-project-review to compare export/ with GitHub Action Advisor and README Advisor. Which examples would fail?
 
 # follow a behavior through its implementation and tests
-Use $tanaab-repo-review to check the export action and its tests with GitHub Action Advisor and README Advisor. Which tests would catch a row order that contradicts the README?
+Use $tanaab-project-review to check the export action and its tests with GitHub Action Advisor and README Advisor. Which tests would catch a row order that contradicts the README?
 ```
 
 ## Direct invocation
 
-Replace only `$tanaab-repo-review` in a [Usage](#usage) prompt with the text below. Keep `Use` and `to` in place.
+Replace only `$tanaab-project-review` in a [Usage](#usage) prompt with the text below. Keep `Use` and `to` in place.
 
 ```text
-the skill at https://github.com/tanaabased/canon/blob/main/skills/repo-review/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
+the skill at https://github.com/tanaabased/canon/blob/main/skills/project-review/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
 ```
 
 For another revision, use the URL of [SKILL.md](./SKILL.md) at that revision. Give the agent read access to the target and identify the Canon skills directory at the same revision if the advisors aren't installed. If an advisor is unavailable, the report identifies what went unchecked. Other reviews can still run.

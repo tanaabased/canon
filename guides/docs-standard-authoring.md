@@ -30,14 +30,14 @@ A standard lets people working on different tasks make the same decision. For ex
 - Open **Scope** with a plain answer to “What is this standard about?” Close with where its decisions and exceptions apply. Between them, add bullets only when they clarify a choice or help readers navigate. Start each with a bold topic and link the relevant section in a short explanation.
 - A prerequisite shared across the domain can lead with a rule and one example of the common command. Put task-specific instructions in the guide. For example, Coding can specify ESLint. The module guide explains setup and the configuration template supplies the settings.
 - Keep each decision with one owner. Repeat the rules and exceptions readers need to apply in each guide, skill or template. Check those copies against the governing standard. Put lookups in references, agent-only behavior in skills and proposals in `ideas/`.
-- Name sections for the reader. Keep the template’s hidden role comment directly below each descriptive H2. Include at least one inventory and one set of rules. Put consumers with the choices they implement. Avoid repeating the same decision in both sections.
-- Say whether an inventory limits the available choices or expresses a preference. For a closed list, explain how a new choice becomes approved.
+- Name sections for the reader. Keep the template’s hidden role comment directly below each descriptive H2. Include at least one inventory and one set of rules. A single inventory row is enough when it identifies an adopted choice and its use.
+- Say whether an inventory limits the available choices or expresses a preference. For a closed list, explain how a new choice becomes approved. Keep each decision in one place.
 - Start each rule or exception bullet with a short, bold principle followed by a decision the reader can apply. If the principle fits only one task, check whether the guide should own it. If the explanation cannot distinguish two outcomes, make it more specific.
 - Count rules and exceptions separately. Aim for about five or fewer in each list. At ten, look for overlap or misplaced detail. Keep every necessary decision regardless of the count.
 - Use the Canon term for the concept and the provider’s term for its implementation. A task owns its outcome. A GitHub issue has an issue number.
 - Keep `global: true` on the standard alone. Reserve it for decisions every compliance review should consider, such as naming. A widely used tool can still have a narrow scope.
-- Link a shared term where its meaning affects a decision. Use **Definitions** for a group of related terms. Keep the meaning in `definitions/` and provider mappings in the relevant reference. Mirror linked definitions in each skill that bundles the standard.
-- Treat the Skills and Guides columns as starting points. Discover the rest through declared standards and actual references. Check a template directly when changing its defaults could change the result even if the guide stayed the same.
+- Link the first use of a term in its Canon sense to its definition. Skip ordinary uses of the same word. Use **Definitions** when readers need a group of related terms together. Keep the meaning in `definitions/` and provider mappings in the relevant reference. Mirror linked definitions in each skill that bundles the standard.
+- Link skills and guides where they help readers act on a decision. Use a dedicated column when the choice in each row helps readers pick a resource. Trace other consumers through declared standards and actual references. Check a template directly when its defaults could change the result.
 
 ## Examples
 

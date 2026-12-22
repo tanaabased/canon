@@ -103,4 +103,4 @@ Return one object with all fields below. Use `null` for unknown or inapplicable 
 - `$tanaab-changelog-advisor` for changelog edits independent of a release.
 - `$tanaab-github-workflow-advisor` for workflow triggers, jobs and permissions.
 - `$tanaab-npm-release-advisor` for npm packaging, trusted publishing and channel configuration.
-- `$tanaab-repo-review` for repository-wide findings independent of readiness.
+- `$tanaab-project-review` for repository-wide findings independent of readiness.

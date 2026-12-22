@@ -28,7 +28,7 @@ canon-partials: [readme-catalog.md.mtpl.txt]
 
 Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project.
 
-- [Audit a project](./skills/repo-review/README.md#usage) for gaps between the README and the code.
+- [Audit a project](./skills/project-review/README.md#usage) for gaps between the README and the code.
 - [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.
 - [Check a milestone change](./skills/milestone-author/README.md#usage) before moving issues.
 - [Write a status card](./guides/docs-markdown-cards.md#examples) for a README, issue form or chat.
@@ -61,7 +61,7 @@ Open a project you work on and try either example. The issue preview needs read 
 
 ```text
 # catch stale instructions
-Use $tanaab-repo-review to compare this README with the commands in this project. Show any mismatches without editing files.
+Use $tanaab-project-review to compare this README with the commands in this project. Show any mismatches without editing files.
 ```
 
 ```text
@@ -86,7 +86,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed Git commit subjects.                                   | [Write an issue-backed commit subject](./guides/work-commit-subject.md)                                    |
 | [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md)                                 |
 | [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)                                   |
-| [`tanaab-repo-review`](./skills/repo-review/README.md)                       | Compare advisor findings and identify gaps in repository coverage.  | —                                                                                                          |
+| [`tanaab-project-review`](./skills/project-review/README.md)                 | Compare advisor findings and identify gaps in repository coverage.  | —                                                                                                          |
 | [`tanaab-standards-review`](./skills/standards-review/README.md)             | Check Canon content against domain and global standards.            | —                                                                                                          |
 | [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Create an issue](./guides/work-task-authoring.md) · [Split an issue](./guides/work-task-decomposition.md) |
 

@@ -84,6 +84,7 @@ In [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md), CLI headings rece
 - **Prefer one word.** Use the shortest name that makes the responsibility clear. Add words when they distinguish it from something else.
 - **Name what you store.** Prefer `receipt` over `receipt_json` so the name still fits if the format changes.
 - **Call the same thing the same thing.** Use the same identifying words in catalogs, commands and documentation.
+- **Prefer exact identifiers.** Name a CLI by the command readers run, such as `git` or `gh`. In prose, use a backticked identifier when it makes the subject easier to recognize or look up. For example, use `$tanaab-project-author` for the skill and `loadManifest` for the function.
 - **Trace a rename to its callers.** Check imports, links, generated copies and distributed artifacts. A new display name can keep the same command, package name or plugin ID.
 
 ## Exceptions

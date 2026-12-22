@@ -188,7 +188,7 @@ describe('skill advisor validation', () => {
         generic: ['Modes', 'Workflow'],
       };
       const source =
-        type === 'advisor' ? await read('SKILL.md') : await read('../repo-review/SKILL.md');
+        type === 'advisor' ? await read('SKILL.md') : await read('../project-review/SKILL.md');
       const body = required[type]
         .map((heading) => {
           const title = '## ' + heading + '\n';
@@ -512,8 +512,8 @@ describe('skill advisor validation', () => {
 
   it('should let review skills define their own procedures without embedding advisor checks', async () => {
     const template = assembledTemplate('review');
-    const repoReview = await read('../repo-review/SKILL.md');
-    for (const text of [template, repoReview])
+    const projectReview = await read('../project-review/SKILL.md');
+    for (const text of [template, projectReview])
       assert.doesNotMatch(text, /skill-(?:review|normalize)-procedure\.md\.mtpl\.txt/);
     for (const heading of ['Review', 'Normalize'])
       assert.match(template.split('## ' + heading + '\n')[1].trimStart(), /^\{% fill /);

@@ -1,0 +1,9 @@
+# canon-template: openai.yaml.mtpl.txt
+# canon-partials: []
+interface:
+  display_name: 'Project Review'
+  short_description: 'Audit project files for conflicts and coverage gaps.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#ffb000'
+  default_prompt: 'Use $tanaab-project-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.'

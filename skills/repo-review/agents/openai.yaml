@@ -1,9 +1,0 @@
-# canon-template: openai.yaml.mtpl.txt
-# canon-partials: []
-interface:
-  display_name: 'Repo Review'
-  short_description: 'Review a repository for gaps and conflicting guidance.'
-  icon_small: './assets/icon-small.svg'
-  icon_large: './assets/icon-large.png'
-  brand_color: '#ffb000'
-  default_prompt: 'Use $tanaab-repo-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.'

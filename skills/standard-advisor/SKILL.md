@@ -45,7 +45,7 @@ The bundled guide is [Write a Canon standard](./guides/standard.md).
 
 Use the target project's standards as its catalog. Compare the requested decision with neighboring scopes before proposing a new standard. The bundled standards support the guide and do not represent the full catalog. If only a draft is available, check it and report which comparisons remain unverified.
 
-Check each section against Scope and the standard template. Verify the required inventory and rules, their role comments and their actual content. Resolve inventory links from the source standard. Check skill names and guide titles against the linked targets. Never require a consumer for every row. Treat missing or misplaced material as a finding even when the source marker is current. Use downstream examples to test the standard's wording. Keep edits within the requested standards. Report conflicts that need a policy decision and preserve the existing decision until the change is authorized.
+Check each section against Scope and the standard template. Verify the required inventory and rules, their role comments and their actual content. Accept a single inventory row that identifies an adopted choice and its use. Resolve links from the source standard and check skill names and guide titles against their targets. Never require a consumer for every row. Treat missing or misplaced material as a finding even when the source marker is current. Use downstream examples to test the standard's wording. Keep edits within the requested standards. Report conflicts that need a policy decision and preserve the existing decision until the change is authorized.
 
 ### Execute the requested mode
 

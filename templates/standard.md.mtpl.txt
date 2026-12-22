@@ -49,7 +49,10 @@ canon-partials: []
 ## Scope
 
 {% fill one plain sentence telling readers what the whole standard
-covers. Save individual rules and recommendations for the body. %}
+covers. Save individual rules and recommendations for the body.
+Throughout the standard, link each Canon concept to its entry in
+../definitions/ at first use in prose or a table. Skip ordinary uses
+of the same word. %}
 
 {% if a short list clarifies the scope or helps readers navigate %}
 - **{% fill a topic, e.g. System dependencies %}.** {% fill one sentence
@@ -79,22 +82,29 @@ entrypoint. Keep task-specific installation steps in the guides. %}
 preferred, and when alternatives are allowed. Omit when a shared rule
 already covers the inventory. %}
 
-| {% fill the kind of item, e.g. Language, Runtime or Record %} | Use | Skills | Guides |
-| --- | --- | --- | --- |
-| {% fill an adopted item, linking a definition or template when useful %} | {% fill what to use it for and when %} | {% fill related skills %} | {% fill related guides %} |
+{% fill a Markdown table of adopted choices and their uses. Every
+standard needs at least one inventory. A single row is enough. For a
+standard focused on rules, list the tools that support the work, as
+Projects does under GitHub with `gh`, `git` and GitHub.
 
-{% fill additional rows as needed. For lookup tables, lead with the
-field readers know and sort alphabetically by that field unless the
-order conveys priority or sequence. Use representative links relative
-to the standard. In Skills use the public name with $ and link to its
-README. In Guides link the title to the guide. Format each populated
-cell in these two columns as an unordered list, e.g.
-<ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul>.
-Leave cells empty when no direct match exists. Omit a Skills or Guides
-column when it has no direct matches in the entire table. A passing
-mention or incidental use does not qualify. Repeat the entire H2,
-comment and table for distinct inventories. Keep existing anchors where
-possible. Link setup instructions instead of copying them. %}
+Choose the columns readers need, e.g. Tool | Use, Use | Style | Examples
+or Language | Use | Skills | Guides.
+Lead with the field readers know. Sort alphabetically by that field
+unless the order conveys priority or sequence.
+
+Choose Skills and Guides independently. Include a column when readers
+can use it to find the right skill or guide for each choice. Leave
+unmatched cells empty. Link a resource that applies to the whole table
+once in the surrounding text. A single useful link can go in its row.
+Skip incidental references.
+
+Use relative links. In Skills link the backticked public name with $
+to its README.
+In Guides link the guide title. Format populated cells in these columns
+as unordered lists, e.g.
+<ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul>.
+Repeat the H2, comment and table for distinct inventories. Keep existing
+anchors where possible. Link setup instructions instead of copying them. %}
 
 ## {% fill the first rules title, e.g. Compatibility %}
 
