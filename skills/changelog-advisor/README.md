@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Changelog Advisor</h1>
@@ -32,7 +33,7 @@ Changelog Advisor compares your unreleased entries with the work that landed sin
 - [Write concise entries](./guides/changelog.md#write-the-entries) that name the affected command or feature.
 - [Preview corrections](#usage) while preserving the heading your release workflow fills in.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -94,7 +95,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Supply the changelog and relevant diffs if the agent cannot inspect the history. A partial history limits what it can say about release coverage. Adding or refreshing the contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

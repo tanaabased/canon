@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 VitePress Theme Advisor</h1>
@@ -31,7 +32,7 @@ VitePress Theme Advisor checks what another site can actually import and render.
 - [Try Tanaab Theme](./guides/vitepress-theme.md#consume-tanaab-theme) through its public configuration and component exports.
 - [Verify the archive](./guides/vitepress-theme.md#verification) in a separate site.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. A demo build alone cannot verify the published file list or consumer imports. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

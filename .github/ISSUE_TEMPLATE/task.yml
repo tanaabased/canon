@@ -1,5 +1,6 @@
-# canon-template: task.yml.mtpl.txt
-# canon-partials: []
+# model-template: task.yml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 # managed-by: tanaab/canon
 # source: templates/task.yml.mtpl.txt
 # version: 0.16.0-89-g7508422

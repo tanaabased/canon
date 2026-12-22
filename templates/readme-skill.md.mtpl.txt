@@ -1,37 +1,10 @@
---- BEGIN INSTRUCTIONS ---
-1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
-   Use the requested destination or strip the final `.mtpl.txt` from the name.
-   For a partial, work in the including template. For updates, work on
-   a copy and preserve local edits.
-
-2. If there are no directives, you're done. Otherwise, look for these:
-
-   - `include` inserts a partial from a path relative to this template.
-   - `parent` overrides a named choice in the main template.
-   - `if` and `endif` surround text to keep when the condition holds.
-   - `fill` tells you what value to put in its place.
-
-3. Choose the includes first. Read only those partials at the same revision.
-   Use only the body after each partial's END INSTRUCTIONS. Apply its
-   parent instructions, even above the include, then insert the remaining
-   body. Stop on missing, invalid, nested or conflicting includes or
-   unclear targets.
-
-4. Resolve conditions consistently, then replace each entire fill. Ask for
-   missing values. Keep fixed text, examples and other tools' placeholders.
-
-5. Remove directives and target labels. Keep paired comments around nonempty
-   partials. Check the source marker and list selected includes in order,
-   even empty ones. Verify the result in its native format.
---- END INSTRUCTIONS ---
-
 {% parent [title] Use metadata.openclaw.emoji from SKILL.md, a space and interface.display_name from agents/openai.yaml. %}
 {% parent [artwork] Use interface.icon_small from agents/openai.yaml relative to the skill directory. %}
 {% parent [pitch] Lead with the concrete problem invoking the skill solves for the caller. %}
 {% parent [documentation] Omit unless essential material would be hard to find through Overview and Usage. Usually go straight from Overview to Modes, choices or Usage. %}
 {% parent [quickstart] Omit. Show the first useful prompts in Usage. %}
 {% parent [installation] Omit the separate section. %}
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 {% if SKILL.md offers multiple modes %}
 ## Modes
@@ -85,4 +58,4 @@ the skill at {% fill the public GitHub URL of this SKILL.md %} (follow linked fi
 {% fill when applicable, add a Limitations H3 with the specific excluded prompts, missing capabilities or verification limits. Seeding and refresh require installed distribution copies. Reading Markdown grants no tools or permissions. Omit the heading if no special limits apply. %}
 {% endif %}
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

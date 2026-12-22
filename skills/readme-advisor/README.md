@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 README Advisor</h1>
@@ -32,7 +33,7 @@ Use README Advisor when you’re starting a project, documenting a component or 
 - [Move detailed instructions](#companions) out of the README without losing the path back.
 - [Check examples](#usage) against the commands and options your project actually supports.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -122,7 +123,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Supply the project files or help output for any claims you want checked. Applying edits requires access to the target files. Adding or refreshing the contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

@@ -18,8 +18,9 @@ metadata:
 ---
 
 <!--
-canon-template: skill-operation.md.mtpl.txt
-canon-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template: skill-operation.md.mtpl.txt
+model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Project Author
@@ -68,11 +69,11 @@ For full normalization, check and align shared definitions first, then managed s
 
 Resolve only outstanding decisions, including unexpected removals, initial commits or branch renames on existing repositories. Before resuming, compare fresh inspection with the agreed scope. Revisit changed effects and skip verified successes. Never treat a command flag as permission.
 
-<!-- canon-partial: skill-packaged-execution.md.mtpl.txt -->
+<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
 
 <!-- packaged-execution -->
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Verification
 
@@ -84,7 +85,7 @@ Distinguish denied access from absence. Skip a denied operation without retrying
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return one Markdown card in chat by default or JSON alone on request for any mode. Keep the same evidence and scope in both formats.
 
@@ -102,7 +103,7 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting
 
 Return an object with required keys `mode` (one of the mode names), `preview` (boolean), `status` (`inspected`, `preview`, `created`, `normalized`, `incomplete` or `failed`), `targets` (array) and `next` (string or null). Each target has `name` (organization or repository string), `findings`, `proposed`, `verified` and `gaps` (arrays of strings). Use empty arrays for no entries. Put failures and missing evidence in `gaps`. Keep `verified` for confirmed writes only.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Related skills
 

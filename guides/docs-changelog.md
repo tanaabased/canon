@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write a changelog entry

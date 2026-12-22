@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Skill Advisor</h1>
@@ -32,7 +33,7 @@ Skill Advisor checks how an agent discovers a skill and what it can do once it g
 - [Review a collection](#usage) for overlapping descriptions and missing guidance.
 - [Check packaging](./guides/skill-packaging.md) so the skill can still reach its guides and scripts after installation.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -104,7 +105,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 A source review covers the files you provide. Checking the packaged skill and running the optional structural validator require local tools and files. Ask which checks were skipped.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

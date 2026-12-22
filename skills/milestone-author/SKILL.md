@@ -16,8 +16,9 @@ metadata:
 ---
 
 <!--
-canon-template: skill-operation.md.mtpl.txt
-canon-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template: skill-operation.md.mtpl.txt
+model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Milestone Author
@@ -81,7 +82,7 @@ Keep independent findings when evidence is incomplete. Skip changes that depend 
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return one Markdown card in chat by default or JSON alone on request, in any mode. Keep the report separate from public milestone text.
 
@@ -120,7 +121,7 @@ Keep outside blockers visible and pull requests separate. Omit empty groups. If 
 
 Return one object with all fields required. Use `mode` (`inspect`, `plan` or `write`), `preview` (boolean), `repository` (string or null), `milestone` (URL or null), `status` (`inspected`, `planned`, `previewed`, `aligned`, `created`, `updated`, `partial`, `blocked` or `failed`), `observed`, `proposed`, `verified` and `gaps` (arrays of strings), and `next` (string or null). Use empty arrays for absent items. Keep unverified effects out of `verified`.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Related skills
 

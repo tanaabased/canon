@@ -2,15 +2,8 @@
 
 - POST MIGRATION REVIEW
   - STANDARDS
-    - coding:
-
-    - figure out standards format
-      - introduce global standards?
-      - does each standard fulfill its scope?
-
+    - templates with hints?
     - standards compliance skill?
-      - how do definitions work?
-      - standards use defintions
       - definition extraction skill?
 
     - canon standard?
@@ -18,7 +11,7 @@
         - eg no scripts if possilbe
 
     - we use github
-    - we use google
+    - we use google?
     - documentatin voice?
 
 - SKILL
@@ -103,6 +96,7 @@
   - find tool or how do? eg a "how do i do this" skill
 
 - IDEAS
+  - model template handling in plugin?
   - kits as a special canon thing?
   - homnebrew setup action?
   - NEW IDEAS

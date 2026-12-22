@@ -1,5 +1,6 @@
-# canon-template: openai.yaml.mtpl.txt
-# canon-partials: []
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 interface:
   display_name: 'TypeScript Unit Test Advisor'
   short_description: 'Check isolated behavior in TypeScript and JavaScript tests.'

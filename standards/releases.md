@@ -5,8 +5,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: standard.md.mtpl.txt
-canon-partials: []
+model-template: standard.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Releases
@@ -65,4 +66,4 @@ For one package supporting both plugin hosts, publish once to npm and once to Cl
 
 - **Build from the approved commit.** Each destination builds independently from the original release commit, even if a tag moves. Align versions, manifests, runtime entries, contents and compatibility. Registry names and host IDs may differ.
 - **Publish what passed.** Rehearse preparation and native dry runs on pull requests without publication credentials or external writes. Each archive publisher must publish the exact artifact it validated in its release job.
-- **Recover each destination independently.** Each destination owns its credentials, verification and retries. Distinguish rehearsal, publication and installation. Check what succeeded and recover only missing work from the original commit. A failed job may already have published the package.
+- **Recover each destination independently.** Each destination owns its credentials, verification and retries. Distinguish rehearsal, publication, installation and activation. Check what succeeded and recover only missing work from the original commit. A failed job may already have published the package.

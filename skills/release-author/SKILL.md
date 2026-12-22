@@ -18,8 +18,9 @@ metadata:
 ---
 
 <!--
-canon-template: skill-operation.md.mtpl.txt
-canon-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template: skill-operation.md.mtpl.txt
+model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Release Author
@@ -76,7 +77,7 @@ Never retry a denial or change accounts. Report the failed step and relevant err
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return one Markdown card by default or JSON alone on request in any mode. Keep the report separate from the public release notes.
 
@@ -96,7 +97,7 @@ Return one object with all fields below. Use `null` for unknown or inapplicable 
 - `intendedStatus` and `publishedStatus` are `latest`, `non-latest`, `prerelease` or null. Leave `publishedStatus` null until verified.
 - `checks`, `blockers`, `gaps`, `effects` and `destinations` are arrays of strings. List only confirmed writes in `effects`. Distinguish expected destinations from observed delivery.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Related skills
 

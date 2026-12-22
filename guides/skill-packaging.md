@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Package a Canon skill
@@ -52,9 +53,9 @@ Use `canon.externalize` to pin relative Markdown links to the Canon release tag 
 
 Map each guide for adoption to `portable/<subject>.md`. Choose exact files when the skill also bundles supporting guides. Each must link to a Canon guide that readers can follow on its own. Any skill type can generate copies. The skill's instructions determine [when to offer them](../standards/skills.md#guide-adoption).
 
-For skills that adopt or refresh guides, include the [guide linking procedure](../templates/skill-guide-links.md.mtpl.txt) in `SKILL.md`. Mirror the [agent section](../templates/agents-guides.md.mtpl.txt) and [contributor section](../templates/contributing-guides.md.mtpl.txt) under the skill's `templates/`. The skill reads those sections when updating the target repository. List the linking procedure alongside the applicable setup and refresh procedures in `canon-partials`. Omit the two section templates from that list. Skip these resources for skills that only distribute other files.
+For skills that adopt or refresh guides, include the [guide linking procedure](../templates/skill-guide-links.md.mtpl.txt) in `SKILL.md`. Mirror the [agent section](../templates/agents-guides.md.mtpl.txt) and [contributor section](../templates/contributing-guides.md.mtpl.txt) under the skill's `templates/`. The skill reads those sections when updating the target repository. List the linking procedure alongside the applicable setup and refresh procedures in `model-template-partials`. Omit the two section templates from that list. Skip these resources for skills that only distribute other files.
 
-Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter.
+Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter. When a portable guide links to a `.mtpl.txt` file, check that **Steps** links to the rendering instructions at the same revision.
 
 ## Examples
 

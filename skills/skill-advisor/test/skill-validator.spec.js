@@ -9,7 +9,7 @@ import { skillTypes } from '../lib/skill-contract.js';
 import { validateSkillDir } from '../lib/skill-validator.js';
 import { readTemplate } from '../../../utils/check-template.js';
 import parseSkillFrontmatter from '../../../utils/parse-skill-frontmatter.js';
-import { templateBody, templateSelections } from '../../../utils/template-format.js';
+import { templateSelections } from '../../../utils/template-format.js';
 import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill-headings.js';
 
 const advisor = fileURLToPath(new URL('../', import.meta.url));
@@ -18,9 +18,9 @@ const read = (file) => readFile(path.join(advisor, file), 'utf8');
 // Inspect the fixed text of every branch, leaving conditions and fills intact.
 function assembledTemplate(type) {
   const file = path.join(advisor, 'templates', 'skill-' + type + '.md.mtpl.txt');
-  const text = templateBody(readTemplate(file)).replace(
+  const text = readTemplate(file).replace(
     /^[ \t]*\{% include (\S+) %\}[ \t]*(?:\r?\n|$)/gm,
-    (_, name) => templateBody(readTemplate(path.join(path.dirname(file), name))),
+    (_, name) => readTemplate(path.join(path.dirname(file), name)),
   );
   assert.doesNotMatch(text, /\{% include /);
   assert.doesNotMatch(text, /--- (?:BEGIN|END) INSTRUCTIONS ---/);
@@ -209,7 +209,7 @@ describe('skill advisor validation', () => {
       if (type === 'advisor') {
         skill = skill.replace(
           '# Issue Summary',
-          source.match(/<!--\ncanon-template:[\s\S]*?-->/)[0] + '\n\n# Issue Summary',
+          source.match(/<!--\nmodel-template:[\s\S]*?-->/)[0] + '\n\n# Issue Summary',
         );
         skill = skill.replace(
           '## Workflow\n\nCheck the issue.',
@@ -355,12 +355,12 @@ describe('skill advisor validation', () => {
     }
     for (const mode of ['review', 'normalize']) {
       const name = 'skill-' + mode + '-procedure.md.mtpl.txt';
-      const block = templateBody(await read('templates/' + name)).trim();
+      const block = (await read('templates/' + name)).trim();
       const missing = skill.replace(block, '');
       await writeSkill(missing, host);
       assert.match((await check()).join(), /Expected skill-.*-procedure/);
       await writeSkill(missing.replace('  - ' + name + '\n', ''), host);
-      assert.match((await check()).join(), /Missing required canon-partials entry/);
+      assert.match((await check()).join(), /Missing required model-template-partials entry/);
     }
   });
 
@@ -472,7 +472,7 @@ describe('skill advisor validation', () => {
   });
 
   it('should validate every CANON source skill and its build starter', async () => {
-    const marker = templateBody(await read('templates/build.config.js.mtpl.txt')).split('\n\n')[0];
+    const marker = (await read('templates/build.config.js.mtpl.txt')).split('\n\n')[0];
     for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
       const directory = path.dirname(path.resolve(advisor, '..', file));
       const content = await read('../' + file);
@@ -526,8 +526,7 @@ describe('skill advisor validation', () => {
       ['skill-guide-links.md.mtpl.txt', '## Link contributor guides'],
     ];
     const sources = new Map();
-    for (const [name] of procedures)
-      sources.set(name, templateBody(await read('templates/' + name)));
+    for (const [name] of procedures) sources.set(name, await read('templates/' + name));
     for (const type of ['advisor', 'operation']) {
       const template = assembledTemplate(type);
       for (const [name, title] of procedures) {
@@ -539,7 +538,7 @@ describe('skill advisor validation', () => {
     for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
       const skill = await read('../' + file);
       const marker = skill.split('-->')[0];
-      if (!marker.includes('canon-template: skill-')) continue;
+      if (!marker.includes('model-template: skill-')) continue;
       const headings = extractTopLevelSkillHeadings(skill);
       const linksGuides = headings.includes('## Link contributor guides');
       if (headings.includes('## Adopt the guide')) {

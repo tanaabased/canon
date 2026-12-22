@@ -16,10 +16,11 @@ metadata:
 ---
 
 <!--
-canon-template: skill-generic.md.mtpl.txt
-canon-partials:
+model-template: skill-generic.md.mtpl.txt
+model-template-partials:
   - skill-packaged-execution.md.mtpl.txt
   - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Plugin Info
@@ -40,11 +41,11 @@ Inspect the copy of Canon that supplied this skill. For the latest published ver
 2. Read the package name and version from `package`, the author from `plugin.author` and the inventory from `skills`. Count the full list before filtering it for a specific request. Keep `developmentVersion` separate from the package version when present.
 3. Verify the result and respond in the requested [format](#output).
 
-<!-- canon-partial: skill-packaged-execution.md.mtpl.txt -->
+<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
 
 <!-- packaged-execution -->
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Verification
 
@@ -56,7 +57,7 @@ If Bun or the command is unavailable, the command fails or the result is invalid
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return a Markdown card in chat by default. Return JSON alone when requested.
 
@@ -100,4 +101,4 @@ On success, return the complete command result unchanged, even for a filtered qu
 
 On failure, return only `{"error":"<cause>","next":"<recovery step>"}` with both strings filled in. Omit private paths and raw logs. Never wrap JSON in a card, code fence or prose.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

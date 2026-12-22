@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Standard Advisor</h1>
@@ -32,7 +33,7 @@ Standard Advisor helps Canon maintainers spot conflicting rules before they spre
 - [Separate defaults from requirements](./guides/standard.md#a-default-with-an-exception) so a valid exception survives review.
 - [Test the wording](./guides/standard.md#verification) against two consumers and a case where the rule should change or stay out of the way.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -75,7 +76,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/standard-advis
 
 The agent needs read access to the source. If you’re using a branch or release other than `main`, copy the URL of [SKILL.md](./SKILL.md) from that revision instead.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

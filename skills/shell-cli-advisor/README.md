@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Shell CLI Advisor</h1>
@@ -31,7 +32,7 @@ Shell CLI Advisor checks Bash, zsh, sh and PowerShell commands through the inter
 - [Preserve arguments and exit status](./guides/shell-cli.md#argument-forwarding) through a wrapper.
 - [Verify the result](./guides/shell-cli.md#verification) with static checks and observable scenarios.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Verifying the shipped command requires its executable and supported runtime. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

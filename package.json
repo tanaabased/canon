@@ -49,6 +49,7 @@
     ".bun-version",
     ".node-version",
     "index.js",
+    "hooks/",
     "openclaw.plugin.json",
     "AGENTS.md",
     "Brewfile",

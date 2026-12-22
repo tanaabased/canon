@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write a README
@@ -51,7 +52,7 @@ Choose by the reader’s main task. The last column shows the body that the shar
 
 When several types fit, choose the one that answers the first question a visitor brings. A collection can have shared installation instructions. A project with a documentation site can still be a library, action or plugin.
 
-For an existing page, use `canon-template` and `canon-partials` to identify the previous layout. Confirm it against the tables here and the product as it works today. For example, a page marked as a catalog may now document a single GitHub Action. Check it against the action layout before changing its marker. If the marker is missing, choose by the same criteria.
+For an existing page, use `model-template` and `model-template-partials` to identify the previous layout. Confirm it against the tables here and the product as it works today. For example, a page marked as a catalog may now document a single GitHub Action. Check it against the action layout before changing its marker. If the marker is missing, choose by the same criteria.
 
 ### Introduce the product
 

@@ -1,25 +1,37 @@
 ---
 id: test
-tags: [test, javascript, typescript, unit, component, leia, integration, fixtures, regression]
+tags:
+  - test
+  - javascript
+  - typescript
+  - unit
+  - component
+  - leia
+  - integration
+  - fixtures
+  - regression
+  - review
+  - audit
 status: needs-review
 ---
 
 <!--
-canon-template: standard.md.mtpl.txt
-canon-partials: []
+model-template: standard.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Testing
 
 ## Scope
 
-Choose tests that catch consequential mistakes and describe exactly what their results establish.
+This is how we choose tests and decide what the evidence from a test or review establishes.
 
 - **Coverage.** Match the [test boundary](#choose-the-test-boundary) and [tools](#test-tools) to the behavior at risk.
 - **Evidence.** Check the [consumer runtime](#consumer-runtime) and the [limits of the evidence](#evidence-and-cost).
 - **Cost.** Decide [which checks to run](#selecting-checks) and [which to keep](#keeping-useful-coverage).
 
-These decisions govern test authors and reviewers across projects. CI governs when checks run and which results gate a change.
+The evidence rules apply to tests and reviews. The subject of a review determines its criteria. Test levels and tools apply only when testing software. CI governs when checks run and which results gate a change.
 
 ## Choose the test boundary
 
@@ -55,6 +67,7 @@ Use the project’s effective suite. Prefer these tools for new coverage where t
 
 - **Define success independently.** Derive expected behavior from the contract, independently of the implementation and mocked answers. Name Mocha cases and executable scenario assertions with a lowercase `should` phrase. Distinguish setup comments where the runner allows it.
 - **Limit the claim to the evidence.** A parsed workflow can establish permissions and a package listing can show file presence. Neither proves the product runs. Keep static checks for concrete gaps and avoid snapshots of incidental details.
+- **Separate gaps from defects.** State what you checked, what you sampled and what remains unverified. Explain how missing evidence limits the result and continue independent checks.
 - **Keep replay independent.** Use sanitized, reviewed fixtures. Ordinary test runs must never refresh or approve them. Replay proves local handling of recorded inputs. Current provider compatibility, model judgment and host behavior need separate evidence.
 
 ## Consumer runtime
@@ -68,7 +81,8 @@ Use the project’s effective suite. Prefer these tools for new coverage where t
 
 <!-- canon-section: rules -->
 
-- **Start with the narrowest reliable check.** Broaden for distinct risks, repository rules or explicit requests. Preserve required gates. Reuse results until relevant inputs change. Honor explicit selections, report zero matches and distinguish focused local results, full suites and hosted runs.
+- **Start with the narrowest reliable check.** Broaden for distinct risks, repository rules or explicit requests. Preserve required gates. Honor explicit selections, report zero matches and distinguish focused local results, full suites and hosted runs.
+- **Recheck for a reason.** Reuse verified results while the relevant inputs stay the same. Check again for an unmet requirement, a known defect, a material risk or an explicit request. Limit retries for delayed results and distinguish pending checks from failures.
 
 ## Keeping useful coverage
 

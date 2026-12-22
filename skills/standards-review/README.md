@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🔎 Standards Review</h1>
@@ -34,7 +35,7 @@ Standards Review checks Canon’s content against the decisions that apply to it
 - [Compare consumers](./SKILL.md#collective-review) to find contradictory instructions and missing handoffs.
 - [See sample reports](./examples/cards.md) with findings and coverage gaps.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Usage
 
@@ -66,7 +67,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/standards-revi
 
 For another revision, use the URL of [SKILL.md](./SKILL.md) at that revision. Give the agent access to the checkout and its full standards catalog.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

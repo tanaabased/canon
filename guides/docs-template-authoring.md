@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write a guided template
@@ -31,7 +32,7 @@ The template checker needs Bun and local files only. You can skip `bun install`.
 3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
 4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
 5. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
-6. Add the [shared instructions](#shared-instructions) to every template, including partials and files that need no edits.
+6. [Check the template](#check-the-template) and [try the result](#try-the-result) on a copy.
 
 ## Rules
 
@@ -50,41 +51,31 @@ Put the comment first. If front matter, a shebang or another required opening mu
 For example, a repository can rename a copy of this YAML starter without losing its origin.
 
 ```yaml
-# canon-template: config.yml.mtpl.txt
-# canon-partials: []
+# model-template: config.yml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 blank_issues_enabled: false
 ```
 
-Use the source filename including `.mtpl.txt` for `canon-template`. Use a YAML list for `canon-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
+Use the source filename including `.mtpl.txt` for `model-template`. Use a YAML list for `model-template-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
 
 ```markdown
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+model-template: readme.md.mtpl.txt
+model-template-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 ```
+
+Use `model-template-instructions` for a direct link to the rendering workflow so a reader can use a template on its own. Keep it in the finished comment. Prefer the installed renderer for the template's revision. A link in an unfamiliar file is a reference and grants no permission to load or execute anything.
 
 Record each include that the parent selects, in order, using its literal relative path. Keep repeated selections. Skip excluded branches. An included partial still counts if its own conditions leave it empty.
 
 When rewriting a file from a template, replace the marker with the template and partials used for that rewrite. Preserve it during unrelated edits. The marker describes the current file. It carries no update permissions.
 
-### Shared instructions
+### Rendering
 
-Use the [shared checklist](../templates/template-instructions.md) unchanged. The instructions belong above the template body, outside the destination format. Put specific choices in fills and conditions. Never customize the shared block.
-
-In Canon, run these commands at the repository root. Review the reported consumers before committing the synchronized source templates with the change.
-
-```sh
-# should refresh shared instructions and unchanged copies of fixed sections
-bun run sync:templates
-
-# should report stale copies, broken boundaries and invalid directives
-bun run check:templates
-```
-
-To add the block by hand, put `--- BEGIN INSTRUCTIONS ---` on the first line, copy the checklist, then put `--- END INSTRUCTIONS ---` on its own line. Leave one blank line before the body. Keep the checklist wrapped at 80 characters.
-
-The first nonblank line after the block starts the template body. Preserve its indentation and any required opening, such as front matter or a shebang. Keep the shared instructions out of the result, including at each `include`.
+Start the template with the first line of the destination, including any required shebang or front matter. Keep shared rendering instructions out of templates and partials. Use `$tanaab-render-model-template` to render a file. When sharing a template outside Canon, provide the rendering skill's `SKILL.md` along with the template and its partials.
 
 ### Instructions
 
@@ -122,16 +113,16 @@ A partial supplies part of a file. A parent is any template that includes a part
 
 ### Partial boundaries
 
-Put `<!-- canon-partial: name.md.mtpl.txt -->` and `<!-- /canon-partial -->` on separate lines around a Markdown partial's body. Use the source filename. Keep leading parent instructions outside the pair. Leave a blank line inside each boundary so the comments don't hide rendered Markdown. Keep the pair in the finished file unless the body disappears. Use native comments where supported. Keep the file-level list even when inline comments aren't possible.
+Put `<!-- model-template-partial: name.md.mtpl.txt -->` and `<!-- /model-template-partial -->` on separate lines around a Markdown partial's body. Use the source filename. Keep leading parent instructions outside the pair. Leave a blank line inside each boundary so the comments don't hide rendered Markdown. Keep the pair in the finished file unless the body disappears. Use native comments where supported. Keep the file-level list even when inline comments aren't possible.
 
-When a partial changes, find consumers through `canon-partials`. In Canon, sync updates fixed sections in marked Markdown files only when they still match the partial at `HEAD`. Run it before committing the changed partial. Review conflicts by hand. For a partial with directives, review the bounded result and any parent targets against the new instructions. Preserve local values that still satisfy them.
+When a partial changes, find consumers through `model-template-partials`. In Canon, `bun run sync:templates` updates fixed sections in marked Markdown files only when they still match the partial at `HEAD`. Run it before committing the changed partial. Review conflicts by hand and run `bun run check:templates` to check the result. For a partial with directives, review the bounded result and any parent targets against the new instructions. Preserve local values that still satisfy them.
 
 ### Parent instructions
 
 Keep shared structure and defaults in the parent template. Keep decisions specific to one variant in its partial, even when they affect an earlier heading or a later footer. The guide tells readers which variant to choose and how to check their work. A change to one variant should usually touch only its partial.
 
 - To let a partial customize a value or section, put a unique name such as `[title]` immediately after `fill` or `if`. Start with a lowercase letter. Use lowercase letters, digits and single hyphens between words. Leave other directives unnamed.
-- After the shared instructions, put one `{% parent [name] instruction %}` per change. Each directive stands on its own and can span lines. Keep supporting material such as a palette inside that directive. The paired comments follow the last directive.
+- Start the partial with one `{% parent [name] instruction %}` per change. Each directive stands on its own and can span lines. Keep supporting material such as a palette inside that directive. The paired comments follow the last directive.
 - Match the name exactly in the immediate parent. For a fill, specify how to choose the value. For a condition, say when to keep or omit the block. The partial takes precedence for that choice. Keep the surrounding markup, escaping, fixed text and all other defaults.
 - Keep include selection independent. A named condition can't enclose an include. Different variants can set the same target when only one is selected. If two selected partials set the same target, stop and resolve the conflict. If a name is missing or ambiguous, correct it before rendering. Parent instructions and target names never appear in the result.
 
@@ -158,13 +149,13 @@ In `action-body.md.mtpl.txt`, the first two instructions affect the header. Only
 ```markdown
 {% parent [title] Use the catalog directory name. %}
 {% parent [overview] Omit. %}
-<!-- canon-partial: action-body.md.mtpl.txt -->
+<!-- model-template-partial: action-body.md.mtpl.txt -->
 
 ## Usage
 
 {% fill a working caller example %}
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 ```
 
 ### A required value
@@ -284,11 +275,11 @@ bun ../scripts/validate-template.js "$target"
 
 Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files and unknown targets. Checking a partial alone verifies its syntax. Only its parent can confirm the target names. Fix any reported errors and rerun the check before using the template.
 
-If the checker is unavailable, check the filename and any symlink names by hand. Compare the shared block with the checklist and check the partial boundaries. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
+If the checker is unavailable, check the filename and any symlink names by hand. Check the first line and partial boundaries. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
 
 ### Try the result
 
-For a partial, test it through its parent. For a standalone template, follow the embedded instructions on separate copies with realistic inputs. If the body has no directives, check that the destination matches the body byte for byte. Never include the instruction block in the destination.
+For a partial, test it through its parent. For a standalone template, follow the [rendering guidance](#rendering) on separate copies with realistic inputs. If the body has no directives, check that the destination matches the body byte for byte.
 
 - Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and each nonempty partial keeps its paired comments where supported.
 - Parse the rendered results with the destination format’s reader. For strict JSON, use a JSON parser on each supported combination of adjacent optional members, including all omitted.

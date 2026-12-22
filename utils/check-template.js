@@ -1,7 +1,7 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-import { templateBody, partialBlocks } from './template-format.js';
+import { partialBlocks } from './template-format.js';
 
 export const templateGlobs = [
   'templates/**/{*,.*}.mtpl.txt',
@@ -19,18 +19,18 @@ export function readTemplate(file) {
 
 export default function checkTemplate(
   file,
-  source,
-  { partial = false, parentTargets, instructions, readInclude = readTemplate } = {},
+  text,
+  { partial = false, parentTargets, readInclude = readTemplate } = {},
 ) {
-  const text = templateBody(source);
-  const offsetLines = source.slice(0, source.length - text.length).split('\n').length - 1;
+  if (/^--- (?:BEGIN|END) INSTRUCTIONS ---\r?$/m.test(text))
+    throw new Error('Remove the embedded instructions. Start with the template body.');
   if (!templateName.test(path.basename(file)))
     throw new Error(
       'Append .mtpl.txt to the destination filename, for example guide.md.mtpl.txt or LICENSE.mtpl.txt.',
     );
 
   function fail(offset, message) {
-    const line = offsetLines + text.slice(0, offset).split('\n').length;
+    const line = text.slice(0, offset).split('\n').length;
     throw new Error('line ' + line + ': ' + message);
   }
 
@@ -104,22 +104,18 @@ export default function checkTemplate(
   if (opening !== undefined) fail(opening, 'Missing closing delimiter %}.');
   if (condition) fail(condition.start, 'Missing endif for this condition.');
 
-  if (instructions) {
-    if (source !== instructions.replaceAll('\n', source.includes('\r\n') ? '\r\n' : '\n') + text)
-      throw new Error('Missing or stale instructions. Run bun run sync:templates in Canon.');
-    const blocks = partialBlocks(text);
-    if (partial || blocks.length || overrides.size) {
-      const block = blocks[0];
-      if (
-        includes.length ||
-        blocks.length !== 1 ||
-        block.name !== path.basename(file) ||
-        text.slice(parentEnd).trim() !== block.text
-      )
-        throw new Error(
-          'Wrap the partial body in one matching pair of canon-partial comments after parent instructions.',
-        );
-    }
+  const blocks = partialBlocks(text);
+  if (partial || blocks.length || overrides.size) {
+    const block = blocks[0];
+    if (
+      includes.length ||
+      blocks.length !== 1 ||
+      block.name !== path.basename(file) ||
+      text.slice(parentEnd).trim() !== block.text
+    )
+      throw new Error(
+        'Wrap the partial body in one matching pair of model-template-partial comments after parent instructions.',
+      );
   }
 
   // A partial can target a decision after its include, such as a footer.
@@ -130,7 +126,6 @@ export default function checkTemplate(
       checkTemplate(child, readInclude(child), {
         partial: true,
         parentTargets: targets,
-        instructions,
       });
     } catch (error) {
       fail(start, name + ': ' + error.message);

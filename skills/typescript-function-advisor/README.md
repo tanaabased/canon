@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 TypeScript Function Advisor</h1>
@@ -32,7 +33,7 @@ Work on one function in the language its callers already use.
 - [Control mutation](./guides/typescript-function.md#effects-and-mutation) without breaking intentional in-place operations.
 - [Verify the result](./guides/typescript-function.md#verification) against the caller's contract.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -95,7 +96,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Running checks requires the project and its dependencies. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

@@ -5,9 +5,9 @@ license: MIT
 metadata:
   type: review
   org: tanaab
-  standard: review
-  owner: review
-  tags: [review, audit, architecture, optimization]
+  standard: test
+  owner: test
+  tags: [test, review, audit, architecture, optimization]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:
@@ -16,10 +16,11 @@ metadata:
 ---
 
 <!--
-canon-template: skill-review.md.mtpl.txt
-canon-partials:
+model-template: skill-review.md.mtpl.txt
+model-template-partials:
   - skill-packaged-execution.md.mtpl.txt
   - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Project Review
@@ -110,7 +111,7 @@ Compare proposed fixes for conflicts. Where one change would resolve several fin
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return the report in chat as separate Markdown cards in the order below. Use tables for summaries and inventories. Give findings and recommendations their own headings and supporting details.
 
@@ -129,4 +130,4 @@ Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or
 
 When gaps remain, lead with **🔎 PROJECT REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ PROJECT REVIEW FAILED** with the cause and recovery step.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

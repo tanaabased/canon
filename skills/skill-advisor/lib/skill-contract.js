@@ -1,4 +1,4 @@
-import { partialBlocks, templateBody, templateSelections } from '../../../utils/template-format.js';
+import { partialBlocks, templateSelections } from '../../../utils/template-format.js';
 import standard from '../standards/skills.md' with { type: 'text' };
 import advisor from '../templates/skill-advisor.md.mtpl.txt' with { type: 'text' };
 import generic from '../templates/skill-generic.md.mtpl.txt' with { type: 'text' };
@@ -25,7 +25,7 @@ function modeNames(text) {
 
 // A heading is optional when it disappears with its conditional block.
 function sectionContract(text) {
-  const skeleton = templateBody(text).replace(/\{%\s*fill\s+[\s\S]*?%\}/g, 'placeholder');
+  const skeleton = text.replace(/\{%\s*fill\s+[\s\S]*?%\}/g, 'placeholder');
   const fixed = skeleton.replace(/\{%\s*if\s+[\s\S]*?\{%\s*endif\s*%\}/g, '');
   const { type, openclaw } = parseSkillFrontmatter(fixed).metadata;
   const row = standard.split('\n').find((line) => line.startsWith('| `' + type + '`'));
@@ -45,7 +45,7 @@ function sectionContract(text) {
     {
       color: row?.match(/`(#[a-f0-9]{6})`/i)?.[1].toLowerCase(),
       emoji: openclaw.emoji,
-      parent: fixed.match(/^canon-template: (\S+)/m)[1],
+      parent: fixed.match(/^model-template: (\S+)/m)[1],
       modes,
       procedures,
       order,
@@ -65,10 +65,10 @@ export function checkSkillSections(content, contract, errors) {
   if (!contract.procedures.length) return;
   const marker = templateSelections(content);
   if (marker?.parent !== contract.parent)
-    errors.push('Expected canon-template: ' + contract.parent);
+    errors.push('Expected model-template: ' + contract.parent);
   for (const { heading, name } of contract.procedures) {
     if (!marker?.names.includes(name))
-      errors.push('Missing required canon-partials entry: ' + name);
+      errors.push('Missing required model-template-partials entry: ' + name);
     const procedure = section(body, heading);
     const blocks = partialBlocks(procedure);
     if (

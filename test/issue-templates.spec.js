@@ -5,8 +5,9 @@ import { YAML } from 'bun';
 
 import config from '../skills/task-author/build.config.js';
 import render from '../lib/skill-render.js';
-import { templateBody } from '../utils/template-format.js';
 
+const renderer =
+  '# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow\n';
 const questions = {
   bug: ['observed', 'expected', 'investigation'],
   feature: ['problem', 'outcome'],
@@ -35,12 +36,12 @@ describe('task author issue forms', () => {
   it('should leave the chooser starter under repository control', () => {
     const file = 'templates/config.yml.mtpl.txt';
     const source = readFileSync(new URL('../skills/task-author/' + file, import.meta.url), 'utf8');
-    assert.ok(source.startsWith('--- BEGIN INSTRUCTIONS ---'));
-    const starter = templateBody(source);
     assert.equal(config.render[file], undefined);
-    assert.ok(starter.startsWith('# canon-template: config.yml.mtpl.txt\n# canon-partials: []\n'));
-    assert.doesNotMatch(starter, /canon_management|managed-by:|source:|version:/);
-    assert.deepEqual(YAML.parse(starter), { blank_issues_enabled: false });
+    assert.ok(
+      source.startsWith('# model-template: config.yml.mtpl.txt\n# model-template-partials: []\n'),
+    );
+    assert.doesNotMatch(source, /canon_management|managed-by:|source:|version:/);
+    assert.deepEqual(YAML.parse(source), { blank_issues_enabled: false });
     assert.equal(config.render['SKILL.md'], render['SKILL.md']);
   });
 
@@ -48,25 +49,22 @@ describe('task author issue forms', () => {
     it(`should stamp only the distributed ${kind} form without changing its fields`, () => {
       const file = `templates/${kind}.yml.mtpl.txt`;
       const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-      const marker = `# canon-template: ${kind}.yml.mtpl.txt\n# canon-partials: []\n`;
-      assert.ok(source.startsWith('--- BEGIN INSTRUCTIONS ---'));
-      const body = templateBody(source);
-      assert.ok(body.startsWith(marker + '# {{ canon_management }}\n'));
+      const marker =
+        `# model-template: ${kind}.yml.mtpl.txt\n# model-template-partials: []\n` + renderer;
+
+      assert.ok(source.startsWith(marker + '# {{ canon_management }}\n'));
       const target = config.render[file];
       assert.deepEqual(target.delimiters, ['{{ }}']);
       for (const version of ['0.20.0-beta.1', '0.20.0-3-gabc1234']) {
         const header = target.values.canon_management({ version });
-        const stamped = source.replace('{{ canon_management }}', header);
-        const form = templateBody(stamped);
-        assert.equal(form, body.replace('{{ canon_management }}', header));
+        const form = source.replace('{{ canon_management }}', header);
         assert.doesNotMatch(form, /INSTRUCTIONS|canon_management/);
-        assert.equal(templateBody(form), form);
         assert.ok(
           form.startsWith(
             marker + `# managed-by: tanaab/canon\n# source: ${file}\n# version: ${version}\n`,
           ),
         );
-        assert.deepEqual(YAML.parse(form), YAML.parse(body));
+        assert.deepEqual(YAML.parse(form), YAML.parse(source));
       }
     });
 
@@ -81,7 +79,7 @@ describe('task author issue forms', () => {
       const header = config.render[file].values.canon_management({ version });
       assert.ok(
         form.startsWith(
-          `# canon-template: ${kind}.yml.mtpl.txt\n# canon-partials: []\n# ${header}\n`,
+          `# model-template: ${kind}.yml.mtpl.txt\n# model-template-partials: []\n${renderer}# ${header}\n`,
         ),
       );
     });
@@ -94,7 +92,7 @@ describe('task author issue forms', () => {
       );
       const source = readFileSync(template, 'utf8');
       assert.equal(readFileSync(bundled, 'utf8'), source);
-      const form = YAML.parse(templateBody(source));
+      const form = YAML.parse(source);
       assert.equal(form.type, kind);
       assert.equal(form.labels, undefined);
       assert.equal(form.body[0].type, 'markdown');

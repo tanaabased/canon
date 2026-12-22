@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write a Canon standard
@@ -63,4 +64,4 @@ Check that section markers match the content. Follow inventory links from the so
 
 Try the standard on two independent consumers and one exception or unrelated target. For each, identify the applicable heading, the evidence and the expected outcome. If you need an unstated rule to decide the result, narrow the scope or clarify the decision.
 
-Check the ID and tags against the catalog, then check that packaged copies keep definition links local and point back to the reviewed revision for skills, guides and templates. Use [Standards Review](../standards/reviews.md#standards-compliance) for a broader compliance check.
+Check the ID and tags against the catalog, then check that packaged copies keep definition links local and point back to the reviewed revision for skills, guides and templates. Use `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.

@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 TypeScript Unit Test Advisor</h1>
@@ -32,7 +33,7 @@ Check that a TypeScript or JavaScript test catches a real mistake without settin
 - [Choose assertions](./guides/typescript-unit-test.md#assertions) that survive harmless refactors.
 - [Verify discovery](./guides/typescript-unit-test.md#verification) under the package's normal test command.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -95,7 +96,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Running checks requires the project and its dependencies. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

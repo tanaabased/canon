@@ -1,31 +1,10 @@
 import { YAML } from 'bun';
 
-export function instructionHeader(source) {
-  const instructions = source.replaceAll('\r\n', '\n').trim();
-  if (!instructions || /^--- (?:BEGIN|END) /m.test(instructions))
-    throw new Error('Expected shared instructions without template boundaries.');
-  if (instructions.split('\n').some((line) => line.length > 80))
-    throw new Error('Wrap shared instructions at 80 characters.');
-  return '--- BEGIN INSTRUCTIONS ---\n' + instructions + '\n--- END INSTRUCTIONS ---\n\n';
-}
-
-// Skip blank lines without stripping indentation or changing the first native line.
-export function templateBody(text) {
-  const boundaries = [...text.matchAll(/^--- (BEGIN|END) INSTRUCTIONS ---\r?$/gm)];
-  if (!boundaries.length && !text.startsWith('--- BEGIN INSTRUCTIONS')) return text;
-  const [start, end] = boundaries;
-  if (boundaries.length !== 2 || start.index !== 0 || start[1] !== 'BEGIN' || end[1] !== 'END')
-    throw new Error(
-      'Invalid template boundaries. Preserve the original body and repair the header.',
-    );
-  return text.slice(end.index + end[0].length).replace(/^(?:[ \t]*\r?\n)+/, '');
-}
-
 export function partialBlocks(text, skip = () => false) {
   const blocks = [];
   let open;
   for (const line of text.matchAll(
-    /^(?:<!-- |# |\/\/ )(?:canon-partial: (\S+)|\/canon-partial)(?: -->)?\r?$/gm,
+    /^(?:<!-- |# |\/\/ )(?:model-template-partial: (\S+)|\/model-template-partial)(?: -->)?\r?$/gm,
   )) {
     if (skip(line.index)) continue;
     if (line[0].startsWith('<!--') !== line[0].trimEnd().endsWith('-->'))
@@ -45,11 +24,11 @@ export function partialBlocks(text, skip = () => false) {
 }
 
 export function templateSelections(text) {
-  const marker = text.match(/^(?:---\r?\n[\s\S]*?\r?\n---\s*)?<!--\s*(canon-template:[\s\S]*?)-->/);
+  const marker = text.match(/^(?:---\r?\n[\s\S]*?\r?\n---\s*)?<!--\s*(model-template:[\s\S]*?)-->/);
   if (!marker) return;
   const data = YAML.parse(marker[1]);
-  const names = data['canon-partials'];
+  const names = data['model-template-partials'];
   if (!Array.isArray(names) || names.some((name) => typeof name !== 'string'))
-    throw new Error('Expected an ordered canon-partials list.');
-  return { parent: data['canon-template'], names };
+    throw new Error('Expected an ordered model-template-partials list.');
+  return { parent: data['model-template'], names };
 }

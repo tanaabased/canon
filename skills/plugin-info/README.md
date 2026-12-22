@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🧩 Plugin Info</h1>
@@ -32,7 +33,7 @@ Plugin Info reads the inventory from the copy of Canon that supplied the skill.
 - [Find a skill](#usage) by name or list everything shipped with this copy. Your host decides which skills are available in a session.
 - [Request JSON](./SKILL.md#json) to compare inventories across installations.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Formats
 
@@ -58,7 +59,7 @@ Use $tanaab-plugin-info to check whether this copy ships tanaab-project-review a
 Use $tanaab-plugin-info to return the full plugin information as JSON.
 ```
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

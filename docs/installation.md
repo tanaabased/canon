@@ -1,6 +1,7 @@
 <!--
-canon-template: readme-companion.md.mtpl.txt
-canon-partials: [readme-companion-install.md.mtpl.txt]
+model-template: readme-companion.md.mtpl.txt
+model-template-partials: [readme-companion-install.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Installation
@@ -13,7 +14,7 @@ Choose Codex or OpenClaw to install a published version of Canon.
 
 Have Bun available for bundled scripts, including the installation check. For GitHub work, have `git` and an authenticated `gh` available.
 
-<!-- canon-partial: readme-companion-install.md.mtpl.txt -->
+<!-- model-template-partial: readme-companion-install.md.mtpl.txt -->
 
 ## Codex
 
@@ -25,6 +26,8 @@ npx --yes --package=@tanaab/codex-tools@1 -- codex-tools install npm:@tanaab/can
 ```
 
 `npx` fetches Codex Tools as needed without a global install. Codex Tools registers the marketplace and installs the plugin while preserving existing entries. Start a fresh Codex task and [check the installation](../README.md#quickstart).
+
+To get a reminder when working with `.mtpl.txt` files, [review and trust the Canon hook](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) in **Settings → Hooks** or `/hooks` in the CLI. Review it again if Codex prompts after an update. You can also invoke `$tanaab-render-model-template` directly.
 
 For manual marketplace setup, see the [Codex marketplace contract](https://developers.openai.com/plugins/build/plugins#marketplace-metadata).
 
@@ -43,14 +46,14 @@ To install from ClawHub instead, use `clawhub:@tanaab/canon`.
 
 ### Optional guidance
 
-The plugin exposes its skills without extra configuration. To enable the brief reminder to prefer relevant Canon skills, grant the hook conversation access.
+Canon enables its reminder by default. Grant the plugin conversation access so OpenClaw can include the reminder to use relevant skills and render `.mtpl.txt` files.
 
 ```sh
 # allow the optional reminder to run
 openclaw config set plugins.entries.tanaab.hooks.allowConversationAccess true
 ```
 
-The hook appends static guidance without replacing the prompt or overriding user and project instructions. It respects OpenClaw's `allowPromptInjection` policy. To disable the reminder, set `plugins.entries.tanaab.config.guidance` to `false`. The skills remain available.
+If the reminder is missing, check whether your host allows prompt modification (`allowPromptModification`, called `allowPromptInjection` in older versions). Set `plugins.entries.tanaab.config.guidance` to `false` to disable only the reminder. The skills remain available.
 
 ## Versions and upgrades
 
@@ -60,4 +63,4 @@ For either npm installation, append `@edge` or `@<version>` to `npm:@tanaab/cano
 
 To work from a checkout, follow [Install from source in the contributor guide](../CONTRIBUTING.md#install-from-source).
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

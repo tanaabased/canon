@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Build a JavaScript or TypeScript CLI
@@ -141,7 +142,7 @@ test -n "$(my-cli --version)"
 - Build with Bun and run the project's type check for TypeScript. Verify the source uses `#!/usr/bin/env bun`, the built executable names the consumer runtime and the package’s `bin` works outside the checkout.
 - Try help, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and `SCRIPT_VERSION` against the [output conventions](./code-cli-output.md).
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
-- When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
+- When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.
 

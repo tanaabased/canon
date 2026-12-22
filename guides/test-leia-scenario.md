@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write a Leia scenario
@@ -235,7 +236,7 @@ grep -E 'items: cli one,cli-two$' <<< "$output"
 
 ## Verification
 
-When recommending a runner or action change, [check the installed and compatible releases](../standards/reviews.md#tool-recommendations) of Leia or `run-leia`.
+When recommending a runner or action change, [check the installed and compatible releases](./code-tool-updates.md) of Leia or `run-leia`.
 
 For a safe local Bash scenario, run the selected README from the project root. Replace `items` with the actual scenario directory. Use the approved CI job when local execution is restricted.
 

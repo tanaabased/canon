@@ -1,5 +1,6 @@
-# canon-template: openai.yaml.mtpl.txt
-# canon-partials: []
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 interface:
   display_name: 'Shell CLI Advisor'
   short_description: 'Build and test Bash, zsh, sh and PowerShell CLIs.'

@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Vue Advisor</h1>
@@ -31,7 +32,7 @@ Follow one disclosure panel from its first click to the code a reader copies.
 - [Document it with Component Playground](./guides/vue.md#component-playground) so readers can edit the label and slot content.
 - [Test the interaction](./guides/vue.md#behavior-test) through its public interface.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Trying the example requires a running docs site or Vue app. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

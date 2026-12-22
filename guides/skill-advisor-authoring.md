@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Write an advisor skill
@@ -127,7 +128,7 @@ The reviewer has no boundary for the search or way to spot missing entries.
 ## Verification
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
-- Before changing a skill's preferred tool, check the [evidence for the recommendation](../standards/reviews.md#tool-recommendations) and the cost of switching.
+- Before changing a skill's preferred tool, check the [evidence for the recommendation](./code-tool-updates.md) and the cost of switching.
 - Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
 - For inventory support, try a missing requirement, a working starter with a useful template change, an intentional override and an unreadable file. Expect a defect, an optional update, no finding and a coverage gap, respectively. Confirm preview writes nothing and a declined setup leaves existing files intact. Verify that guide adoption and file setup can be accepted independently.
 - Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker, then try refreshing a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.

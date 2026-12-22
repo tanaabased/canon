@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Guide Advisor</h1>
@@ -32,7 +33,7 @@ Guide Advisor helps maintainers turn working examples and project rules into a s
 - [Check the steps](./guides/guide.md#verification) for missing prerequisites and unclear outcomes.
 - [Repair links](./guides/guide.md#links) that break when a guide moves into a skill.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -81,7 +82,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 A manual review can use the supplied text. Running the structural check requires Bun, the checker and the target project. Ask the agent to report checks it skipped.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

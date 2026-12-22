@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Markdown Card Advisor</h1>
@@ -32,7 +33,7 @@ Markdown Card Advisor formats facts for chat, reports and GitHub issue forms. It
 - [Summarize an audit](./guides/markdown-card.md#status-reports-and-audits) without hiding gaps.
 - [Keep a chat update compact](./guides/markdown-card.md#compact-summaries) when space is tight.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -91,7 +92,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Paste the card and its evidence if the agent cannot open the report. Applying changes to a file requires write access.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

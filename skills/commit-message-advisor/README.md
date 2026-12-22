@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 Commit Message Advisor</h1>
@@ -32,7 +33,7 @@ Commit Message Advisor drafts and checks the first line of an issue-backed Git c
 - [Avoid duplicate prefixes](./guides/commit-message.md#prefix-ownership) on Agent System’s first commit.
 - [Verify the recorded subject](./guides/commit-message.md#verification) after delivery.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Paste the subject and change summary if the agent cannot inspect the repository. Checking what Git recorded requires the actual commit. Adding or refreshing the contributor guide requires the installed skill.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

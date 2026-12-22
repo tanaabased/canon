@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🤖 Release Author</h1>
@@ -32,7 +33,7 @@ Release Author checks what would ship from one GitHub repository and prepares a 
 - [Preview the release](./SKILL.md#modes) with the proposed version, notes and expected channels.
 - [Verify a draft](./guides/release-preparation.md#verification) before publication triggers deployment.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -82,7 +83,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/release-author
 
 The agent needs access to the source and the target. To use another revision, substitute the URL of [SKILL.md](./SKILL.md) at that branch or tag.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

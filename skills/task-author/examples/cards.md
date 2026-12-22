@@ -132,9 +132,10 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > ```diff
 > --- /dev/null
 > +++ b/.github/ISSUE_TEMPLATE/config.yml
-> @@ -0,0 +1,3 @@
-> +# canon-template: config.yml.mtpl.txt
-> +# canon-partials: []
+> @@ -0,0 +1,4 @@
+> +# model-template: config.yml.mtpl.txt
+> +# model-template-partials: []
+> +# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 > +blank_issues_enabled: false
 > ```
 >

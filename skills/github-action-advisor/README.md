@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 GitHub Action Advisor</h1>
@@ -32,7 +33,7 @@ GitHub Action Advisor traces a caller’s inputs through a standalone, catalog o
 - [Test the checkout](./guides/github-action.md#test-through-the-caller) with a real call and an observable result.
 - [Check the documented call](./guides/github-action.md#verification) against the action’s inputs, outputs and side effects.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -97,7 +98,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Building the runtime or exercising a workflow requires the project’s tools and an appropriate runner. Adding or refreshing the contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

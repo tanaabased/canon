@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 OpenClaw Plugin Advisor</h1>
@@ -31,7 +32,7 @@ OpenClaw Plugin Advisor checks a native code plugin from static discovery throug
 - [Add a command](./guides/openclaw-plugin.md#commands) with separate results and diagnostics.
 - [Check installed entries](./guides/openclaw-plugin.md#verification) for npm and ClawHub.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Checking shipped files requires the prepared package. Native behavior requires a separate host test. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

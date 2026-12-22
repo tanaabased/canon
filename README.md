@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-catalog.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-catalog.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">Tanaab Canon</h1>
@@ -71,7 +72,7 @@ Use $tanaab-task-author to preview a bug in this repository. On version 2.1, exp
 
 <a id="skills"></a>
 
-<!-- canon-partial: readme-catalog.md.mtpl.txt -->
+<!-- model-template-partial: readme-catalog.md.mtpl.txt -->
 
 ## Skills and guides
 
@@ -127,12 +128,13 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md)         | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)      |
 | [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Installed Canon version, author, and shipped skill inventory. | —                                                              |
 | [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)                       | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                      |
+| [`tanaab-render-model-template`](./skills/render-model-template/README.md)         | Rendering files from `.mtpl.txt` model templates.             | —                                                              |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)             |
 | [`tanaab-standard-advisor`](./skills/standard-advisor/README.md)                   | Writing and checking shared Canon standards.                  | [Write a Canon standard](./guides/docs-standard-authoring.md)  |
 | [`tanaab-template-advisor`](./skills/template-advisor/README.md)                   | Guided templates, conditions, fills and partials.             | [Write a guided template](./guides/docs-template-authoring.md) |
 | [`tanaab-vitepress-docs-advisor`](./skills/vitepress-docs-advisor/README.md)       | Site pages, navigation, local setup and docs migration.       | [Build a VitePress site](./guides/docs-vitepress.md)           |
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

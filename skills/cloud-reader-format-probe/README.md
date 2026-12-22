@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🔎 Cloud Reader Format Probe</h1>
@@ -30,7 +31,7 @@ Cloud Reader Format Probe asks the installed reader to open [sample files](./ref
 - [Distinguish a rejected format from a missing file](./SKILL.md#review) when you have the matching package inventory.
 - [Get a JSON report](./SKILL.md#json) to compare runs across versions.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Usage
 
@@ -49,7 +50,7 @@ Use $tanaab-cloud-reader-format-probe to review only sample.plist.in, sample.in 
 Use $tanaab-cloud-reader-format-probe to check the template extension cohort and return JSON only.
 ```
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

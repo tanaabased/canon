@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 GitHub Workflow Advisor</h1>
@@ -32,7 +33,7 @@ GitHub Workflow Advisor follows a change from the event that starts a workflow t
 - [Trace permissions](./guides/github-workflow.md#events-and-permissions) across jobs and reusable workflows.
 - [Keep publication jobs on the same commit](./guides/github-workflow.md#release-composition) even when a tag moves.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -92,7 +93,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Verifying hosted behavior requires the relevant run results and repository settings. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

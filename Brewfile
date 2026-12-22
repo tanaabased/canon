@@ -1,5 +1,6 @@
-# canon-template: Brewfile.mtpl.txt
-# canon-partials: []
+# model-template: Brewfile.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
 tap "oven-sh/bun", trusted: true
 

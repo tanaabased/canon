@@ -5,9 +5,9 @@ license: MIT
 metadata:
   type: review
   org: tanaab
-  standard: review
-  owner: review
-  tags: [review, audit, codex-cloud, testing]
+  standard: test
+  owner: test
+  tags: [test, review, audit, codex-cloud, testing]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:
@@ -16,10 +16,11 @@ metadata:
 ---
 
 <!--
-canon-template: skill-review.md.mtpl.txt
-canon-partials:
+model-template: skill-review.md.mtpl.txt
+model-template-partials:
   - skill-packaged-execution.md.mtpl.txt
   - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Cloud Reader Format Probe
@@ -59,7 +60,7 @@ Count each selected path once. Attempted equals readable, unreadable, absent and
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Return a Markdown report in chat by default or JSON alone on request. Use the same observations in both. Identify coverage gaps, the impact of mismatches and the next check needed. Verify counts and extensions against the per-path results.
 
@@ -122,4 +123,4 @@ Return one JSON object without a fence or surrounding prose.
 - Each result requires `path` and `outcome` strings using the outcomes in [Review](#review). Include the index’s `cohort` string for samples only. Include `sentinel` and `error` strings only when observed.
 - Include `resourceId` (string) when supplied. Use `notes` (array of strings) for comparisons, gaps, discrepancies and next actions when applicable. If the index could not be loaded, use empty arrays for results and extensions, explain why in `notes` and mark an unattempted control `pending`.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

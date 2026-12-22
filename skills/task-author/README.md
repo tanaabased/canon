@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🤖 Task Author</h1>
@@ -33,7 +34,7 @@ Task Author reads the target repository’s issue forms before drafting. It can 
 - [Use a custom form](#forms) when the repository asks for different information.
 - [Seed missing forms](#seeding) without handing over control of the issue chooser.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -122,7 +123,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Use the issue preview prompts with a readable form and the supporting facts. A URL alone cannot supply GitHub access. Seeding and refreshing forms require the installed distribution.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

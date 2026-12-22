@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🔎 Project Review</h1>
@@ -34,7 +35,7 @@ Project Review checks a project’s repository or selected paths against the ava
 - [Compare related work](./SKILL.md#collective-review) to find contradictions and decide where to fix them.
 - [See sample reports](./examples/cards.md) for findings and incomplete coverage.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Usage
 
@@ -69,7 +70,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/project-review
 
 For another revision, use the URL of [SKILL.md](./SKILL.md) at that revision. Give the agent read access to the target and identify the Canon skills directory at the same revision if the advisors aren't installed. If an advisor is unavailable, the report identifies what went unchecked. Other reviews can still run.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

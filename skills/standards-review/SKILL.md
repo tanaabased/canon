@@ -5,9 +5,9 @@ license: MIT
 metadata:
   type: review
   org: tanaab
-  standard: review
-  owner: review
-  tags: [review, audit, standards]
+  standard: test
+  owner: test
+  tags: [test, review, audit, standards]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:
@@ -16,10 +16,11 @@ metadata:
 ---
 
 <!--
-canon-template: skill-review.md.mtpl.txt
-canon-partials:
+model-template: skill-review.md.mtpl.txt
+model-template-partials:
   - skill-packaged-execution.md.mtpl.txt
   - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Standards Review
@@ -117,7 +118,7 @@ Recheck scope, exclusions, globals and skipped comparisons once. Distinguish sam
 
 ## Output
 
-<!-- canon-partial: skill-output.md.mtpl.txt -->
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
 Report in chat. Cite the governing heading and exact source or consumer evidence, impact, owner and proposed correction for each finding. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for substantive corrections and ℹ️ **Minor fix** for concrete cleanup. Give each finding one ID. Exclude preferences and gaps from totals.
 
@@ -133,7 +134,7 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching 
 
 For a clean review, use a brief summary with the checks passed. When no consumers match, report any source findings or gaps first. Otherwise explain the selection and scope checks in the summary alone. If the checkout itself is inaccessible, return only **❌ STANDARDS REVIEW FAILED** with the cause and next step.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Related skills
 

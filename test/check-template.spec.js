@@ -1,28 +1,51 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  globSync,
+  readFileSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import processing from '../templates/template-instructions.md' with { type: 'text' };
-import { instructionHeader } from '../utils/template-format.js';
-import checkTemplate from '../utils/check-template.js';
+import checkTemplate, { templateGlobs } from '../utils/check-template.js';
 
 describe('utils/check-template', () => {
+  it('should point every marked Canon template at the rendering workflow', () => {
+    const workflow = 'skills/render-model-template/SKILL.md';
+    assert.match(readFileSync(workflow, 'utf8'), /^## Workflow$/m);
+    const link = 'https://github.com/tanaabased/canon/blob/main/' + workflow + '#workflow';
+    for (const entry of globSync(templateGlobs, { withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const file = path.join(entry.parentPath, entry.name);
+      const source = readFileSync(file, 'utf8');
+      const marker = source.match(/^(# |\/\/ |)model-template: (\S+)$/m);
+      if (!marker) continue;
+      assert.equal(marker[2], entry.name, file);
+      const start = marker[1] + 'model-template-';
+      const fields = source.slice(marker.index).split('\n');
+      assert.ok(fields[1].startsWith(start + 'partials:'), file);
+      assert.equal(fields[2], start + 'instructions: ' + link, file);
+    }
+  });
+
   it('should allow direct copies and placeholders owned by other tools', () => {
     checkTemplate('notice.txt.mtpl.txt', 'Keep {{ canon_version }} and ${{ matrix.os }}.');
   });
 
-  it('should require shared instructions even when a standalone body has no directives', () => {
-    const instructions = instructionHeader(processing);
+  it('should accept literal starters and reject embedded rendering instructions', () => {
     const body = 'blank_issues_enabled: false\n';
-    const check = (text) => checkTemplate('config.yml.mtpl.txt', text, { instructions });
-    assert.throws(() => check(body), /Missing or stale/);
+    const check = (text) => checkTemplate('config.yml.mtpl.txt', text);
+    check(body);
     assert.throws(
-      () => check(instructionHeader('Different instructions.') + body),
-      /Missing or stale/,
+      () => check('--- BEGIN INSTRUCTIONS ---\nRead me.\n--- END INSTRUCTIONS ---\n' + body),
+      /embedded instructions/,
     );
-    check(instructions + body);
+    assert.throws(() => check('--- END INSTRUCTIONS ---\n' + body), /embedded instructions/);
   });
 
   it('should allow adjacent fills, multiline instructions and repeated conditions', () => {
@@ -62,7 +85,7 @@ describe('utils/check-template', () => {
       const parent = path.join(directory, 'parent.md.mtpl.txt');
       writeFileSync(
         path.join(directory, 'part.md.mtpl.txt'),
-        '{% if requested %}\n{% fill title %} and {% fill description %}\n{% endif %}',
+        '<!-- model-template-partial: part.md.mtpl.txt -->\n{% if requested %}\n{% fill title %} and {% fill description %}\n{% endif %}\n<!-- /model-template-partial -->',
       );
       const include = '  {% include part.md.mtpl.txt %}';
       checkTemplate(parent, ['{% if selected %}', include, '{% endif %}', include].join('\r\n'));
@@ -87,7 +110,7 @@ describe('utils/check-template', () => {
         '{% endif %}',
       ].join('\n');
       const partial =
-        '{% parent [title] Use the display name\nwith its emoji. %}\n{% parent [show-credit] Omit. %}\nBody';
+        '{% parent [title] Use the display name\nwith its emoji. %}\n{% parent [show-credit] Omit. %}\n<!-- model-template-partial: part.md.mtpl.txt -->\nBody\n<!-- /model-template-partial -->';
       writeFileSync(child, partial);
       checkTemplate(parent, source);
       checkTemplate(child, partial);
@@ -162,24 +185,21 @@ describe('scripts/validate-template', () => {
       mkdirSync(path.join(cwd, 'mirror'));
       const source = path.join(cwd, 'main.md.mtpl.txt');
       const part = path.join(cwd, 'part.md.mtpl.txt');
-      const header = instructionHeader(processing);
-      writeFileSync(source, header + '{% if used %}\n{% include part.md.mtpl.txt %}\n{% endif %}');
+      writeFileSync(source, '{% if used %}\n{% include part.md.mtpl.txt %}\n{% endif %}');
       const body =
-        '<!-- canon-partial: part.md.mtpl.txt -->\n\nready to copy\n\n<!-- /canon-partial -->';
+        '<!-- model-template-partial: part.md.mtpl.txt -->\n\nready to copy\n\n<!-- /model-template-partial -->';
       writeFileSync(part, body);
       symlinkSync(source, path.join(cwd, 'mirror/main.md.mtpl.txt'));
       assert.match(check().stderr, /main.md.mtpl.txt: line \d+: part.md.mtpl.txt: .*ENOENT/);
       symlinkSync(part, path.join(cwd, 'mirror/part.md.mtpl.txt'));
-      assert.match(check().stderr, /part.md.mtpl.txt: Missing or stale instructions/);
-      writeFileSync(part, instructionHeader('Outdated.') + body);
-      assert.match(check().stderr, /part.md.mtpl.txt: Missing or stale instructions/);
-      writeFileSync(part, header + body);
       assert.equal(check().status, 0);
+      writeFileSync(part, 'Unmarked');
+      assert.match(check().stderr, /model-template-partial/);
       writeFileSync(part, '# Title\n{% fill %}');
       assert.match(check().stderr, /line \d+: part.md.mtpl.txt: line 2: Missing instruction/);
       writeFileSync(part, '{% include main.md.mtpl.txt %}');
       assert.match(check().stderr, /part.md.mtpl.txt: line 1: .*cannot include/);
-      writeFileSync(source, header + '{% include main.md.mtpl.txt %}');
+      writeFileSync(source, '{% include main.md.mtpl.txt %}');
       assert.match(check().stderr, /cannot include/);
     } finally {
       rmSync(cwd, { recursive: true, force: true });
@@ -237,7 +257,7 @@ describe('scripts/validate-template', () => {
     const cwd = mkdtempSync(path.join(tmpdir(), 'canon-templates-'));
     try {
       writeFileSync(path.join(cwd, 'bad.md.mtpl.txt'), '# Title\n{% if missing %}\ncontent');
-      writeFileSync(path.join(cwd, 'good.md.mtpl.txt'), instructionHeader(processing) + '# Title');
+      writeFileSync(path.join(cwd, 'good.md.mtpl.txt'), '# Title');
       symlinkSync('good.md.mtpl.txt', path.join(cwd, 'alias.md.mtpl.txt'));
       const result = spawnSync(
         process.execPath,

@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 npm Release Advisor</h1>
@@ -31,7 +32,7 @@ npm Release Advisor helps maintainers set up and review the path from a GitHub R
 - [Configure trusted publishing](./guides/npm-release.md#trusted-publisher) for the right repository and workflow.
 - [Check which channel moves](./standards/releases.md#channels) when a release is published.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -94,7 +95,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. Checking the archive requires the prepared package. Verifying live authorization requires release evidence. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

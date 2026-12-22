@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🤖 Project Author</h1>
@@ -32,7 +33,7 @@ Project Author sets up new GitHub repositories and checks existing ones against 
 - [Align repository settings](./guides/work-project-authoring.md#repository-settings) and see which changes need an administrator.
 - [Update labels](./guides/work-project-authoring.md#labels) across selected repositories while keeping custom labels.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -80,7 +81,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/project-author
 
 The agent needs access to the source and the target. To use another revision, substitute the URL of [SKILL.md](./SKILL.md) at that branch or tag.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

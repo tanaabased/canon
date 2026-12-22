@@ -31,8 +31,8 @@ describe('CANON guide distribution', () => {
     'tags: [docs]',
     '---',
     '<!--',
-    'canon-template: guide.md.mtpl.txt',
-    'canon-partials: []',
+    'model-template: guide.md.mtpl.txt',
+    'model-template-partials: []',
     '-->',
     '# Write a demo',
     '## Why',
@@ -209,6 +209,9 @@ describe('CANON guide distribution', () => {
     ].join('\n');
     const file = path.join(root, 'guides/docs-demo.md');
     const source = guide.replace('## Rules', inventory + '\n## Rules');
+    const renderer = 'skills/render-model-template/SKILL.md';
+    mkdirSync(path.join(root, 'skills/render-model-template'));
+    writeFileSync(path.join(root, renderer), '## Workflow');
     const template = 'templates/demo.json.mtpl.txt';
     mkdirSync(path.join(root, 'templates'));
     writeFileSync(path.join(root, template), '{}');
@@ -226,6 +229,11 @@ describe('CANON guide distribution', () => {
     processResources(root, plans, revision, version, true);
     const portable = readFileSync(path.join(local, 'portable/demo.md'), 'utf8');
     assert.ok(portable.includes('[inventory](#inventory)'));
+    assert.ok(
+      portable.includes(
+        'https://github.com/tanaabased/canon/blob/' + revision + '/' + renderer + '#workflow',
+      ),
+    );
     assert.ok(
       portable.includes('https://github.com/tanaabased/canon/blob/' + revision + '/' + template),
     );
@@ -506,6 +514,7 @@ describe('CANON guide distribution', () => {
         .map((plan) => plan.file)
         .sort(),
       [
+        'guides/code-tool-updates.md',
         'guides/docs-guide-authoring.md',
         'guides/docs-readme.md',
         'guides/skill-advisor-authoring.md',

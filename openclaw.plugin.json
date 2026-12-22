@@ -3,6 +3,7 @@
   "name": "Tanaab Canon",
   "description": "Shared Tanaab skills and operating guidance.",
   "version": "0.16.0",
+  "activation": { "onStartup": true },
   "skills": ["./skills"],
   "configSchema": {
     "type": "object",
@@ -11,7 +12,7 @@
       "guidance": {
         "type": "boolean",
         "default": true,
-        "description": "Remind agents to prefer relevant Tanaab skills."
+        "description": "Remind agents to use relevant Tanaab skills and render .mtpl.txt templates."
       }
     }
   }

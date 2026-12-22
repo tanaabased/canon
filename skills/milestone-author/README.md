@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🤖 Milestone Author</h1>
@@ -32,7 +33,7 @@ Milestone Author works with one GitHub repository at a time. Start with an idea,
 - [Inspect dependencies](./SKILL.md#inspect) to see what can start now and what's waiting on other work.
 - [Preview changes](./SKILL.md#write) before moving issues or recording blockers.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -85,7 +86,7 @@ the skill at https://github.com/tanaabased/canon/blob/main/skills/milestone-auth
 
 The agent needs access to the source and the target. To use another revision, substitute the URL of [SKILL.md](./SKILL.md) at that branch or tag.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

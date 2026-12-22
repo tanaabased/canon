@@ -1,5 +1,6 @@
-# canon-template: openai.yaml.mtpl.txt
-# canon-partials: []
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 interface:
   display_name: 'Cloud Reader Format Probe'
   short_description: 'Check which skill files Codex Cloud can read.'

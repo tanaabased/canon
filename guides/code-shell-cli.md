@@ -6,8 +6,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: guide.md.mtpl.txt
-canon-partials: []
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Build a shell CLI
@@ -119,7 +120,7 @@ test -n "$(./dist/my-script.sh --version)"
 - Run the applicable syntax and static checks below. Try help and version output. Verify changed placeholders, defaults, streams, logs and version reporting against the [output conventions](./code-cli-output.md).
 - Check that failures explain what to do and reject invalid or destructive targets before acting.
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
-- When reviewing scenario tooling, [assess Leia and `run-leia`](../standards/reviews.md#tool-recommendations) where they apply.
+- When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
 - Confirm PowerShell coverage remains portable or opportunistic unless Windows CI was explicitly requested; if requested, confirm the workflow uses a versioned Windows runner label rather than `windows-latest`.
 
 When PowerShell is available, parse the changed script and run `PSScriptAnalyzer` if the project uses it. Exercise `-Help`, `-Version`, `-Debug` and explicit overrides with `pwsh -NoProfile`.

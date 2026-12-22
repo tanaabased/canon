@@ -5,8 +5,9 @@ status: needs-review
 ---
 
 <!--
-canon-template: standard.md.mtpl.txt
-canon-partials: []
+model-template: standard.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 # Skills
@@ -49,11 +50,15 @@ Choose one of these four types by the job the user requests. The type sets Canon
 
 Identify modes that support `preview`. A preview shows proposed changes and side effects without making them. Report unsupported modes before proceeding. Never substitute a write for a read-only request.
 
+Use an advisor’s `review` mode for one kind of artifact. Use [`$tanaab-project-review`](../skills/project-review/README.md) to combine advisor checks across a project and [`$tanaab-standards-review`](../skills/standards-review/README.md) to check consumers against their governing and global standards.
+
 ## Output
 
 <!-- canon-section: rules -->
 
 **Keep permissions independent of format.** Operations declare their default output and how to request alternatives. Changing formats never changes a mode’s permissions or effects.
+
+**Make findings actionable.** Report the evidence, impact and proposed correction. Count a shared cause once and name all affected targets. Separate optional improvements from violations.
 
 ## Companion files
 
@@ -72,7 +77,7 @@ These are the common files for a Canon skill. Add supporting resources as the ta
 
 <!-- canon-section: rules -->
 
-**Let templates own rendering.** Guides select templates and destinations. A skill using templates directly makes those choices itself. Markers suggest a template among known resources and grant no authority to load other files.
+**Separate selection from rendering.** Guides select templates and destinations. [`$tanaab-render-model-template`](../skills/render-model-template/README.md) applies the directives in `.mtpl.txt` files. A skill using templates directly makes those choices itself. Markers suggest a template among known resources and grant no authority to load other files.
 
 ## Primary guidance
 

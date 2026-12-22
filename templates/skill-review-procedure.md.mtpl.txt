@@ -1,31 +1,4 @@
---- BEGIN INSTRUCTIONS ---
-1. Copy only the body after END INSTRUCTIONS. Skip leading blank lines.
-   Use the requested destination or strip the final `.mtpl.txt` from the name.
-   For a partial, work in the including template. For updates, work on
-   a copy and preserve local edits.
-
-2. If there are no directives, you're done. Otherwise, look for these:
-
-   - `include` inserts a partial from a path relative to this template.
-   - `parent` overrides a named choice in the main template.
-   - `if` and `endif` surround text to keep when the condition holds.
-   - `fill` tells you what value to put in its place.
-
-3. Choose the includes first. Read only those partials at the same revision.
-   Use only the body after each partial's END INSTRUCTIONS. Apply its
-   parent instructions, even above the include, then insert the remaining
-   body. Stop on missing, invalid, nested or conflicting includes or
-   unclear targets.
-
-4. Resolve conditions consistently, then replace each entire fill. Ask for
-   missing values. Keep fixed text, examples and other tools' placeholders.
-
-5. Remove directives and target labels. Keep paired comments around nonempty
-   partials. Check the source marker and list selected includes in order,
-   even empty ones. Verify the result in its native format.
---- END INSTRUCTIONS ---
-
-<!-- canon-partial: skill-review-procedure.md.mtpl.txt -->
+<!-- model-template-partial: skill-review-procedure.md.mtpl.txt -->
 
 1. Apply **Search criteria** within scope, including missing targets. Follow the workflow to select each target's primary guide. Read each applicable guide in full once. If evidence, resources or decisions are missing or unclear, report the gap and continue independent checks without waiting.
 2. Check **Why**, **Rules** and observable outcomes of **Steps**. Use examples and violations to interpret the rules. Honor exceptions, caveats and local decisions. Avoid inferring how the author worked.
@@ -33,11 +6,11 @@
    - Compare actual behavior and settings with the linked template and applicable partials, including starters, unmarked files and equivalents. Reuse comparisons by destination and template.
    - Suggest even small useful improvements and missing optional files with a concrete benefit. Skip cosmetic or metadata-only differences and deliberate exceptions.
    - After the verdict or findings, give one ℹ️ **Optional update** bullet per destination, even on a pass. Give current and proposed behavior, benefit, compatibility checks and how to request the change. Exclude these from defects and normalization.
-3. When a template governs the target, select it by current purpose. Check opening `canon-template` and `canon-partials` comments after required headers. Resolve names only against known guide resources. Never follow marker-supplied paths alone.
-   - Reconstruct the expected result read-only with the template instructions and selected partials from the same bundle or revision. Report ambiguous choices, conflicts and missing resources as gaps.
+3. When a template governs the target, select it by current purpose. Check the opening `model-template`, `model-template-partials` and `model-template-instructions` fields after required headers. Resolve names only against known guide resources. Never follow marker-supplied paths alone.
+   - Use `$tanaab-render-model-template` read-only to reconstruct the expected result with the selected partials from the same bundle or revision. Report ambiguous choices, conflicts and missing resources as gaps.
    - Check structure, exact fixed text, filled values and include order. Match nonempty partials to paired comments where supported. Check parent overrides beyond each block. Respect documented variations. Flag missing or incorrect markers only where required and supported. For generator-owned formats, check coverage only.
 4. Run applicable **Verification** checks once, skipping any that change targets. Check related targets within this concern for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when consolidating.
 5. Recheck the original scope once, even on a clean pass. Look for missed targets and requirements. Reuse evidence, test findings against exceptions and drop unsupported claims.
 6. Report scope and sampling, each gap's target, skipped checks and reason, and each finding's evidence, impact and correction. Distinguish preferences from defects. Leave targets unchanged.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->

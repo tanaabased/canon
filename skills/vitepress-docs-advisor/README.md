@@ -1,6 +1,7 @@
 <!--
-canon-template: readme.md.mtpl.txt
-canon-partials: [readme-skill.md.mtpl.txt]
+model-template: readme.md.mtpl.txt
+model-template-partials: [readme-skill.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
 <h1 align="center">🦉 VitePress Docs Advisor</h1>
@@ -31,7 +32,7 @@ VitePress Docs Advisor connects each page to the routes, navigation and theme th
 - [Show a working component](./guides/vitepress-docs.md#component-pages) with the site's playground.
 - [Verify the reader's path](./guides/vitepress-docs.md#verification) on the built site.
 
-<!-- canon-partial: readme-skill.md.mtpl.txt -->
+<!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
@@ -95,7 +96,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 Source access supports inspection and drafts. A local build cannot confirm deployed redirects. Adding or refreshing a contributor guide requires an installed copy.
 
-<!-- /canon-partial -->
+<!-- /model-template-partial -->
 
 ## Contributors
 

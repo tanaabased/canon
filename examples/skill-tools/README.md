@@ -154,8 +154,7 @@ bun -e '
     assert.ok(lstatSync(bundled).isFile(), bundled);
     const text = readFileSync(bundled, "utf8");
     if (kind === "config") {
-      assert.ok(text.startsWith("--- BEGIN INSTRUCTIONS ---"));
-      assert.ok(text.endsWith("# canon-template: config.yml.mtpl.txt\n# canon-partials: []\nblank_issues_enabled: false\n"));
+      assert.equal(text, readFileSync(source, "utf8"));
       continue;
     }
     const header = "# managed-by: tanaab/canon\n# source: " + source + "\n# version: " + version;
