@@ -29,16 +29,16 @@ brew bundle install --file=./Brewfile --no-upgrade
 # should restore existing dependencies at the lockfile root
 bun install --frozen-lockfile --ignore-scripts
 
-# should add Vue to a new app
+# should add VUE to a new app
 bun add vue@3
 
-# should add Component Playground to the docs project
+# should add COMPONENT PLAYGROUND to the docs project
 bun add --dev @tanaab/component-playground
 
-# should add a Vue test suite compatible with the project's Vite version
+# should add a VUE test suite compatible with the project's VITE version
 bun add --dev vite @vitejs/plugin-vue vitest @vue/test-utils@2 jsdom
 
-# should support Vue files in an existing ESLint setup
+# should support VUE files in an existing ESLINT setup
 bun add --dev eslint-plugin-vue vue-eslint-parser
 ```
 
@@ -77,7 +77,7 @@ Destinations are relative to the package that owns the component, tests or docs 
 
 ### Component
 
-In `components/disclosure-panel.vue`, let the caller supply the button label and panel content. The panel starts closed and emits its new state on each toggle. This example uses Vue 3.5's `useId()` so two panels on the same page control different elements.
+In `components/DisclosurePanel.vue`, let the caller supply the button label and panel content. The panel starts closed and emits its new state on each toggle. This example uses Vue 3.5's `useId()` so two panels on the same page control different elements.
 
 ```vue
 <template>
@@ -110,7 +110,7 @@ For a VitePress page at `docs/disclosure-panel.md` without global registration, 
 <script setup>
 import { ComponentPlayground } from '@tanaab/component-playground';
 import '@tanaab/component-playground/style.css';
-import DisclosurePanel from '../components/disclosure-panel.vue';
+import DisclosurePanel from '../components/DisclosurePanel.vue';
 
 const schema = {
   name: 'DisclosurePanel',
@@ -149,7 +149,7 @@ In `test/disclosure-panel.test.js`, exercise the public controls with Vue Test U
 ```js
 import { mount } from '@vue/test-utils';
 import { expect, it } from 'vitest';
-import DisclosurePanel from '../components/disclosure-panel.vue';
+import DisclosurePanel from '../components/DisclosurePanel.vue';
 
 it('shows delivery details and reports each toggle', async () => {
   const wrapper = mount(DisclosurePanel, {

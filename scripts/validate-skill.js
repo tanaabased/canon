@@ -14,8 +14,8 @@ import parseValidateSkillArgs from '../skills/skill-advisor/utils/parse-validate
 function renderUsage(stream = process.stdout) {
   return renderCliHelp(
     {
-      usage: `Usage: ${bold('validate-skill.js', stream)} ${dim('--skill-dir <path> [options]', stream)}`,
-      summary: 'Check a skill’s metadata, section order, artwork and linked resources.',
+      usage: `USAGE: ${bold('validate-skill.js', stream)} ${dim('--skill-dir <path> [options]', stream)}`,
+      summary: 'check a skill’s metadata, section order, artwork and linked resources.',
       options: [
         '  --skill-dir <path>      skill directory to validate',
         '  --type <type>           expected type override',

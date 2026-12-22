@@ -29,9 +29,9 @@ chmod +x "$TMPDIR/standalone/bun-cli.js"
 # should expose help through the built bun entrypoint
 cd "$TMPDIR/standalone"
 help="$(NO_COLOR=1 ./bun-cli.js --help)"
-grep -F 'Usage: bun-cli.js' <<< "$help"
-grep -Fx 'Options:' <<< "$help"
-grep -Fx 'Environment Variables:' <<< "$help"
+grep -F 'USAGE: bun-cli.js' <<< "$help"
+grep -Fx 'OPTIONS:' <<< "$help"
+grep -Fx 'ENVIRONMENT VARIABLES:' <<< "$help"
 
 # should use the bun version fallback without checkout history
 cd "$TMPDIR/standalone"
@@ -41,8 +41,9 @@ test "$(./bun-cli.js --version)" = '0.0.0-unreleased'
 cd "$TMPDIR/standalone"
 bash -n bash-cli.sh
 help="$(NO_COLOR=1 ./bash-cli.sh --help)"
-grep -F 'Usage: bash-cli.sh' <<< "$help"
-grep -Fx 'Options:' <<< "$help"
+grep -F 'USAGE: bash-cli.sh' <<< "$help"
+grep -Fx 'OPTIONS:' <<< "$help"
+grep -Fx 'ENVIRONMENT VARIABLES:' <<< "$help"
 
 # should use the bash version fallback without checkout history
 cd "$TMPDIR/standalone"
@@ -53,8 +54,9 @@ test "$(./bash-cli.sh --version)" = '0.0.0-unreleased'
 cd "$TMPDIR/standalone"
 pwsh -NoProfile -Command '$tokens=$null; $parseErrors=$null; [System.Management.Automation.Language.Parser]::ParseFile((Join-Path (Get-Location) "powershell-cli.ps1"), [ref]$tokens, [ref]$parseErrors) > $null; if ($parseErrors.Count) { $parseErrors; exit 1 }'
 help="$(NO_COLOR=1 pwsh -NoProfile -File powershell-cli.ps1 -Help)"
-grep -F 'Usage: powershell-cli.ps1' <<< "$help"
-grep -Fx 'Options:' <<< "$help"
+grep -F 'USAGE: powershell-cli.ps1' <<< "$help"
+grep -Fx 'OPTIONS:' <<< "$help"
+grep -Fx 'ENVIRONMENT VARIABLES:' <<< "$help"
 
 # should use the powershell version fallback without checkout history
 cd "$TMPDIR/standalone"

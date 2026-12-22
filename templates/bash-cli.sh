@@ -8,7 +8,7 @@ set -euo pipefail
 #   $ ./bash-cli.sh --debug
 #   $ TANAAB_ITEM=a,b ./bash-cli.sh --item c --item d
 #
-# option precedence: cli options override environment variables, which override defaults.
+# option precedence: CLI options override environment variables, which override defaults.
 #
 # run `./bash-cli.sh --help` for more advanced usage.
 
@@ -62,7 +62,7 @@ case "${CLI_NAME}" in
     CLI_NAME="bash-cli.sh"
     ;;
 esac
-# Keep a single top-level assignment so release automation can stamp the entrypoint in place.
+# keep a single top-level assignment so release automation can stamp the entrypoint in place.
 SCRIPT_VERSION="${SCRIPT_VERSION:-$(git describe --tags --always --abbrev=1 2>/dev/null || printf '%s' '0.0.0-unreleased')}"
 DEBUG="${TANAAB_DEBUG:-${DEBUG:-${RUNNER_DEBUG:-}}}"
 FORCE="${TANAAB_FORCE:-}"
@@ -225,16 +225,16 @@ usage() {
   items_display="${items_display:-none}"
 
   cat <<EOS
-Usage: ${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}[options] [arguments...]${tty_reset}
+USAGE: ${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}[options] [arguments...]${tty_reset}
 
-${tty_tp}Options:${tty_reset}
+${tty_tp}OPTIONS:${tty_reset}
   --force               enables force mode ${tty_dim}[default: ${force_display}]${tty_reset}
   --item                adds a repeatable item ${tty_dim}[default: ${items_display}]${tty_reset}
   --debug               shows debug messages ${tty_dim}[default: ${debug_display}]${tty_reset}
   --version             shows the CLI version
   -h, --help            displays this help message
 
-${tty_tp}Environment Variables:${tty_reset}
+${tty_tp}ENVIRONMENT VARIABLES:${tty_reset}
   TANAAB_DEBUG          enables debug output
   TANAAB_FORCE          enables force mode
   TANAAB_ITEM           comma-separated repeatable items

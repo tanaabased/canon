@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const write = !args.length;
 try {
   if (!write && args.join(' ') !== '--check')
-    throw new Error('Usage: bun bin/sync-templates.js [--check]');
+    throw new Error('USAGE: bun bin/sync-templates.js [--check]');
   const count = syncTemplates({
     write,
     previous,

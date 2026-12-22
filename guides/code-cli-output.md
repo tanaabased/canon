@@ -49,12 +49,12 @@ People read help and progress messages in a terminal. Scripts consume results an
 
 ### Help output
 
-- Print help sections in this order when present: `Usage`, `Options`, `Environment Variables`.
-- Include `Environment Variables` only when the CLI defines tool-specific or repo-specific env vars that are part of its documented contract.
-- Wrap `Options` and `Environment Variables` section headers in the `tp` style when those sections are present.
+- Use uppercase headings for help sections the CLI controls. Show `USAGE`, `COMMANDS`, `OPTIONS` and `ENVIRONMENT VARIABLES` in that order when present. Keep command names, arguments and flags in their original case.
+- Include `ENVIRONMENT VARIABLES` only when the CLI defines tool-specific or repo-specific env vars that are part of its documented contract.
+- Wrap `COMMANDS`, `OPTIONS` and `ENVIRONMENT VARIABLES` section headers in the `tp` style when those sections are present.
 - Render optional usage placeholders such as `[options]`, `[arguments...]`, or optional parameter groups in `dim` styling so the command name and required path stay primary.
 - In usage lines, name unscoped control env vars directly when they are common shell or CI controls, such as `[NONINTERACTIVE=1]` or `[CI=1]`.
-- When a CLI has multiple documented tool-scoped env vars, prefer a compact namespace placeholder such as `[AGENTBOX_*...]` in usage and document the exact names in `Environment Variables`.
+- When a CLI has multiple documented tool-scoped env vars, prefer a compact namespace placeholder such as `[AGENTBOX_*...]` in usage and document the exact names in `ENVIRONMENT VARIABLES`.
 - For env vars that exactly mirror public options, prefer `same as --flag` instead of duplicating the option description.
 - Use standalone env-var prose only when there is no exact option equivalent or the behavior is otherwise non-obvious.
 - Back `--version` with a single `SCRIPT_VERSION` variable or an explicitly aligned equivalent rather than duplicating the reported version across helpers and help text.
@@ -111,13 +111,13 @@ When a shell wrapper delegates to another command, preserve argument boundaries,
 With `TANAAB_ITEM=a,b`, passing `--item c --item d` selects only `c` and `d`. Help can explain that relationship in one line.
 
 ```text
-Usage: report [options]
+USAGE: report [options]
 
-Options:
+OPTIONS:
   --item <name>   include an item (repeatable)
   --version       print the current script version
 
-Environment Variables:
+ENVIRONMENT VARIABLES:
   TANAAB_ITEM     same as --item, comma-separated
 ```
 

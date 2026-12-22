@@ -9,10 +9,10 @@ Destination: `bin/powershell-cli.ps1`.
 ```powershell
 <#
 .SYNOPSIS
-Describe what this CLI does.
+describe what this CLI does.
 
 .DESCRIPTION
-Copy this starter into a repository, rename it to match the command it provides, and
+copy this starter into a repository, rename it to match the command it provides, and
 replace Invoke-RunCli with project-specific behavior.
 
 .EXAMPLE
@@ -25,9 +25,9 @@ replace Invoke-RunCli with project-specific behavior.
 $env:TANAAB_ITEM = 'a,b'
 ./powershell-cli.ps1 -Item c,d
 
-Option precedence: explicit parameters override environment variables, which override defaults.
+option precedence: explicit parameters override environment variables, which override defaults.
 
-Run `./powershell-cli.ps1 -Help` for more advanced usage.
+run `./powershell-cli.ps1 -Help` for more advanced usage.
 #>
 param(
   [switch]$Force,
@@ -131,7 +131,7 @@ function Get-DefaultScriptVersion {
   }
 }
 
-# Keep a single top-level assignment so release automation can stamp the entrypoint in place.
+# keep a single top-level assignment so release automation can stamp the entrypoint in place.
 $SCRIPT_VERSION = if (-not [string]::IsNullOrWhiteSpace($env:SCRIPT_VERSION)) { $env:SCRIPT_VERSION } else { Get-DefaultScriptVersion }
 
 function Test-ColorEnabled {
@@ -407,7 +407,7 @@ function Resolve-Invocation {
   }
 
   if ($ExplicitParameters.ContainsKey('Item')) {
-    # Any CLI-provided repeatable parameter replaces the env-seeded list for that option.
+    # any CLI-provided repeatable parameter replaces the env-seeded list for that option.
     $items.Clear()
     foreach ($entry in @($ExplicitParameters['Item'])) {
       Add-TrimmedValue -List $items -Value $entry
@@ -444,9 +444,9 @@ function Show-Usage {
 
   $environmentVariables = Build-EnvironmentVariables -Invocation $Invocation
   $lines = @(
-    ('Usage: {0} {1}' -f (bold $script:CLI_NAME), (dim '[-Force] [-Item <String[]>] [-Debug] [-Version] [-Help] [arguments...]'))
+    ('USAGE: {0} {1}' -f (bold $script:CLI_NAME), (dim '[-Force] [-Item <String[]>] [-Debug] [-Version] [-Help] [arguments...]'))
     ''
-    ('{0}:' -f (tp 'Options'))
+    ('{0}:' -f (tp 'OPTIONS'))
     ('  -Force            enables force mode {0}' -f (dim ('[default: {0}]' -f (Get-EnabledDisplay $Invocation.Options.Force))))
     ('  -Item <String[]>  adds repeatable items {0}' -f (dim ('[default: {0}]' -f (Get-CsvDisplay $Invocation.Options.Item))))
     ('  -Debug            shows debug messages {0}' -f (dim ('[default: {0}]' -f (Get-EnabledDisplay $Invocation.Options.Debug))))
@@ -456,7 +456,7 @@ function Show-Usage {
 
   if ($environmentVariables.Count -gt 0) {
     $lines += ''
-    $lines += ('{0}:' -f (tp 'Environment Variables'))
+    $lines += ('{0}:' -f (tp 'ENVIRONMENT VARIABLES'))
     $lines += $environmentVariables
   }
 

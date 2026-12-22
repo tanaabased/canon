@@ -13,7 +13,7 @@ import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
 
 const [directory, ...extra] = process.argv.slice(2);
 if (!directory || directory.startsWith('-') || extra.length) {
-  throw new Error('Usage: bun run check:package <extracted-package-directory>');
+  throw new Error('USAGE: bun run check:package <extracted-package-directory>');
 }
 
 const root = await realpath(directory);

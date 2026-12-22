@@ -38,7 +38,7 @@ For a new Bun setup, prepare the plugin’s [package.json](#inventory) first. Ru
 # should install the SDK for the selected development release
 bun add --dev --exact "openclaw@${OPENCLAW_VERSION:?set the development version}"
 
-# should pin the ClawHub CLI for local checks or a publisher that reads package.json
+# should pin the CLAWHUB CLI for local checks or a publisher that reads package.json
 bun add --dev --exact clawhub
 ```
 

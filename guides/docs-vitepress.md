@@ -31,7 +31,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 # should restore the committed dependencies from the lockfile root
 bun install --frozen-lockfile --ignore-scripts
 
-# should add VitePress to a new site package
+# should add VITEPRESS to a new site package
 bun add --dev vitepress@1
 
 # should support SCSS when the theme uses it

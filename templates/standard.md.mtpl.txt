@@ -48,7 +48,8 @@ canon-partials: []
 
 ## Scope
 
-{% fill one sentence introducing the domain and its purpose. %}
+{% fill one plain sentence telling readers what the whole standard
+covers. Save individual rules and recommendations for the body. %}
 
 {% if a short list clarifies the scope or helps readers navigate %}
 - **{% fill a topic, e.g. System dependencies %}.** {% fill one sentence
@@ -82,7 +83,9 @@ already covers the inventory. %}
 | --- | --- | --- | --- |
 | {% fill an adopted item, linking a definition or template when useful %} | {% fill what to use it for and when %} | {% fill related skills %} | {% fill related guides %} |
 
-{% fill additional rows as needed. Use representative links relative
+{% fill additional rows as needed. For lookup tables, lead with the
+field readers know and sort alphabetically by that field unless the
+order conveys priority or sequence. Use representative links relative
 to the standard. In Skills use the public name with $ and link to its
 README. In Guides link the title to the guide. Format each populated
 cell in these two columns as an unordered list, e.g.

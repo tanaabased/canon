@@ -272,7 +272,7 @@ These examples illustrate individual decisions. Some use earlier layouts and fil
 - [Merge](https://github.com/tanaabased/merge/blob/main/README.md) shows a small library example and links to its [API reference](https://github.com/tanaabased/merge/blob/main/API.md).
 - [Actions](https://github.com/tanaabased/actions/blob/main/README.md) helps readers select an action. [Publish Repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) shows the workflow and contract for one entry.
 - [OpenClaw DevGuard](https://github.com/tanaabased/openclaw-devguard/blob/main/README.md) explains the plugin’s host requirements and installation.
-- [Temenos](https://github.com/tanaabased/temenos/blob/main/README.md) introduces an agent and its responsibilities.
+- [TEMENOS](https://github.com/tanaabased/temenos/blob/main/README.md) introduces an agent and its responsibilities.
 - [Agent System Git](https://github.com/tanaabased/openclaw-agent-system/blob/main/tools/git/README.md) covers one tool’s requirements, settings and invocation.
 - [Component Playground](https://github.com/tanaabased/component-playground/blob/main/README.md) links readers to a live example.
 - [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/README.md) separates its [CLI](https://github.com/tanaabased/codex-tools/blob/main/CLI.md), [configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md) and [advanced usage](https://github.com/tanaabased/codex-tools/blob/main/ADVANCED.md) from first use.

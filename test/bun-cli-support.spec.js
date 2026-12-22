@@ -11,12 +11,12 @@ describe('lib/bun-cli-support', () => {
   it('should render only populated help sections', () => {
     const result = renderCliHelp(
       {
-        usage: 'Usage: tool [options]',
+        usage: 'USAGE: tool [options]',
         options: ['  --help  displays help'],
       },
       { isTTY: false },
     );
 
-    assert.equal(result, 'Usage: tool [options]\n\nOptions:\n  --help  displays help');
+    assert.equal(result, 'USAGE: tool [options]\n\nOPTIONS:\n  --help  displays help');
   });
 });

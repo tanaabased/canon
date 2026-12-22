@@ -6,7 +6,7 @@ import { checkSourceGuide } from '../lib/guide-validation.js';
 
 const files = process.argv.slice(2);
 if (!files.length || files.includes('--help')) {
-  process.stdout.write('Usage: bun scripts/validate-guide.js <project>/guides/<name>.md [...]\n');
+  process.stdout.write('USAGE: bun scripts/validate-guide.js <project>/guides/<name>.md [...]\n');
   process.exit(files.length ? 0 : 1);
 }
 

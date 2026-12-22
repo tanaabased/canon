@@ -10,7 +10,7 @@ const instructions = instructionHeader(processing);
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {
   process.stdout.write(
-    'Usage: bun scripts/validate-template.js [file ...]\nWithout paths, check .mtpl.txt files in templates/ and skills/*/templates/ under the current directory.\n',
+    'USAGE: bun scripts/validate-template.js [file ...]\nwithout paths, check .mtpl.txt files in templates/ and skills/*/templates/ under the current directory.\n',
   );
   process.exit(0);
 }

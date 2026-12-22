@@ -56,7 +56,9 @@ Read the full target catalog in `standards/*.md` once. Index by front matter `id
 
 ### Check scope
 
-Before applying a standard, compare each section with its own **Scope**. Check this once per standard, even if no downstream files match. Identify the independent consumers that need to agree and what would break if they differed. Check that defined terms keep their meaning across the standard and the provider-specific guidance.
+Read the first sentence of **Scope** on its own. Flag an opening that gives one piece of advice or leaves readers guessing what the standard covers. Name the missing subject.
+
+Compare each section with **Scope** once per standard, even if no downstream files match. Identify the independent consumers that need to agree and what would break if they differed. Check that defined terms keep their meaning across the standard and the provider-specific guidance.
 
 Check individual sentences and links even in a section that belongs. Separate adoption from implementation. If removing a sentence leaves the shared decision clear, flag redundant setup steps, template defaults or detours into other tasks. Keep scope navigation, necessary examples, exceptions and context needed to apply the decision. One command illustrating a shared prerequisite can stay. Never run it during review.
 

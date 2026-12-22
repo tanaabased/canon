@@ -11,19 +11,19 @@ import {
   normalizeSchemaTarget,
 } from '../skills/project-author/utils/normalize-schema-target.js';
 
-const usage = `Usage: bun project-issues.js <command> <target> [--apply]
+const usage = `USAGE: bun project-issues.js <command> <target> [--apply]
 
-  inspect ORG|OWNER/REPO     Compare issue definitions without writing
-  add-fields ORG             Add missing managed estimation fields
-  colors ORG                 Update retained option colors
-  visibility ORG             Correct managed field visibility
-  pins ORG                   Show manual pin changes in GitHub Settings
-  personal OWNER/REPO        Add restricted fields for the signed-in owner
-  labels ORG                 Preview labels across active repositories
-  labels OWNER/REPO ...      Synchronize only the listed repositories
+  inspect ORG|OWNER/REPO     compare issue definitions without writing
+  add-fields ORG             add missing managed estimation fields
+  colors ORG                 update retained option colors
+  visibility ORG             correct managed field visibility
+  pins ORG                   show manual pin changes in GITHUB settings
+  personal OWNER/REPO        add restricted fields for the signed-in owner
+  labels ORG                 preview labels across active repositories
+  labels OWNER/REPO ...      synchronize only the listed repositories
 
-Outputs JSON. Changes require --apply. Inspect, pins and organization label
-previews never write. Organization and personal field changes affect the owner.`;
+outputs JSON. changes require --apply. inspect, pins and organization label
+previews never write. organization and personal field changes affect the owner.`;
 
 const fields = new Map([
   ['add-fields', addMissingGitHubIssueFields],

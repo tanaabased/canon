@@ -27,7 +27,7 @@ A standard lets people working on different tasks make the same decision. For ex
 
 ## Rules
 
-- Open **Scope** with the purpose of the standard and close with where its decisions and exceptions apply. Between them, add bullets only when they clarify a choice or help readers navigate. Start each with a bold topic and link the relevant section in a short explanation.
+- Open **Scope** with a plain answer to “What is this standard about?” Close with where its decisions and exceptions apply. Between them, add bullets only when they clarify a choice or help readers navigate. Start each with a bold topic and link the relevant section in a short explanation.
 - A prerequisite shared across the domain can lead with a rule and one example of the common command. Put task-specific instructions in the guide. For example, Coding can specify ESLint. The module guide explains setup and the configuration template supplies the settings.
 - Keep each decision with one owner. Repeat the rules and exceptions readers need to apply in each guide, skill or template. Check those copies against the governing standard. Put lookups in references, agent-only behavior in skills and proposals in `ideas/`.
 - Name sections for the reader. Keep the template’s hidden role comment directly below each descriptive H2. Include at least one inventory and one set of rules. Put consumers with the choices they implement. Avoid repeating the same decision in both sections.
@@ -54,6 +54,8 @@ A reviewer should preserve `SKILL.md` and flag an unexplained `NewGuide.md` in a
 The release author selects a revision before publication. Publishers build from that revision even if a branch moves. That ordering belongs in the standard because separate consumers must agree on it. The commands for preparing a release belong in its guide.
 
 ## Verification
+
+Read the first sentence of **Scope** on its own. Could a newcomer tell what the whole standard covers? “Choose a descriptive name” gives one piece of advice and leaves out how we style names.
 
 Read each section against **Scope**. For each sentence, ask what shared decision or necessary clarification would be lost without it. Before cutting an implementation detail, verify that its guide or template covers it. Drop links to unrelated next steps.
 

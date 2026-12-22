@@ -26,7 +26,7 @@ Identify the supported runtimes, callers, existing commands and shipped files. R
 # should install missing system tools from the repository root
 brew bundle install --file=./Brewfile --no-upgrade
 
-# should add Leia to a project that needs installed command scenarios
+# should add LEIA to a project that needs installed command scenarios
 bun add --dev @lando/leia@^2
 ```
 
@@ -108,7 +108,7 @@ Use the shipped command name and path in the scenario.
 
 ```bash
 # should print help output
-./dist/my-script.sh --help | grep -F 'Usage: my-script.sh'
+./dist/my-script.sh --help | grep -F 'USAGE: my-script.sh'
 
 # should print a version string
 test -n "$(./dist/my-script.sh --version)"
@@ -127,7 +127,7 @@ When PowerShell is available, parse the changed script and run `PSScriptAnalyzer
 Run the syntax check for the command’s interpreter. Use ShellCheck for Bash and `sh`.
 
 ```sh
-# should check Bash syntax and common shell mistakes
+# should check BASH syntax and common shell mistakes
 bash -n bin/command.sh && shellcheck bin/command.sh
 
 # should check POSIX shell syntax and portability

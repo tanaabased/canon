@@ -9,7 +9,7 @@ import { skillResources } from '../lib/portable-guides.js';
 const root = realpathSync(path.join(import.meta.dir, '..'));
 const inputs = process.argv.slice(2);
 if (!inputs.length || inputs.includes('--help')) {
-  process.stdout.write('Usage: bun run check:guides <guides/file.md | skills/folder> [...]\n');
+  process.stdout.write('USAGE: bun run check:guides <guides/file.md | skills/folder> [...]\n');
   if (!inputs.length) process.exitCode = 1;
 } else {
   for (const input of inputs) {

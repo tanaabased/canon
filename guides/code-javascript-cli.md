@@ -38,10 +38,10 @@ bun add ansis
 # should add diagnostics when using a debug namespace
 bun add debug
 
-# should add type checking for a TypeScript CLI when missing
+# should add type checking for a TYPESCRIPT CLI when missing
 bun add --dev typescript @types/bun
 
-# should add Leia to a project that needs installed command scenarios
+# should add LEIA to a project that needs installed command scenarios
 bun add --dev @lando/leia@^2
 ```
 
@@ -130,7 +130,7 @@ Use the shipped command name and path in the scenario.
 
 ```bash
 # should print help output
-my-cli --help | grep -F 'Usage: my-cli'
+my-cli --help | grep -F 'USAGE: my-cli'
 
 # should print a version string
 test -n "$(my-cli --version)"

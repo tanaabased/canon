@@ -29,7 +29,7 @@ function getScriptVersion() {
 
 let SCRIPT_VERSION;
 
-// Keep a single top-level placeholder so release automation can stamp the entrypoint in place.
+// keep a single top-level placeholder so release automation can stamp the entrypoint in place.
 if (!SCRIPT_VERSION) {
   SCRIPT_VERSION = getScriptVersion();
 }
@@ -230,7 +230,7 @@ function resolveInvocation(rawArgv, argv) {
       continue;
     }
 
-    // Any CLI-provided repeatable flag replaces the env-seeded list for that option.
+    // any CLI-provided repeatable flag replaces the env-seeded list for that option.
     if (
       Array.isArray(value) &&
       value.length === 0 &&
@@ -249,9 +249,9 @@ function resolveInvocation(rawArgv, argv) {
 function renderHelp(invocation) {
   const environmentVariables = buildEnvironmentVariables();
   const sections = [
-    `Usage: ${bold(CLI_NAME)} ${dim('[options] [arguments...]')}`,
+    `USAGE: ${bold(CLI_NAME)} ${dim('[options] [arguments...]')}`,
     '',
-    `${tp('Options')}:
+    `${tp('OPTIONS')}:
   --force            enables force mode ${dim(`[default: ${enabledDisplay(invocation.options.force)}]`)}
   --item <value>     adds a repeatable item ${dim(`[default: ${csvDisplay(invocation.options.item)}]`)}
   --debug            shows debug messages
@@ -260,7 +260,7 @@ function renderHelp(invocation) {
   ];
 
   if (environmentVariables.length > 0) {
-    sections.push('', `${tp('Environment Variables')}:\n${environmentVariables.join('\n')}`);
+    sections.push('', `${tp('ENVIRONMENT VARIABLES')}:\n${environmentVariables.join('\n')}`);
   }
 
   return sections.join('\n').trim();

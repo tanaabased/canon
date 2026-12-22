@@ -40,10 +40,10 @@ For new tooling, prepare `package.json` first. Add only missing dependencies for
 # should install the dependencies for the shared lint and format configuration
 bun add -d eslint @eslint/js globals eslint-config-prettier prettier
 
-# should add the compiler and lint rules for TypeScript
+# should add the compiler and lint rules for TYPESCRIPT
 bun add -d typescript typescript-eslint
 
-# should provide runtime declarations for TypeScript targeting Bun
+# should provide runtime declarations for TYPESCRIPT targeting BUN
 bun add -d @types/bun
 ```
 

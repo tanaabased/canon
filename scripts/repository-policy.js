@@ -8,21 +8,21 @@ import parseRepositoryPolicyArgs from '../skills/project-author/utils/parse-repo
 import renderRepositoryPolicyReport from '../skills/project-author/utils/render-repository-policy-report.js';
 
 function usage() {
-  return `Usage: bun repository-policy.js <command> OWNER/REPO [options]
+  return `USAGE: bun repository-policy.js <command> OWNER/REPO [options]
 
-Commands:
-  inspect OWNER/REPO          Read managed settings and report canonical drift
-  apply OWNER/REPO            Apply managed settings, then verify canonical state
-  create OWNER/REPO           Create a public README-initialized repo, apply, and verify
-  inspect-metadata OWNER/REPO Read description/topics or preview a metadata plan
-  apply-metadata OWNER/REPO   Apply an approved description and complete topic set
+COMMANDS:
+  inspect OWNER/REPO          read managed settings and report canonical drift
+  apply OWNER/REPO            apply managed settings, then verify canonical state
+  create OWNER/REPO           create a public README-initialized repo, apply, and verify
+  inspect-metadata OWNER/REPO read description/topics or preview a metadata plan
+  apply-metadata OWNER/REPO   apply an approved description and complete topic set
 
-Options:
-  --json                      Print machine-readable JSON
+OPTIONS:
+  --json                      print machine-readable JSON
   --metadata <path>           JSON plan; required for create and apply-metadata
-  --initialize                Allow apply to initialize an existing empty repository
-  --rename-default            Allow apply to rename the current default branch to main
-  -h, --help                  Show this help
+  --initialize                allow apply to initialize an existing empty repository
+  --rename-default            allow apply to rename the current default branch to main
+  -h, --help                  show this help
 `;
 }
 

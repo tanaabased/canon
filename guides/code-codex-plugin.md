@@ -36,7 +36,7 @@ For a new Bun setup, prepare the plugin’s [package.json](#inventory) first. Ru
 # should add the tools for packaging skills and checking isolated installations
 bun add --dev --exact @tanaab/codex-tools
 
-# should pin the project-local CLI for tests that run Codex directly
+# should pin the project-local CLI for tests that run CODEX directly
 bun add --dev --exact @openai/codex
 ```
 

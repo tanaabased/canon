@@ -39,10 +39,10 @@ bun install --frozen-lockfile
 For new tooling, prepare `package.json` first. Add only missing dependencies for the selected tools at the owning package.
 
 ```sh
-# should add Mocha when starting a suite without an existing runner
+# should add MOCHA when starting a suite without an existing runner
 bun add -d mocha
 
-# should supply Mocha declarations for TypeScript specs
+# should supply MOCHA declarations for TYPESCRIPT specs
 bun add -d @types/mocha
 ```
 

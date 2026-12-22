@@ -196,4 +196,4 @@ Preview the card where readers will see it. Check that each card renders as one 
 ## Related material
 
 - [Agent System notification presentation](https://github.com/tanaabased/openclaw-agent-system/blob/main/channels/github/PRESENTATION.md) shows assignment, review and recovery cards.
-- [Tanaabot's reporting style](https://github.com/tanaabased/tanaabot/blob/main/prompts/presentation-partial.md) pairs detailed worker results with compact Dot summaries.
+- [TANAABOT's reporting style](https://github.com/tanaabased/tanaabot/blob/main/prompts/presentation-partial.md) pairs detailed worker results with compact Dot summaries.

@@ -31,7 +31,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 # should restore the committed dependencies from the lockfile root
 bun install --frozen-lockfile --ignore-scripts
 
-# should add development hosts to a new VitePress 1 theme package
+# should add development hosts to a new VITEPRESS 1 theme package
 bun add --dev vitepress@1 vue@3
 
 # should compile SCSS when the theme uses it
@@ -138,7 +138,7 @@ archive=$(npm pack --ignore-scripts --silent)
 # should install the archive into the separate consumer
 npm install --prefix "${SITE:?set the consumer directory}" --ignore-scripts --no-audit --no-fund "$PWD/$archive"
 
-# should render the consumer using its installed VitePress version
+# should render the consumer using its installed VITEPRESS version
 (cd "$SITE" && bunx --no-install vitepress build .)
 ```
 

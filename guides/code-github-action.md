@@ -238,7 +238,7 @@ In a catalog PR, this step tests the published action even after checking out th
 - Run the project's tests from the package root in a disposable checkout. For the Tanaab catalog, exercise the [debug checks](https://github.com/tanaabased/actions/blob/main/.github/scripts/check-debug-contract.sh) with the action directory name.
 
 ```sh
-# should honor debug settings and preserve failure behavior without installing Bun
+# should honor debug settings and preserve failure behavior without installing BUN
 bash .github/scripts/check-debug-contract.sh setup-bun
 ```
 
@@ -247,7 +247,7 @@ bash .github/scripts/check-debug-contract.sh setup-bun
 ```sh
 # should pass the project's tests
 bun run test
-# should check types when the project uses TypeScript
+# should check types when the project uses TYPESCRIPT
 bun run typecheck
 # should rebuild the action and its source maps
 bun run build

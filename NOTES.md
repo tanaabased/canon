@@ -3,34 +3,23 @@
 - POST MIGRATION REVIEW
   - STANDARDS
     - coding:
-      clarify bun vs shell cli
 
     - figure out standards format
       - introduce global standards?
-      - how do definitions work?
       - does each standard fulfill its scope?
 
     - standards compliance skill?
-      - review scope?
-      - suggest hoisting?
-      - works like revewier skill?
-      - global standards docs?
+      - how do definitions work?
       - standards use defintions
       - definition extraction skill?
 
-    - define, populate and formalize standards
-    - create standard advisor skill?
-    - standards compliance review skill?
-
     - canon standard?
-      - guides and skills should be as minimal and self contained as possible eg no scripts if possilbe
+      - guides and skills should be as minimal and self contained as possible
+        - eg no scripts if possilbe
+
     - we use github
     - we use google
-
     - documentatin voice?
-    - globals?
-      - naming and organizaing things standards?
-        - database naming guide?
 
 - SKILL
   - bundled guide check
@@ -87,6 +76,7 @@
 - NEW SKILLS
   - repo release skill or merge into release author?
   - clawhub release skill
+  - read canon and put into memory?
 
   - create PR skill?
     - changelog entry as acceptance criteria?

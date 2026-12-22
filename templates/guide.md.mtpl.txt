@@ -79,11 +79,10 @@ to add missing dependencies to existing files.
 
 If setup requires commands, show them in a fenced code block. Default to
 sh unless the commands require another shell. Above each instruction,
-write a lowercase sentence starting with “# should” that describes one
-expected outcome.
+describe one expected outcome starting with “# should” in `lower w EMPHACASE`.
 
 ```sh
-# should install dependencies from the committed lockfile
+# should install the locked dependencies with BUN
 bun install --frozen-lockfile
 ```
 
@@ -98,8 +97,8 @@ when no commands are needed. %}
 Make them usable without a skill. For alternative paths, state how to
 choose one, use H3 headings for the branches and give shared steps once.
 Show commands in fenced code blocks. Default to sh unless the commands
-require another shell. Above each instruction, write a lowercase sentence
-starting with “# should” that describes one expected outcome.
+require another shell. Above each instruction, describe one expected
+outcome starting with “# should” in `lower w EMPHACASE`.
 
 Link each output template here and give its destination. For paired
 release workflows, point to the publishing job in Examples and the
@@ -159,6 +158,11 @@ Name a tool here when its use is itself a rule. Keep reasons for the rules in No
 {% fill a correct result the reader can use. Show the smallest useful example
 inline even when more examples are linked. Choose the form that best shows
 the result.
+
+Throughout the guide, use `lower w EMPHACASE` for code comments. Write
+ordinary words in lowercase and use all caps for proper names, acronyms
+and deliberate emphasis. Keep literals such as `bun`, `Brewfile` and
+`--dry-run` exact.
 
 - For an artifact, show the finished file or a working excerpt. Fence code,
   configuration or command output.
@@ -221,8 +225,8 @@ without access to Canon or the skill.
 
 If verification requires commands, show them in a fenced code block.
 Default to sh unless the commands require another shell. Above each
-instruction, write a lowercase sentence starting with “# should” that
-describes one expected outcome.
+instruction, describe one expected outcome starting with “# should”
+in `lower w EMPHACASE`.
 
 ```sh
 # should validate the skill files and local links
