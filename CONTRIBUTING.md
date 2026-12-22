@@ -28,9 +28,11 @@ Build first. Codex can discover skills in the checkout but skip the hook when it
 
 ```sh
 # should install the built plugin with the project's CODEX TOOLS dependency
-bun run build:plugin
-bun run codex-tools install ./dist
+bun run sync
+bun run codex:install
 ```
+
+After rebuilding, run `bun run codex:install` again if the version changed. Use `bun run codex:sync` and `bun run codex:check` to update and verify the installed cache. Pass `--marketplace <name>` to select a specific marketplace.
 
 In **Settings → Hooks**, review **CANON: Loading model template guidance** after the install.
 
@@ -41,8 +43,9 @@ When switching from another source, keep the existing marketplace identity and r
 Run this from the checkout and follow the source-trust prompt.
 
 ```sh
-# should link the current checkout
-openclaw plugins install --link "$PWD"
+# should build and link the plugin
+bun run sync
+openclaw plugins install --link "$PWD/dist"
 
 # should reload the linked plugin after changes
 openclaw plugins reload tanaab
@@ -66,7 +69,7 @@ The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/wo
 
 Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](https://github.com/tanaabased/canon/blob/main/.github/workflows/release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
 
-To inspect the built plugin, rebuild after editing tracked inputs.
+Run `bun run sync` to install locked dependencies and rebuild `dist`. If dependencies are current, rebuild after editing tracked inputs with:
 
 ```sh
 # should build and verify the plugin in dist without modifying the checkout's source
@@ -86,10 +89,10 @@ cache_test=$(mktemp -d) &&
 cache_path="$cache_test/plugins/cache/canon-test/tanaab/$(bun -p 'require("./dist/.codex-plugin/plugin.json").version')" &&
 
 # should populate the isolated cache from the built plugin
-bun run codex:sync --repo-root ./dist --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create &&
+bun run codex:sync --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create &&
 
 # should report no drift
-bun run codex:check --repo-root ./dist --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create
+bun run codex:check --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create
 ```
 
 Look for `none` under changed, extra and missing files. This checks synchronization only. It neither installs nor upgrades the published plugin. Drift against a task worktree doesn't require updating the live installation. See [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/CLI.md) for options.
