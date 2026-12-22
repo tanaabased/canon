@@ -26,11 +26,11 @@ These decisions apply to advisors, operations and reviewers, including reviews o
 
 Use these reviews for common questions. A skill can also define a review for a specific target.
 
-| Review               | Use                                                                                         | Skills                                                                             | Guides                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Advisor review       | Check one kind of artifact against its guide and applicable resources.                      |                                                                                    | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul> |
-| Project review       | Combine applicable advisor reviews and check decisions shared across the selected surfaces. | <ul><li>[`$tanaab-project-review`](../skills/project-review/README.md)</li></ul>   |                                                                                  |
-| Standards compliance | Check shared decisions against the guidance and artifacts that apply them.                  | <ul><li>[$tanaab-standards-review](../skills/standards-review/README.md)</li></ul> |                                                                                  |
+| Review               | Use                                                                                         | Skills                                                                               | Guides                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Advisor review       | Check one kind of artifact against its guide and applicable resources.                      |                                                                                      | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul> |
+| Project review       | Combine applicable advisor reviews and check decisions shared across the selected surfaces. | <ul><li>[`$tanaab-project-review`](../skills/project-review/README.md)</li></ul>     |                                                                                  |
+| Standards compliance | Check shared decisions against the guidance and artifacts that apply them.                  | <ul><li>[`$tanaab-standards-review`](../skills/standards-review/README.md)</li></ul> |                                                                                  |
 
 ## Findings
 
@@ -61,4 +61,4 @@ Use dated registry or release evidence for the selected channel, stable by defau
 
 <!-- canon-section: rules -->
 
-- **Check the governing decisions together.** Use [$tanaab-standards-review](../skills/standards-review/README.md) to compare consumers with their governing standards, including applicable global standards.
+- **Check the governing decisions together.** Use [`$tanaab-standards-review`](../skills/standards-review/README.md) to compare consumers with their governing standards, including applicable global standards.

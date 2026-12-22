@@ -161,7 +161,7 @@ async function validateSkillMarkdown(root, content, frontmatter, namespace, erro
   const usage = (await pathExists(readme)) ? await readFile(readme, 'utf8') : '';
   if (!usage.trim()) errors.push('Missing or empty skill README.md.');
   checkPlaceholders(usage, 'README.md', errors);
-  // Only the Canon build owns this placeholder, and only in metadata.version.
+  // only the CANON build owns this placeholder, and only in metadata.version.
   const source =
     frontmatter.metadata?.org === DEFAULT_SKILL_ORG &&
     frontmatter.metadata.version === '{{ canon_version }}'

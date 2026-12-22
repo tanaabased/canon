@@ -10,7 +10,7 @@ import {
   fakeLabelClient,
 } from './fake-issue-field-client.js';
 
-describe('Project Author issue commands', () => {
+describe('PROJECT AUTHOR issue commands', () => {
   it('should check the organization before a repository exists and reject another owner', () => {
     const { organization } = organizationPayload().data;
     organization.login = 'acme';

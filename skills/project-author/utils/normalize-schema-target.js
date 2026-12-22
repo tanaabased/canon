@@ -4,7 +4,7 @@ export function isOrganizationLogin(value) {
   return typeof value === 'string' && /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(value);
 }
 
-/** Normalize an explicit GitHub repository target without inferring from local directory names. */
+/** normalize an explicit GITHUB repository target without inferring from local directory names. */
 export function normalizeSchemaTarget(input) {
   if (typeof input !== 'string' || input.trim() === '') {
     throw new Error('A GitHub repository target is required as OWNER/REPO.');

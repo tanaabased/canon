@@ -154,7 +154,7 @@ function defaultSleep(milliseconds) {
 }
 
 /**
- * GitHub repository-policy boundary with an injectable `gh` command runner.
+ * GITHUB repository-policy boundary with an injectable `gh` command runner.
  * Public mutation methods are non-interactive; callers own user authorization.
  */
 export class RepositoryPolicyClient {

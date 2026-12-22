@@ -28,12 +28,12 @@ These decisions govern Canon skills, their templates, validators and host integr
 
 Choose one of these four types by the job the user requests. The type sets Canon’s composer icon, Codex brand color and OpenClaw emoji. Preserve other publishers’ branding.
 
-| Type        | Use                                                         | Canon color     | OpenClaw emoji | Skills                                                                       | Guides                                                                               |
-| ----------- | ----------------------------------------------------------- | --------------- | -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul>     |
-| `operation` | Deliver a result for a specific target.                     | Pink `#db2777`  | 🤖             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an operation skill](../guides/skill-operation-authoring.md)</li></ul> |
-| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a review skill](../guides/skill-review-authoring.md)</li></ul>        |
-| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩             | <ul><li>[$tanaab-skill-advisor](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a generic skill](../guides/skill-generic-authoring.md)</li></ul>      |
+| Type        | Use                                                         | Canon color     | OpenClaw emoji | Skills                                                                         | Guides                                                                               |
+| ----------- | ----------------------------------------------------------- | --------------- | -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul>     |
+| `operation` | Deliver a result for a specific target.                     | Pink `#db2777`  | 🤖             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an operation skill](../guides/skill-operation-authoring.md)</li></ul> |
+| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a review skill](../guides/skill-review-authoring.md)</li></ul>        |
+| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a generic skill](../guides/skill-generic-authoring.md)</li></ul>      |
 
 ## Modes
 

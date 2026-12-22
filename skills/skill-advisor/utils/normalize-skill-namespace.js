@@ -2,7 +2,7 @@ import isKebabCaseId from './is-kebab-case-id.js';
 import { DEFAULT_SKILL_NAMESPACE } from './skill-identity.js';
 
 /**
- * Normalizes a public skill namespace while preserving the Tanaab default.
+ * normalizes a public skill namespace while preserving the TANAAB default.
  *
  * @param {unknown} value Namespace override supplied by a project or caller.
  * @returns {string} Validated kebab-case namespace.

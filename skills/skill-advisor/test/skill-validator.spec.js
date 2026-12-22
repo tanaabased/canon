@@ -68,7 +68,7 @@ describe('skill advisor validation', () => {
     assert.deepEqual((await validateSkillDir(advisor)).errors, []);
   });
 
-  it('should distinguish Canon source versions from distributed skills', async () => {
+  it('should distinguish CANON source versions from distributed skills', async () => {
     await writeSkill();
     await writeFile(path.join(dir, 'build.config.js'), await read('build.config.js'));
     assert.deepEqual(await check(), []);
@@ -471,7 +471,7 @@ describe('skill advisor validation', () => {
     assert.match((await check()).join(), /guide topics/);
   });
 
-  it('should validate every Canon source skill and its build starter', async () => {
+  it('should validate every CANON source skill and its build starter', async () => {
     const marker = templateBody(await read('templates/build.config.js.mtpl.txt')).split('\n\n')[0];
     for (const file of globSync('*/SKILL.md', { cwd: path.dirname(advisor) })) {
       const directory = path.dirname(path.resolve(advisor, '..', file));
@@ -638,7 +638,7 @@ describe('skill advisor validation', () => {
     assert.deepEqual(await check(), []);
   });
 
-  it('should match the Canon type color regardless of hex casing', async () => {
+  it('should match the CANON type color regardless of hex casing', async () => {
     await writeSkill(example, companion.replace('#db2777', '#DB2777'));
     assert.deepEqual(await check(), []);
     await writeSkill(example, companion.replace('#db2777', '#00c88a'));

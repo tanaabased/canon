@@ -68,7 +68,7 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     }
   }
 
-  it('should report canon-aligned managed state while preserving unmanaged settings', () => {
+  it('should report CANON-aligned managed state while preserving unmanaged settings', () => {
     const remote = createRemote();
     const report = clientFor(remote).inspect(TARGET);
 
@@ -79,7 +79,7 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     assert.deepEqual(mutatingCommands(remote), []);
   });
 
-  it('should classify a missing repository without mutating GitHub', () => {
+  it('should classify a missing repository without mutating GITHUB', () => {
     const remote = createRemote({ exists: false });
     const report = clientFor(remote).inspect(TARGET);
 

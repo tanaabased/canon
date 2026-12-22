@@ -1,5 +1,5 @@
 /**
- * Validates and normalizes one explicit GitHub repository slug.
+ * validates and normalizes one explicit GITHUB repository slug.
  *
  * @param {string} value Raw `OWNER/REPO` slug.
  * @returns {string} Trimmed explicit slug.

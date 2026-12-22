@@ -10,7 +10,7 @@ function approve(preview) {
   };
 }
 
-describe('Project Author visibility synchronization', () => {
+describe('PROJECT AUTHOR visibility synchronization', () => {
   it('should separately authorize and verify visibility-only changes', () => {
     const preview = synchronizeGitHubIssueFieldVisibility('tanaabased/canon', {
       client: fakeFieldVisibilityClient(),

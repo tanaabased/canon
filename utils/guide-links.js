@@ -11,7 +11,7 @@ function label(text) {
   return text.slice(1, -1).trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
-// Keep offsets into the original file. Rendering Markdown back to text would
+// keep offsets into the original file. rendering MARKDOWN back to text would
 // also reformat examples, tables, whitespace and front matter.
 export function guideLinks(text, { source = false } = {}) {
   const start = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/)?.[0].length ?? 0;

@@ -20,7 +20,7 @@ A project needs a repository where contributors can open issues, review changes 
 
 ## Before you start
 
-Identify the exact `OWNER/REPO` and what should change. Use Bun and an authenticated GitHub CLI with access to the target. Run the commands from the directory containing this guide. Replace `acme` and `acme/widgets` with the actual organization and repository.
+Identify the exact `OWNER/REPO` and what should change. Use Bun and sign in with `gh` using an account that can access the target. Run the commands from the directory containing this guide. Replace `acme` and `acme/widgets` with the actual organization and repository.
 
 ## Steps
 

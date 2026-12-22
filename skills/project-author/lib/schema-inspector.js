@@ -24,7 +24,7 @@ function normalizePinningSurface(surface) {
   };
 }
 
-/** Inspect an organization or one explicit repository without creating or changing GitHub state. */
+/** inspect an organization or one explicit repository without creating or changing GITHUB state. */
 export function inspectGitHubIssueSchema(
   input,
   { client = new GitHubSchemaClient(), policy = taskManagementSchema } = {},

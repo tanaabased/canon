@@ -32,6 +32,9 @@ bun install --frozen-lockfile --ignore-scripts
 # should add VUE to a new app
 bun add vue@3
 
+# should add SASS for SCSS if the project lacks a compatible compiler
+bun add --dev sass
+
 # should add COMPONENT PLAYGROUND to the docs project
 bun add --dev @tanaab/component-playground
 

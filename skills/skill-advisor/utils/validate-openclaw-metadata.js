@@ -12,7 +12,7 @@ function validateStringList(value, path, errors) {
 }
 
 /**
- * Validates the canonical OpenClaw skill metadata surface.
+ * validates the canonical OPENCLAW skill metadata surface.
  *
  * @param {unknown} openclaw Parsed metadata.openclaw value.
  * @returns {string[]} Validation errors.

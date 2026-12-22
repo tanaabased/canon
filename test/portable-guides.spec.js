@@ -20,7 +20,7 @@ import { skillResources, processResources, rewriteResources } from '../lib/porta
 import advisorGuide from '../utils/advisor-guide.js';
 import parseFrontmatter from '../utils/parse-skill-frontmatter.js';
 
-describe('Canon guide distribution', () => {
+describe('CANON guide distribution', () => {
   const directory = 'skills/demo-advisor';
   const canon = { externalize: [{ 'guides/demo.md': 'portable/demo.md' }] };
   const version = '0.20.0-3-gabc1234';
@@ -125,7 +125,7 @@ describe('Canon guide distribution', () => {
     assert.equal(readFileSync(mirror, 'utf8'), text);
   });
 
-  it('should rewrite in place and copy nested Markdown without flattening names or stamping references', () => {
+  it('should rewrite in place and copy nested MARKDOWN without flattening names or stamping references', () => {
     const refs = path.join(local, 'references');
     mkdirSync(path.join(refs, 'one'), { recursive: true });
     mkdirSync(path.join(refs, 'two'));
@@ -251,7 +251,7 @@ describe('Canon guide distribution', () => {
     assert.equal(plans[0].source, 'guides/docs-demo.md');
     const file = path.join(local, 'guides/demo.md');
     const output = path.join(local, 'portable/demo.md');
-    // Simulate the two materialized files after Codex Tools has bundled the skill.
+    // simulate the two materialized files after CODEX TOOLS has bundled the skill.
     unlinkSync(file);
     writeFileSync(file, guide);
     unlinkSync(path.join(local, 'guides/more.md'));
@@ -374,7 +374,7 @@ describe('Canon guide distribution', () => {
     }
   });
 
-  it('should reject malformed guides, stale Canon links and missing files before building', () => {
+  it('should reject malformed guides, stale CANON links and missing files before building', () => {
     for (const [from, to, pattern] of [
       ['## Examples', '## Wrong', /template order/],
       ['Share a result.', '{% fill why %}', /instructions/],
@@ -495,7 +495,7 @@ describe('Canon guide distribution', () => {
     }
   });
 
-  it('should keep the authoring guides and Skill Advisor source links valid', () => {
+  it('should keep the authoring guides and SKILL ADVISOR source links valid', () => {
     const checkout = realpathSync(path.join(import.meta.dir, '..'));
     for (const file of ['docs-guide-authoring', 'docs-template-authoring', 'skill-authoring'])
       checkSourceGuide(checkout, 'guides/' + file + '.md');

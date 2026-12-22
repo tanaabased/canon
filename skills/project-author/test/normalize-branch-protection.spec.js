@@ -15,7 +15,7 @@ describe('skills/project-author/utils/normalize-branch-protection', () => {
     assert.equal(normalized.required_linear_history, true);
   });
 
-  it('should normalize the desired payload and GitHub response identically', () => {
+  it('should normalize the desired payload and GITHUB response identically', () => {
     assert.deepEqual(
       normalizeBranchProtection(canonicalPolicy.branches.main.protection),
       normalizeBranchProtection(protectionResponse()),

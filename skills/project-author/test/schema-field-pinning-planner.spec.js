@@ -41,7 +41,7 @@ describe('skills/project-author/lib/schema-field-pinning-planner', () => {
     assert.deepEqual(report.plannedMutation.operations, []);
   });
 
-  it('should block a projection that exceeds GitHub pin limits', () => {
+  it('should block a projection that exceeds GITHUB pin limits', () => {
     const report = planGitHubIssueFieldPinning('tanaabased/big-test-bucket', {
       client: fakeFieldPinningClient({
         extraPinnedNames: ['Owner', 'Severity', 'Customer', 'Area'],

@@ -80,9 +80,9 @@ function normalizedReviewSettings(value = {}) {
 }
 
 /**
- * Normalizes GitHub or policy branch protection to a URL-free, order-stable shape.
+ * normalizes GITHUB or policy branch protection to a URL-free, order-stable shape.
  *
- * @param {object | null} value GitHub response or desired protection payload.
+ * @param {object | null} value GITHUB response or desired protection payload.
  * @returns {object | null} Comparable protection state.
  */
 export default function normalizeBranchProtection(value) {

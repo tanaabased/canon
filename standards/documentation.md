@@ -43,11 +43,11 @@ Check [which style applies](#local-conventions) before using these defaults.
 
 <!-- canon-section: inventory -->
 
-| Tool    | Use                                                                                                              | Skills                                                                                         | Guides                                                                                      |
-| ------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Shiki   | Highlight code examples in VitePress pages and interactive demos.                                                | <ul><li>[$tanaab-vitepress-docs-advisor](../skills/vitepress-docs-advisor/README.md)</li></ul> | <ul><li>[Build a VitePress site](../guides/docs-vitepress.md)</li></ul>                     |
-| JSDoc   | Describe public JavaScript APIs in source comments. Use `jsdoc-to-markdown` when generating Markdown from JSDoc. |                                                                                                | <ul><li>[Document behavior in code](../guides/docs-code-comments.md#api-comments)</li></ul> |
-| TypeDoc | Generate API references from TypeScript exports and comments.                                                    |                                                                                                | <ul><li>[Write a README](../guides/docs-readme.md#generated-api-references)</li></ul>       |
+| Tool    | Use                                                                                                              | Skills                                                                                           | Guides                                                                                      |
+| ------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Shiki   | Highlight code examples in VitePress pages and interactive demos.                                                | <ul><li>[`$tanaab-vitepress-docs-advisor`](../skills/vitepress-docs-advisor/README.md)</li></ul> | <ul><li>[Build a VitePress site](../guides/docs-vitepress.md)</li></ul>                     |
+| JSDoc   | Describe public JavaScript APIs in source comments. Use `jsdoc-to-markdown` when generating Markdown from JSDoc. |                                                                                                  | <ul><li>[Document behavior in code](../guides/docs-code-comments.md#api-comments)</li></ul> |
+| TypeDoc | Generate API references from TypeScript exports and comments.                                                    |                                                                                                  | <ul><li>[Write a README](../guides/docs-readme.md#generated-api-references)</li></ul>       |
 
 ## Compatibility and links
 

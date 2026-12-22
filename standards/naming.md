@@ -20,7 +20,7 @@ This is how we name things at Tanaab and how we style them.
 - **Namespaces.** Where we use [`tanaab` and `tanaabased`](#namespaces) in package names, repositories and skills.
 - **Styles.** How we [capitalize and separate words](#styles) in filenames, commands, comments and messages.
 
-These conventions apply across all our projects, but only to names and wording we control.
+These conventions apply across all our [projects](../definitions/project.md), but only to names and wording we control.
 
 ## Company
 
@@ -48,33 +48,33 @@ These conventions apply across all our projects, but only to names and wording w
 
 Use these defaults for new names and messages. For unlisted names, follow the language or tool’s established convention. If there isn’t one, use kebab-case.
 
-| Use                                       | Style                      | Examples                                      |
-| ----------------------------------------- | -------------------------- | --------------------------------------------- |
-| Agent display name                        | ALL CAPS                   | EMORI, SMUTLORD, TEMENOS, PIROG, TANAABOT     |
-| CLI flag (long form)                      | kebab-case                 | `--dry-run`                                   |
-| CLI help heading                          | `lower w EMPHACASE`        | `USAGE`, `OPTIONS`, `ENVIRONMENT VARIABLES`   |
-| CLI option description                    | `lower w EMPHACASE`        | `--version  shows the CLI version`            |
-| Code comment                              | `lower w EMPHACASE`        | `// retry ONLY on timeout`                    |
-| Commit message                            | `lower w EMPHACASE`        | `#42: fix OPENCLAW retry handling`            |
-| Configuration key (e.g. YAML, JSON, TOML) | kebab-case                 | `cache-path`, `working-directory`             |
-| Database column                           | snake_case                 | `issue_number`                                |
-| Database index                            | snake_case                 | `idx_reply_drafts_input`                      |
-| Database table                            | snake_case                 | `reply_drafts`                                |
-| Debug message                             | `lower w EMPHACASE`        | `reading settings from $CODEX_HOME`           |
-| Directory                                 | kebab-case                 | `readme-advisor/`                             |
-| Environment variable                      | SCREAMING_SNAKE_CASE       | `TANAAB_DEBUG`                                |
-| File                                      | kebab-case                 | `release-tests.yaml`                          |
-| JSDoc                                     | `lower w EMPHACASE`        | `@param {string} repo GITHUB repository name` |
-| npm package                               | kebab-case                 | `@tanaab/codex-tools`                         |
-| Package script                            | colon-separated kebab-case | `test:unit`, `test:codex-plugin`              |
-| Product display name                      | Title Case                 | Tanaab Canon                                  |
-| Repository                                | kebab-case                 | `component-playground`                        |
-| Skill display name                        | Title Case                 | README Advisor                                |
-| Skill ID                                  | kebab-case                 | `tanaab-readme-advisor`                       |
-| Status message                            | `lower w EMPHACASE`        | `installed CODEX tools`                       |
-| Test description                          | `lower w EMPHACASE`        | `should preserve the GITHUB issue number`     |
+| Use                                       | Style                                                      | Examples                                      |
+| ----------------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| Agent display name                        | ALL CAPS                                                   | EMORI, SMUTLORD, TEMENOS, PIROG, TANAABOT     |
+| CLI flag (long form)                      | kebab-case                                                 | `--dry-run`                                   |
+| CLI help heading                          | [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) | `USAGE`, `OPTIONS`, `ENVIRONMENT VARIABLES`   |
+| CLI option description                    | `lower w EMPHACASE`                                        | `--version  shows the CLI version`            |
+| Code comment                              | `lower w EMPHACASE`                                        | `// retry ONLY on timeout`                    |
+| Commit message                            | `lower w EMPHACASE`                                        | `#42: fix OPENCLAW retry handling`            |
+| Configuration key (e.g. YAML, JSON, TOML) | kebab-case                                                 | `cache-path`, `working-directory`             |
+| Database column                           | snake_case                                                 | `issue_number`                                |
+| Database index                            | snake_case                                                 | `idx_reply_drafts_input`                      |
+| Database table                            | snake_case                                                 | `reply_drafts`                                |
+| Debug message                             | `lower w EMPHACASE`                                        | `reading settings from $CODEX_HOME`           |
+| Directory                                 | kebab-case                                                 | `readme-advisor/`                             |
+| Environment variable                      | SCREAMING_SNAKE_CASE                                       | `TANAAB_DEBUG`                                |
+| File                                      | kebab-case                                                 | `release-tests.yaml`                          |
+| JSDoc                                     | `lower w EMPHACASE`                                        | `@param {string} repo GITHUB repository name` |
+| npm package                               | kebab-case                                                 | `@tanaab/codex-tools`                         |
+| Package script                            | colon-separated kebab-case                                 | `test:unit`, `test:codex-plugin`              |
+| Product display name                      | Title Case                                                 | Tanaab Canon                                  |
+| Repository                                | kebab-case                                                 | `component-playground`                        |
+| Skill display name                        | Title Case                                                 | README Advisor                                |
+| Skill ID                                  | kebab-case                                                 | `tanaab-readme-advisor`                       |
+| Status message                            | `lower w EMPHACASE`                                        | `installed CODEX tools`                       |
+| Test description                          | `lower w EMPHACASE`                                        | `should preserve the GITHUB issue number`     |
 
-In [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md), CLI headings receive emphasis. Keep the command and its arguments intact, as in `USAGE: my-cli [options]`. Preserve commit trailers, structured output and quoted messages.
+In `lower w EMPHACASE`, CLI headings receive emphasis. Keep the command and its arguments intact, as in `USAGE: my-cli [options]`. Preserve commit trailers, structured output and quoted messages.
 
 ## Rules
 

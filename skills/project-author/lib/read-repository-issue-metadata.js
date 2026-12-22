@@ -98,7 +98,7 @@ export function readRepositoryIssueFields(runner, target) {
       return unavailable('GitHub did not return a complete issue field page.');
     }
 
-    // GitHub Apps can see some fields without a viewer permission. Admin access
+    // GITHUB APPS can see some fields without a viewer permission. admin access
     // establishes visibility of restricted fields as well as public ones.
     complete &&=
       errors.length === 0 &&

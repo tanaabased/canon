@@ -7,7 +7,7 @@ import { SKILL_CONTAINER_IDS, formatSkillContainerIds } from './skill-identity.j
  * Resolves folder-policy context from an explicit override or containing plugin manifest.
  *
  * @param {string} startPath Skill directory or parent directory to inspect.
- * @param {unknown} override Explicit standalone, Codex-plugin, or OpenClaw-plugin context.
+ * @param {unknown} override explicit standalone, CODEX-plugin, or OPENCLAW-plugin context.
  * @returns {Promise<string>} Resolved container id.
  * @throws {Error} When an explicit override is unsupported.
  */

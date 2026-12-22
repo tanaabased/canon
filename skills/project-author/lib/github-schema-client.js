@@ -187,7 +187,7 @@ function inspectPinning(payload, rootName) {
   );
 }
 
-/** Read-only GitHub issue schema inspection with an injectable process boundary. */
+/** read-only GITHUB issue schema inspection with an injectable process boundary. */
 export class GitHubSchemaClient {
   #runner;
 

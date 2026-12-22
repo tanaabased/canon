@@ -3,7 +3,7 @@ import runGitHubCli from '../../../lib/run-github-cli.js';
 /**
  * Runs the internal `gh` process boundary without shell interpolation.
  *
- * @param {string[]} args GitHub CLI arguments.
+ * @param {string[]} args `gh` arguments.
  * @param {{input?: string}} [options] Optional standard input.
  * @param {{spawnSync?: Function}} [dependencies] Injectable process boundary for tests.
  * @returns {{error: Error | null, status: number, stderr: string, stdout: string}} Command result.

@@ -70,7 +70,7 @@ describe('task author issue forms', () => {
       }
     });
 
-    it(`should track the current template path in Canon's managed ${kind} form`, () => {
+    it(`should track the current template path in CANON's managed ${kind} form`, () => {
       const file = `templates/${kind}.yml.mtpl.txt`;
       const form = readFileSync(
         new URL(`../.github/ISSUE_TEMPLATE/${kind}.yml`, import.meta.url),

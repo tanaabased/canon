@@ -53,7 +53,7 @@ function completeField(field) {
   );
 }
 
-/** GitHub REST boundary for additive fields and organization field updates. */
+/** GITHUB REST boundary for additive fields and organization field updates. */
 export class GitHubIssueFieldClient {
   #reader;
   #runner;

@@ -11,7 +11,7 @@ import { templateSelections } from '../utils/template-format.js';
 const root = realpathSync(path.join(import.meta.dir, '..'));
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 
-describe('Canon standards', () => {
+describe('CANON standards', () => {
   it('should resolve declared domains and distinguish global standards from topic tags', () => {
     const ids = new Set();
     for (const file of globSync('standards/*.md', { cwd: root })) {

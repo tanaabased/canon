@@ -38,7 +38,7 @@ bun install --frozen-lockfile --ignore-scripts
 
 ## Steps
 
-1. Choose the action directory and release scope. Use the same contract in all three layouts.
+1. Choose the action directory and release scope. Give a new action its own repository when it has strong potential for adoption outside the original project, even if a catalog would simplify releases. Use the same contract in all three layouts.
 
    | Layout     | Action directory                  | Caller example                         | Release scope                             |
    | ---------- | --------------------------------- | -------------------------------------- | ----------------------------------------- |

@@ -6,7 +6,7 @@ import path from 'node:path';
 import resolveSkillContainer from '../utils/resolve-skill-container.js';
 
 describe('skills/skill-advisor/utils/resolve-skill-container', () => {
-  it('should honor overrides and detect containing OpenClaw plugins', async () => {
+  it('should honor overrides and detect containing OPENCLAW plugins', async () => {
     const rootDir = await mkdtemp(path.join(os.tmpdir(), 'canon-skill-container-'));
     const skillDir = path.join(rootDir, 'skills', 'github-cli');
 

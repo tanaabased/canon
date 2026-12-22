@@ -1,7 +1,7 @@
 import { YAML } from 'bun';
 
 /**
- * Parses YAML frontmatter used by canon skills.
+ * parses YAML frontmatter used by CANON skills.
  *
  * @param {string} content SKILL.md content.
  * @returns {object | null} Parsed frontmatter or null when absent or malformed.

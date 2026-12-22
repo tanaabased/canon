@@ -41,7 +41,7 @@ function remote(first, { second, details = response(first), fields = response(fi
 }
 
 describe('skills/project-author/lib/github-schema-client', () => {
-  it('should use only a read-only GraphQL query', () => {
+  it('should use only a read-only GRAPHQL query', () => {
     assert.match(SCHEMA_INSPECTION_QUERY, /query SchemaInspection/);
     assert.doesNotMatch(SCHEMA_INSPECTION_QUERY, /\bmutation\b/i);
 

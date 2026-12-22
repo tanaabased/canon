@@ -20,7 +20,7 @@ Check the changes that will ship before choosing a tag. A draft gives the publis
 
 ## Before you start
 
-Identify the GitHub repository and the package you intend to release. You'll need read access to the target revision, tags, release records and checks. Drafting also requires permission to create releases and a clean checkout for any local preparation. The examples use Git and an authenticated GitHub CLI.
+Identify the GitHub repository and the package you intend to release. You'll need read access to the target revision, tags, release records and checks. Drafting also requires permission to create releases and a clean checkout for any local preparation. The examples use `git` and require you to sign in with `gh`.
 
 ## Steps
 
@@ -48,7 +48,7 @@ If the nearest guide is empty or unreadable, or you can't confirm whether it exi
 
 Use the unreleased entries for the body unless the caller supplied an alternative. Preserve subheadings and links. Drop the unreleased heading, placeholders and previous releases.
 
-Recheck the target commit, tag and drafts immediately before creation. If the target moved, reassess it first. If a draft already exists, inspect it and confirm whether to resume. When using [GitHub CLI](https://cli.github.com/manual/gh_release_create), select the matching flags.
+Recheck the target commit, tag and drafts immediately before creation. If the target moved, reassess it first. If a draft already exists, inspect it and confirm whether to resume. When using [`gh release create`](https://cli.github.com/manual/gh_release_create), select the matching flags.
 
 | Intended GitHub status | Draft flags                           |
 | ---------------------- | ------------------------------------- |

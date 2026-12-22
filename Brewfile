@@ -9,7 +9,7 @@ brew "git"
 brew "jq"
 brew "openssh"
 
-# select the Node major even when CI pins a specific release
+# select the NODE major even when CI pins a specific release
 node_file = File.join(__dir__, ".node-version")
 if File.file?(node_file)
   major = File.read(node_file).strip.split(".").first

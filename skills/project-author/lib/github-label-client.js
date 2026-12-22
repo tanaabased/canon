@@ -5,7 +5,7 @@ import runGitHubCli, {
 } from '../../../lib/run-github-cli.js';
 import { GitHubSchemaClient } from './github-schema-client.js';
 
-/** GitHub boundary for repository-label reads, creates, and definition-only updates. */
+/** GITHUB boundary for repository-label reads, creates, and definition-only updates. */
 export class GitHubLabelClient {
   #reader;
   #runner;

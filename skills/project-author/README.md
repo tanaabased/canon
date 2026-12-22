@@ -55,7 +55,7 @@ Use `preview` with `create` or `normalize` to see proposed changes first. Full s
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or use [direct invocation](#direct-invocation).
 
-Replace `acme/widgets` with your repository. You need Bun, an authenticated GitHub CLI and access to the selected project. Try one read-only prompt at a time.
+Replace `acme/widgets` with your repository. You need Bun and `gh`. Sign in with an account that can access the selected project. Try one read-only prompt at a time.
 
 ```text
 # check the project

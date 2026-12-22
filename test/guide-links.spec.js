@@ -8,7 +8,7 @@ describe('portable guide links', () => {
     portableGuide(text, 'guides/docs-example.md', ref, (file) => file === 'standards');
   const url = 'https://github.com/tanaabased/canon/';
 
-  it('should rewrite only actual Markdown destinations without restamping the file', () => {
+  it('should rewrite only actual MARKDOWN destinations without restamping the file', () => {
     const text = [
       '---',
       "version: '0.20.0-5-gabc1234'",
@@ -53,7 +53,7 @@ describe('portable guide links', () => {
     assert.equal(render('[same](#anchor)'), '[same](#anchor)');
   });
 
-  it('should reject escaping paths and descriptions that are not Git refs', () => {
+  it('should reject escaping paths and descriptions that are not GIT refs', () => {
     for (const target of ['../../x.md', '%2e%2e/%2e%2e/x.md', '/tmp/x.md'])
       assert.throws(() => render('[bad](' + target + ')'), /relative|escapes/);
     assert.throws(() => render('[docs](./topic.md)', '1.0.0-3-gdeadbeef'), /release tag/);

@@ -4,7 +4,7 @@ import extractTopLevelSkillHeadings from './extract-top-level-skill-headings.js'
  * Compares skill headings with the canonical order while allowing declared
  * optional headings to be omitted.
  *
- * @param {string} content Skill Markdown content.
+ * @param {string} content skill MARKDOWN content.
  * @param {string[]} orderedHeadings Canonical heading sequence.
  * @param {string[]} [optionalHeadings=[]] Canonical headings that may be absent.
  * @returns {boolean} Whether the actual headings exactly match the allowed sequence.

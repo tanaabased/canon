@@ -11,7 +11,7 @@ function approve(preview) {
   };
 }
 
-describe('Project Author canonical labels', () => {
+describe('PROJECT AUTHOR canonical labels', () => {
   it('should create missing labels, update canonical definitions, and preserve everything else', () => {
     const labels = [
       {
