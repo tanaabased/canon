@@ -18,10 +18,11 @@ Choose the target in its project, then run the verification command from the dir
 
 ```bash
 # should check a guide against the linked standard in another project
-mkdir -p "$TMPDIR/project/guides" "$TMPDIR/project/standards"
+mkdir -p "$TMPDIR/project/guides" "$TMPDIR/project/standards" "$TMPDIR/project/templates"
 cd "$TMPDIR/project"
 cp "$TMPDIR/package/guides/docs-changelog.md" guides/
 cp "$TMPDIR/package/standards/documentation.md" standards/
+cp "$TMPDIR/package/templates/CHANGELOG.md.mtpl.txt" templates/
 target="$PWD/guides/docs-changelog.md"
 cd "$TMPDIR/package/skills/guide-advisor/guides"
 bun --no-install ../scripts/validate-guide.js "$target" | grep -Fx "$target passed"
@@ -154,7 +155,8 @@ bun -e '
     assert.ok(lstatSync(bundled).isFile(), bundled);
     const text = readFileSync(bundled, "utf8");
     if (kind === "config") {
-      assert.equal(text, readFileSync(source, "utf8"));
+      assert.deepEqual(Bun.YAML.parse(text), { blank_issues_enabled: false });
+      assert.doesNotMatch(text, /canon_management|managed-by:|source:|version:/);
       continue;
     }
     const header = "# managed-by: tanaab/canon\n# source: " + source + "\n# version: " + version;

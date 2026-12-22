@@ -28,7 +28,7 @@ openclaw skills list --json | jq -e --argjson expected "$expected" \
 # should install the shared coding standard as a regular companion file
 skill_file=$(openclaw skills info tanaab-typescript-module-advisor --json | jq -er '.filePath')
 companion="$(dirname "$skill_file")/standards/coding.md"
-test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/standards/coding.md" "$companion"
+test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/skills/typescript-module-advisor/standards/coding.md" "$companion"
 
 # should register guidance when conversation access is granted
 openclaw config set plugins.entries.tanaab.hooks.allowConversationAccess true
