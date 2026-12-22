@@ -30,6 +30,8 @@ describe('index', () => {
     const [group] = config.hooks.UserPromptSubmit;
     const [hook] = group.hooks;
     assert.equal(hook.type, 'command');
+    assert.match(hook.statusMessage, /^CANON: .*model template/);
+    assert.equal(hook.command, 'node "${PLUGIN_ROOT}/hooks/model-template.js"');
     const handler = register().get('before_prompt_build');
     for (const prompt of ['Use the project guide.', 'Now update that file.']) {
       const result = spawnSync(hook.command, {

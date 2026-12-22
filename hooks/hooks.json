@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun \"$PLUGIN_ROOT/hooks/model-template.js\""
+            "command": "node \"${PLUGIN_ROOT}/hooks/model-template.js\"",
+            "statusMessage": "CANON: Loading model template guidance"
           }
         ]
       }

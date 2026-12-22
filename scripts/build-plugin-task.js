@@ -140,7 +140,7 @@ async function stagePlugin(snapshot, staged) {
   const entries = await readdir(snapshot);
   await mkdir(staged);
   for (const entry of entries) {
-    if (entry === '.git') continue;
+    if (entry === '.git' || entry === 'node_modules') continue;
     await cp(path.join(snapshot, entry), path.join(staged, entry), {
       recursive: true,
       verbatimSymlinks: true,
@@ -191,6 +191,13 @@ async function buildDist(root, tracked) {
       snapshot,
     );
     await run('index snapshot files', 'git', ['add', '--force', '--all'], snapshot);
+    // CODEX TOOLS verifies bundled dependencies against the snapshot's own node_modules.
+    await run(
+      'install locked snapshot dependencies',
+      'bun',
+      ['install', '--frozen-lockfile', '--ignore-scripts', '--prefer-offline'],
+      snapshot,
+    );
     await packageSkills(
       snapshot,
       await trackedFiles(snapshot, 'list tracked snapshot files'),

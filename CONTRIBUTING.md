@@ -24,10 +24,15 @@ After [setup](#setup), use the commands for your host only if you want to run th
 
 ### Codex
 
+Build first. Codex can discover skills in the checkout but skip the hook when it encounters a symlink. The build replaces the links with regular files.
+
 ```sh
-# should install the checkout using the project's codex tools dependency
-bun run codex-tools install .
+# should install the built plugin with the project's CODEX TOOLS dependency
+bun run build:plugin
+bun run codex-tools install ./dist
 ```
+
+In **Settings → Hooks**, review **CANON: Loading model template guidance** after the install.
 
 When switching from another source, keep the existing marketplace identity and replace its source to avoid installing a second copy. See [Codex Tools installation options](https://github.com/tanaabased/codex-tools/blob/main/CLI.md).
 
@@ -72,18 +77,19 @@ The build includes working-tree edits to tracked files and preserves the last su
 
 ## Codex cache
 
-Use a temporary Codex home to verify cache synchronization without changing your live installation. Run the block in one shell from the repository root.
+Use a temporary Codex home to verify cache synchronization without changing your live installation. Run the block in one shell from the repository root. Sync from the build to keep symlinks out of the cache.
 
 ```sh
-# should keep the test cache in a separate directory
+# should build the plugin and keep the test cache in a separate directory
+bun run build:plugin &&
 cache_test=$(mktemp -d) &&
-cache_path="$cache_test/plugins/cache/canon-test/tanaab/$(bun -p 'require("./.codex-plugin/plugin.json").version')" &&
+cache_path="$cache_test/plugins/cache/canon-test/tanaab/$(bun -p 'require("./dist/.codex-plugin/plugin.json").version')" &&
 
-# should populate the isolated cache from this checkout
-bun run codex:sync --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create &&
+# should populate the isolated cache from the built plugin
+bun run codex:sync --repo-root ./dist --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create &&
 
 # should report no drift
-bun run codex:check --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create
+bun run codex:check --repo-root ./dist --codex-home "$cache_test" --cache-path "$cache_path" --missing-target create
 ```
 
 Look for `none` under changed, extra and missing files. This checks synchronization only. It neither installs nor upgrades the published plugin. Drift against a task worktree doesn't require updating the live installation. See [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/CLI.md) for options.

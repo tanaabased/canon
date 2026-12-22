@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFile, realpath } from 'node:fs/promises';
+import { readdir, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -17,6 +17,13 @@ if (!directory || directory.startsWith('-') || extra.length) {
 }
 
 const root = await realpath(directory);
+for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() && !entry.isDirectory()) {
+    throw new Error(
+      `Codex cannot fingerprint the plugin hook with this entry: ${path.join(entry.parentPath, entry.name)}`,
+    );
+  }
+}
 const status = await runCLI(['cloud', 'verify', 'cloud.config.js', '--package', root]);
 if (status !== 0) process.exit(status);
 
