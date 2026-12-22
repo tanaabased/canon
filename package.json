@@ -8,7 +8,7 @@
     "@lando/leia": "^2.0.0",
     "@lezer/markdown": "1.8.3",
     "@tanaab/codex-tools": "1.2.1",
-    "clawhub": "^0.27.0",
+    "clawhub": "^0.28.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-vue": "^10.11.0",
