@@ -37,14 +37,14 @@ Use `preview` with `draft` or `publish` to show proposed effects without changin
 
 ## Target and inputs
 
-Resolve one repository and release, including the package selection where applicable. Accept an explicit target branch, version, GitHub status or notes. Use the host's authorized GitHub tools and verified identity. Invoke `gh` by name with the inherited working directory and environment and select the repository explicitly. Read access grants no write permissions.
+Resolve one repository and release, including the package selection where applicable. Accept an explicit target branch or commit, version, GitHub status or notes. Use the host's authorized GitHub tools and verified identity. Invoke `gh` by name with the inherited working directory and environment and select the repository explicitly. Read access grants no write permissions.
 
 ## Workflow
 
 ### Resolve the release
 
 1. Read [Prepare a GitHub Release](./guides/release-preparation.md) and [Releases](./standards/releases.md) in full. Use the request for intent, the remote branch and release records for current state and the selected revision's workflow for deployment behavior.
-2. Follow [Check readiness](./guides/release-preparation.md#check-readiness). For each changelog, [select its guide](./guides/release-preparation.md#select-the-changelog-guide) at the target revision and read it in full before assessing or revising entries. Repeat selection if the revision changes. For an existing draft, compare its identity, fields and proposed tag with the reviewed result. A matching draft is expected when resuming.
+2. Follow [Check readiness](./guides/release-preparation.md#check-readiness). [Select the project’s changelog guide](./guides/release-preparation.md#select-the-changelog-guide) at the target revision and read it in full before assessing or revising entries. Repeat selection if the revision changes. For an existing draft, compare its identity, fields and proposed tag with the reviewed result. A matching draft is expected when resuming.
 3. In preview, show the proposed tag, status, body, changes and expected deployments, then stop. Otherwise block dependent writes on failed checks, conflicting inputs or missing evidence. Continue independent read-only checks.
 
 ### Execute the requested mode
@@ -65,7 +65,7 @@ Require explicit publication authority for this repository and release. For an i
 
 ### Pause and resume
 
-Record the repository, branch, reviewed commit, tag, status, verified effects and draft URL when available. Recheck them before resuming. If the target, notes, status or deployment scope changed, reassess and resolve any changed decision before writing. Reuse unchanged approvals.
+Record the repository, branch (if any), reviewed commit, tag, status, verified effects and draft URL when available. Recheck them before resuming. If the target, notes, status or deployment scope changed, reassess and resolve any changed decision before writing. Reuse unchanged approvals.
 
 ## Verification
 

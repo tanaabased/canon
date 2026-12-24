@@ -112,14 +112,12 @@ jobs:
         with:
           tarball: ${{ steps.pack.outputs.tarball-path }}
           owner: tanaab
-          tags: ${{ github.event.release.prerelease && 'edge' || 'latest,edge' }}
           dry-run: true
       - name: Publish ClawHub
         uses: tanaabased/actions/publish-clawhub@v1
         with:
           tarball: ${{ steps.pack.outputs.tarball-path }}
           owner: tanaab
-          tags: ${{ github.event.release.prerelease && 'edge' || 'latest,edge' }}
           clawhub-token: ${{ secrets.TANAAB_LOBSTER_BOAT }}
           wait-timeout: 1800
 

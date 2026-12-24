@@ -15,7 +15,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  {% fill [status-badges] linked status badge images in order. Follow the README guide for channel selection. Use blue release values. Link STABLE to releases/latest, EDGE to releases and DEV to the development branch. For a component released with its parent, reuse the parent's release badges and name the parent in the alt text. Use component-specific releases when available. Choose behavioral checks and deployments separately. %}
+  {% fill [status-badges] linked status badge images in order. Follow the README guide for channel selection. Source EDGE from the channel tag itself. Omit it if only release dates are available. Use blue release values. Link STABLE to releases/latest, EDGE to releases and DEV to the development branch. For a component released with its parent, reuse the parent's release badges and name the parent in the alt text. Use component-specific releases when available. Choose behavioral checks and deployments separately. %}
 </p>
 
 <p align="center">

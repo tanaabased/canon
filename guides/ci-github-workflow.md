@@ -73,14 +73,18 @@ Choose files for the results the project needs. Name other automation after its 
 
 ### Release composition
 
-Use the [release policy](../standards/releases.md#destinations) to select destinations for each package. Reuse equivalent workflows.
+Identify where each package ships and check its publishers against the [GitHub release status](../standards/releases.md#github-releases) and [channel mappings](../standards/releases.md#channels). A regular release can be non-Latest, so checking only the prerelease flag can promote the wrong version. Reuse equivalent workflows.
 
 - On `pull_request`, rehearse preparation and native dry runs in `.github/workflows/pr-release-tests.yml` without publication credentials. Keep lint, type checks and tests in their own PR checks.
 - On `release.published`, publish from `.github/workflows/release.yml`. Skip source checks that already passed for the approved revision. Validate the newly prepared files and the exact archive being published.
 
 Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
 
-Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. When preparing committed build artifacts, use `PREPARE_RELEASE_VERSION` for version inputs before building. For a moving major alias, set `sync-tags` to the approved alias and supply `sync-token` from the repository’s release secret. Rehearse with the native dry run. There is no separate validation hook between stamping and sync.
+Use [`prepare-release`](https://github.com/tanaabased/actions/tree/main/prepare-release) to stamp files in a publisher’s checkout without pushing changes.
+
+Use [`publish-repo`](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) for repository synchronization. Format and validate command-owned changes inside its preparation commands. The action stamps release files afterward and syncs internally. When preparing committed build artifacts, use `PREPARE_RELEASE_VERSION` for version inputs before building.
+
+List only the rolling tags that should move in `sync-tags`, one per line. Supply `sync-token` from the repository’s release secret. Rehearse with the native dry run. There is no separate validation hook between stamping and sync.
 
 ## Examples
 

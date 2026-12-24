@@ -43,7 +43,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Locate the guide
 
-For each target, start at its directory and look for `contributors/changelog.md` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
+Use the repository’s root `CHANGELOG.md` as the target even when the request concerns one component. Look for `contributors/changelog.md` at the repository root. For an explicit guide adoption or refresh, honor the requested scope.
 
 During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 

@@ -73,7 +73,7 @@ Use the requested directory or the plugin root. Select only the applicable start
 
 ### Distribution
 
-Codex-only plugins [ship to npm](../standards/releases.md#destinations). Follow [Configure npm releases](./release-npm-package.md) for the [release job](./release-npm-package.md#release-job) and [PR rehearsal](./release-npm-package.md#pull-request-rehearsal). Add the plugin’s version stamp and extracted-package checks to both. For a package that also supports native OpenClaw, reuse the same npm release and add ClawHub for OpenClaw.
+Codex-only plugins ship to npm. Follow [Configure npm releases](./release-npm-package.md) for the [release job](./release-npm-package.md#release-job) and [PR rehearsal](./release-npm-package.md#pull-request-rehearsal). Add the plugin’s version stamp and extracted-package checks to both. For a package that also supports native OpenClaw, reuse the same npm release and add ClawHub for OpenClaw.
 
 Before replacing archive delivery with npm, prove fresh installation and upgrade parity, then switch the marketplace and install instructions. Retain historical assets and any delivery path with an identified consumer, such as an offline installer.
 

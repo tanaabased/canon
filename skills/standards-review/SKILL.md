@@ -1,6 +1,6 @@
 ---
 name: tanaab-standards-review
-description: Audit Canon guides, skills, templates and other consumers for compliance with domain and global standards. Trace conflicting decisions and gaps across consumers.
+description: Audit Canon standards, guides, skills, templates and other consumers for compliance with domain and global standards. Trace conflicting decisions and gaps across consumers.
 license: MIT
 metadata:
   type: review
@@ -73,6 +73,7 @@ Use one inventory of the following locations where present. Include explicit tar
 
 | Where to look                                        | What to trace                                                                            |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `standards/`                                         | How each selected standard applies global decisions in its own text and rules.           |
 | `guides/`, `skills/`                                 | Guide front matter, skill metadata, instructions, companion files and local resources    |
 | `templates/`, `examples/`, `references/`, `prompts/` | Defaults, partials, examples and contracts that readers or tools rely on                 |
 | Root files, `docs/`, `.github/`                      | Project instructions, documentation, configuration, forms and workflows                  |
@@ -86,7 +87,9 @@ When a target reveals an additional governing standard, check that standard’s 
 
 Match each target's `standard` to its governing ID. The `owner` maintains the material and can differ. Check other domains governing the artifact or a shared resource. For unmarked material, use its purpose, references and the standards' scopes.
 
-Apply every global standard to every selected target, even under narrow filters. Record when its scope makes a check inapplicable. Globals never widen the target set. For example, a Work review of Task Author also checks Skills for its metadata, Naming for identifiers and Projects for placement.
+Apply every global standard to every selected target, even under narrow filters. Record when a check is inapplicable. Loading a standard as a rulebook does not add it to the target set.
+
+Review each in-scope standard as a consumer of every applicable global standard except itself. For example, check tool names in prose, headings, tables and examples against Naming, even when all linked identifiers are correct. Check the ownership, placement and sharing the standard prescribes against Projects.
 
 Read the `<!-- canon-section: inventory -->` comment below a descriptive H2 as the role of that section through the next H2. Use the same convention for `rules` and `exceptions`. Check every occurrence, regardless of heading title.
 

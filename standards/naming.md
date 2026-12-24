@@ -66,7 +66,7 @@ Use these defaults for new names and messages. For unlisted names, follow the la
 | Environment variable                      | SCREAMING_SNAKE_CASE                                       | `TANAAB_DEBUG`                                |
 | File                                      | kebab-case                                                 | `pr-release-tests.yml`                        |
 | JSDoc                                     | `lower w EMPHACASE`                                        | `@param {string} repo GITHUB repository name` |
-| npm package                               | kebab-case                                                 | `@tanaab/codex-tools`                         |
+| `npm` package                             | kebab-case                                                 | `@tanaab/codex-tools`                         |
 | Package script                            | colon-separated kebab-case                                 | `test:unit`, `test:codex-plugin`              |
 | Product display name                      | Title Case                                                 | Tanaab Canon                                  |
 | Repository                                | kebab-case                                                 | `component-playground`                        |
@@ -85,7 +85,7 @@ In `lower w EMPHACASE`, CLI headings receive emphasis. Keep the command and its 
 - **Prefer one word.** Use the shortest name that makes the responsibility clear. Add words when they distinguish it from something else.
 - **Name what you store.** Prefer `receipt` over `receipt_json` so the name still fits if the format changes.
 - **Call the same thing the same thing.** Use the same identifying words in catalogs, commands and documentation.
-- **Prefer exact identifiers.** Name a CLI by the command readers run, such as `git` or `gh`. In prose, use a backticked identifier when it makes the subject easier to recognize or look up. For example, use `$tanaab-project-author` for the skill and `loadManifest` for the function.
+- **Prefer exact identifiers.** Use the backticked executable name for command-line tools, even in prose, headings and tables. Write `git` tags, `npm` packages and `bun` scripts. Keep product names when referring to the product itself, as in the Bun runtime or GitHub Actions. Use other identifiers like `$tanaab-project-author` or `loadManifest` when they make the subject easier to find.
 - **Trace a rename to its callers.** Check imports, links, generated copies and distributed artifacts. A new display name can keep the same command, package name or plugin ID.
 
 ## Exceptions
@@ -94,4 +94,4 @@ In `lower w EMPHACASE`, CLI headings receive emphasis. Keep the command and its 
 
 - **Match the class or component.** A file named for its primary class or component may use PascalCase, as in `ConfigReader.ts` or `DisclosurePanel.vue`.
 - **Respect required spellings.** Preserve product names such as OpenClaw in display text and names required by a host, framework or language, such as `SKILL.md` and PowerShell’s `-Debug`.
-- **Protect published names.** Keep existing scopes and public identifiers unless the change includes a compatible migration. Canon’s plugin ID is `tanaab` even though its npm package is `@tanaab/canon`.
+- **Protect published names.** Keep existing scopes and public identifiers unless the change includes a compatible migration. Canon’s plugin ID is `tanaab` even though its `npm` package is `@tanaab/canon`.

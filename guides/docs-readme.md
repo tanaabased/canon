@@ -72,13 +72,13 @@ Use uppercase labels, the default Shields label background and descriptive alt t
 
 | Status            | What the reader should see                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `STABLE`          | GitHub’s latest stable release. Exclude prereleases.                                                                                                         |
-| `EDGE`            | The most recently published release, including prereleases. Use publication order when the project offers this channel.                                      |
+| `STABLE`          | The regular release marked Latest on GitHub. A newer release can go to `edge` alone.                                                                         |
+| `EDGE`            | Read the channel tag directly, such as the `edge` dist-tag on `npm`. A newer maintenance release can leave the channel unchanged.                            |
 | `DEV`             | The current development branch, normally `main`. Use this when no releases exist or readers can explicitly follow development.                               |
 | Behavioral checks | A public entrypoint suite such as `LEIA` or up to three distinct user journeys. Match the workflow link and badge filters. Leave lint and unit checks in CI. |
 | Deployment        | The live production status when readers depend on a hosted service. Link to deployment history.                                                              |
 
-Omit unavailable channels. If only prereleases exist, show `EDGE`. Keep provider colors for checks and deployments. Use interface badges for ways to use the product, such as `NPM / CLI` or `OPENCLAW / skill`. Point to installation, usage or compatibility details for each one. Never invent a release, passing check or supported platform to fill a row.
+Omit channels you can’t verify. If only prereleases exist, show `EDGE` when available. Keep provider colors for checks and deployments. Use interface badges for ways to use the product, such as `NPM / CLI` or `OPENCLAW / skill`. Point to installation, usage or compatibility details for each one. Never invent a release, passing check or supported platform to fill a row.
 
 ### Show how to use it
 

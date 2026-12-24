@@ -21,8 +21,8 @@ Write a changelog entry so readers can see what changed for them and decide whet
 
 ## Steps
 
-1. Open the project’s `CHANGELOG.md`. For a new changelog using [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), render the [changelog template](../templates/CHANGELOG.md.mtpl.txt). Otherwise follow the project’s release format.
-2. [Select the changes](#select-the-changes) and [write the entries](#write-the-entries) in the unreleased section. Preserve the exact release placeholders and existing sections. Edit released entries only when explicitly correcting history.
+1. Open `CHANGELOG.md` at the repository root. All components share the project’s version and changelog. For a new changelog using [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md), render the [changelog template](../templates/CHANGELOG.md.mtpl.txt). Otherwise follow the project’s release format.
+2. [Select the changes](#select-the-changes), [write the entries](#write-the-entries) and [group them](#group-the-entries) in the unreleased section. Preserve the exact release placeholders and existing sections. Edit released entries only when explicitly correcting history.
 
 ## Rules
 
@@ -36,9 +36,15 @@ Include new capabilities, fixes, security changes, and other outcomes readers wo
 
 Use a dash bullet and start with a past-tense verb such as “Added” or “Fixed.” Describe the outcome in one sentence. Aim for under 150 visible characters before trailing issue or PR links. Name affected commands, packages, and versions in backticks. For a skill, use its declared name with a `$` prefix. Use plain language for a project-wide change.
 
-Alphabetize bullets within each section. If the unreleased list is too long to scan, group related entries under short headings such as `### Bug fixes`. Keep bullets alphabetical within each group. Append the relevant issue or PR links on the same line when the change evidence identifies them.
+Split a long change into multiple bullets when that reads more cleanly than one overloaded line. Append relevant issue or PR links on the same line as the entry. When reviewing `git` history, look for those links in commit messages.
 
-Split a long change into multiple bullets when that reads more cleanly than one overloaded line. When the scope comes from Git history, use the commit messages to find relevant issue and PR links.
+### Group the entries
+
+In a catalog or monorepo, give each changed component an H3 under the release heading. Omit components without reader-visible changes. List a change that affects several components once under `### Shared` and name the affected components.
+
+For a single-component project, keep a short list flat. If it gets hard to scan, group entries under headings such as `### Bug fixes`.
+
+Alphabetize bullets within each group or flat list.
 
 ## Examples
 
@@ -49,7 +55,19 @@ Suppose a pull request adds title search for saved reports, fixes CSV export dro
 - Fixed `reports export` dropping the final row of CSV output.
 ```
 
-These examples show the intended shape, including release-action entries from the existing changelog contract.
+In an actions catalog, the same release can cover several actions. Only the actions with changes appear below the unreleased heading.
+
+```md
+### `setup-bun`
+
+- Added support for major versions in `.bun-version`.
+
+### `setup-codex`
+
+- Fixed a missing error message when installation fails.
+```
+
+Here are more examples of individual entries.
 
 ```md
 - Added component testing guidance to `$tanaab-vue-advisor`.
@@ -61,4 +79,4 @@ These examples show the intended shape, including release-action entries from th
 
 ## Verification
 
-Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Check the order, formatting and links. Look for omissions and duplicate outcomes. Combine fragmented entries about the same change and remove details that don’t help readers. Confirm that previous releases and the machine-readable heading are intact.
+Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Check grouping, order, formatting and links. Look for omissions and duplicate outcomes. Combine fragmented entries about the same change and remove details that don’t help readers. Confirm that previous releases and the machine-readable heading are intact.

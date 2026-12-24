@@ -82,11 +82,11 @@ Use the host’s primary output API for results and the registrar’s logger for
 
 ### Distribution
 
-Publish native OpenClaw plugins to [both npm and ClawHub](../standards/releases.md#destinations). Follow [Configure npm releases](./release-npm-package.md) for the npm jobs and trusted publisher. Use separate jobs from the same release commit, as in [Agent System’s release workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/.github/workflows/release.yml). A package that also supports Codex uses the same npm job.
+Publish native OpenClaw plugins to both npm and ClawHub. Follow [Configure npm releases](./release-npm-package.md) for the npm jobs and trusted publisher. Use separate jobs from the same release commit, as in [Agent System’s release workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/.github/workflows/release.yml). A package that also supports Codex uses the same npm job.
 
 In `package.json`, record the supported plugin API range in `openclaw.compat.pluginApi` and the build host version in `openclaw.build.openclawVersion`. Neither comes from the plugin’s own version. Verify the ClawHub owner, plugin family, source commit and tags.
 
-Each job can pack independently with lifecycle scripts disabled. Compare both packages against the same version and runtime contract. Scope credentials to each publisher. If delivery fails, [recover only the missing work](../standards/releases.md#delivery-and-recovery).
+Each job can pack independently with lifecycle scripts disabled. Compare both packages against the same version and runtime contract. Scope credentials to each publisher. If a job fails, check the published version and tags at that destination. Retry only missing work from the original commit. Leave successful publications alone.
 
 ## Examples
 
@@ -107,7 +107,9 @@ If development loads `./index.ts` and users load `./dist/index.js`, put the path
 
 Add this job beside the [npm release job](./release-npm-package.md#release-job) under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt) with both destinations selected.
 
-Use the actual ClawHub handle and a GitHub Actions secret with publishing access to that owner. Pass the secret only to the live step. The example uses `tanaab` and `CLAWHUB_TOKEN`. The [publisher](https://github.com/tanaabased/actions/tree/main/publish-clawhub) derives the source commit and tags from the release event.
+Use the actual ClawHub handle and a GitHub Actions secret with publishing access to that owner. Pass the secret only to the live step. The example uses `tanaab` and `CLAWHUB_TOKEN`.
+
+With `tags` omitted, the [ClawHub publisher](https://github.com/tanaabased/actions/tree/main/publish-clawhub) needs `contents: read` to look up the GitHub release status. Check its behavior against [all three release statuses](../standards/releases.md#github-releases). Flag any publisher that moves `edge` for a regular non-Latest release.
 
 This example builds a versioned plugin. Use the same manifest stamping, build and `check:tarball` script in the npm job. The script takes an archive path, extracts it outside the checkout and checks the [installed entries](#installed-entries). Omit the manifest stamp when the plugin declares no version.
 

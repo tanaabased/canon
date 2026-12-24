@@ -27,7 +27,7 @@ For a new name on npm, a maintainer can [stage the first candidate](https://docs
 
 ## Steps
 
-1. Select the publishable package and check its [manifest](#inventory). Confirm the [version strategy and destinations](../standards/releases.md) before automating a workspace release.
+1. Select the publishable package and check its [manifest](#inventory). Confirm the [project version and destinations](../standards/releases.md) before automating a workspace release.
 2. Use the [release job](#release-job) for a published GitHub Release and the [rehearsal job](#pull-request-rehearsal) for pull requests. Both sections link to the full workflow templates. Follow the template instructions for the selected destinations.
 3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve gates, other destinations and filenames required by callers or trusted publishers. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
 4. Rehearse on a pull request. Put the approved workflow in the GitHub repository before connecting it on npm. A release event isn't needed to save the connection.
@@ -56,10 +56,10 @@ Use the selected package directory unless another target was specified. Reuse it
 
 ## Rules
 
-- Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Preserve third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
+- Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Use `@tanaab` for new Tanaab packages. Preserve existing package names and third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
 - Stamp before building generated files. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside npm preparation.
-- For workspaces, prepare each publishable package at its own root using its assigned version. Inspect and exercise each tarball separately. Keep explicit workspace orchestration.
-- Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. Outside a GitHub release event, `publish-npm` falls back to the version suffix. Prereleases go to `edge` and other versions go to `latest`. Preserve equivalent tooling and intentional exceptions.
+- For workspaces, select packages explicitly in the workflow. Prepare each at its own root using the same project version. Inspect and exercise each tarball separately.
+- Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. A regular non-Latest release must leave `latest` and `edge` unchanged. Check the selected publisher before relying on that behavior. Outside a GitHub release event, `publish-npm` falls back to the version suffix. It selects `edge` for prerelease versions and `latest` otherwise. Check that fallback against the intended channels before publishing.
 - If delivery fails, check the package version and channel state before retrying. If only the tag update failed, repair that tag with authorization. Never republish an existing version.
 
 ## Examples
@@ -187,4 +187,4 @@ Inspect the packed manifest, name, version, dependencies, exports, binaries, req
 
 Check the [trusted publisher settings](#trusted-publisher) against the actual owner, repository and workflow filename. A local import proves the package loads. A successful rehearsal also proves the publisher accepted the candidate in dry-run mode. Neither proves registry authorization.
 
-Use evidence from an approved release to confirm the published version and distribution tags. Check the [channel table](../standards/releases.md#channels) for Latest, regular non-Latest and prerelease cases. Report unavailable settings or missing live results as unverified. Never trigger publication solely to verify setup.
+Use evidence from an approved release to confirm the published version and distribution tags. Check the [GitHub release table](../standards/releases.md#github-releases) for Latest, regular non-Latest and prerelease cases. Report unavailable settings or missing live results as unverified. Never trigger publication solely to verify setup.

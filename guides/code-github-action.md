@@ -100,7 +100,9 @@ Use the action’s package unless another target directory was specified. Skip s
 
 ### Distribution
 
-- For public actions, advance the matching major tag after a compatible stable release. For example, `v1` should resolve to the same prepared commit as `v1.2.3`. Keep older majors intact. Avoid moving stable aliases for prereleases. A catalog moves one alias for all its actions. With [immutable releases](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases), keep the movable alias separate from the release tag.
+- Distribute the action through Git tags. Publish to npm only if the project also ships a separate package.
+- For public actions, scope rolling tags to the release’s major. A compatible `stable` release such as `v1.2.3` advances `v1` and `v1-edge` to the same prepared commit. A prerelease advances only `v1-edge`. Other releases leave both tags unchanged unless the release owner explicitly selects a major-specific tag for a compatible maintenance fix. A catalog shares these tags across its actions.
+- With [immutable releases](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases), keep the movable alias separate from the release tag.
 - For [Marketplace publication](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace), use a public repository with one root metadata file, an available action name and a caller-ready README. Check the publisher agreement and select the listing and category when publishing the release. Nested actions don't get individual listings.
 
 ## Examples
@@ -256,4 +258,4 @@ bun run build
 git status --short -- measure-title/dist/
 ```
 
-- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. For public actions, check that only a compatible stable release advances the major tag. Report any mismatch to the release owner.
+- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. For public actions, verify the intended `stable` and `edge` tags and check that other majors stayed put. Report any mismatch to the release owner.

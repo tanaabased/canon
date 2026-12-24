@@ -66,12 +66,12 @@ Use an advisor’s `review` mode for one kind of artifact. Use [`$tanaab-project
 
 These are the common files for a Canon skill. Add supporting resources as the task requires.
 
-| File                                                 | Scope   | Purpose                                                                       |
-| ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| `README.md`                                          | Skill   | Invocation and supported modes.                                               |
-| `agents/openai.yaml`                                 | Skill   | Codex presentation and invocation.                                            |
-| `SKILL.md`                                           | Skill   | Instructions, metadata and OpenClaw settings.                                 |
-| [`CHANGELOG.md`](../templates/CHANGELOG.md.mtpl.txt) | Project | Shared release history for the project’s skills when using `prepare-release`. |
+| File                                                 | Scope   | Purpose                                          |
+| ---------------------------------------------------- | ------- | ------------------------------------------------ |
+| `README.md`                                          | Skill   | Invocation and supported modes.                  |
+| `agents/openai.yaml`                                 | Skill   | Codex presentation and invocation.               |
+| `SKILL.md`                                           | Skill   | Instructions, metadata and OpenClaw settings.    |
+| [`CHANGELOG.md`](../templates/CHANGELOG.md.mtpl.txt) | Project | Shared release history for the project’s skills. |
 
 ## Guided template processing
 

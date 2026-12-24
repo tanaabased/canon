@@ -78,7 +78,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 - Run project scripts and test suites.
 - Build and bundle applications for their target runtimes.
 
-Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or npm tooling require it. The root `.bun-version` and `.node-version` files are the source of truth for runtime versions in development and CI.
+Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm` tooling require it. The root `.bun-version` and `.node-version` files are the source of truth for runtime versions in development and CI.
 
 ## Languages
 
@@ -113,12 +113,12 @@ Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or npm t
 
 <!-- canon-section: inventory -->
 
-| Tool                                                                                              | Use                                                                               |
-| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [ESLint](https://eslint.org/)                                                                     | Lint JavaScript and TypeScript.                                                   |
-| [Prettier](https://prettier.io/)                                                                  | Format source files independently of linting.                                     |
-| [ShellCheck](https://www.shellcheck.net/)                                                         | Lint [Bash and sh scripts](../guides/code-shell-cli.md).                          |
-| [TypeScript compiler](https://www.typescriptlang.org/docs/handbook/compiler-options.html) (`tsc`) | Check TypeScript and any JavaScript included in the project’s type configuration. |
+| Tool                                                                        | Use                                                                               |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`eslint`](https://eslint.org/)                                             | Lint JavaScript and TypeScript.                                                   |
+| [`prettier`](https://prettier.io/)                                          | Format source files independently of linting.                                     |
+| [`shellcheck`](https://www.shellcheck.net/)                                 | Lint [Bash and sh scripts](../guides/code-shell-cli.md).                          |
+| [`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html) | Check TypeScript and any JavaScript included in the project’s type configuration. |
 
 ## Libraries
 

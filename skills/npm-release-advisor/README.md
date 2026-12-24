@@ -16,7 +16,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 <p align="center">
   <a href="https://github.com/tanaabased/canon/releases/latest"><img src="https://img.shields.io/github/v/release/tanaabased/canon?label=STABLE&amp;color=blue" alt="Latest stable Canon release" /></a>
-  <a href="https://github.com/tanaabased/canon/releases"><img src="https://img.shields.io/github/v/release/tanaabased/canon?include_prereleases&amp;sort=date&amp;label=EDGE&amp;color=blue" alt="Latest Canon release including prereleases" /></a>
+  <a href="https://github.com/tanaabased/canon/releases"><img src="https://img.shields.io/npm/v/@tanaab/canon/edge?label=EDGE&amp;color=blue" alt="Canon edge version on npm" /></a>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@ npm Release Advisor helps maintainers set up and review the path from a GitHub R
 
 - [Prepare and test the archive](./guides/npm-release.md#verification) that the workflow will publish.
 - [Configure trusted publishing](./guides/npm-release.md#trusted-publisher) for the right repository and workflow.
-- [Check which channel moves](./standards/releases.md#channels) when a release is published.
+- [Check which channels move](./standards/releases.md#github-releases) when a release is published.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 

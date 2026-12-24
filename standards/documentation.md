@@ -77,7 +77,7 @@ Write for people by default. Use these common cases as a starting point and adap
 
 - **Keep the common path clear.** If a narrow case needs its own setup or more than one short bullet, put the walkthrough in the owning component’s `examples/` directory. When in doubt, move the detail there.
 - **Link from the point of use.** Link to the example from the relevant step or setting. Keep essential warnings before the action, even when the risk is rare.
-- **Make it work by hand.** Show the starting conditions, steps, expected result and any cleanup. When the same walkthrough can reliably test the installed product, use a [Leia scenario](../guides/test-leia-scenario.md) so readers and tests follow the same instructions.
+- **Make it work by hand.** Show the starting conditions, steps, expected result and any cleanup. When the same walkthrough can reliably test the installed product, use a [`leia` scenario](../guides/test-leia-scenario.md) so readers and tests follow the same instructions.
 
 For example, state which configuration source wins in the reference. Link from that rule to a worked example of diagnosing conflicting values across three environments.
 

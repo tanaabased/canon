@@ -36,12 +36,12 @@ These are our most common uses. You can also use GitHub Actions for other tasks.
 
 Prefer our own actions when they support the required runner, inputs and host. Use upstream actions for other steps.
 
-| Action                                                                  | Use                                                                         |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [`tanaabased/actions`](https://github.com/tanaabased/actions)           | Set up runtimes, run Leia scenarios, prepare releases and publish packages. |
-| [`actions/cache`](https://github.com/actions/cache)                     | Reuse expensive build outputs between runs.                                 |
-| [`actions/checkout`](https://github.com/actions/checkout)               | Check out the revision the job must test or publish.                        |
-| [`actions/upload-artifact`](https://github.com/actions/upload-artifact) | Keep diagnostics from failed checks.                                        |
+| Action                                                                  | Use                                                                           |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [`tanaabased/actions`](https://github.com/tanaabased/actions)           | Set up runtimes, run `leia` scenarios, prepare releases and publish packages. |
+| [`actions/cache`](https://github.com/actions/cache)                     | Reuse expensive build outputs between runs.                                   |
+| [`actions/checkout`](https://github.com/actions/checkout)               | Check out the revision the job must test or publish.                          |
+| [`actions/upload-artifact`](https://github.com/actions/upload-artifact) | Keep diagnostics from failed checks.                                          |
 
 ### Integrations
 
@@ -65,4 +65,4 @@ Connect deployment services to GitHub so reviewers can see results on the pull r
 - **Use what the project uses.** Run the project’s scripts and read its configuration and runtime version files instead of maintaining separate copies in CI.
 - **Test what changed.** Run the smallest set of tests that reliably covers the change and its dependencies. If you can’t determine that set, run the full suite. Always run required checks.
 - **Test what ships.** Test the [production build or distribution package](./testing.md#consumer-runtime) when behavior depends on packaging, installation or the user’s runtime.
-- **Don’t repeat yourself.** Reuse passing results while the relevant inputs stay the same. Release jobs verify [the artifacts they publish](./releases.md#delivery-and-recovery) without repeating source checks that already passed for the approved revision.
+- **Don’t repeat yourself.** Reuse passing results while the relevant inputs stay the same. Release jobs verify [the artifacts they publish](./releases.md#delivery) without repeating source checks that already passed for the approved revision.

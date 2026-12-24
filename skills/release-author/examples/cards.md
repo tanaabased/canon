@@ -9,7 +9,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > **Ready to draft** · `example/reports` · `main` at `a31c490`
 >
 > - **Version** · `v1.4.2` → `v1.5.0` for the new CSV export.
-> - **Status** · Regular non-Latest as requested. Only `edge` would move.
+> - **Status** · Regular non-Latest as requested. Neither `stable` nor `edge` should move.
 > - **Evidence** · The changelog covers the export, the tag is available and release tests passed at `a31c490`.
 >
 > No changes made.
@@ -32,7 +32,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > **Proposed draft** · `example/reports` · `main` at `a31c490`
 >
 > - **Version** · `v1.4.2` → `v1.5.0` for CSV export. The tag is available and release tests passed.
-> - **Status** · Regular non-Latest. Publishing would update `edge` only.
+> - **Status** · Regular non-Latest. Both channels should stay put.
 >
 > ### Release notes
 >
@@ -47,7 +47,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > [v1.5.0](https://github.com/example/reports/releases/12345) · `example/reports` · `main` at `a31c490`
 >
 > - Verified the draft flag, title, tag, branch, prerelease setting and body.
-> - Intended status is regular non-Latest. Publishing would update `edge` only.
+> - Intended status is regular non-Latest. Both channels should stay put.
 >
 > Review the notes and confirm the target is still `a31c490` before publishing.
 
@@ -58,7 +58,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > [v1.5.0](https://github.com/example/reports/releases/tag/v1.5.0) · `example/reports` · `main` at `a31c490`
 >
 > - Verified the tag commit and regular non-Latest status.
-> - The npm job is running. The `edge` update is unverified.
+> - The npm job is running. We haven’t verified that `latest` and `edge` stayed put.
 
 ## Incomplete
 

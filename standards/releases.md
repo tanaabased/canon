@@ -14,56 +14,80 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-A release must deliver the revision and version the publisher approved.
+This is how we version and distribute software at Tanaab.
 
-- **Approval.** Choose the [version and revision](#versions-and-approval) and distinguish a draft from permission to publish.
-- **Distribution.** Map published status to [channels](#channels) and each product to its [destinations](#destinations).
-- **Recovery.** Verify [delivery](#delivery-and-recovery) separately at each destination before retrying.
+- **GitHub Releases.** [Publishing a release](#github-releases) starts deployment.
+- **Channels.** See how [`stable` and `edge`](#channels) reach users.
+- **Versioning.** Choose a [version and tag](#versioning) that reflect the impact of the changes.
+- **Cadence.** Decide [when to ship](#cadence) a fix, feature or breaking change.
+- **Delivery.** [Publish independently](#delivery) to each destination.
 
-These decisions apply to release authors, workflows and publishers, including projects that publish several packages or serve multiple hosts.
+These decisions apply to every [release](../definitions/release.md) of a Tanaab [project](../definitions/project.md).
 
-## Versions and approval
-
-<!-- canon-section: rules -->
-
-- **Version the change.** Use Semantic Versioning as a guide. Favor a patch for fixes, a minor for meaningful additions and a major for breaking changes. Honor an explicit valid version. Use `v<semver>` for GitHub tags and titles and the unprefixed version in packages. Never invent a prerelease suffix.
-- **Identify what ships.** Use the default branch unless another target is specified. For multiple packages, establish which ones ship, whether versions are shared or independent and how tags identify them. A private workspace root does not determine their versions.
-- **Separate readiness from approval.** Assess readiness without writing. Identify the revision inspected and report missing or stale evidence. Prepare a draft by default. Publishing the reviewed GitHub Release authorizes deployment through `release.published` unless the project defines another gate.
-
-## Channels
-
-<!-- canon-section: rules -->
-
-**Publish by status.** A version suffix suggests a default when drafting. It never overrides an explicit status or selects the npm channel for a published GitHub Release. Default to GitHub prerelease for a prerelease version and regular Latest otherwise. A prerelease cannot be Latest.
-
-| GitHub status       | npm distribution                    | Example                                  |
-| ------------------- | ----------------------------------- | ---------------------------------------- |
-| Regular Latest      | Update `latest` and normally `edge` | `v2.0.0-beta.1` explicitly marked Latest |
-| Regular, non-Latest | Update only `edge`                  | `v1.9.3` published without Latest        |
-| Prerelease          | Update only `edge`                  | `v2.0.0` marked as a prerelease          |
-
-Apply this mapping even on the first release. An edge-only release leaves the default installation channel `latest` unchanged, even when unset. Honor documented custom channel names and sync settings.
-
-## Destinations
+## GitHub Releases
 
 <!-- canon-section: inventory -->
 
-Choose the default destinations for each package. One GitHub Release can approve delivery to several destinations.
+Publishing a GitHub Release triggers deployment. Use [`$tanaab-release-author`](../skills/release-author/README.md) or follow [Prepare a GitHub Release](../guides/release-preparation.md).
 
-| Product                                    | Use                                                                                         | Skills                                                                                             | Guides                                                                          |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Published JavaScript or TypeScript package | Publish Tanaab packages to npm under `@tanaab`.                                             | <ul><li>[`$tanaab-npm-release-advisor`](../skills/npm-release-advisor/README.md)</li></ul>         | <ul><li>[Configure npm releases](../guides/release-npm-package.md)</li></ul>    |
-| Codex plugin                               | Publish to npm only. Preserve documented archive exceptions.                                | <ul><li>[`$tanaab-codex-plugin-advisor`](../skills/codex-plugin-advisor/README.md)</li></ul>       | <ul><li>[Build a Codex plugin](../guides/code-codex-plugin.md)</li></ul>        |
-| Native OpenClaw plugin                     | Publish to npm and ClawHub.                                                                 | <ul><li>[`$tanaab-openclaw-plugin-advisor`](../skills/openclaw-plugin-advisor/README.md)</li></ul> | <ul><li>[Build an OpenClaw plugin](../guides/code-openclaw-plugin.md)</li></ul> |
-| GitHub Action                              | Use repository tags and optionally Marketplace. Publish to npm only for a separate package. | <ul><li>[`$tanaab-github-action-advisor`](../skills/github-action-advisor/README.md)</li></ul>     | <ul><li>[Build a GitHub Action](../guides/code-github-action.md)</li></ul>      |
-| Committed release files and updated refs   | Synchronize the repository independently of registry publication.                           | <ul><li>[`$tanaab-release-author`](../skills/release-author/README.md)</li></ul>                   | <ul><li>[Prepare a GitHub Release](../guides/release-preparation.md)</li></ul>  |
+The published GitHub release status determines which [channels](#channels) move.
 
-For one package supporting both plugin hosts, publish once to npm and once to ClawHub. Preserve each host’s native identity. Document exceptions with the installation path they serve.
+| GitHub release | `stable`        | `edge`          |
+| -------------- | --------------- | --------------- |
+| Latest         | Update          | Update          |
+| Prerelease     | Leave unchanged | Update          |
+| Other release  | Leave unchanged | Leave unchanged |
 
-## Delivery and recovery
+“Other release” means a regular release without Latest, such as a maintenance fix for an older major version.
+
+## Channels
+
+<!-- canon-section: inventory -->
+
+We generally ship from one line of development through two channels.
+
+- **`stable`.** The default for most users. It tracks the release we recommend for general use.
+- **`edge`.** For users who want to try changes sooner. It receives every prerelease and every release that goes to `stable`.
+
+Each destination applies the [GitHub release policy](#github-releases) to the channels it supports. Here’s how our common destinations implement them.
+
+| Destination                                                    | `stable` | `edge`    | Mechanism                            |
+| -------------------------------------------------------------- | -------- | --------- | ------------------------------------ |
+| [ClawHub](../guides/code-openclaw-plugin.md#distribution)      | `latest` | `edge`    | Registry tags                        |
+| [GitHub Actions](../guides/code-github-action.md#distribution) | `v1`     | `v1-edge` | Rolling `git` tags per major version |
+| [`npm`](../guides/release-npm-package.md)                      | `latest` | `edge`    | Distribution tags (`dist-tags`)      |
+
+## Versioning
 
 <!-- canon-section: rules -->
 
-- **Build from the approved commit.** Each destination builds independently from the original release commit, even if a tag moves. Align versions, manifests, runtime entries, contents and compatibility. Registry names and host IDs may differ.
-- **Publish what passed.** Rehearse preparation and native dry runs on pull requests without publication credentials or external writes. Each archive publisher must publish the exact artifact it validated in its release job.
-- **Recover each destination independently.** Each destination owns its credentials, verification and retries. Distinguish rehearsal, publication, installation and activation. Check what succeeded and recover only missing work from the original commit. A failed job may already have published the package.
+- **One project, one version, one changelog.** Components in a catalog or monorepo share the project’s release version and a single `CHANGELOG.md` at the repository root.
+- **Version by impact.** Use [Semantic Versioning](https://semver.org/) as a guide. Prefer a patch for fixes, a minor for features and a major for breaking changes.
+- **Keep versions consistent.** Prefix `git` tags and release titles with `v`, as in `v2.1.0`. Keep the bare version `2.1.0` in `package.json`.
+- **Choose release status explicitly.** Prereleases generally carry a suffix such as `-beta.1` and Latest releases generally omit it. The [GitHub release status](#github-releases) determines distribution regardless of the version string.
+
+## Cadence
+
+<!-- canon-section: rules -->
+
+- **Ship fixes quickly.** Release meaningful fixes as soon as they’re ready, even if the next feature needs more time.
+- **Ship useful increments.** Release features when users can accomplish something new without waiting for the next release.
+- **Give breaking changes room.** Time a major release around a clear migration path and the readiness of affected projects.
+- **Use `edge` early.** Ship to `edge` when real-world feedback would help. A release can go straight to `stable`.
+
+## Delivery
+
+<!-- canon-section: rules -->
+
+- **Release from the default branch.** Use the project’s configured default branch, almost always `main`.
+- **One destination, one job.** Keep [publishing jobs](../guides/ci-github-workflow.md#release-composition) independent in `release.yml` so a failure or retry affects only that destination.
+- **Release what’s ready.** CI rehearses the release before merge. Deployment verifies the artifacts it publishes without repeating checks that already passed for the same revision.
+- **Publish the same release everywhere.** Build from the same commit and keep version metadata consistent across destinations.
+- **Tell users what changed.** Use the relevant [changelog entries](../guides/docs-changelog.md#select-the-changes) as the GitHub release notes.
+
+## Exceptions
+
+<!-- canon-section: exceptions -->
+
+- **Maintain older releases.** Use a maintenance branch or an earlier revision when supporting an older version.
+- **Preserve major-version compatibility.** For a compatible maintenance fix, a maintainer can explicitly advance a major-specific GitHub Actions tag such as `v1`. Leave unrelated tags unchanged. Prereleases never move a `stable` tag.

@@ -57,7 +57,7 @@ If the reminder is missing, check whether your host allows prompt modification (
 
 ## Versions and upgrades
 
-For either npm installation, append `@edge` or `@<version>` to `npm:@tanaab/canon` to select a prerelease or fixed version. In Codex, rerun the installation command with the desired selector to upgrade. Cache synchronization does not upgrade a published package. For OpenClaw, follow the [plugin update instructions](https://docs.openclaw.ai/tools/plugin).
+For either `npm` installation, append `@edge` to `npm:@tanaab/canon` to follow the `edge` channel or `@<version>` to pin a version. The `edge` and `latest` tags can point to the same release. In Codex, rerun the installation command with the desired selector to upgrade. Cache synchronization does not upgrade a published package. For OpenClaw, follow the [plugin update instructions](https://docs.openclaw.ai/tools/plugin).
 
 ## Install from source
 
