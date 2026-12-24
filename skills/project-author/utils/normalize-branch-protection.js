@@ -27,15 +27,17 @@ function normalizedCheck(value) {
   }
 
   return {
-    app_id: value?.app_id ?? null,
+    app_id: value?.app_id === -1 ? null : (value?.app_id ?? null),
     context: String(value?.context ?? ''),
   };
 }
 
 function normalizedChecks(statusChecks) {
-  const values = statusChecks?.checks ?? statusChecks?.contexts ?? [];
-  return values
-    .map(normalizedCheck)
+  const checks = (statusChecks.checks ?? []).map(normalizedCheck);
+  for (const context of statusChecks.contexts ?? []) {
+    if (!checks.some((check) => check.context === context)) checks.push(normalizedCheck(context));
+  }
+  return checks
     .filter((value) => value.context)
     .sort((left, right) => {
       const leftKey = `${left.context}:${left.app_id ?? ''}`;

@@ -129,10 +129,6 @@ publish-clawhub:
       uses: tanaabased/actions/setup-bun@v1
     - name: Install dependencies
       run: bun install --frozen-lockfile --ignore-scripts
-    - name: Validate source
-      run: |
-        bun run lint
-        bun run test
     - name: Prepare release
       uses: tanaabased/actions/prepare-release@v1
       with:
@@ -171,7 +167,7 @@ publish-clawhub:
 
 ### ClawHub rehearsal
 
-Add this job beside the [npm rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/release-tests.yml.mtpl.txt) with both destinations selected. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
+Add this job beside the [npm rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both destinations selected. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
 
 ```yaml
 publish-clawhub:
@@ -191,10 +187,6 @@ publish-clawhub:
       uses: tanaabased/actions/setup-bun@v1
     - name: Install dependencies
       run: bun install --frozen-lockfile --ignore-scripts
-    - name: Validate source
-      run: |
-        bun run lint
-        bun run test
     - name: Prepare release
       uses: tanaabased/actions/prepare-release@v1
       with:

@@ -106,7 +106,6 @@ export function createRemote(overrides = {}) {
     failTopics: false,
     ignoreTopics: false,
     invitations: [],
-    mainExists: true,
     ownerType: 'Organization',
     permission: { permission: 'write', role_name: 'write' },
     protection: protectionResponse(),
@@ -128,7 +127,6 @@ export function createRemote(overrides = {}) {
     if (args[0] === 'repo' && args[1] === 'create') {
       const defaultBranch = remote.creationDefaultBranch;
       remote.exists = true;
-      remote.mainExists = defaultBranch === 'main';
       remote.branches = [{ name: defaultBranch }];
       remote.repository = canonicalRepository({
         default_branch: defaultBranch,
@@ -173,8 +171,13 @@ export function createRemote(overrides = {}) {
       }
       return success({ names: remote.topics });
     }
-    if (endpoint === `/repos/${TARGET}/branches/main`) {
-      return remote.mainExists ? success({ name: 'main' }) : failure(404, 'Not Found');
+    const branchPath = `/repos/${TARGET}/branches/${encodeURIComponent(remote.repository.default_branch)}`;
+    const branch = remote.branches.find(
+      ({ name }) => endpoint === `/repos/${TARGET}/branches/${encodeURIComponent(name)}`,
+    );
+    if (branch) return success(branch);
+    if (endpoint === branchPath || endpoint === `/repos/${TARGET}/branches/main`) {
+      return failure(404, 'Not Found');
     }
     if (endpoint === `/repos/${TARGET}/branches?per_page=100`) {
       return success(remote.branches);
@@ -201,7 +204,7 @@ export function createRemote(overrides = {}) {
       }
       return success({ permission: body.permission });
     }
-    if (endpoint === `/repos/${TARGET}/branches/main/protection`) {
+    if (endpoint === `${branchPath}/protection`) {
       if (method === 'GET') {
         return remote.protection ? success(remote.protection) : failure(404, 'Not Found');
       }
@@ -214,22 +217,17 @@ export function createRemote(overrides = {}) {
       );
       return success(remote.protection);
     }
-    if (
-      endpoint === `/repos/${TARGET}/branches/main/protection/required_signatures` &&
-      method === 'DELETE'
-    ) {
+    if (endpoint === `${branchPath}/protection/required_signatures` && method === 'DELETE') {
       remote.protection.required_signatures = { enabled: false };
       return success();
     }
     if (endpoint === `/repos/${TARGET}/contents/README.md` && method === 'PUT') {
       const defaultBranch = remote.emptyInitializationBranch;
-      remote.mainExists = defaultBranch === 'main';
       remote.branches = [{ name: defaultBranch }];
       remote.repository.default_branch = defaultBranch;
       return success({ content: { path: 'README.md' } });
     }
-    if (endpoint === `/repos/${TARGET}/branches/master/rename` && method === 'POST') {
-      remote.mainExists = true;
+    if (endpoint === `${branchPath}/rename` && method === 'POST') {
       remote.branches = [{ name: 'main' }];
       remote.repository.default_branch = 'main';
       return success({ name: 'main' });

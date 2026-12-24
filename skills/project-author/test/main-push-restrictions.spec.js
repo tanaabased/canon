@@ -82,7 +82,6 @@ describe('project-author main push restrictions', () => {
           exists,
           ownerType,
           branches: [],
-          mainExists: false,
           protection: null,
           repository: canonicalRepository({ owner: { type: ownerType }, has_wiki: true }),
         });

@@ -1,4 +1,4 @@
-# model-template: release-tests.yml.mtpl.txt
+# model-template: pr-release-tests.yml.mtpl.txt
 # model-template-partials: {% fill a YAML list with release-package-steps.yml.mtpl.txt once per selected job in order. Choose at least one destination from the package's release policy. %}
 # model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 

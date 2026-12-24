@@ -34,39 +34,49 @@ Identify the event, the revision to check out and the result someone relies on. 
 
 ### Workflow files
 
-Use `.github/workflows/`. Give independent gates separate files when their commands, runners, matrices, failure owners or required checks differ. Combine checks that run and fail together under one owner and status. Preserve names bound to repository rules until those rules can change with them.
+Put workflows in `.github/workflows/`. Name PR checks `pr-*.yml` and test suites `pr-<concern>-tests.yml`. Give each required check a stable name. Coordinate renames with the repository rules that require those checks.
+
+Combine checks that run and fail together under one owner and status. Give independent gates separate files when their commands, runners, matrices, failure owners or required checks differ. For example, separate PR rehearsals from publishing so you don’t need to switch credentials or guard every publishing step with an event check.
 
 | Typical file             | Result                                                              |
 | ------------------------ | ------------------------------------------------------------------- |
 | `pr-linter.yml`          | Lint, formatting and applicable static checks                       |
-| `pr-unit-tests.yml`      | Unit tests on the supported platforms                               |
+| `pr-unit-tests.yml`      | Unit tests                                                          |
 | `pr-component-tests.yml` | Independently gated component behavior                              |
 | `pr-examples-tests.yml`  | Leia scenarios against the installed product                        |
 | `pr-build-checks.yml`    | A production build or an extracted package check                    |
-| `release-tests.yml`      | A pull request rehearsal of release preparation and native dry runs |
+| `pr-release-tests.yml`   | A pull request rehearsal of release preparation and native dry runs |
 | `release.yml`            | Publication from a published release                                |
 
-Choose files for the results the project needs. An additional gate can have its own descriptive name. Keep existing filenames that callers or trusted publishers depend on.
+Choose files for the results the project needs. Name other automation after its task, e.g. `gha-fixture-cleanup.yml`. Keep existing filenames that callers or trusted publishers depend on.
 
 ### Events and permissions
 
-- Use the normal event or a rerun when it serves the task. Reserve `workflow_dispatch` for a named operator task such as recovery. Validate its inputs and trusted ref. Decide whether overlapping runs should queue or cancel.
-- Give each job only the permissions it needs. Expose credentials only to the steps that need them. Keep untrusted pull request code and artifacts out of privileged execution paths.
+- Trigger PR checks automatically. Cancel superseded runs when safe. Queue runs that must finish in order.
+- Run every required check on each PR revision. A check can keep the same name while running different tests for different changes.
+- A reviewer or agent can select test groups with PR labels and [`tanaabased/actions/test-discovery`](https://github.com/tanaabased/actions/tree/main/test-discovery). Reassess coverage after every push. Run the full suite if the selection is missing, empty, stale or doesn’t reliably cover the change and its dependencies.
+- Prefer the normal event or a rerun. Reserve `workflow_dispatch` for a named operator task such as recovery. Validate its inputs and trusted ref.
+- Give each job only the permissions it needs. Verify the revision before privileged work and expose credentials only to the steps that need them. Keep untrusted pull request code and artifacts out of privileged execution paths.
 - For a reusable workflow, resolve the caller’s job-level `uses` to a file at the selected revision. Confirm it accepts `workflow_call`. Match the inputs, secrets and expected outputs to that contract. Check permissions at both ends.
 - Check what happens when filters, an empty selection or a failed dependency prevent execution. A required gate needs a result that accurately reflects what ran. Never count a skipped test as passing.
 
 ### Runners and tools
 
-- Select runners and matrix entries for the platforms the project supports. Add Windows only on request or under project policy. Use a supported versioned Windows runner label.
+- Start with Ubuntu x64. Add a macOS or Windows job when a suite exercises platform behavior such as Keychain access or Windows executable lookup. A PowerShell example alone does not establish Windows support.
+- Look up the [runner’s reference label](../standards/ci.md#runners) in [GitHub’s runner images](https://github.com/actions/runner-images#available-images). Pin `runs-on` or its matrix entry to an OS version. Prefer the version matching `-latest`. For example, when `macos-latest` points to macOS 26, use `macos-26`. Test runner upgrades in a pull request before merging.
 - Prefer the [Tanaab Actions catalog](https://github.com/tanaabased/actions#readme) when the selected release supports the runner, inputs and host. Use `tanaabased/actions/<action>@v1` unless the project requires an immutable pin. Keep an upstream action when the wrapper cannot meet the contract. When testing an action under development, call the checked-out copy so the test exercises the proposed changes.
 - Compare the selected action and runtime versions with stable releases supported by the project. Verify the release notes and inputs before recommending a change. Respect deliberate pins and prerelease channels. Explain the benefit, compatibility cost and verification needed. Report unavailable evidence.
-- For JavaScript and TypeScript, prefer `setup-bun` for development and `setup-node` for Node consumers. Read runtime versions from `.bun-version` and `.node-version` at the repository root unless the job needs a deliberate pin or compatibility matrix. Run package commands in the owning package. Check what earlier steps provide first. A Bun harness launching an installed Node CLI needs both runtimes.
+- For JavaScript and TypeScript, prefer `setup-bun` for development and `setup-node` for Node consumers. Let those actions read `.bun-version` and `.node-version` from the repository root. A Bun harness launching an installed Node CLI needs both runtimes.
+- Run the owning package’s scripts. For compatibility jobs, use its `package.json` engine ranges to choose versions to test, such as the minimum supported Node.js version. Set an explicit runtime input only for a compatibility target or host requirement. Check what earlier steps provide first.
 - Keep dependency installation, caching and project checks in the caller. For Bun projects use `bun install --frozen-lockfile --ignore-scripts`. Run the project’s type check for TypeScript. Share common setup across [Leia scenarios](../examples/ci-good-leia-pr-workflow.yml.md) and isolate each scenario’s credentials.
 - When a job rewrites tracked files, format and validate the final result before committing, syncing or pushing it.
 
 ### Release composition
 
-Use the [release policy](../standards/releases.md#destinations) to select destinations for each package. Put each publishing job in `.github/workflows/release.yml` on `release.published` and its rehearsal in `.github/workflows/release-tests.yml` on `pull_request`. Reuse equivalent workflows. Rehearse preparation and native dry runs without publication credentials.
+Use the [release policy](../standards/releases.md#destinations) to select destinations for each package. Reuse equivalent workflows.
+
+- On `pull_request`, rehearse preparation and native dry runs in `.github/workflows/pr-release-tests.yml` without publication credentials. Keep lint, type checks and tests in their own PR checks.
+- On `release.published`, publish from `.github/workflows/release.yml`. Skip source checks that already passed for the approved revision. Validate the newly prepared files and the exact archive being published.
 
 Give each destination its own job and permissions. Use names such as `publish-npm` / `Publish npm`, `publish-clawhub` / `Publish ClawHub` and `publish-repo` / `Publish repo`. Check out the event SHA with full history in each job. Match publisher permissions to the chosen authentication method.
 
@@ -74,13 +84,13 @@ Use [publish-repo](https://github.com/tanaabased/actions/blob/main/publish-repo/
 
 ## Examples
 
-### Pull request lint gate
+### Pull request checks
 
-Use the [lint and unit test examples](./ci-pull-request-checks.md#examples) when a Bun project runs those commands independently. A lint failure can then surface without waiting for the unit test matrix.
+Use the [lint](../examples/ci-good-lint-pr-workflow.yml.md) and [unit test](../examples/ci-good-unit-tests-pr-workflow.yml.md) workflows when a Bun project runs those commands independently. A lint failure can then surface without waiting for unit tests.
 
 ### Action test matrix
 
-An action catalog tests `setup-bun` on Ubuntu, macOS and Windows. The job checks out the branch and calls `uses: ./setup-bun` on each runner. The workflow chooses the platforms and reports failures separately. The action’s test steps supply a fixture and compare the installed version with its expected output.
+An action catalog tests `setup-bun` on Ubuntu, macOS and Windows because each runner must install and launch a different native binary. The job checks out the branch and calls `uses: ./setup-bun` on each runner. The workflow chooses the platforms and reports failures separately. The action’s test steps supply a fixture and compare the installed version with its expected output.
 
 ### Homebrew dependencies
 
@@ -121,9 +131,10 @@ Checking out a release tag in a publication job can pick up a later commit if re
 ## Verification
 
 1. Parse each changed workflow and run the project’s workflow checks. Inspect the resulting jobs, permissions, output names and artifact paths. A text comparison alone can miss a changed condition.
-2. Trace a matching event and one that should skip the work. Check each matrix result, failure path and cancellation rule against the intended gate. Compare required checks with the names the workflow produces.
-3. For publication, confirm each job starts from the same revision and the rehearsal exercises the artifact that would ship. Verify the final generated files after the last rewrite.
-4. Report local findings separately from observed runner results. If event delivery, hosted settings or runner behavior remain unverified, name the missing evidence. A dry run cannot establish successful publication.
+2. Trace a matching event and one that should skip the work. Check each matrix result, failure path and cancellation rule against the intended gate. Compare required checks with the job names GitHub reports, including matrix values.
+3. For PR checks, run the commands from a clean install and confirm they discover the intended tests. Verify that an unreliable selection runs the full suite and that the results cover the latest PR revision.
+4. For publication, confirm each job starts from the same revision and the rehearsal exercises the artifact that would ship. Verify the final generated files after the last rewrite.
+5. Report local findings separately from observed runner results. If event delivery, hosted settings or runner behavior remain unverified, name the missing evidence. A dry run cannot establish successful publication.
 
 ## Related material
 

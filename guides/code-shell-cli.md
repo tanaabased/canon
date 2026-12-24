@@ -88,7 +88,7 @@ For [multiple commands](./code-cli-output.md#multiple-commands), check routing a
 
 ### GitHub Actions
 
-For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Put the shipped entrypoint on `PATH`. Add a Windows runner only when requested by the user or repository policy, using a supported versioned label. A PowerShell command alone doesn't require Windows CI.
+For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Put the shipped entrypoint on `PATH`. Add a Windows runner when behavior depends on Windows, such as reading the registry, or when the project requires it. A PowerShell command alone doesn't require Windows CI.
 
 ## Examples
 
@@ -121,7 +121,7 @@ test -n "$(./dist/my-script.sh --version)"
 - Check that failures explain what to do and reject invalid or destructive targets before acting.
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
 - When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
-- Confirm PowerShell coverage remains portable or opportunistic unless Windows CI was explicitly requested; if requested, confirm the workflow uses a versioned Windows runner label rather than `windows-latest`.
+- Verify Windows-specific behavior on a pinned Windows runner. Run portable PowerShell checks with `pwsh` on the existing runner.
 
 When PowerShell is available, parse the changed script and run `PSScriptAnalyzer` if the project uses it. Exercise `-Help`, `-Version`, `-Debug` and explicit overrides with `pwsh -NoProfile`.
 

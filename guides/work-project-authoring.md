@@ -62,14 +62,18 @@ For a personal repository, skip organization settings. Only on an explicit accou
 
 ### Repository settings
 
-Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Review every change, including cleared checks, protection changes and collaborator access. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
+Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Review changes to branch protection and collaborator access. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
 
 ```sh
 # should create the agreed public repository using the About proposal below
 bun ../scripts/repository-policy.js create acme/widgets --metadata /path/to/about.json --json
 ```
 
-For an **existing** repository, use the separate command below after reviewing the diff. Only add `--initialize` to create an initial README in an empty repository or `--rename-default` to rename the default branch to `main` after agreeing on that change. Check affected clones and workflow references before a rename.
+New projects start on `main` with no named required checks. Choose which checks GitHub should require for the project. Normalization preserves existing check names and their providers.
+
+For an **existing** repository, review the diff and use the command below. It protects the current default branch, even when a separate `main` branch exists. Add `--initialize` to create an initial README in an empty repository.
+
+Use `--rename-default` only for an agreed rename to `main`. Check affected clones and workflow references first. If `main` already exists, resolve the branch choice separately.
 
 ```sh
 # should align managed settings and leave About unchanged

@@ -67,7 +67,7 @@ bun run lint
 
 The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball: [skill tools](https://github.com/tanaabased/canon/blob/main/examples/skill-tools/README.md), [CLI starters](https://github.com/tanaabased/canon/blob/main/examples/cli-templates/README.md), [Codex discovery and cache recovery](https://github.com/tanaabased/canon/blob/main/examples/codex/README.md), and [OpenClaw installation](https://github.com/tanaabased/canon/blob/main/examples/openclaw/README.md). Keep platform-dependent and host-mutating scenarios on isolated CI runners; do not run the OpenClaw scenario against your normal profile.
 
-Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](https://github.com/tanaabased/canon/blob/main/.github/workflows/release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
+Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](./.github/workflows/pr-release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
 
 Run `bun run sync` to install locked dependencies and rebuild `dist`. If dependencies are current, rebuild after editing tracked inputs with:
 
@@ -76,7 +76,7 @@ Run `bun run sync` to install locked dependencies and rebuild `dist`. If depende
 bun run build:plugin
 ```
 
-The build includes working-tree edits to tracked files and preserves the last successful output if packaging fails. Only the [release workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/release.yml) and release rehearsal use `--in-place` to modify tracked skills in disposable CI checkouts.
+The build includes working-tree edits to tracked files and preserves the last successful output if packaging fails. Use `--in-place` only in disposable CI checkouts because it modifies tracked skills.
 
 ## Codex cache
 

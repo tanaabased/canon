@@ -47,7 +47,7 @@ function responseJson(result, fallback) {
   }
 }
 
-function makeDesiredState(policy = canonicalPolicy) {
+function makeDesiredState(policy, defaultBranch = MAIN_BRANCH) {
   const collaborators = Object.fromEntries(
     policy.collaborators.map((entry) => [
       entry.username,
@@ -58,18 +58,19 @@ function makeDesiredState(policy = canonicalPolicy) {
       },
     ]),
   );
+  // main supplies the policy even when the repository uses another default branch
   const branch = policy.branches[MAIN_BRANCH];
 
   return {
     branches: {
-      [MAIN_BRANCH]: {
+      [defaultBranch]: {
         exists: true,
         protection: normalizeBranchProtection(branch.protection),
         required_signatures: Boolean(branch.required_signatures),
       },
     },
     collaborators,
-    repository: cloneJson(policy.repository),
+    repository: { ...policy.repository, default_branch: defaultBranch },
   };
 }
 
@@ -111,7 +112,7 @@ function withOwnerSupport(report, ownerType) {
       ownerType === 'Organization'
         ? []
         : [
-            'Canonical main push restrictions require an organization owner; creation and settings apply are blocked.',
+            'Default branch push restrictions require an organization owner; creation and settings apply are blocked.',
           ],
   };
 }
@@ -123,30 +124,6 @@ function requireSupportedOwner(report) {
       step: 'check-owner-support',
     });
   }
-}
-
-function branchAction({ branches, defaultBranch, mainExists }) {
-  if (mainExists) {
-    return null;
-  }
-
-  if (branches.length === 0) {
-    return {
-      type: 'initialize',
-    };
-  }
-
-  if (defaultBranch && defaultBranch !== MAIN_BRANCH) {
-    return {
-      from: defaultBranch,
-      to: MAIN_BRANCH,
-      type: 'rename-default',
-    };
-  }
-
-  return {
-    type: 'missing-main',
-  };
 }
 
 function defaultSleep(milliseconds) {
@@ -230,15 +207,23 @@ export class RepositoryPolicyClient {
     }
 
     const repository = repositoryResponse.data;
-    const mainResponse = this.request('GET', `/repos/${slug}/branches/${MAIN_BRANCH}`, undefined, {
+    const defaultBranch = repository.default_branch;
+    if (!defaultBranch) {
+      throw new RepositoryPolicyError('GitHub did not report a default branch.');
+    }
+    const branchPath = `/repos/${slug}/branches/${encodeURIComponent(defaultBranch)}`;
+    const branch = this.request('GET', branchPath, undefined, {
       allowNotFound: true,
-      step: 'inspect-main',
+      step: 'inspect-default-branch',
     });
-    const branches = mainResponse.missing
-      ? (this.request('GET', `/repos/${slug}/branches?per_page=100`, undefined, {
-          step: 'inspect-branches',
-        }).data ?? [])
-      : [mainResponse.data];
+    if (branch.missing) {
+      const { data } = this.request('GET', `/repos/${slug}/branches?per_page=100`, undefined, {
+        step: 'inspect-branches',
+      });
+      if (!Array.isArray(data) || data.length) {
+        throw new RepositoryPolicyError(`Cannot verify default branch ${defaultBranch}.`);
+      }
+    }
     const invitations =
       this.request('GET', `/repos/${slug}/invitations?per_page=100`, undefined, {
         paginate: true,
@@ -251,7 +236,6 @@ export class RepositoryPolicyClient {
         undefined,
         { paginate: true, step: 'inspect-direct-collaborators' },
       ).data ?? [];
-    const mainExists = !mainResponse.missing;
     const collaborators = {};
 
     for (const collaborator of this.policy.collaborators) {
@@ -278,16 +262,16 @@ export class RepositoryPolicyClient {
       );
     }
 
-    const protectionResponse = mainExists
-      ? this.request('GET', `/repos/${slug}/branches/${MAIN_BRANCH}/protection`, undefined, {
+    const protectionResponse = !branch.missing
+      ? this.request('GET', `${branchPath}/protection`, undefined, {
           allowNotFound: true,
-          step: 'inspect-main-protection',
+          step: 'inspect-default-protection',
         })
       : { data: null, missing: true };
     const current = {
       branches: {
-        [MAIN_BRANCH]: {
-          exists: mainExists,
+        [defaultBranch]: {
+          exists: !branch.missing,
           protection: normalizeBranchProtection(protectionResponse.data),
           required_signatures: Boolean(
             protectionResponse.data?.required_signatures?.enabled ??
@@ -298,13 +282,13 @@ export class RepositoryPolicyClient {
       collaborators,
       repository: normalizeRepositorySettings(repository, this.policy),
     };
-    const desired = makeDesiredState(this.policy);
+    const desired = makeDesiredState(this.policy, defaultBranch);
+    const checks = current.branches[defaultBranch].protection?.required_status_checks?.checks;
+    if (checks) {
+      desired.branches[defaultBranch].protection.required_status_checks.checks = cloneJson(checks);
+    }
     const changes = diffManagedValues(current, desired);
-    const action = branchAction({
-      branches,
-      defaultBranch: repository.default_branch,
-      mainExists,
-    });
+    const action = branch.missing ? { type: 'initialize' } : null;
 
     return withOwnerSupport(
       {
@@ -450,6 +434,15 @@ export class RepositoryPolicyClient {
   }
 
   renameDefaultBranch(slug, from, applied) {
+    const main = this.request('GET', `/repos/${slug}/branches/${MAIN_BRANCH}`, undefined, {
+      allowNotFound: true,
+      step: 'check-rename-target',
+    });
+    if (!main.missing) {
+      throw new RepositoryPolicyError(`Cannot rename ${from}: main already exists.`, {
+        step: 'rename-default',
+      });
+    }
     this.request(
       'POST',
       `/repos/${slug}/branches/${encodeURIComponent(from)}/rename`,
@@ -458,73 +451,6 @@ export class RepositoryPolicyClient {
     );
     applied.push(`rename-default:${from}->${MAIN_BRANCH}`);
     this.waitForMain(slug);
-  }
-
-  establishMain(slug, report, options, applied) {
-    const action = report.branch_action;
-    if (!action) {
-      return;
-    }
-
-    if (action.type === 'initialize') {
-      if (!options.initialize) {
-        throw new RepositoryPolicyError(
-          'Existing empty repository requires --initialize after approval.',
-          {
-            report,
-            step: 'initialize-main',
-          },
-        );
-      }
-
-      const repoName = slug.split('/')[1];
-      this.request(
-        'PUT',
-        `/repos/${slug}/contents/README.md`,
-        {
-          content: Buffer.from(`# ${repoName}\n`, 'utf8').toString('base64'),
-          message: 'initialize repository',
-        },
-        { step: 'initialize-main' },
-      );
-      applied.push('initialize-main');
-      const initialized = this.inspect(slug);
-      if (initialized.branch_action?.type === 'rename-default') {
-        this.renameDefaultBranch(slug, initialized.branch_action.from, applied);
-      } else if (initialized.branch_action) {
-        throw new RepositoryPolicyError(
-          'README initialization did not establish a usable default branch.',
-          {
-            report: initialized,
-            step: 'initialize-main',
-          },
-        );
-      }
-      return;
-    }
-
-    if (action.type === 'rename-default') {
-      if (!options.renameDefault) {
-        throw new RepositoryPolicyError(
-          'Default branch rename requires --rename-default after separate approval.',
-          {
-            report,
-            step: 'rename-default',
-          },
-        );
-      }
-
-      this.renameDefaultBranch(slug, action.from, applied);
-      return;
-    }
-
-    throw new RepositoryPolicyError(
-      'Repository has branches but main cannot be established automatically.',
-      {
-        report,
-        step: 'establish-main',
-      },
-    );
   }
 
   apply(slugValue, options = {}) {
@@ -538,18 +464,59 @@ export class RepositoryPolicyClient {
       });
     }
 
-    if (report.status === 'aligned') {
-      return { ...report, applied: [], operation: 'apply' };
-    }
-
     const applied = [];
-    this.establishMain(slug, report, options, applied);
-    if (report.branch_action) {
+    if (report.branch_action?.type === 'initialize') {
+      const step = `initialize-${report.current.repository.default_branch}`;
+      if (!options.initialize) {
+        throw new RepositoryPolicyError(
+          'Existing empty repository requires --initialize after approval.',
+          { report, step },
+        );
+      }
+
+      const repoName = slug.split('/')[1];
+      this.request(
+        'PUT',
+        `/repos/${slug}/contents/README.md`,
+        {
+          content: Buffer.from(`# ${repoName}\n`, 'utf8').toString('base64'),
+          message: 'initialize repository',
+        },
+        { step },
+      );
+      applied.push(step);
       report = this.inspect(slug);
+      if (report.branch_action) {
+        throw new RepositoryPolicyError(
+          'README initialization did not establish a usable default branch.',
+          { report, step },
+        );
+      }
     }
 
+    if (options.renameDefault && report.current.repository.default_branch !== MAIN_BRANCH) {
+      this.renameDefaultBranch(slug, report.current.repository.default_branch, applied);
+      report = this.inspect(slug);
+      if (report.current.repository.default_branch !== MAIN_BRANCH || report.branch_action) {
+        throw new RepositoryPolicyError(
+          'Unable to verify main as the default branch after rename.',
+          {
+            report,
+            step: 'rename-default',
+          },
+        );
+      }
+    }
+
+    if (report.status === 'aligned') {
+      return { ...report, applied, operation: 'apply' };
+    }
+
+    const defaultBranch = report.current.repository.default_branch;
     if (report.changes.some((change) => change.path.startsWith('repository.'))) {
-      this.request('PATCH', `/repos/${slug}`, this.policy.repository, {
+      const settings = { ...this.policy.repository };
+      delete settings.default_branch;
+      this.request('PATCH', `/repos/${slug}`, settings, {
         step: 'update-repository-settings',
       });
       applied.push('update-repository-settings');
@@ -587,41 +554,42 @@ export class RepositoryPolicyClient {
       report = collaboratorReport;
     }
 
-    const protectionPath = `branches.${MAIN_BRANCH}.protection`;
+    if (report.current.repository.default_branch !== defaultBranch || report.branch_action) {
+      throw new RepositoryPolicyError('Default branch changed during normalization.', { report });
+    }
+    const branchPath = `/repos/${slug}/branches/${encodeURIComponent(defaultBranch)}`;
+    const policy = this.policy.branches[MAIN_BRANCH];
+    const protectionPath = `branches.${defaultBranch}.protection`;
+    const checks = report.desired.branches[defaultBranch].protection.required_status_checks.checks;
     if (report.changes.some((change) => change.path.startsWith(protectionPath))) {
-      this.request(
-        'PUT',
-        `/repos/${slug}/branches/${MAIN_BRANCH}/protection`,
-        this.policy.branches[MAIN_BRANCH].protection,
-        {
-          step: 'update-main-protection',
-        },
-      );
-      applied.push('update-main-protection');
+      const step = `update-${defaultBranch}-protection`;
+      const protection = cloneJson(policy.protection);
+      // GITHUB can bind an omitted app ID to a recent provider. -1 keeps any provider valid.
+      protection.required_status_checks.checks = checks.map(({ context, app_id }) => ({
+        context,
+        app_id: app_id ?? -1,
+      }));
+      this.request('PUT', `${branchPath}/protection`, protection, { step });
+      applied.push(step);
     }
 
-    const signaturePath = `branches.${MAIN_BRANCH}.required_signatures`;
+    const signaturePath = `branches.${defaultBranch}.required_signatures`;
     if (report.changes.some((change) => change.path === signaturePath)) {
-      const method = this.policy.branches[MAIN_BRANCH].required_signatures ? 'POST' : 'DELETE';
-      this.request(
-        method,
-        `/repos/${slug}/branches/${MAIN_BRANCH}/protection/required_signatures`,
-        undefined,
-        {
-          step: 'update-main-signatures',
-        },
-      );
-      applied.push('update-main-signatures');
+      const method = policy.required_signatures ? 'POST' : 'DELETE';
+      const step = `update-${defaultBranch}-signatures`;
+      this.request(method, `${branchPath}/protection/required_signatures`, undefined, { step });
+      applied.push(step);
     }
 
     const verified = this.inspect(slug);
-    if (verified.status !== 'aligned') {
+    // compare against the original target so a fresh inspection can't hide lost checks
+    const changes = diffManagedValues(verified.current, report.desired);
+    if (changes.length) {
       throw new RepositoryPolicyError('Repository policy apply completed with remaining drift.', {
-        report: { ...verified, applied },
+        report: { ...verified, applied, changes, desired: report.desired, status: 'drifted' },
         step: 'verify-policy',
       });
     }
-
     return {
       ...verified,
       applied,

@@ -24,7 +24,7 @@ permissions:
 jobs:
   examples:
     name: ${{ matrix.example }}
-    runs-on: macos-26
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:

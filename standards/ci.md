@@ -1,7 +1,7 @@
 ---
 id: ci
-tags: [ci, github-actions, workflows, checks]
-status: needs-review
+tags: [ci, github-actions, workflows, checks, netlify, runners]
+status: complete
 ---
 
 <!--
@@ -14,41 +14,55 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-We use GitHub Actions to run automated checks and report whether a change meets the project’s requirements.
+These are the tools and rules we use for continuous integration at Tanaab.
 
-- **Workflows.** Choose [where checks run](#workflows) and which results need a [stable identity](#check-identity).
-- **Execution.** Set [permissions and triggers](#execution) for each job and account for [platform requirements](#runner-exceptions).
+These decisions apply to workflows, integrations and repository rules that check a [change](../definitions/change.md), deploy a [release](../definitions/release.md) or automate repository work.
 
-These decisions govern workflows and the repository rules that depend on their results. Testing defines what each check must prove.
-
-## Workflows
+## GitHub Actions
 
 <!-- canon-section: inventory -->
 
-| Choice                                                  | Use                                                                               | Skills                                                                                                                                                                                  | Guides                                                                                                                                                |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GitHub Actions                                          | Run project workflows and expose the results used by repository rules.            | <ul><li>[`$tanaab-github-workflow-advisor`](../skills/github-workflow-advisor/README.md)</li></ul>                                                                                      | <ul><li>[Write a GitHub Actions workflow](../guides/ci-github-workflow.md)</li></ul>                                                                  |
-| Pull request checks                                     | Run checks against the proposed change. Rehearse releases without publishing.     | <ul><li>[`$tanaab-github-workflow-advisor`](../skills/github-workflow-advisor/README.md)</li></ul>                                                                                      | <ul><li>[Design a pull request check](../guides/ci-pull-request-checks.md)</li></ul>                                                                  |
-| [Tanaab Actions](https://github.com/tanaabased/actions) | Prefer a maintained action when it supports the required runner, inputs and host. | <ul><li>[`$tanaab-github-workflow-advisor`](../skills/github-workflow-advisor/README.md)</li><li>[`$tanaab-github-action-advisor`](../skills/github-action-advisor/README.md)</li></ul> | <ul><li>[Write a GitHub Actions workflow](../guides/ci-github-workflow.md)</li><li>[Build a GitHub Action](../guides/code-github-action.md)</li></ul> |
-| Ubuntu and macOS                                        | Prefer both for developer tools, CLIs and plugins that support Linux and macOS.   | <ul><li>[`$tanaab-github-workflow-advisor`](../skills/github-workflow-advisor/README.md)</li></ul>                                                                                      | <ul><li>[Write a GitHub Actions workflow](../guides/ci-github-workflow.md)</li></ul>                                                                  |
+[GitHub Actions](https://github.com/features/actions) is our only CI platform. To adopt another platform, propose it in a pull request to this standard.
 
-## Check identity
+These are our most common uses. You can also use GitHub Actions for other tasks.
+
+| Use        | Purpose                                                                         | Related standard          | Example filenames                                                                            |
+| ---------- | ------------------------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| Testing    | Validate proposed changes before merging to keep the default branch releasable. | [Testing](./testing.md)   | <ul><li>`pr-linter.yml`</li><li>`pr-unit-tests.yml`</li><li>`pr-release-tests.yml`</li></ul> |
+| Deployment | Build and distribute approved releases.                                         | [Releases](./releases.md) | <ul><li>`release.yml`</li></ul>                                                              |
+| Automation | Automate repository maintenance and other recurring tasks.                      |                           | <ul><li>`gha-fixture-cleanup.yml`</li></ul>                                                  |
+
+### Actions
+
+Prefer our own actions when they support the required runner, inputs and host. Use upstream actions for other steps.
+
+| Action                                                                  | Use                                                                         |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [`tanaabased/actions`](https://github.com/tanaabased/actions)           | Set up runtimes, run Leia scenarios, prepare releases and publish packages. |
+| [`actions/cache`](https://github.com/actions/cache)                     | Reuse expensive build outputs between runs.                                 |
+| [`actions/checkout`](https://github.com/actions/checkout)               | Check out the revision the job must test or publish.                        |
+| [`actions/upload-artifact`](https://github.com/actions/upload-artifact) | Keep diagnostics from failed checks.                                        |
+
+### Integrations
+
+Connect deployment services to GitHub so reviewers can see results on the pull request.
+
+- [Netlify](https://docs.netlify.com/deploy/deploy-types/deploy-previews/) deploys websites and documentation and provides a preview for each pull request.
+
+## Runners
 
 <!-- canon-section: rules -->
 
-- **Give each gate a stable result.** Use a separate workflow file and stable check name for each independently required result. Combine checks when they share a runner, matrix, owner and failure outcome. Coordinate renames with repository rules.
-- **Report what ran.** A skipped check or empty selection cannot establish a pass. Account for filters and failed prerequisites when deciding whether a gate can pass.
+- **Start with Ubuntu.** Use Ubuntu x64 by default. Add macOS ARM64 or Windows x64 when behavior depends on the platform. Choose another [GitHub-hosted runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) only when the job needs a capability these three lack.
+- **Upgrade intentionally.** Pin the OS version directly in each workflow. Prefer the [versions behind `ubuntu-latest`, `macos-latest` and `windows-latest`](https://github.com/actions/runner-images#available-images). Review upgrades in a pull request.
 
-## Execution
+## Rules
 
 <!-- canon-section: rules -->
 
-- **Use the normal trigger.** Prefer the usual event or a rerun. Reserve manual triggers for a specific operator task. Decide which overlapping runs can safely cancel.
-- **Limit trust to the job.** Grant only the permissions and credentials the operation needs. Keep untrusted pull request code and artifacts away from privileged execution. Verify the revision before running privileged work.
-- **Validate the final result.** Format and check generated changes after the last rewrite and before publishing them.
-
-## Runner exceptions
-
-<!-- canon-section: exceptions -->
-
-- **Add Windows for an explicit requirement.** Use a supported, versioned runner label. A PowerShell example alone does not establish Windows support.
+- **Keep the default branch releasable.** Before merging into the default branch, almost always `main`, verify that all applicable checks passed for the current revision. Include a release rehearsal for [projects](../definitions/project.md) that publish releases.
+- **Keep workflows focused.** Prefer separate workflow files when combining tasks would require extensive conditional steps or passing secrets through jobs that don’t need them.
+- **Use what the project uses.** Run the project’s scripts and read its configuration and runtime version files instead of maintaining separate copies in CI.
+- **Test what changed.** Run the smallest set of tests that reliably covers the change and its dependencies. If you can’t determine that set, run the full suite. Always run required checks.
+- **Test what ships.** Test the [production build or distribution package](./testing.md#consumer-runtime) when behavior depends on packaging, installation or the user’s runtime.
+- **Don’t repeat yourself.** Reuse passing results while the relevant inputs stay the same. Release jobs verify [the artifacts they publish](./releases.md#delivery-and-recovery) without repeating source checks that already passed for the approved revision.

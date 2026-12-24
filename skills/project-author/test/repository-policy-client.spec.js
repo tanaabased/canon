@@ -91,31 +91,61 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     assert.deepEqual(mutatingCommands(remote), []);
   });
 
-  it('should replace extra required checks with the exact canonical protection payload', () => {
-    const protection = protectionResponse();
-    protection.required_status_checks.checks = [{ app_id: null, context: 'ci' }];
-    const remote = createRemote({ protection });
+  it('should leave project-selected checks alone when protection is aligned', () => {
+    const remote = createRemote();
+    remote.protection.required_status_checks.checks = [{ app_id: 123, context: 'ci' }];
+    assert.equal(clientFor(remote).apply(TARGET).status, 'aligned');
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  it('should preserve required checks and their providers when updating protection', () => {
+    const remote = createRemote();
+    const release = { app_id: 123, context: 'release rehearsal' };
+    remote.protection.required_status_checks = {
+      checks: [release, { app_id: null, context: 'ci' }],
+      contexts: ['ci', 'release rehearsal'],
+      strict: false,
+    };
     const client = clientFor(remote);
-    const before = client.inspect(TARGET);
+    const report = client.apply(TARGET);
 
-    assert.deepEqual(
-      before.changes.find(
-        (change) => change.path === 'branches.main.protection.required_status_checks.checks',
-      ),
-      {
-        current: [{ app_id: null, context: 'ci' }],
-        desired: [],
-        path: 'branches.main.protection.required_status_checks.checks',
+    assert.deepEqual(mutatingCommands(remote)[0].body.required_status_checks, {
+      checks: [{ app_id: -1, context: 'ci' }, release],
+      strict: true,
+    });
+    assert.deepEqual(report.current.branches.main.protection.required_status_checks.checks, [
+      { app_id: null, context: 'ci' },
+      release,
+    ]);
+    assert.deepEqual(client.apply(TARGET).applied, []);
+    assert.deepEqual(canonicalPolicy.branches.main.protection.required_status_checks.checks, []);
+  });
+
+  it('should retain legacy contexts without binding them to a provider', () => {
+    const remote = createRemote();
+    remote.protection.required_status_checks = { contexts: ['ci'], strict: false };
+    clientFor(remote).apply(TARGET);
+    assert.deepEqual(mutatingCommands(remote)[0].body.required_status_checks.checks, [
+      { app_id: -1, context: 'ci' },
+    ]);
+  });
+
+  it('should reject a successful protection write that lost a required check', () => {
+    const remote = createRemote();
+    remote.protection.required_status_checks = { contexts: ['ci'], strict: false };
+    const client = new RepositoryPolicyClient({
+      runner: (args, options) => {
+        const result = remote.runner(args, options);
+        if (args.includes('PUT')) remote.protection.required_status_checks.checks = [];
+        return result;
       },
+    });
+    assert.throws(
+      () => client.apply(TARGET),
+      (error) =>
+        error.step === 'verify-policy' &&
+        error.report.changes[0].path === 'branches.main.protection.required_status_checks.checks',
     );
-
-    const after = client.apply(TARGET);
-    const protectionPut = remote.commands.find(
-      ({ args }) => args[1] === `/repos/${TARGET}/branches/main/protection` && args.includes('PUT'),
-    );
-
-    assert.equal(after.status, 'aligned');
-    assert.deepEqual(protectionPut.body, canonicalPolicy.branches.main.protection);
   });
 
   it('should report missing review and status-check requirements as drift', () => {
@@ -155,6 +185,7 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     ]);
     assert.deepEqual(report.metadata.current, CREATION_PLAN.desired);
     assert.equal(report.status, 'aligned');
+    assert.deepEqual(remote.protection.required_status_checks.checks, []);
     assert.ok(report.applied.includes('create-repository'));
     assert.ok(report.applied.includes('update-repository-settings'));
     assert.ok(report.applied.includes('grant-tanaabot-write'));
@@ -195,7 +226,6 @@ describe('skills/project-author/lib/repository-policy-client', () => {
   it('should require and honor initialization approval for an existing empty repository', () => {
     const remote = createRemote({
       branches: [],
-      mainExists: false,
       protection: null,
     });
     const client = clientFor(remote);
@@ -211,37 +241,78 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     assert.equal(initializeCommand.body.message, 'initialize repository');
   });
 
-  it('should rename a just-initialized empty repository when its owner defaults to master', () => {
+  it('should preserve the existing default when initializing an empty repository', () => {
     const remote = createRemote({
       branches: [],
       emptyInitializationBranch: 'master',
-      mainExists: false,
+      repository: canonicalRepository({ default_branch: 'master' }),
       protection: null,
     });
     const report = clientFor(remote).apply(TARGET, { initialize: true });
-
     assert.equal(report.status, 'aligned');
-    assert.ok(report.applied.includes('initialize-main'));
-    assert.ok(report.applied.includes('rename-default:master->main'));
+    assert.equal(remote.repository.default_branch, 'master');
+    assert.ok(report.applied.includes('update-master-protection'));
   });
 
-  it('should require and honor separate approval to rename a non-main default branch', () => {
+  it('should leave an aligned alternative default alone unless a rename is requested', () => {
     const remote = createRemote({
       branches: [{ name: 'master' }],
-      mainExists: false,
       repository: canonicalRepository({ default_branch: 'master' }),
     });
     const client = clientFor(remote);
-
-    assert.throws(() => client.apply(TARGET), /--rename-default/);
+    assert.equal(client.apply(TARGET).status, 'aligned');
+    assert.deepEqual(mutatingCommands(remote), []);
 
     const report = client.apply(TARGET, { renameDefault: true });
-    const renameCommand = remote.commands.find(
-      ({ args }) => args[1] === `/repos/${TARGET}/branches/master/rename`,
-    );
-
     assert.equal(report.status, 'aligned');
-    assert.deepEqual(renameCommand.body, { new_name: 'main' });
+    assert.equal(report.current.repository.default_branch, 'main');
+    assert.deepEqual(report.applied, ['rename-default:master->main']);
+  });
+
+  it('should protect the actual default even when main exists and other settings drift', () => {
+    const remote = createRemote({
+      branches: [{ name: 'main' }, { name: 'stable/v1.0' }],
+      repository: canonicalRepository({ default_branch: 'stable/v1.0', has_wiki: true }),
+      protection: protectionResponse(canonicalPolicy.branches.main.protection, true),
+    });
+    remote.protection.required_pull_request_reviews = null;
+    const client = clientFor(remote);
+    const plan = client.inspect(TARGET);
+    assert.equal(plan.branch_action, null);
+    assert.equal(plan.desired.repository.default_branch, 'stable/v1.0');
+    assert.deepEqual(Object.keys(plan.desired.branches), ['stable/v1.0']);
+    assert.equal(client.apply(TARGET).status, 'aligned');
+    const writes = mutatingCommands(remote);
+    assert.deepEqual(
+      writes.map(({ args }) => args[1]),
+      [
+        `/repos/${TARGET}`,
+        `/repos/${TARGET}/branches/stable%2Fv1.0/protection`,
+        `/repos/${TARGET}/branches/stable%2Fv1.0/protection/required_signatures`,
+      ],
+    );
+    assert.ok(!Object.hasOwn(writes[0].body, 'default_branch'));
+    assert.equal(remote.repository.default_branch, 'stable/v1.0');
+  });
+
+  it('should refuse a rename when main already exists without switching branches', () => {
+    const remote = createRemote({
+      branches: [{ name: 'main' }, { name: 'stable' }],
+      repository: canonicalRepository({ default_branch: 'stable' }),
+    });
+    assert.throws(
+      () => clientFor(remote).apply(TARGET, { renameDefault: true }),
+      /main already exists/,
+    );
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  it('should stop if the reported default is missing from a populated repository', () => {
+    const remote = createRemote({
+      repository: canonicalRepository({ default_branch: 'gone', has_wiki: true }),
+    });
+    assert.throws(() => clientFor(remote).apply(TARGET), /default branch/);
+    assert.deepEqual(mutatingCommands(remote), []);
   });
 
   it('should stop before protection when the bot invitation remains pending', () => {

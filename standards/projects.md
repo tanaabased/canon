@@ -27,7 +27,9 @@ These decisions and [exceptions](#exceptions) apply to code, tests, documentatio
 
 <!-- canon-section: inventory -->
 
-Each project has one GitHub repository. We use these tools across projects. [Work](./work.md#records) covers how we track [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
+Each project has one GitHub repository. We prefer `main` as the default branch. Keep another branch name when a project requires it or a rename would break an existing workflow or integration.
+
+[Work](./work.md#records) covers how we track [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
 
 | Tool                                    | Use                                                    |
 | --------------------------------------- | ------------------------------------------------------ |

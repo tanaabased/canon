@@ -29,7 +29,7 @@ For a new name on npm, a maintainer can [stage the first candidate](https://docs
 
 1. Select the publishable package and check its [manifest](#inventory). Confirm the [version strategy and destinations](../standards/releases.md) before automating a workspace release.
 2. Use the [release job](#release-job) for a published GitHub Release and the [rehearsal job](#pull-request-rehearsal) for pull requests. Both sections link to the full workflow templates. Follow the template instructions for the selected destinations.
-3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve filenames, gates and other destinations. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
+3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve gates, other destinations and filenames required by callers or trusted publishers. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
 4. Rehearse on a pull request. Put the approved workflow in the GitHub repository before connecting it on npm. A release event isn't needed to save the connection.
 5. On npmjs.com, open the package’s **Settings → Trusted Publisher → GitHub Actions**. Apply the [trusted publisher settings](#trusted-publisher) for each package, then [verify the delivery path](#verification).
 
@@ -68,7 +68,7 @@ Use the selected package directory unless another target was specified. Reuse it
 
 Add this job under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt). Only the publishing job needs an OIDC token.
 
-This example ships a public package from the root of a Bun project. Replace the example scripts with the package’s own checks. Here, `check:tarball` accepts the archive path and runs the [consumer check](#package-consumption). If the complete manifest and package live in `dist/`, set `package-directory: dist` on both packing steps. Compiled files alone in `dist/` still use the root manifest.
+This example ships a public package from the root of a Bun project. Keep lint and the test suite in their own PR checks. Replace the example scripts with the package’s own artifact checks. Here, `check:tarball` accepts the archive path and runs the [consumer check](#package-consumption). If the complete manifest and package live in `dist/`, set `package-directory: dist` on both packing steps. Compiled files alone in `dist/` still use the root manifest.
 
 ```yaml
 publish-npm:
@@ -89,10 +89,6 @@ publish-npm:
       uses: tanaabased/actions/setup-bun@v1
     - name: Install dependencies
       run: bun install --frozen-lockfile --ignore-scripts
-    - name: Validate source
-      run: |
-        bun run lint
-        bun run test
     - name: Prepare release
       uses: tanaabased/actions/prepare-release@v1
       with:
@@ -124,7 +120,7 @@ publish-npm:
 
 ### Pull request rehearsal
 
-Add this job under `jobs:` in `.github/workflows/release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/release-tests.yml.mtpl.txt). The synthetic version lets the job rehearse release preparation before a tag exists. It must finish at the native dry run with read-only permissions and no publishing credentials.
+Add this job under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt). The synthetic version lets the job rehearse release preparation before a tag exists. It must finish at the native dry run with read-only permissions and no publishing credentials.
 
 ```yaml
 publish-npm:
@@ -144,10 +140,6 @@ publish-npm:
       uses: tanaabased/actions/setup-bun@v1
     - name: Install dependencies
       run: bun install --frozen-lockfile --ignore-scripts
-    - name: Validate source
-      run: |
-        bun run lint
-        bun run test
     - name: Prepare release
       uses: tanaabased/actions/prepare-release@v1
       with:

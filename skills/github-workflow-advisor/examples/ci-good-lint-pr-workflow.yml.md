@@ -1,0 +1,1 @@
+../../../examples/ci-good-lint-pr-workflow.yml.md

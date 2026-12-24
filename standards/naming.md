@@ -64,7 +64,7 @@ Use these defaults for new names and messages. For unlisted names, follow the la
 | Debug message                             | `lower w EMPHACASE`                                        | `reading settings from $CODEX_HOME`           |
 | Directory                                 | kebab-case                                                 | `readme-advisor/`                             |
 | Environment variable                      | SCREAMING_SNAKE_CASE                                       | `TANAAB_DEBUG`                                |
-| File                                      | kebab-case                                                 | `release-tests.yaml`                          |
+| File                                      | kebab-case                                                 | `pr-release-tests.yml`                        |
 | JSDoc                                     | `lower w EMPHACASE`                                        | `@param {string} repo GITHUB repository name` |
 | npm package                               | kebab-case                                                 | `@tanaab/codex-tools`                         |
 | Package script                            | colon-separated kebab-case                                 | `test:unit`, `test:codex-plugin`              |

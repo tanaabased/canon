@@ -10,14 +10,10 @@
         uses: tanaabased/actions/setup-bun@v1
       - name: Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
-      - name: Validate source
-        run: |
-          {% fill the project's source checks, normally bun run lint and bun run test.
-          Include type checks when applicable. Indent each command by ten spaces. %}
       - name: Prepare release
         uses: tanaabased/actions/prepare-release@v1
         with:
-{% if the parent template is release-tests.yml.mtpl.txt %}
+{% if the parent template is pr-release-tests.yml.mtpl.txt %}
           version: v9.9.9-ci.${{ github.event.pull_request.head.sha }}
           release-date: '2026-01-01T00:00:00Z'
           release-url: ${{ github.event.pull_request.html_url }}
