@@ -45,7 +45,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 Use `canon.externalize` to pin relative Markdown links to the Canon release tag or commit. Paths start at the skill root and match tracked inputs. Leave undeclared files local.
 
-- A string rewrites a file or glob in place in the build checkout. Use `'standards/*.md'` for bundled standards. Their links to guides, skills and templates point back to Canon. Mirror definitions locally.
+- A string rewrites a file or glob in place in the build checkout. Use `'standards/*.md'` for bundled standards. Their links to guides, ideas, skills and templates point back to Canon. Mirror definitions locally.
 - A mapping keeps the input and writes a separate copy. For example, `{ 'references/**/*.md': 'exports/{path}' }` maps `references/api/auth.md` to `exports/api/auth.md`. Use `{basename}` for just `auth.md`.
 - Each pattern must match at least one Markdown file. Select each input once and give each copy a new, unique destination inside the skill.
 

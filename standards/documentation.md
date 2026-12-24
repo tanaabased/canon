@@ -1,7 +1,7 @@
 ---
 id: docs
 tags: [docs, readme, changelog, markdown, vitepress, templating, api, standards]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -14,48 +14,84 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-Write documentation that helps readers complete a task or make a decision.
+This is how we decide what to document at Tanaab, how much to write, where it belongs and how we write it.
 
-- **Content.** [Reader need](#reader-need-and-placement) determines what to add, where it lives and when to remove it.
-- **Presentation.** Use the [documentation style](#documentation-style) and [tools](#documentation-tools) to present the same decision consistently.
-- **Accuracy.** Check [compatibility and links](#compatibility-and-links) against what readers can actually use.
+- **Coverage.** [What to explain](#what-to-document) and [when to stop](#how-much-to-document).
+- **Placement.** [Who needs the answer](#documentation-types), [where they’ll look](#organization) and [when to write a separate example](#examples).
+- **Voice.** How to adapt our [writing style](#documentation-style) to the reader.
 
-These decisions apply to project documentation, templates, examples, code comments and help shown by tools and skills.
+These decisions apply to documentation for people and agents who use, build and maintain our software.
+
+## What to document
+
+<!-- canon-section: rules -->
+
+**Start with the interface.** Explain how people and agents use each interface we provide. Existing help, examples and references count toward that coverage.
+
+| Interface     | What readers need to know                                                                |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| Product       | Who it helps, what problem it solves and how to get the first useful result.             |
+| CLI           | How to invoke commands and use their arguments, options and environment variables.       |
+| Configuration | Which settings are available, their defaults and which value wins when sources disagree. |
+| API           | What callers can pass in, what comes back and which errors or side effects to expect.    |
+| Integration   | What access and setup it needs and how to tell it worked.                                |
+| Development   | How to set up a checkout, make a change, test it and contribute it.                      |
+
+## How much to document
+
+<!-- canon-section: rules -->
+
+- **Start with a gap.** Name the task, decision or likely mistake that calls for an explanation. If existing help, examples or docs already cover it, leave them alone. A code change by itself is no reason to write more.
+- **Stop when the reader can act.** Keep the prerequisites, limitations and recovery steps that affect the outcome. Cut any paragraph the reader could skip without affecting their decision or ability to finish the task.
+- **Give each answer one home.** Fix the existing explanation first. Keep short answers inline. When readers need to look up commands or settings independently, link to the reference that covers them.
+- **Start with command help.** Show readers how to open help for the installed version. Keep a separate reference for questions the help leaves open.
+
+We’re working toward self-documenting CLIs. The [CLI Kit proposal](../ideas/code-cli-kit.md#self-documenting-commands) describes how a command could supply both terminal help and a published Markdown reference from one source.
+
+## Documentation types
+
+<!-- canon-section: inventory -->
+
+Write for people by default. Use these common cases as a starting point and adapt the style to the reader’s task.
+
+| Type        | Audience                                    | Style                                                 | Where it lives                                                                                                                                                                                                                                                                                                                  |
+| ----------- | ------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product     | People evaluating or using the software     | Personable and helpful                                | [READMEs](../guides/docs-readme.md), `docs/`, [documentation sites](../guides/docs-vitepress.md), [changelogs](../guides/docs-changelog.md) and [examples](#examples)                                                                                                                                                           |
+| Contributor | People building or maintaining the software | Collegial and practical                               | `CONTRIBUTING.md`, [guides](../guides/docs-guide-authoring.md) in `contributors/` and [standards](../guides/docs-standard-authoring.md)                                                                                                                                                                                         |
+| Technical   | Developers working with code and interfaces | Precise and concise                                   | [Code comments](../guides/docs-code-comments.md), [API references](../guides/docs-readme.md#generated-api-references), [CLI help](../guides/code-cli-output.md#help-output), [debug messages](../guides/code-cli-output.md#logging-rules), [commit messages](../guides/work-commit-subject.md) and [worked examples](#examples) |
+| Agent       | Agents carrying out a task                  | Explicit about inputs, decisions and expected results | `AGENTS.md`, [`SKILL.md`](../guides/skill-authoring.md) and [model templates](../guides/docs-template-authoring.md)                                                                                                                                                                                                             |
+
+## Organization
+
+<!-- canon-section: rules -->
+
+- **Start with the README.** Make the root `README.md` the entry point. Keep the first useful example there and link to more detailed instructions.
+- **Grow as needed.** Move a standalone procedure or reference into a [companion document](../guides/docs-readme.md#choose-a-companion-type) in `docs/`. Use a [VitePress site](../guides/docs-vitepress.md#move-repository-documentation) when readers need several starting points or shared navigation. Preserve links when moving content.
+- **Keep instructions close.** Independently usable components can follow the same progression in their own directories. Link to their documentation from the root README. Use `AGENTS.md` to point agents to the applicable guides, references and examples.
+- **Prefer Markdown.** Use [GitHub Flavored Markdown](https://github.github.com/gfm/) for repository docs and [Markdown with Vue](https://vitepress.dev/guide/using-vue) for interactive documentation pages.
+- **Publish from one source.** Generate readable Markdown for agents from the same pages people read on a documentation site. Link to those pages from [`llms.txt`](../guides/docs-vitepress.md#markdown-for-agents).
+
+## Examples
+
+<!-- canon-section: rules -->
+
+- **Keep the common path clear.** If a narrow case needs its own setup or more than one short bullet, put the walkthrough in the owning component’s `examples/` directory. When in doubt, move the detail there.
+- **Link from the point of use.** Link to the example from the relevant step or setting. Keep essential warnings before the action, even when the risk is rare.
+- **Make it work by hand.** Show the starting conditions, steps, expected result and any cleanup. When the same walkthrough can reliably test the installed product, use a [Leia scenario](../guides/test-leia-scenario.md) so readers and tests follow the same instructions.
+
+For example, state which configuration source wins in the reference. Link from that rule to a worked example of diagnosing conflicting values across three environments.
 
 ## Documentation style
 
 <!-- canon-section: rules -->
 
-Check [which style applies](#local-conventions) before using these defaults.
+Our voice is clear, concise, direct and candid.
 
-- **Lead with the reader’s task.** Use familiar words, active verbs, normal sentence capitalization and exact product names. Name the tool performing the action.
-- **Make the next step clear.** Use short paragraphs, lists for steps and tables for lookup. Explain the consequence of a failure and the next supported action. Distinguish configured, accepted, executed and verified outcomes.
-- **Keep literals exact.** Use backticks for commands, flags, identifiers, paths, package names and version ranges. Preserve code, directives, quotes, link targets, release history and required formats. Use lowercase prose and uppercase proper names in code comments, including JSDoc. Preserve required identifiers and tags.
-
-## Reader need and placement
-
-<!-- canon-section: rules -->
-
-- **Write to fill a gap.** Check existing help, docs, schemas, diagnostics and examples first. Add or move text for an unmet task, decision or concrete mistake. A code change alone needs no new explanation.
-- **Put information where readers need it.** Cover installation, configuration, use, recovery and consequential limitations in product docs. Keep implementation invariants with code, scenario rationale with executable examples and temporary debugging and validation history in the pull request.
-- **Maintain one source.** Correct the existing explanation or link to it. Preserve navigation when moving content. Keep complete references for lookup and update generated material through its source.
-
-## Documentation tools
-
-<!-- canon-section: inventory -->
-
-| Tool    | Use                                                                                                              | Skills                                                                                           | Guides                                                                                      |
-| ------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Shiki   | Highlight code examples in VitePress pages and interactive demos.                                                | <ul><li>[`$tanaab-vitepress-docs-advisor`](../skills/vitepress-docs-advisor/README.md)</li></ul> | <ul><li>[Build a VitePress site](../guides/docs-vitepress.md)</li></ul>                     |
-| JSDoc   | Describe public JavaScript APIs in source comments. Use `jsdoc-to-markdown` when generating Markdown from JSDoc. |                                                                                                  | <ul><li>[Document behavior in code](../guides/docs-code-comments.md#api-comments)</li></ul> |
-| TypeDoc | Generate API references from TypeScript exports and comments.                                                    |                                                                                                  | <ul><li>[Write a README](../guides/docs-readme.md#generated-api-references)</li></ul>       |
-
-## Compatibility and links
-
-<!-- canon-section: rules -->
-
-- **Describe supported behavior.** Verify the installed release and project declarations. State a minimum or range when it changes a decision. Preserve pins for reproducibility, release history, audit evidence and versioned portable resources.
-- **Check the reader’s path.** Link to maintained upstream guidance. Verify relative links from every supported location, including distributed copies.
+- **Make it fun.** A little wit or a pop culture reference can make product and contributor docs more inviting. The instructions should still work for someone who missed the movie. Keep warnings and recovery steps direct.
+- **Get to the point.** Lead with what the reader needs to do or decide. Keep implementation constraints with the code and temporary debugging notes in the pull request.
+- **Show how it works.** Prefer a working example to a long explanation. Use numbered steps for procedures and tables for lookup.
+- **Be candid.** Describe verified behavior. State limitations that affect the reader’s decision and explain how to recover when something fails.
+- **Match the destination.** Use [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) for source comments (including JSDoc), CLI help, debug messages and commit messages. Published prose, including generated API descriptions, follows the page’s voice and sentence case. Keep product names, code, quotes and version pins exact. Put commands, identifiers, paths and versions in backticks.
 
 ## Local conventions
 

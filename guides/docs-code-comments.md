@@ -29,7 +29,7 @@ Callers need to know when a function mutates an input, chooses a fallback or rej
 
 ### Code comment casing
 
-Apply the [documentation style](../standards/documentation.md#documentation-style) to comments. Keep commands, API names, paths, usernames and directives such as `# shellcheck disable=SC2016` intact. For example, keep the spelling of the environment variable and repository slug.
+Use [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) in source comments, including JSDoc. Keep commands, API names, paths, usernames and directives such as `# shellcheck disable=SC2016` intact.
 
 ```sh
 # use GITHUB_TOKEN when the GITHUB CLI reads tanaabased/canon.
@@ -37,7 +37,7 @@ Apply the [documentation style](../standards/documentation.md#documentation-styl
 
 ### API comments
 
-Use a summary when it closes the gap. Add `@param` for accepted values, shape or defaults, `@returns` for a non-obvious result and `@throws` for intentional errors a caller can handle. Explain side effects such as unexpected mutation. Omit redundant tags and let TypeScript supply static types.
+Use [JSDoc](https://jsdoc.app/) for public JavaScript APIs when callers need more than the signature tells them. Add `@param` for accepted values, shape or defaults, `@returns` for a non-obvious result and `@throws` for intentional errors a caller can handle. Explain side effects such as unexpected mutation. Omit redundant tags and let TypeScript supply static types.
 
 ## Examples
 
@@ -82,4 +82,4 @@ export function booleanFromEnv(env, key, fallback = false) {
 
 ## Verification
 
-Compare the comment with actual defaults, side effects, return values and failure paths. Check literal casing and required directives. If the comment feeds a generated reference, inspect the rendered entry.
+Compare the comment with actual defaults, side effects, return values and failure paths. Check literal casing and required directives. If the comment feeds a published reference, check that the rendered prose follows the [reader-facing style](../standards/documentation.md#documentation-style) and preserves identifiers.

@@ -13,6 +13,12 @@
 - Do not hide workflow logic in `AGENTS.md`.
 - Do not duplicate global repo doctrine across multiple `SKILL.md` files when one ambient rule will do.
 
+## Documentation routing
+
+- Check [what to document](./standards/documentation.md#what-to-document) for a new interface and [how much to document](./standards/documentation.md#how-much-to-document) for a change. If the existing help, examples and docs still answer readers’ questions, leave them alone.
+- Keep the common path and essential warnings in the main instructions. Put recurring lookups in the [appropriate reference](./guides/docs-readme.md#choose-a-companion-type). Keep implementation details with the code and temporary investigation notes in the pull request.
+- When a narrow case needs more than one short bullet or has its own setup, link from the relevant step to a [worked example](./standards/documentation.md#examples) in the owning component’s `examples/` directory. If in doubt, move the walkthrough there.
+
 ## Documentation House Style
 
 - All contributors use the shared [documentation style](./standards/documentation.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
@@ -75,14 +81,15 @@
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
 - Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
 - Put instructions for a recognizable task in `guides/`. Start new guides there using the [guide format](./guides/docs-guide-authoring.md). Keep proposals for future guides in `ideas/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
-- Use `references/` for information readers look up, such as supported file formats, mappings, and schemas. Use `examples/` to show a concrete result readers can imitate or a mistake they can recognize and correct. Keep examples essential to a task in its guide. Link to the governing standard when a guide or reference applies a shared decision.
+- Use `references/` for information readers look up, such as supported file formats, mappings, and schemas. Keep the first useful example in the guide. Link to the governing standard when a guide or reference applies a shared decision.
 - Maintain one complete source for each advisor guide in `guides/`. Use [relative links](./guides/docs-guide-authoring.md#links) within Canon and [mirror required resources](./guides/skill-packaging.md) inside the skill. Follow the [adoption rules](./standards/skills.md#guide-adoption) for repository copies.
 - In `definitions/`, use one file per independently referenced concept. Name it for the term (for example, `task.md`). Keep aliases and qualifications in the same entry. Link to the definition wherever the term needs explaining. Keep provider mappings and workflow instructions with their owners.
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
 - Use skills as workflow entrypoints. Keep skill-specific procedures in the owning `SKILL.md` or its explicitly required resources; root `prompts/` is for reusable request starters with value beyond one skill, not otherwise undiscoverable workflow policy.
 - Use root `templates/` for shared artifacts contributors copy, fill in, import, or adapt. Follow [Write a guided template](./guides/docs-template-authoring.md) for naming and directives. Preserve reader-compatible formats such as fenced YAML in Markdown. Follow the Skill Standard for skill-local resource paths.
-- Keep supplemental examples flat in `examples/`. Name them `<standard-id>-<good|bad>-<short-description>.<extension>`, such as `code-good-function-encapsulation.js`. Use the native extension for source and retain compound suffixes such as `.yml.md` for annotated examples. Reserve `examples/<scenario>/README.md` for runnable Leia scenarios.
+- Write walkthroughs so a person can follow the setup and steps, recognize the expected result and clean up if needed. Prefer [Leia](./guides/test-leia-scenario.md) when those steps can reliably verify installed behavior. Reserve `examples/<scenario>/README.md` for Leia scenarios. Use standalone Markdown for manual walkthroughs.
+- Keep supplemental examples flat in `examples/`. Name them `<standard-id>-<good|bad>-<short-description>.<extension>`, such as `code-good-function-encapsulation.js`. Use the native extension for source and retain compound suffixes such as `.yml.md` for annotated examples.
 - When rendering a `.mtpl.txt` file, follow [Render Model Template](./skills/render-model-template/SKILL.md#workflow). Keep template-specific choices in the template.
 - After changing templates, run `bun run check:templates`. For changed partials, run `bun run sync:templates` before committing, review the reported consumers and check again. Keep updated copies in the same change as their owner.
 - If the reusable artifact is a whole starter repository with committed structure, scripts, examples, and docs, prefer a template repository over a repo-root template file.

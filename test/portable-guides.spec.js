@@ -85,13 +85,16 @@ describe('CANON guide distribution', () => {
     const text = [
       '## Tools',
       '',
+      '[Proposal](../ideas/demo.md#overview)',
+      '',
       '| Tool | Use | Skills | Guides |',
       '| --- | --- | --- | --- |',
       '| [Demo](../definitions/demo.md) | [Setup](../templates/demo.txt) | <ul><li>[$demo](../skills/demo-advisor/SKILL.md)</li></ul> | <ul><li>[Demo](../guides/docs-demo.md#rules)</li></ul> |',
     ].join('\n');
-    for (const folder of ['standards', 'templates', 'definitions'])
+    for (const folder of ['standards', 'templates', 'definitions', 'ideas'])
       mkdirSync(path.join(root, folder));
     mkdirSync(path.dirname(mirror));
+    writeFileSync(path.join(root, 'ideas/demo.md'), '## Overview');
     writeFileSync(path.join(root, 'templates/demo.txt'), 'demo');
     writeFileSync(path.join(root, 'definitions/demo.md'), 'demo');
     writeFileSync(path.join(root, source), text);
@@ -104,7 +107,7 @@ describe('CANON guide distribution', () => {
     rewriteResources(root, plans, revision);
     assert.equal(readFileSync(path.join(root, source), 'utf8'), text);
     const expected = text.replaceAll(
-      /\(\.\.\/(skills|guides|templates)\//g,
+      /\(\.\.\/(skills|guides|ideas|templates)\//g,
       '(https://github.com/tanaabased/canon/blob/' + revision + '/$1/',
     );
     assert.equal(readFileSync(mirror, 'utf8'), expected);

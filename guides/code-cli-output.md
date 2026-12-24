@@ -50,9 +50,10 @@ People read help and progress messages in a terminal. Scripts consume results an
 
 ### Help output
 
-- Use uppercase headings for help sections the CLI controls. Show `USAGE`, `COMMANDS`, `OPTIONS` and `ENVIRONMENT VARIABLES` in that order when present. Keep command names, arguments and flags in their original case.
+- Keep the overview short. In each command’s help, explain which value wins when flags, environment variables and configuration overlap. Show a working example when the result could surprise a reader.
+- Use uppercase headings for help sections the CLI controls. Show `USAGE`, `COMMANDS`, `OPTIONS`, `ENVIRONMENT VARIABLES` and `EXAMPLES` in that order when present. Keep command names, arguments and flags in their original case.
 - Include `ENVIRONMENT VARIABLES` only when the CLI defines tool-specific or repo-specific env vars that are part of its documented contract.
-- Wrap `COMMANDS`, `OPTIONS` and `ENVIRONMENT VARIABLES` section headers in the `tp` style when those sections are present.
+- Use the `tp` style for section headings after `USAGE`.
 - Render optional usage placeholders such as `[options]`, `[arguments...]`, or optional parameter groups in `dim` styling so the command name and required path stay primary.
 - In usage lines, name unscoped control env vars directly when they are common shell or CI controls, such as `[NONINTERACTIVE=1]` or `[CI=1]`.
 - When a CLI has multiple documented tool-scoped env vars, prefer a compact namespace placeholder such as `[AGENTBOX_*...]` in usage and document the exact names in `ENVIRONMENT VARIABLES`.
@@ -109,7 +110,7 @@ When a shell wrapper delegates to another command, preserve argument boundaries,
 
 ## Examples
 
-With `TANAAB_ITEM=a,b`, passing `--item c --item d` selects only `c` and `d`. Help can explain that relationship in one line.
+Show how a repeatable flag interacts with the environment.
 
 ```text
 USAGE: report [options]
@@ -119,7 +120,11 @@ OPTIONS:
   --version       print the current script version
 
 ENVIRONMENT VARIABLES:
-  TANAAB_ITEM     same as --item, comma-separated
+  TANAAB_ITEM     comma-separated defaults, replaced by any --item flags
+
+EXAMPLES:
+  # use only c and d
+  TANAAB_ITEM=a,b report --item c --item d
 ```
 
 ## Verification

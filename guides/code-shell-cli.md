@@ -77,7 +77,6 @@ For [release stamping](./code-cli-output.md#version-surface), use one top-level 
 - Change documentation when a reader needs it to install, configure, use, operate, or recover the product.
 - Treat help output, version output, logging text, and error text as the maintained shell CLI's user-facing documentation.
 - Keep sparse inline comments around shell safety, quoting, platform differences, destructive operations, environment assumptions, and other non-obvious shell edge cases.
-- Keep README-backed Leia scenarios in `## Testing` unless a repo explicitly treats them as durable user-facing examples.
 - Keep comments sparse; do not narrate ordinary shell syntax or duplicate help output in the source.
 
 ### Testing

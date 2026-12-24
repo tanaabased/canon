@@ -184,7 +184,7 @@ function buildEnvironmentVariables() {
   return [
     '  TANAAB_DEBUG    set to a truthy value to show debug messages',
     '  TANAAB_FORCE    set to a truthy value to enable force mode',
-    `  TANAAB_ITEM     comma-separated repeatable items ${dim(`[default: ${csvDisplay(buildEnvironment().item)}]`)}`,
+    `  TANAAB_ITEM     comma-separated defaults, replaced by any --item flags ${dim(`[default: ${csvDisplay(buildEnvironment().item)}]`)}`,
   ];
 }
 
@@ -262,6 +262,13 @@ function renderHelp(invocation) {
   if (environmentVariables.length > 0) {
     sections.push('', `${tp('ENVIRONMENT VARIABLES')}:\n${environmentVariables.join('\n')}`);
   }
+
+  sections.push(
+    '',
+    `${tp('EXAMPLES')}:
+  # use only c and d
+  TANAAB_ITEM=a,b ${CLI_NAME} --item c --item d`,
+  );
 
   return sections.join('\n').trim();
 }

@@ -100,7 +100,6 @@ Set the build target explicitly. Use Node for a typical npm executable or Bun wh
 - Change documentation when a reader needs it to install, configure, use, operate, or recover the product.
 - Treat `--help`, `--version`, displayed defaults, and maintained examples as the CLI's primary user-facing documentation.
 - Keep sparse inline comments around non-obvious parser behavior, option precedence, environment handling, build-artifact assumptions, or shell/runtime edge cases.
-- Keep README-backed Leia scenarios in `## Testing` unless a repo explicitly treats them as durable user-facing examples.
 - Do not duplicate the full CLI contract in prose when help output and examples already expose it clearly.
 
 ### Testing

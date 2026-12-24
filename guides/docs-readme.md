@@ -96,6 +96,7 @@ Keep the first useful example in the README. A quickstart can show both a minima
 
 - Keep a short answer inline when readers can act on it in a few lines. Follow the [installation rule](#choose-where-installation-belongs) for setup.
 - Extract a reference when readers need to look up individual entries independently. Extract a procedure when it has its own prerequisites, decisions or recovery steps. If command help already answers the question completely, show the help command instead of creating a separate reference.
+- If a narrow case needs its own setup or more than one short bullet, link from the relevant step to a [worked example](../standards/documentation.md#examples) in the component’s `examples/` directory. Keep any essential warning before the action.
 - Give each detailed answer one home. Prefer an existing document or site page. Link it from the relevant example and from **Documentation** when present. Update incoming links when moving a file. For a companion-only request, flag missing README links and leave unrelated pages alone.
 
 A new command alone doesn’t warrant a CLI reference. If a flag overrides a setting and an environment variable, check whether help explains which value wins. When readers need to look up interactions like this across commands, keep the first example in the README and link to a CLI reference.
@@ -134,7 +135,11 @@ For CLI and configuration tables, use the published spelling and order. Show lit
 
 ### Generated API references
 
-Check for generation markers and repository scripts first. Prefer the repository’s generator for public exports. For generated content, use the API partial to assess coverage and let the generator control formatting. Preserve generated regions and markers. Correct source comments or generator inputs when in scope, then regenerate and run the repository’s freshness check. If that work is outside the request or the generator is unavailable, report the gap and leave the generated text alone. Use the template directly for hand-authored content.
+Check for generation markers and repository scripts first. Reuse the existing generator. For a new reference, prefer [`jsdoc-to-markdown`](https://github.com/jsdoc2md/jsdoc-to-markdown) for JSDoc comments or [TypeDoc](https://typedoc.org/) for TypeScript exports.
+
+Use the API partial to assess coverage. Keep [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) in JSDoc source comments. Published descriptions follow the [page’s voice and sentence case](../standards/documentation.md#documentation-style). For example, `returns the GITHUB login` becomes “Returns the GitHub login” while the function name `getLogin` stays exact.
+
+Correct facts in the source and presentation in the generator or its template. Regenerate and run the repository’s freshness check. Preserve generated regions and markers. If regeneration is out of scope or unavailable, report the gap and leave the generated text alone. Use the API partial directly for hand-authored content.
 
 ## Examples
 

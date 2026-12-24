@@ -229,7 +229,7 @@ USAGE: ${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}[options] [arguments...]${tt
 
 ${tty_tp}OPTIONS:${tty_reset}
   --force               enables force mode ${tty_dim}[default: ${force_display}]${tty_reset}
-  --item                adds a repeatable item ${tty_dim}[default: ${items_display}]${tty_reset}
+  --item <value>        adds a repeatable item ${tty_dim}[default: ${items_display}]${tty_reset}
   --debug               shows debug messages ${tty_dim}[default: ${debug_display}]${tty_reset}
   --version             shows the CLI version
   -h, --help            displays this help message
@@ -237,7 +237,11 @@ ${tty_tp}OPTIONS:${tty_reset}
 ${tty_tp}ENVIRONMENT VARIABLES:${tty_reset}
   TANAAB_DEBUG          enables debug output
   TANAAB_FORCE          enables force mode
-  TANAAB_ITEM           comma-separated repeatable items
+  TANAAB_ITEM           comma-separated defaults, replaced by any --item flags
+
+${tty_tp}EXAMPLES:${tty_reset}
+  # use only c and d
+  TANAAB_ITEM=a,b ./${CLI_NAME} --item c --item d
 
 EOS
   if [[ "${1:-0}" != "noexit" ]]; then

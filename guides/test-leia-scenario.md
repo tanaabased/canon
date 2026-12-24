@@ -67,6 +67,7 @@ Use the [smallest test boundary](../standards/testing.md#choose-the-test-boundar
 ### Scenario shape
 
 - Put each user-visible flow in `examples/<scenario>/README.md`.
+- Link to the scenario from the step or setting it illustrates. The scenario’s own `## Testing` section holds the commands Leia runs. Readers can follow the same example by hand.
 - Keep useful fixture rationale, regression context, and scenario limitations beside the relevant setup or assertions in this README. Explain what a maintainer needs to understand the scenario without repeating what its commands already make clear.
 - Link the resolving issue when it explains a non-obvious regression, but keep the example understandable without opening it. Essential user requirements remain in product docs; temporary debugging and validation history stay in the PR.
 - Keep one scenario per README. Add a scenario only for a distinct installed flow, native boundary, safety contract, or incompatible setup; a separate matrix identity alone does not justify another scenario.

@@ -389,7 +389,7 @@ function Build-EnvironmentVariables {
   return @(
     '  TANAAB_DEBUG    set to a truthy value to show debug messages'
     '  TANAAB_FORCE    set to a truthy value to enable force mode'
-    ('  TANAAB_ITEM     comma-separated repeatable items {0}' -f (dim ('[default: {0}]' -f (Get-CsvDisplay $Invocation.Environment.Item))))
+    ('  TANAAB_ITEM     comma-separated defaults, replaced by -Item {0}' -f (dim ('[default: {0}]' -f (Get-CsvDisplay $Invocation.Environment.Item))))
   )
 }
 
@@ -459,6 +459,11 @@ function Show-Usage {
     $lines += ('{0}:' -f (tp 'ENVIRONMENT VARIABLES'))
     $lines += $environmentVariables
   }
+
+  $lines += ''
+  $lines += ('{0}:' -f (tp 'EXAMPLES'))
+  $lines += '  # use only c and d, even when TANAAB_ITEM is set'
+  $lines += ('  ./{0} -Item c,d' -f $script:CLI_NAME)
 
   Write-Output ($lines -join [Environment]::NewLine)
   if (-not $NoExit) {

@@ -64,4 +64,4 @@ Check that section markers match the content. Follow inventory links from the so
 
 Try the standard on two independent consumers and one exception or unrelated target. For each, identify the applicable heading, the evidence and the expected outcome. If you need an unstated rule to decide the result, narrow the scope or clarify the decision.
 
-Check the ID and tags against the catalog, then check that packaged copies keep definition links local and point back to the reviewed revision for skills, guides and templates. Use `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.
+Check the ID and tags against the catalog, then check that packaged copies keep definition links local and point back to the reviewed revision for skills, guides, templates and ideas. Use `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.

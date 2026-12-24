@@ -35,6 +35,9 @@ bun install --frozen-lockfile --ignore-scripts
 # should add VITEPRESS to a new site package
 bun add --dev vitepress@1
 
+# should add MARKDOWN export when the site has no existing exporter
+bun add --dev vitepress-plugin-llms
+
 # should support SCSS when the theme uses it
 bun add --dev sass
 ```
@@ -53,6 +56,7 @@ Start with a map of existing files and headings, proposed destinations, incoming
 
 - Keep the product pitch, first useful task and links to the published documentation in the README. Preserve the README's existing layout unless its main purpose changes.
 - Move each selected procedure or reference to one maintained source. For generated API pages, change the generator or its inputs. Link to runnable examples where they already live.
+- Keep essential warnings on the page. Link to a [worked example](../standards/documentation.md#examples) for a narrow case with separate setup or more than one short bullet. Check that readers can reach the example from the published site.
 - Reuse existing routes where possible. For renamed paths, update local links and preserve public entry points through supported redirects or short pointers. Check old heading links separately.
 - Keep working repository instructions available until the replacement is reachable for the same readers. Switch public links and retire superseded text only within the agreed migration. A preview should identify unresolved destinations and show the proposed moves.
 
@@ -76,9 +80,16 @@ Use the package that owns the site build unless a different directory is specifi
 
 - Prefer VitePress 1 and SCSS for new sites. Extend the existing theme locally. For a new Tanaab site, start with [Tanaab Theme](https://github.com/tanaabased/theme). For other sites, consider [Default Plus](https://github.com/lando/vitepress-theme-default-plus). Preserve an established project theme.
 - Use language tags on fenced code blocks so VitePress can highlight them with Shiki. Reuse the site’s syntax theme in interactive examples.
+- Check generated API descriptions against the [site’s writing style](../standards/documentation.md#documentation-style). Use sentence case in published prose and preserve the exact spelling of signatures, identifiers and code.
 - Check the active theme, base theme, local registrations and existing pages for reusable components before adding page-specific code. Keep a one-off demo local only when removing the page would also remove the need for it.
 - Use styled Markdown, semantic HTML and existing accessible components before adding wrappers or CSS. Keep one-off content with the page. Put repeated layouts, branded treatments and shared styles in the theme. Use existing tokens and keep overrides local.
 - Configure plugins and register site-specific components in the site or local theme. When a change affects the defaults or public imports of a theme used by other sites, make it in the theme package and verify it from a consumer. Keep reusable interaction, keyboard behavior and accessibility in the component. Avoid defining widgets in Markdown or forking a theme to change one page.
+
+### Markdown for agents
+
+Publish `llms.txt` and a Markdown copy of each public documentation page from the same source as the HTML. Reuse any exporter the theme or site already provides. Otherwise, import `llmstxt` from [`vitepress-plugin-llms`](https://github.com/okineadev/vitepress-plugin-llms#usage) and add `llmstxt({ excludeIndexPage: false })` to `vite.plugins` in the VitePress configuration. The plugin skips the home page by default.
+
+Keep essential instructions and code samples readable without running Vue. For example, show the usage snippet alongside an interactive playground.
 
 ### Component pages
 
@@ -138,5 +149,6 @@ bunx --no-install vitepress preview docs
 If a package has a separate documentation build, use its script, such as `bun run build:docs`. In pull requests, reuse the existing site check. On Linux, prefer [vitepress-build-check](https://github.com/tanaabased/actions/tree/main/vitepress-build-check) when its preparation and build inputs fit. Keep setup, lint and required check names in the calling workflow.
 
 - Start at the home page or relevant index. Reach the changed page without typing its URL. Reload the deep link and check links, fragments and assets under the configured base path.
+- Open `llms.txt` under the site’s base path. Follow links to the home page and a page with an interactive example. Check that both return [readable Markdown](#markdown-for-agents) and the example makes sense without Vue. Check all generated files for unpublished content.
 - Check changed layouts on a narrow screen and navigate interactive examples by keyboard. Run the project's Vue tests for changed component behavior.
 - For migrations, follow links from the README and old entry points. Confirm examples still work, including relative paths and downloads. Check published destinations separately from local previews. Report any unavailable checks.
