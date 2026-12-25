@@ -116,6 +116,35 @@ describe('CANON guide distribution', () => {
     assert.throws(() => processResources(root, plans, revision, version), /resource differs/);
   });
 
+  it('should pin unbundled standards and references while keeping bundled links local', () => {
+    for (const folder of ['standards', 'references']) {
+      mkdirSync(path.join(root, folder));
+      mkdirSync(path.join(local, folder));
+      for (const name of ['local.md', 'remote.md'])
+        writeFileSync(path.join(root, folder, name), '# Example');
+      symlinkSync('../../../' + folder + '/local.md', path.join(local, folder, 'local.md'));
+    }
+    const file = 'standards/demo.md';
+    const text = [
+      '[local](./local.md) [other](./remote.md#example)',
+      '[local](../references/local.md) [other](../references/remote.md#example)',
+    ].join('\n');
+    writeFileSync(path.join(root, file), text);
+    symlinkSync('../../../' + file, path.join(local, file));
+    const plans = skillResources(root, directory, { externalize: ['standards/*.md'] });
+    rewriteResources(root, plans, revision);
+    const base = 'https://github.com/tanaabased/canon/blob/' + revision;
+    assert.equal(
+      readFileSync(path.join(local, file), 'utf8'),
+      '[local](./local.md) [other](' +
+        base +
+        '/standards/remote.md#example)\n' +
+        '[local](../references/local.md) [other](' +
+        base +
+        '/references/remote.md#example)',
+    );
+  });
+
   it('should keep undeclared standards local even with inventory markers', () => {
     mkdirSync(path.join(root, 'standards'));
     mkdirSync(path.join(local, 'standards'));

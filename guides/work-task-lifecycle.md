@@ -17,7 +17,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Why
 
-A linked change tells reviewers where to find the work. Acceptance evidence tells them whether it actually delivers the requested outcome.
+For a project task tracked in GitHub, a linked change tells reviewers where to find the work. Acceptance evidence tells them whether it actually delivers the requested outcome.
 
 ## Steps
 

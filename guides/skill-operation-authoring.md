@@ -40,7 +40,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 ## Rules
 
-- Extend an existing operation when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+- Keep modes for the same outcome together, even when they need different permissions. For example, reviewing, drafting and publishing one release belong together. Split independent outcomes when combining them makes authorization or recovery harder.
 - Choose the [modes](../standards/skills.md#modes) the job needs. Keep the action independent of the [output format](../standards/skills.md#output). A JSON preview of a new issue must leave GitHub unchanged.
 - Give each mode a way to verify the result and recover from failure. A caller should know what succeeded, what remains uncertain and which action is safe next.
 

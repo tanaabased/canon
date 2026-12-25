@@ -49,7 +49,7 @@ Use `preview` with `write` or `normalize` to see proposed changes without applyi
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
 
-Open the repository with its changelog and Git history. Supply a pull request or release range to narrow the review.
+Open the repository with its changelog and `git` history. Supply a pull request or release range to narrow the review.
 
 Try one prompt at a time. Review and preview leave files unchanged. Other requests can edit files.
 

@@ -7,11 +7,11 @@ Use this reference for Tanaab project-management terminology and its GitHub repr
 | Canon concept                                            | GitHub representation              |
 | -------------------------------------------------------- | ---------------------------------- |
 | [project](../definitions/project.md)                     | repository (`OWNER/REPO`)          |
-| [task](../definitions/task.md)                           | issue                              |
+| project [task](../definitions/task.md)                   | issue                              |
 | [project milestone](../definitions/project-milestone.md) | milestone                          |
 | [change](../definitions/change.md)                       | pull request                       |
 | [validation](../definitions/validation.md)               | check run or GitHub Actions result |
-| [release](../definitions/release.md)                     | Git tag plus GitHub Release        |
+| [release](../definitions/release.md)                     | `git` tag plus GitHub Release      |
 | GitHub Projects board                                    | optional planning view             |
 
 Treat **project**, **task**, **project milestone**, **change**, **validation**, and **release** as ordinary lowercase domain nouns, not formal type names. Capitalize them only when grammar requires it or when they appear in a proper skill, product, or document name such as **Project Author** or **GitHub Release**.

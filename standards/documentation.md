@@ -85,12 +85,12 @@ For example, state which configuration source wins in the reference. Link from t
 
 <!-- canon-section: rules -->
 
-Our voice is clear, concise, direct and candid.
+Apply [Tanaab’s voice](./brand.md#voice) to the reader’s task.
 
-- **Make it fun.** A little wit or a pop culture reference can make product and contributor docs more inviting. The instructions should still work for someone who missed the movie. Keep warnings and recovery steps direct.
+- **Make it fun.** Give examples some personality. Keep commands, warnings and recovery steps literal.
 - **Get to the point.** Lead with what the reader needs to do or decide. Keep implementation constraints with the code and temporary debugging notes in the pull request.
 - **Show how it works.** Prefer a working example to a long explanation. Use numbered steps for procedures and tables for lookup.
-- **Be candid.** Describe verified behavior. State limitations that affect the reader’s decision and explain how to recover when something fails.
+- **Show the limits.** State prerequisites before the first step that needs them. Pair likely failures with a way to recover.
 - **Match the destination.** Use [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) for source comments (including JSDoc), CLI help, debug messages and commit messages. Published prose, including generated API descriptions, follows the page’s voice and sentence case. Keep product names, code, quotes and version pins exact. Put commands, identifiers, paths and versions in backticks.
 
 ## Local conventions

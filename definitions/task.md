@@ -1,3 +1,3 @@
 # Task
 
-A task is an atomic, independently trackable unit of work. It owns its state and acceptance criteria.
+A task is an independently trackable unit of work with a defined outcome. Its record tracks status, responsibility and how to tell when the work is done.

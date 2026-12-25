@@ -9,7 +9,7 @@ These reports use fictional checkouts. Each blockquote is a separate card.
 > **Canon · Release channels** · Changes needed. A prerelease can move the stable npm tag.
 >
 > - **Scope** · `guides/release-package.md` and `templates/publish.yml.mtpl.txt` · both checked in full
-> - **Standards** · Releases, CI and Documentation · global Naming and Projects
+> - **Standards** · Releases, CI and Documentation · global Brand, Naming, Projects and Security
 > - **Findings** · 1 critical, 1 improvement, 0 minor fixes
 > - **Collective review** · Compared the guide with the publishing workflow.
 
@@ -22,6 +22,8 @@ These reports use fictional checkouts. Each blockquote is a separate card.
 > | Documentation |       1 | ⚠️ Improvement |        1 |
 > | Naming        |       2 | ✅ Passed      |        0 |
 > | Projects      |       2 | ✅ Passed      |        0 |
+> | Brand         |       2 | ✅ Passed      |        0 |
+> | Security      |       2 | ✅ Passed      |        0 |
 
 > ## 🔎 RELEASES
 >
@@ -70,7 +72,7 @@ This individual card illustrates a finding in a standard itself.
 > 👍 All applicable checks passed.
 >
 > - **Scope** · `guides/work-completion.md` · full guide
-> - **Checks** · Work, Documentation and global Naming and Projects
+> - **Checks** · Work, Documentation and global Brand, Naming, Projects and Security
 > - **Collective review** · The completion rule and the example both require a merged change and a closed issue.
 > - **Findings** · None
 
@@ -78,7 +80,7 @@ This individual card illustrates a finding in a standard itself.
 
 > ## 🔎 STANDARDS REVIEW INCOMPLETE
 >
-> **Task Author** · Checked the skill entrypoint against Skills and global Naming and Projects. Those checks passed. Issue handling remains unverified.
+> **Task Author** · Checked the skill entrypoint against Skills and global Brand, Naming, Projects and Security. Those checks passed. Issue handling remains unverified.
 
 > ## ⚠️ COVERAGE GAPS
 >
@@ -92,6 +94,8 @@ This individual card illustrates a finding in a standard itself.
 > | Skills   |       1 | ✅ Passed  |        0 |
 > | Naming   |       1 | ✅ Passed  |        0 |
 > | Projects |       1 | ✅ Passed  |        0 |
+> | Brand    |       1 | ✅ Passed  |        0 |
+> | Security |       1 | ✅ Passed  |        0 |
 
 > ## 🔎 COLLECTIVE REVIEW
 >

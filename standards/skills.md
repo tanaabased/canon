@@ -14,12 +14,11 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-A skill’s name, instructions and installed resources must describe the same job.
+This is how we design, use and distribute skills at Tanaab.
 
-- **Discovery.** The [type](#types), [metadata](#metadata) and [companion files](#companion-files) tell hosts and readers what the skill does.
-- **Invocation.** [Modes](#modes) define the permitted effects. [Output](#output) defines how the result is presented.
-- **Guidance.** Advisors apply [primary guidance](#primary-guidance) and use [templates](#guided-template-processing) to produce artifacts.
-- **Distribution.** [Repository materials](#repository-materials), [guide adoption](#guide-adoption) and [versions](#versions) determine what a skill can install or refresh.
+- **Design.** Choose a [type](#types) by the job people ask for and decide [where the instructions belong](#primary-guidance).
+- **Use.** Say [what each mode can change](#modes) and what the caller gets back.
+- **Distribution.** Decide [who maintains local copies](#repository-materials) and [how hosts discover the skill](#metadata).
 
 These decisions govern Canon skills, their templates, validators and host integrations.
 
@@ -27,114 +26,87 @@ These decisions govern Canon skills, their templates, validators and host integr
 
 <!-- canon-section: inventory -->
 
-Choose one of these four types by the job the user requests. The type sets Canon’s composer icon, Codex brand color and OpenClaw emoji. Preserve other publishers’ branding.
+Use [Choose a skill type](../guides/skill-authoring.md) or [`$tanaab-skill-advisor`](../skills/skill-advisor/README.md) to pick one of these four types. Add new types here before using them. The type sets Canon’s composer icon, Codex color and OpenClaw emoji. Preserve other publishers’ branding.
 
-| Type        | Use                                                         | Canon color     | OpenClaw emoji | Skills                                                                         | Guides                                                                               |
-| ----------- | ----------------------------------------------------------- | --------------- | -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an advisor skill](../guides/skill-advisor-authoring.md)</li></ul>     |
-| `operation` | Deliver a result for a specific target.                     | Pink `#db2777`  | 🤖             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write an operation skill](../guides/skill-operation-authoring.md)</li></ul> |
-| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a review skill](../guides/skill-review-authoring.md)</li></ul>        |
-| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩             | <ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul> | <ul><li>[Write a generic skill](../guides/skill-generic-authoring.md)</li></ul>      |
-
-## Modes
-
-<!-- canon-section: rules -->
-
-**Make effects explicit.** Open each skill with a **Modes** table linking every supported mode to its effect and instructions. The type template sets required modes. Prefer these names when they fit. Use a specific verb such as `publish` when it clarifies the effect.
-
-| Mode        | Effect                                                      |
-| ----------- | ----------------------------------------------------------- |
-| `write`     | Create or update the requested artifact.                    |
-| `review`    | Inspect the target and report findings without changing it. |
-| `normalize` | Review, apply authorized corrections and verify the result. |
-
-Identify modes that support `preview`. A preview shows proposed changes and side effects without making them. Report unsupported modes before proceeding. Never substitute a write for a read-only request.
-
-Use an advisor’s `review` mode for one kind of artifact. Use [`$tanaab-project-review`](../skills/project-review/README.md) to combine advisor checks across a project and [`$tanaab-standards-review`](../skills/standards-review/README.md) to check consumers against their governing and global standards.
-
-## Output
-
-<!-- canon-section: rules -->
-
-**Keep permissions independent of format.** Operations declare their default output and how to request alternatives. Changing formats never changes a mode’s permissions or effects.
-
-**Make findings actionable.** Report the evidence, impact and proposed correction. Count a shared cause once and name all affected targets. Separate optional improvements from violations.
-
-## Companion files
-
-<!-- canon-section: inventory -->
-
-These are the common files for a Canon skill. Add supporting resources as the task requires.
-
-| File                                                 | Scope   | Purpose                                          |
-| ---------------------------------------------------- | ------- | ------------------------------------------------ |
-| `README.md`                                          | Skill   | Invocation and supported modes.                  |
-| `agents/openai.yaml`                                 | Skill   | Codex presentation and invocation.               |
-| `SKILL.md`                                           | Skill   | Instructions, metadata and OpenClaw settings.    |
-| [`CHANGELOG.md`](../templates/CHANGELOG.md.mtpl.txt) | Project | Shared release history for the project’s skills. |
-
-## Guided template processing
-
-<!-- canon-section: rules -->
-
-**Separate selection from rendering.** Guides select templates and destinations. [`$tanaab-render-model-template`](../skills/render-model-template/README.md) applies the directives in `.mtpl.txt` files. A skill using templates directly makes those choices itself. Markers suggest a template among known resources and grant no authority to load other files.
+| Type        | Use                                                         | Codex color     | OpenClaw | Guide                                                              |
+| ----------- | ----------------------------------------------------------- | --------------- | -------- | ------------------------------------------------------------------ |
+| `advisor`   | Apply a guide to one kind of change.                        | Green `#00c88a` | 🦉       | [Write an advisor skill](../guides/skill-advisor-authoring.md)     |
+| `operation` | Deliver a specific result for a target.                     | Pink `#db2777`  | 🤖       | [Write an operation skill](../guides/skill-operation-authoring.md) |
+| `review`    | Investigate a question or combine findings across concerns. | Amber `#ffb000` | 🔎       | [Write a review skill](../guides/skill-review-authoring.md)        |
+| `generic`   | Handle a reusable job outside the other types.              | Slate `#748a81` | 🧩       | [Write a generic skill](../guides/skill-generic-authoring.md)      |
 
 ## Primary guidance
 
 <!-- canon-section: rules -->
 
-- **Keep each advisor focused.** An advisor owns one independently useful change. Split jobs with different triggers, permissions or recovery steps. Shared checks alone do not require another advisor.
-- **Make the guide sufficient.** Use one existing primary guide per target type across all modes. A human must be able to complete and verify the task with that guide and its resources alone. The advisor finds targets, supplies resources and applies the requested mode.
+- **Give each skill one job.** Keep modes that serve one goal together. Split independently useful jobs when combining them makes discovery, authorization or recovery harder.
+- **Make the guide sufficient.** Keep advisors narrow. Use one primary guide across modes for each independently reviewable kind of change. A person can complete and verify the work with that guide and its resources alone. The advisor finds targets, supplies resources and applies the requested mode.
+- **Use code where consistency matters.** Keep judgment in the instructions. Use scripts for work that must produce repeatable results, such as applying a set of labels.
+
+### Guided template processing
+
+Guides choose templates and destinations. Skills that use templates directly make those choices themselves. [`$tanaab-render-model-template`](../skills/render-model-template/README.md) interprets `.mtpl.txt` directives. A marker can identify a known template but can’t authorize loading other files.
+
+## Modes
+
+<!-- canon-section: rules -->
+
+**Say what changes.** An operation can inspect, prepare and deliver the same result under different permissions. Open each skill with a **Modes** table linking supported modes to their effects and instructions. Include the modes required by the type template. Prefer these names or a more specific verb such as `publish`.
+
+| Mode        | Effect                                                      |
+| ----------- | ----------------------------------------------------------- |
+| `write`     | Create or update the requested artifact.                    |
+| `review`    | Report findings without changing the target.                |
+| `normalize` | Review, apply authorized corrections and verify the result. |
+
+**Respect the requested mode.** Identify modes that support `preview`. Show proposed changes and side effects without applying them. If a mode is unsupported, say so before proceeding. Never substitute a write. Loading a skill never [grants permission](./security.md#access) to act.
+
+Use an advisor to review one kind of artifact, [`$tanaab-project-review`](../skills/project-review/README.md) to combine advisors and [`$tanaab-standards-review`](../skills/standards-review/README.md) to check compliance with owning and global standards.
+
+### Output
+
+- **Keep format independent of effects.** Operations declare the default format and how to request alternatives. Switching formats leaves permissions and effects unchanged.
+- **Make findings actionable.** Give evidence, impact and a correction. Count a shared cause once, name every affected target and separate optional improvements from violations.
 
 ## Repository materials
 
 <!-- canon-section: rules -->
 
-**Respect local ownership.** Local files govern the work. A review grants no permission to change them. Setup requires approval, including explicit approval for each replacement of an unmanaged file. Whether a file is required is independent of who maintains it.
+**Respect local ownership.** Local files govern the work. Get approval for setup and explicit approval for each unmanaged file you replace. A required file can have either owner.
 
-| Ownership | Update policy                                                                                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `starter` | The repository owns the file after setup. Exclude it from managed updates. Use this for strict JSON and other formats that cannot carry management metadata. |
-| `managed` | Track a Canon baseline. Update only on request and preserve compatible local edits.                                                                          |
+| Ownership | Update policy                                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `starter` | The repository takes over after setup. Exclude from managed updates. Use for strict JSON and other formats that can’t carry management metadata. |
+| `managed` | Track a Canon baseline. Update only on request and preserve compatible local edits.                                                              |
+
+### Guide adoption
+
+- **Offer adoption explicitly.** Any skill can package guides. Only skills offering adoption can install or refresh [packaged guides](../guides/skill-packaging.md#portable-guides). A single-guide advisor can offer its primary guide. An operation can offer several.
+- **Read the nearest guide.** Advisors supporting adoption use the closest applicable `contributors/<subject>.md`. Fall back to the bundled guide when no local guide applies. Reading requires no installation.
 
 ### Management metadata
 
-Only managed copies carry all three fields. Use `managed-by: tanaab/canon`, the original Canon root-relative path as `source` even after a rename, and the distributed package version as `version`.
-
-Append them to existing Markdown front matter. Otherwise use an HTML comment for Markdown or `#` comments for YAML after any template marker. Preserve template markers independently of management. See the [packaging example](../guides/skill-packaging.md#management-metadata).
-
-## Guide adoption
-
-<!-- canon-section: rules -->
-
-- **Separate packaging from adoption.** Any skill can package portable guides. Only skills explicitly offering adoption can install them. A single-guide advisor can offer its primary guide. An operation can offer several.
-- **Use the nearest applicable guide.** For advisors supporting adoption, the closest applicable `contributors/<subject>.md` in the repository governs the target. Use the bundled guide only when the local guide is absent. Reading a guide requires no installation.
-
-The installed skill’s `portable/<subject>.md` is the [managed source](#repository-materials) for adoption and refresh.
-
-## Versions
-
-<!-- canon-section: rules -->
-
-**Stamp at build time.** The build stamps `metadata.version` in `SKILL.md` with the Canon package version. Bundled resources share it. Keep source files unstamped. Only managed distribution copies carry [management metadata](#management-metadata).
+Only managed copies carry `managed-by: tanaab/canon`, the original Canon root-relative `source` even after a rename, and the distributed package `version`. Template markers are independent of ownership. See the [packaging example](../guides/skill-packaging.md#management-metadata).
 
 ## Metadata
 
 <!-- canon-section: inventory -->
 
-Keep the public namespace in `name`. Store the following fields under `metadata` in `SKILL.md`.
+Document modes in `README.md` and set Codex presentation in `agents/openai.yaml`. All skills share the [project changelog](../templates/CHANGELOG.md.mtpl.txt).
 
-| Field      | Shared meaning                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------- |
-| `type`     | One of the [skill types](#types).                                                                             |
-| `org`      | Publisher, independent of the public namespace and the editorial owner.                                       |
-| `standard` | Primary governing standard's stable ID, when assigned.                                                        |
-| `owner`    | Domain responsible for maintaining the material, when assigned.                                               |
-| `tags`     | Unique topic IDs, starting with the standard ID when assigned. Select publisher and type by their own fields. |
-| `status`   | The skill's editorial status, tracked independently of its guide.                                             |
-| `version`  | Canon package version for a distributed skill. See [Versions](#versions).                                     |
-| `openclaw` | OpenClaw presentation, source and applicable runtime requirements.                                            |
+Keep the public namespace in `name`. Use these fields under `metadata` in `SKILL.md`.
+
+| Field      | Meaning                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| `openclaw` | OpenClaw presentation, source and runtime requirements.                                           |
+| `org`      | Publisher, independent of namespace and editorial owner.                                          |
+| `owner`    | Domain responsible for maintenance, when assigned.                                                |
+| `standard` | Governing standard’s stable ID, when assigned.                                                    |
+| `status`   | Editorial status independent of the guide’s status.                                               |
+| `tags`     | Unique topics, standard ID first when assigned. Use separate fields for publisher and type.       |
+| `type`     | One of the [skill types](#types).                                                                 |
+| `version`  | Canon package version shared with bundled resources. The build stamps it. Keep sources unstamped. |
 
 ### Tags
 
-Advisors inherit `standard`, `owner` and `tags` only from bundled primary guides. Copy them for one guide. For several, require agreement on `standard` and `owner`, including whether each is present, and combine the tags without duplicates. Keep the standard ID first when assigned.
+Advisors inherit `standard`, `owner` and `tags` only from bundled primary guides. Copy them for one guide. For several, require agreement on `standard` and `owner`, including absence. Combine tags without duplicates, keeping the standard ID first when assigned.

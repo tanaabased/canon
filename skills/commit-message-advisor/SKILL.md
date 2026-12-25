@@ -1,6 +1,6 @@
 ---
 name: tanaab-commit-message-advisor
-description: Write, review or normalize the subject of a Git commit message for an issue-backed change, including staged changes and pull request follow-ups.
+description: Write, review or normalize the commit subject for an issue-backed change, including staged changes and pull request follow-ups.
 license: MIT
 metadata:
   type: advisor

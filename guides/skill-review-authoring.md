@@ -23,7 +23,7 @@ Write a review when answering a question takes its own investigation or requires
 
 Write down the question, the evidence available to answer it and the limits of the requested scope.
 
-Check existing skills for the same trigger. Extend an existing skill when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+Check existing skills for the same trigger. Keep modes and formats for one goal together. Split independent jobs when combining them makes discovery, authorization or recovery harder.
 
 ## Steps
 

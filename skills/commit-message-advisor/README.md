@@ -27,7 +27,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Commit Message Advisor drafts and checks the first line of an issue-backed Git commit. You keep control of the commit itself.
+Commit Message Advisor drafts and checks the first line of an issue-backed `git` commit. You keep control of the commit itself.
 
 - [Identify the backing issue](./guides/commit-message.md#steps) when the PR has a different number.
 - [Avoid duplicate prefixes](./guides/commit-message.md#prefix-ownership) on Agent System’s first commit.
@@ -91,7 +91,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 ### Limitations
 
-Paste the subject and change summary if the agent cannot inspect the repository. Checking what Git recorded requires the actual commit. Adding or refreshing the contributor guide requires the installed skill.
+Paste the subject and change summary if the agent cannot inspect the repository. Checking what `git` recorded requires the actual commit. Adding or refreshing the contributor guide requires the installed skill.
 
 <!-- /model-template-partial -->
 

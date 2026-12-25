@@ -27,6 +27,8 @@ These conventions apply across all our [projects](../definitions/project.md), bu
 
 <!-- canon-section: inventory -->
 
+Use these names when referring to Tanaab. See [Brand](./brand.md) for visual identity and voice.
+
 | Use        | Name                           |
 | ---------- | ------------------------------ |
 | Acronym    | TMS                            |

@@ -46,7 +46,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 ## Rules
 
-- Extend an existing advisor when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+- Keep writing, reviewing and normalizing the same kind of change together. Split independently useful concerns when they need different review targets or guidance.
 - Check that a human can follow the primary guide and its resources to complete and verify the task without reading `SKILL.md`. The advisor selects that guide, finds targets and applies the requested mode.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 

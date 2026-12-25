@@ -23,7 +23,7 @@ Write a generic skill for a repeatable behavior such as adopting a voice or repo
 
 Name the behavior, when it starts and when it stops. For a voice skill, collect examples approved for the intended audience.
 
-Check existing skills for the same trigger. Extend an existing skill when only the mode or output changes. Split jobs with different triggers, permissions or recovery steps.
+Check existing skills for the same trigger. Keep modes and formats for one goal together. Split independent jobs when combining them makes discovery, authorization or recovery harder.
 
 ## Steps
 

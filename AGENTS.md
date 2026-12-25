@@ -26,16 +26,16 @@
 
 ## Project Management Model
 
-- Treat GitHub as the canonical project-management implementation for Tanaab work.
-- In Canon terminology, a project is represented by one GitHub repository, a task by one GitHub issue, a project milestone by one GitHub milestone, a change by a pull request, validation by checks or Actions results, and a release by a tag plus GitHub Release.
-- The task owns its state. For repository changes, merge the linked completion pull request into the default branch and close the issue as completed. For work that needs no repository change, close the issue as completed directly.
+- Use GitHub to track Tanaab project work. Follow [Work](./standards/work.md#records) for administrative tasks outside a project.
+- In Canon terminology, a project is represented by one GitHub repository, a project task by one GitHub issue, a project milestone by one GitHub milestone, a change by a pull request, validation by checks or Actions results, and a release by a tag plus GitHub Release.
+- The issue owns the project task’s state. For repository changes, merge the linked completion pull request into the default branch and close the issue as completed. For a project task that needs no repository change, verify the outcome and close the issue as completed.
 - Refer to an optional planning board explicitly as a GitHub Projects board; it is a view over project work, not the project's identity or source of truth.
 - Use the [GitHub mapping](./references/work-project-management-model.md) for provider terms and [Work](./standards/work.md) for issues, relationships and completion. Follow the [task lifecycle](./guides/work-task-lifecycle.md) for delivery evidence. Cross-project strategic goals remain outside this initial model.
 
 ## Runtime Boundaries
 
 - Keep support material local to the owning skill by default.
-- Preserve the [host’s identity and permissions](./standards/agents.md#delegated-tools). Invoke bare `gh` through the inherited `PATH`, environment and working directory. Select the repository with an explicit argument or API endpoint. Use [the shared runner](./lib/run-github-cli.js) in Canon scripts. Preserve the command’s streams and exit status, including host denials.
+- Preserve the [identity and permissions supplied by the host](./standards/agents.md#agent-system). Invoke bare `gh` through the inherited `PATH`, environment and working directory. Select the repository with an explicit argument or API endpoint. Use [the shared runner](./lib/run-github-cli.js) in Canon scripts. Preserve the command’s streams and exit status, including host denials.
 - Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.

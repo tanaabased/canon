@@ -45,6 +45,8 @@ Keep compatible native alternatives and existing pins. When targeting a specific
 
 ## Steps
 
+Check whether Codex already handles the job. Use [built-in capabilities](../standards/agents.md#agent-design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
+
 1. Check the [plugin format](https://developers.openai.com/plugins/build/plugins) against the supported clients and validators. For a new portable plugin, use root `plugin.json` with the Agent Plugins schema and put OpenAI-specific settings under `extensions.com.openai`. Keep a working `.codex-plugin/plugin.json` compatibility manifest during a distribution change.
 2. Set the native name and version. Connect the skill directories, icons, MCP configuration and hooks the plugin actually provides. Check the relative paths from their declaring files. Keep secrets and machine-specific state out of the plugin.
 3. Select the remaining [inventory](#inventory) files. Follow each template using the actual skill paths, package name and build commands. Skip optional setup when the host or build doesn’t use it.
@@ -68,8 +70,9 @@ Use the requested directory or the plugin root. Select only the applicable start
 
 - Preserve the marketplace identity, native name and skill namespace independently of the `npm` scope. When both formats exist, verify which settings the host reads from each. Keep any compatibility overlay consistent.
 - The installed plugin must work without checkout files, development dependencies or an install script. Use `PLUGIN_ROOT` for shipped files and `PLUGIN_DATA` for writable state where the host provides them. Keep cache ownership selectors such as `managedPaths` separate from the `npm` file list. Keep injected context small and free of secrets.
-- Follow the [delegation rules](../standards/agents.md#delegated-tools). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
-- Bind retries to the original target. Use host lifecycle events and pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
+- Preserve [the active agent’s identity](../standards/agents.md#agent-system). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
+- Bind retries to the original target. If a write’s outcome is uncertain, check that target and revision before repeating it. Report what succeeded and what remains unverified.
+- Use host lifecycle events and pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
 - Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 
 ### Distribution

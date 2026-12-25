@@ -17,7 +17,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Why
 
-A commit subject tells a reader what changed. The issue number lets them find the reason for the change from a single line of Git history, even when the pull request has a different number.
+A commit subject tells a reader what changed. The issue number lets them find the reason for the change from a single line of `git` history, even when the pull request has a different number.
 
 ## Steps
 
@@ -43,7 +43,7 @@ Supply the full subject for every later commit, including Agent System follow-up
 
 The change belongs to issue `42`. The pull request is `73`.
 
-| Delivery                                                        | What you supply                         | What Git records                        |
+| Delivery                                                        | What you supply                         | What `git` records                      |
 | --------------------------------------------------------------- | --------------------------------------- | --------------------------------------- |
 | Manual commit or first commit without explicit prefix ownership | `#42: add OPENCLAW delivery support`    | `#42: add OPENCLAW delivery support`    |
 | First lifecycle commit with an explicit Agent System prefix     | `add OPENCLAW delivery support`         | `#42: add OPENCLAW delivery support`    |
@@ -65,7 +65,7 @@ The change belongs to issue `42`. The pull request is `73`.
 
 ## Verification
 
-Before delivery, compare the subject with the change, backing issue and prefix owner. A draft can establish what to supply. Check what Git actually recorded after delivery. For the latest commit, run this from the repository.
+Before delivery, compare the subject with the change, backing issue and prefix owner. A draft can establish what to supply. Check what `git` actually recorded after delivery. For the latest commit, run this from the repository.
 
 ```sh
 # should show one issue prefix and the description for this change

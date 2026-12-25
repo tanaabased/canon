@@ -47,6 +47,8 @@ Keep the supported host range in `peerDependencies.openclaw` when the plugin rel
 
 ## Steps
 
+Check whether OpenClaw already handles the job. Use [built-in capabilities](../standards/agents.md#agent-design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
+
 1. Write the root [openclaw.plugin.json](https://docs.openclaw.ai/plugins/manifest). Give it a stable `id`, a strict `configSchema` and any static capability, activation and UI declarations the host needs before loading code.
 2. Select applicable [inventory](#inventory) files and follow their templates. In `package.json#openclaw`, declare source entries, installed runtime entries, compatibility and build details from the actual build. Pair each `extensions` entry with its corresponding `runtimeExtensions` entry in order when shipping both.
 3. Select the narrowest supported [SDK entrypoint](https://docs.openclaw.ai/plugins/sdk-entrypoints). Check the pinned SDK and official documentation for supported callers, trust requirements and registration modes. Register only the declared capabilities, using the manifest ID. Keep heavy imports and service startup out of discovery and setup.
@@ -70,8 +72,9 @@ Use the requested directory or the plugin root. Select only the starters the plu
 
 - Keep the native ID distinct from the `npm` scope, ClawHub owner and listing. Use the supported registry specifier for installation and the plugin ID for configuration, enablement and inspection. Stamp a declared manifest version from the package release.
 - Use public `openclaw/plugin-sdk/*` imports and injected runtime APIs. An exported type or use by a bundled plugin alone cannot establish support for an external plugin. Keep registration thin and isolate testable decisions from host state.
-- Follow the [delegation rules](../standards/agents.md#delegated-tools). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
-- Bind retries to the original target. Pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
+- Preserve [the active agent’s identity](../standards/agents.md#agent-system). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
+- Bind retries to the original target. If a write’s outcome is uncertain, check that target and revision before repeating it. Report what succeeded and what remains unverified.
+- Pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
 - Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 - Route diagnostics through the closest injected `PluginLogger`. Preserve levels and routing. When the logger lacks attribution, prefix once with the resolved `api.id` minus one leading `openclaw-`, for example `[devguard] watcher: ...`. Keep credentials, styling and command results out of diagnostics.
 

@@ -1,7 +1,7 @@
 ---
 id: agents
 tags: [agents, codex, openclaw, codex-cloud, codex-dot, agent-system, automation, voice]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -17,9 +17,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 This is how we build, run and work with agents at Tanaab.
 
 - **Agent System.** See [what our agents share and where they run](#agent-system).
-- **Design.** Give each agent [a specialty and a voice](#agent-design).
-- **Access.** Protect [agent machines and credentials](#access).
-- **Delegation.** Know [whose authority a tool uses](#delegated-tools).
+- **Design.** Give each agent [an identity, a specialty and a voice](#agent-design).
 
 These decisions apply to every Tanaab agent and the people, plugins and automations that work with it.
 
@@ -28,6 +26,10 @@ These decisions apply to every Tanaab agent and the people, plugins and automati
 <!-- canon-section: inventory -->
 
 We build every Tanaab agent on [Agent System](https://github.com/tanaabased/openclaw-agent-system). Each agent has its own repository with a [`.agent-system/agent.yaml` manifest](https://github.com/tanaabased/openclaw-agent-system/blob/main/MANIFEST.md) that defines its identity, setup and automations.
+
+Agent System [binds managed tools to the active agent](https://github.com/tanaabased/openclaw-agent-system/blob/main/CLI.md#trust-boundary). It uses the host’s verified identity and configured access. An agent can’t switch identities by naming another agent in a tool call or working in its repository.
+
+[Security](./security.md#access) governs what the agent may do with that access. Carry the approved account, actions and limits through handoffs. Ask if the target is unclear or the work needs broader access.
 
 We support only the platforms below. Add a platform to this standard before adopting it.
 
@@ -41,24 +43,9 @@ We support only the platforms below. Add a platform to this standard before adop
 
 <!-- canon-section: rules -->
 
+- **Give each agent an identity.** Give each assistant and autonomous agent its own GitHub account, email address and credentials. Personal agents use their operator’s authorized accounts. Keep the acting agent identifiable even when it works on someone else’s behalf.
 - **Give each agent a specialty.** Define the work it owns and when it should ask someone else to take over.
-- **Give each agent a personality.** People should recognize an agent by its replies. Describe its voice in its repository and include examples.
+- **Give each agent a personality.** People should recognize an agent by its replies. Describe its voice in its repository and include examples. Follow [Brand](./brand.md#voice) when speaking for Tanaab.
 - **Make it portable.** Keep enough configuration and instructions in the repository to set up the agent on another supported host without copying private state.
-- **Share what’s common.** Keep individual preferences with the agent. Put capabilities that several agents need in shared skills and plugins.
-
-## Access
-
-<!-- canon-section: rules -->
-
-- **Keep dedicated hosts on our network.** Connect dedicated agent machines we manage to Tanaab’s [Tailscale tailnet](https://tailscale.com/kb/1136/tailnet) for remote administration.
-- **Keep secrets out of repositories.** Store agent secrets in [1Password](https://developer.1password.com/docs/service-accounts/). Grant each agent access only to what its role requires.
-
-## Delegated tools
-
-<!-- canon-section: rules -->
-
-- **Use the host first.** Prefer the host’s built-in support for conversations, scheduling and permissions. If a plugin needs a fallback, document which capability the host lacks.
-- **Preserve identity.** Carry the host’s verified caller, account, workspace and permissions through each handoff. Choosing a resource grants no additional access.
-- **Respect the limits.** Permission to read doesn’t grant permission to write. Report a denial instead of switching accounts, tools or connections to get around it.
-- **Keep work moving.** Carry out authorized work without asking for the same approval again. Ask when the scope or target is unclear.
-- **Check before retrying.** Preserve the original target and revision across handoffs. If the outcome is uncertain, check with the service that handled the request before repeating it.
+- **Share what’s common.** Keep individual preferences with the agent. Put capabilities that several agents need in shared [skills](./skills.md) and plugins.
+- **Use the host first.** Prefer built-in conversations, scheduling and permissions. Document the gap when a plugin supplies a fallback.
