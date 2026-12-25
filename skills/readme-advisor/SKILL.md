@@ -55,6 +55,12 @@ The bundled guide is [Write a README](./guides/readme.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
+### Set up supporting files
+
+Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
+
+Only offer policy setup when writing the repository’s root README. Confirm the policy is missing before seeding and verify the destination before linking. Skip setup if the selected guide has no inventory.
+
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
@@ -62,8 +68,6 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 ## Search criteria
 
 Limit edits to the requested pages and approved setup. Find the requested README or companion beside its product or component, in the adjacent `docs/` directory or through links from its README. For a companion-only request, read the owning README for context only.
-
-For a root README, check the primary guide’s inventory. In non-preview `write`, use [Seed materials](#seed-materials) for a confirmed missing `SECURITY.md` before adding its link. Never seed a repository policy from a component or companion request.
 
 For a repository-wide review, start with the root README and independently usable components. Check each product’s current interfaces for missing documentation, even when the README still matches its layout. Inspect neighboring Markdown, linked pages and each component’s `docs/` for companions, including custom filenames and unmarked pages. Search the requested tree for opening `model-template` comments naming `readme.md.mtpl.txt` or `readme-companion.md.mtpl.txt` to catch renamed or unlinked pages. Skip template sources and ignore markers inside examples.
 

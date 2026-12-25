@@ -99,7 +99,7 @@ To do the work by hand, follow [Write a README](./guides/readme.md).
 
 ## Seeding
 
-When writing a root README, the advisor links to the existing security policy or offers to add a missing one for a Tanaab project. The installed advisor can also offer to add a contributor guide. Review the diff before approving a guide replacement. Managed copies refresh only on request.
+When writing a root README, the advisor links to the existing security policy or offers to add a missing one for a Tanaab project. You can decline and ask for it later. The installed advisor can also offer to add a contributor guide. Review the diff before approving a guide replacement. Managed copies refresh only on request.
 
 | File                     | Purpose                                             | Management               |
 | ------------------------ | --------------------------------------------------- | ------------------------ |

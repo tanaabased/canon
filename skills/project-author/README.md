@@ -31,7 +31,7 @@ Project Author sets up new GitHub repositories and checks existing ones against 
 
 - [Check shared fields](./guides/work-project-authoring.md#issue-definitions) before creating a repository.
 - [Align repository settings](./guides/work-project-authoring.md#repository-settings) and see which changes need an administrator.
-- [Seed `SECURITY.md`](./guides/work-project-authoring.md#inventory) when a Tanaab project needs its own private reporting instructions.
+- [Set up private reporting](#seeding) for a Tanaab project.
 - [Update labels](./guides/work-project-authoring.md#labels) across selected repositories while keeping custom labels.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
@@ -68,9 +68,20 @@ Use $tanaab-project-author to preview creating acme/widgets for exporting select
 
 # compare labels without changing other settings
 Use $tanaab-project-author to preview normalizing only the labels on acme/widgets and return JSON.
+
+# check private reporting without changing settings
+Use $tanaab-project-author to preview seeding only SECURITY.md for tanaabased/canon if the policy is missing.
 ```
 
 To work directly with the commands, follow [Set up a GitHub project repository](./guides/work-project-authoring.md).
+
+## Seeding
+
+During full project setup, you can approve adding a missing [security policy](./guides/work-project-authoring.md#inventory) to your checkout or ask for it later. Existing policies stay in place. You maintain the file after setup.
+
+| File          | Purpose                                  | Management               |
+| ------------- | ---------------------------------------- | ------------------------ |
+| `SECURITY.md` | How to report a vulnerability privately. | Repository-owned starter |
 
 ## Direct invocation
 
