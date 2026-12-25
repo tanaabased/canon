@@ -36,7 +36,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% if [documentation] readers need navigation to find distinct tasks, companion documents or project resources %}
 ## Documentation
 
-{% fill a short unordered list of linked section or document names. Put Installation first when applicable, with any platform links indented beneath it. Follow with the first task, frequent use, reference, help and project policies. Give Quickstart one link without children. Keep the links to relevant support, contribution, changelog, release, license and policy documents here. Resolve local links from this README. For standalone bundles, link to the repository for files outside the bundle. %}
+{% fill a short unordered list of linked section or document names. Put Installation first when applicable, with any platform links indented beneath it. Follow with the first task, frequent use, reference, help and project policies. Give Quickstart one link without children. Link to #security when that section is present. Keep the links to relevant support, contribution, changelog, release, license and policy documents here. Resolve local links from this README. For standalone bundles, link to the repository for files outside the bundle. %}
 
 {% endif %}
 {% if [quickstart] readers need a shared first run or a shorter introduction than Usage %}
@@ -76,6 +76,12 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% include readme-site.md.mtpl.txt %}
 {% endif %}
 
+{% if this is the repository root README and the project has a verified private reporting policy, including one added with this README %}
+## Security
+
+[Report a vulnerability privately]({% fill the relative path to the project's security policy or the verified URL of an inherited policy. Link directly to reporting instructions when possible. %}). Keep the details out of public issues and pull requests.
+
+{% endif %}
 {% if [contributors] include by default %}
 ## Contributors
 

@@ -25,10 +25,11 @@ Identify the exact `OWNER/REPO` and what should change. Use Bun and sign in with
 
 ## Steps
 
-1. **Check the target.** For creation or full normalization, inspect the [repository settings](../references/work-repository-settings.json) and the owner's [issue definitions](../references/work-task-management-schema.json) before writing. For a narrower request, check just that area. An inspection or preview ends with the findings and proposed changes.
+1. **Check the target.** For creation or full normalization, inspect the [repository settings](../references/work-repository-settings.json) and the owner's [issue definitions](../references/work-task-management-schema.json) before writing. For a narrower request, check just that area. For an inspection or preview, report findings and proposals only.
 2. **Align the organization.** For an organization owner, use [Issue definitions](#issue-definitions) before creating or normalizing the repository. Record changes that require another administrator. Continue independent repository work when organization access is missing.
 3. **Set up the repository.** Follow [Repository settings](#repository-settings). Include [About](#about) for creation or an explicit description or topics request.
 4. **Check the result in the repository.** Inspect effective issue types and fields, then align [labels](#labels). Confirm the saved result under [Verification](#verification).
+5. **Check private reporting.** For full Tanaab project setup or a policy request, check the [inventory](#inventory) before adding a local policy.
 
 ```sh
 # should show the owner type, managed settings and any branch action
@@ -116,6 +117,14 @@ bun ../scripts/project-issues.js labels acme/widgets
 bun ../scripts/project-issues.js labels acme/widgets --apply
 ```
 
+## Inventory
+
+| Destination   | Template                                         | When needed                                                                | Ownership |
+| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------- | --------- |
+| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Offer during Tanaab project setup when the project has no security policy. | `starter` |
+
+Look for `SECURITY.md` in `.github/`, the repository root and `docs/` on the default branch and in the checkout. Keep existing policies, including inherited ones. For Tanaab projects, flag missing private reporting instructions or a reporting address that differs from the starter. If no policy exists, offer to copy the starter to the repository root. The settings commands leave policy files alone.
+
 ## Rules
 
 - Organization fields and pins affect every project under that owner. Respect the requested scope and the permissions of the current account. Skip and report unavailable actions. Keep working on independent, authorized changes.
@@ -140,5 +149,7 @@ For a new CSV export tool, save this proposed `about.json`. Use `null` for `curr
 If you can create the repository but lack permission to add an organization field, finish the allowed settings and labels. Report the missing field and the organization that owns it.
 
 ## Verification
+
+For a new `SECURITY.md`, check the rendered instructions and email link against the agreed private reporting route. After publication, confirm GitHub shows the intended policy.
 
 Repeat the applicable inspections. Compare the saved settings, About values and labels with the agreed changes. Verify organization definitions and effective repository fields separately. A partial field list only proves what was visible. Record manual checks and outstanding work separately. For batches, reconcile each target and resume with only the remaining repositories.

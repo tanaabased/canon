@@ -1,6 +1,6 @@
 ---
 name: tanaab-project-author
-description: Create, inspect or normalize a GitHub project repository, its settings, description, topics and labels. Check organization issue types, fields and pins or add missing personal issue fields.
+description: Create, inspect or normalize a GitHub project repository, its settings, description, topics and labels. Seed a missing SECURITY.md on request. Check organization issue types, fields and pins or add missing personal issue fields.
 license: MIT
 metadata:
   type: operation
@@ -19,7 +19,7 @@ metadata:
 
 <!--
 model-template: skill-operation.md.mtpl.txt
-model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-seed-materials.md.mtpl.txt, skill-output.md.mtpl.txt]
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
@@ -37,7 +37,7 @@ Use `preview` with `create` or `normalize` to show the proposed changes without 
 
 ## Target and inputs
 
-Require an explicit `OWNER/REPO` for project changes. Accept an organization for shared issue definitions or a label inventory. Resolve the requested scope, expected outcome and verified GitHub identity. A project is a repository. Exclude Projects boards, local scaffolding, issue contents, releases, secrets and unrelated settings.
+Require an explicit `OWNER/REPO` for project changes. Accept an organization for shared issue definitions or a label inventory. Resolve the requested scope, expected outcome and verified GitHub identity. A project is a repository. Exclude Projects boards, issue contents, releases, secrets and local scaffolding beyond the optional [security policy](#seed-materials).
 
 ## Workflow
 
@@ -46,6 +46,7 @@ Require an explicit `OWNER/REPO` for project changes. Accept an organization for
 1. **Read [Set up a GitHub project repository](./guides/work-project-authoring.md) in full before acting in any mode.** Use the [repository settings](./references/work-repository-settings.json) and [issue schema](./references/work-task-management-schema.json) at the same revision for desired state. Read the applicable definitions before proposing changes.
 2. Run the guide's commands using [repository-policy.js](./scripts/repository-policy.js) and [project-issues.js](./scripts/project-issues.js) relative to the guide. Preserve the host's GitHub identity, environment and permissions. If required material or access is unavailable, defer only dependent work.
 3. For a full project request, inspect the target and check its organization before any writes. For a narrower request, restrict reads and changes to the requested concern. Never infer permission from access. Identify organization-wide effects explicitly. Show missing Write access separately from default-branch push and pull request bypass changes. Preserve inherited access. Keep team membership and organization base permissions outside repository normalization. A personal field change needs an explicit account-wide request.
+4. For full Tanaab project setup or a `SECURITY.md` request, check the guide’s [inventory](./guides/work-project-authoring.md#inventory). Report unknown coverage separately from a missing policy. Keep `inspect` and previews read-only. For a policy alone, use `normalize` scoped to [Seed materials](#seed-materials) and skip settings and schema commands.
 
 ### Select the batch
 
@@ -74,6 +75,20 @@ Resolve only outstanding decisions, including unexpected removals, initial commi
 <!-- packaged-execution -->
 
 <!-- /model-template-partial -->
+
+## Seed materials
+
+<!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
+
+1. Select applicable **Inventory** files offered by this skill. Use the requested directory, otherwise the stated base or repository root. Reuse effective local or inherited settings. Leave out-of-scope parents unchanged. Offer guide adoption separately.
+2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Offer unmanaged replacements only at managed destinations. Never reseed starters. Extend them for missing dependencies by native command only. Skip unrelated files, existing managed files and incomplete management headers. Report unreadable paths without touching them.
+3. Use `$tanaab-render-model-template` for `.mtpl.txt` sources. Preview the result before writing. Copy finished sources such as portable guides unchanged. Retain replacement paths. Skip and explain missing or invalid sources or instructions.
+4. Validate format and supported template markers. Verify managed files have `managed-by: tanaab/canon`, expected `source` and installed `version`. Leave starters repository-owned without management metadata.
+5. Show changes and any local losses. Require explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify results. On decline, use existing setup and report blocked checks.
+
+<!-- /model-template-partial -->
+
+For `create` and `normalize`, the optional `write` step uses the [guide inventory](./guides/work-project-authoring.md#inventory) after the repository exists. Seed only in a verified checkout of the named Tanaab project. If setup is declined or you can’t confirm the policy is missing, leave files alone and continue independent work. Distinguish a local file from a published policy.
 
 ## Verification
 

@@ -45,6 +45,7 @@ Canon collects Tanaab’s values, standards and working examples. Most of the gu
   - [Values](./values/) and [definitions](./definitions/)
   - [Standards](./standards/), [guides](./guides/) and [references](./references/)
 - [Support and issues](https://github.com/tanaabased/canon/issues) for Canon. Report product bugs in the affected project.
+- [Security](#security)
 - [Contributing](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md) and [releases](https://github.com/tanaabased/canon/releases)
 - [License](./LICENSE)
@@ -135,6 +136,10 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-vitepress-docs-advisor`](./skills/vitepress-docs-advisor/README.md)       | Site pages, navigation, local setup and docs migration.       | [Build a VitePress site](./guides/docs-vitepress.md)           |
 
 <!-- /model-template-partial -->
+
+## Security
+
+[Report a vulnerability privately](./SECURITY.md#reporting-a-vulnerability). Keep the details out of public issues and pull requests.
 
 ## Contributors
 

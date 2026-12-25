@@ -31,6 +31,7 @@ Project Author sets up new GitHub repositories and checks existing ones against 
 
 - [Check shared fields](./guides/work-project-authoring.md#issue-definitions) before creating a repository.
 - [Align repository settings](./guides/work-project-authoring.md#repository-settings) and see which changes need an administrator.
+- [Seed `SECURITY.md`](./guides/work-project-authoring.md#inventory) when a Tanaab project needs its own private reporting instructions.
 - [Update labels](./guides/work-project-authoring.md#labels) across selected repositories while keeping custom labels.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->

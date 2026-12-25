@@ -61,11 +61,13 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Limit edits to the requested pages. Find the requested README or companion beside its product or component, in the adjacent `docs/` directory or through links from its README. For a companion-only request, read the owning README for context only.
+Limit edits to the requested pages and approved setup. Find the requested README or companion beside its product or component, in the adjacent `docs/` directory or through links from its README. For a companion-only request, read the owning README for context only.
+
+For a root README, check the primary guide’s inventory. In non-preview `write`, use [Seed materials](#seed-materials) for a confirmed missing `SECURITY.md` before adding its link. Never seed a repository policy from a component or companion request.
 
 For a repository-wide review, start with the root README and independently usable components. Check each product’s current interfaces for missing documentation, even when the README still matches its layout. Inspect neighboring Markdown, linked pages and each component’s `docs/` for companions, including custom filenames and unmarked pages. Search the requested tree for opening `model-template` comments naming `readme.md.mtpl.txt` or `readme-companion.md.mtpl.txt` to catch renamed or unlinked pages. Skip template sources and ignore markers inside examples.
 
-Flag missing landing pages, unlinked companions and broken links. Treat `contributors/readme.md` as guidance only. Skip vendored files, fixtures, runnable example scenarios and build copies. Leave site pages and repository policies to their owners.
+Flag missing landing pages, unlinked companions and broken links. Treat `contributors/readme.md` as guidance only. Skip vendored files, fixtures, runnable example scenarios and build copies. Leave site pages and existing repository policies unchanged.
 
 ## Review
 

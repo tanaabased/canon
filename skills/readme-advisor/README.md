@@ -99,11 +99,12 @@ To do the work by hand, follow [Write a README](./guides/readme.md).
 
 ## Seeding
 
-When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
+When writing a root README, the advisor links to the existing security policy or offers to add a missing one for a Tanaab project. The installed advisor can also offer to add a contributor guide. Review the diff before approving a guide replacement. Managed copies refresh only on request.
 
-| File                     | Purpose                                             | Management    |
-| ------------------------ | --------------------------------------------------- | ------------- |
-| `contributors/readme.md` | How to write and check READMEs and companion pages. | Canon-managed |
+| File                     | Purpose                                             | Management               |
+| ------------------------ | --------------------------------------------------- | ------------------------ |
+| `contributors/readme.md` | How to write and check READMEs and companion pages. | Canon-managed            |
+| `SECURITY.md`            | How to report a vulnerability privately.            | Repository-owned starter |
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 

@@ -28,10 +28,19 @@ Identify the primary reader, their first task and what success looks like. Check
 1. Identify the requested pages. For a README, [choose a layout](#choose-a-type) and [decide which details need companions](#decide-when-to-move-a-section). For each companion, [choose its type](#choose-a-companion-type) and check the interface it describes.
 2. Use the [README template](../templates/readme.md.mtpl.txt) for the product or component’s `README.md` and the [companion template](../templates/readme-companion.md.mtpl.txt) for each separate page. Select one type per page and follow the instructions in each template. Use product and repository evidence. Preserve working examples, public anchors and local decisions.
 3. For a generated reference, follow the [API generation rules](#generated-api-references) instead of filling a template. Use the template only to review coverage.
+4. For the repository’s root README, check the [inventory](#inventory) before linking to private reporting instructions under **Security**.
 
 ### Preview the pages
 
 Omit empty optional sections. Preview each finished page and [check the reader’s path](#verification).
+
+## Inventory
+
+| Destination   | Template                                         | When needed                                                                        | Ownership |
+| ------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- | --------- |
+| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Offer when writing a Tanaab repository’s root README if the project has no policy. | `starter` |
+
+Check `.github/SECURITY.md`, `SECURITY.md` and `docs/SECURITY.md` in the checkout and on the default branch. Keep existing policies, including inherited ones. If the policy is missing, get approval before adding the starter. If you can’t verify a private reporting route, flag the gap and omit the link.
 
 ## Rules
 
@@ -267,6 +276,7 @@ Expect the package name, version and number of skills.
 
 - Compare today’s interface with the [companion criteria](#decide-when-to-move-a-section). Identify missing references and details already covered by help or another page.
 - Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check the applicable badges, introduction and contributor credit against its layout.
+- From the root README, follow **Security** to the project’s private reporting instructions. Flag a missing or broken link.
 - For each companion, follow the link from the owning README and the backlink. Follow the contents links, including those to other documents. Compare the listed commands and keys with help and the schema. Count entries documented elsewhere toward coverage. Check public exports or procedures where applicable. Verify names, defaults, direct overrides, environment fallbacks, shared CLI behavior, precedence and examples where applicable. For generated output, use the repository’s check when available.
 - Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. Check each list of choices against its source.
 - Where safe, try the documented example with its stated prerequisites. Check that the result matches the description. Confirm each highlighted feature links to a useful next step when one exists. Verify applicable images, anchors, badge filters and external destinations. Report anything you could only inspect.
