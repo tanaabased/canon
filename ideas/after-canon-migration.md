@@ -21,4 +21,4 @@ These proposals can wait until [the migration](https://github.com/tanaabased/can
 
 ## Company foundations
 
-Revisit [values and positioning](./company-foundations.md) when a concrete company decision exposes missing guidance. Keep experiments with [agent services](./agent-services.md), delegated spending or risk scoring separate from adopted authority and policy.
+Revisit [values](../values/) and [positioning](./company-foundations.md) when a concrete company decision exposes missing guidance. Keep experiments with [agent services](./agent-services.md), delegated spending or risk scoring separate from adopted authority and policy.

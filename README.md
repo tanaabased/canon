@@ -41,9 +41,7 @@ Canon collects Tanaab’s values, standards and working examples. Most of the gu
   - [OpenClaw](./docs/installation.md#openclaw)
 - [Quickstart](#quickstart)
 - [Skills and guides](#skills-and-guides)
-- Handbook
-  - [Values](./values/) and [definitions](./definitions/)
-  - [Standards](./standards/), [guides](./guides/) and [references](./references/)
+- [How Canon works](#how-canon-works)
 - [Support and issues](https://github.com/tanaabased/canon/issues) for Canon. Report product bugs in the affected project.
 - [Security](#security)
 - [Contributing](./CONTRIBUTING.md)
@@ -70,6 +68,21 @@ Use $tanaab-project-review to compare this README with the commands in this proj
 # turn a bug report into an issue draft
 Use $tanaab-task-author to preview a bug in this repository. On version 2.1, exporting three selected rows saves only two. Do not publish it.
 ```
+
+## How Canon works
+
+| Material                        | Question it answers                 |
+| ------------------------------- | ----------------------------------- |
+| [Mission](./MISSION.md) (draft) | Why do we exist?                    |
+| [Values](./values/)             | What matters to us?                 |
+| [Definitions](./definitions/)   | What do we mean?                    |
+| [Standards](./standards/)       | What have we decided?               |
+| [Guides](./guides/)             | How do we do it?                    |
+| [References](./references/)     | What do we need to look up?         |
+| [Templates](./templates/)       | Where do we start?                  |
+| [Examples](./examples/)         | What does it look like in practice? |
+| [Skills](#skills-and-guides)    | How do agents do it?                |
+| [Ideas](./ideas/)               | What might we do next?              |
 
 <a id="skills"></a>
 
