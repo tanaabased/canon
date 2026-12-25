@@ -29,7 +29,9 @@ These decisions and [exceptions](#exceptions) apply to code, tests, documentatio
 
 Each project has one GitHub repository. We prefer `main` as the default branch. Keep another branch name when a project requires it or a rename would break an existing workflow or integration.
 
-[Work](./work.md#records) covers how we track [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
+Give contributors, including agents, Write access to the projects they work on through GitHub teams. Keep the default branch protected. Only `pirog` for merges and `tanaabot` for release preparation belong on the push and pull request bypass lists. [Security](./security.md#access) governs access.
+
+[Work](./work.md#records) covers how we track project [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
 
 | Tool                                    | Use                                                    |
 | --------------------------------------- | ------------------------------------------------------ |

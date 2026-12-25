@@ -62,7 +62,9 @@ For a personal repository, skip organization settings. Only on an explicit accou
 
 ### Repository settings
 
-Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Review changes to branch protection and collaborator access. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
+Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
+
+Manage ordinary branch access through a GitHub team. The [repository settings](../references/work-repository-settings.json) require at least Write for `pirog` and `tanaabot`. Inherited access counts. Before creating or normalizing a repository, review missing grants, default-branch push restrictions and pull request bypasses separately. Keep other contributors’ access intact. Apply protection to administrators too. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
 
 ```sh
 # should create the agreed public repository using the About proposal below

@@ -29,6 +29,11 @@
   },
   "collaborators": [
     {
+      "username": "pirog",
+      "permission": "push",
+      "expected_role": "write"
+    },
+    {
       "username": "tanaabot",
       "permission": "push",
       "expected_role": "write"
@@ -42,7 +47,7 @@
           "strict": true,
           "checks": []
         },
-        "enforce_admins": false,
+        "enforce_admins": true,
         "required_pull_request_reviews": {
           "dismissal_restrictions": {
             "users": [],

@@ -45,7 +45,7 @@ Require an explicit `OWNER/REPO` for project changes. Accept an organization for
 
 1. **Read [Set up a GitHub project repository](./guides/work-project-authoring.md) in full before acting in any mode.** Use the [repository settings](./references/work-repository-settings.json) and [issue schema](./references/work-task-management-schema.json) at the same revision for desired state. Read the applicable definitions before proposing changes.
 2. Run the guide's commands using [repository-policy.js](./scripts/repository-policy.js) and [project-issues.js](./scripts/project-issues.js) relative to the guide. Preserve the host's GitHub identity, environment and permissions. If required material or access is unavailable, defer only dependent work.
-3. For a full project request, inspect the target and check its organization before any writes. For a narrower request, restrict reads and changes to the requested concern. Never infer permission from access. Identify organization-wide effects explicitly. A personal field change needs an explicit account-wide request.
+3. For a full project request, inspect the target and check its organization before any writes. For a narrower request, restrict reads and changes to the requested concern. Never infer permission from access. Identify organization-wide effects explicitly. Show missing Write access separately from default-branch push and pull request bypass changes. Preserve inherited access. Keep team membership and organization base permissions outside repository normalization. A personal field change needs an explicit account-wide request.
 
 ### Select the batch
 

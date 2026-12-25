@@ -108,6 +108,7 @@ export function createRemote(overrides = {}) {
     invitations: [],
     ownerType: 'Organization',
     permission: { permission: 'write', role_name: 'write' },
+    ownerPermission: { permission: 'admin', role_name: 'admin' },
     protection: protectionResponse(),
     repository: canonicalRepository(),
     topics: [],
@@ -188,15 +189,24 @@ export function createRemote(overrides = {}) {
     if (endpoint === `/repos/${TARGET}/collaborators?affiliation=direct&per_page=100`) {
       return collectionSuccess(remote.directCollaborators, args);
     }
+    if (endpoint === `/repos/${TARGET}/collaborators/pirog/permission`) {
+      return remote.ownerPermission ? success(remote.ownerPermission) : failure(404, 'Not Found');
+    }
+    if (endpoint === `/repos/${TARGET}/collaborators/pirog` && method === 'PUT') {
+      remote.ownerPermission = { permission: 'write', role_name: 'write' };
+      remote.directCollaborators.push({ login: 'pirog', ...remote.ownerPermission });
+      return success({ permission: body.permission });
+    }
     if (endpoint === `/repos/${TARGET}/collaborators/tanaabot/permission`) {
       return remote.permission ? success(remote.permission) : failure(404, 'Not Found');
     }
     if (endpoint === `/repos/${TARGET}/collaborators/tanaabot` && method === 'PUT') {
       if (remote.acceptInvitations) {
         remote.permission = { permission: 'write', role_name: 'write' };
-        remote.directCollaborators = [
-          { login: 'tanaabot', permission: 'write', role_name: 'write' },
-        ];
+        remote.directCollaborators = remote.directCollaborators.filter(
+          ({ login }) => login !== 'tanaabot',
+        );
+        remote.directCollaborators.push({ login: 'tanaabot', ...remote.permission });
         remote.invitations = [];
       } else {
         remote.permission = null;

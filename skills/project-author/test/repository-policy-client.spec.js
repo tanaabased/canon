@@ -86,7 +86,7 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     assert.equal(report.status, 'missing');
     assert.equal(report.desired.creation.visibility, 'public');
     assert.ok(
-      report.changes.some((change) => change.path === 'collaborators.tanaabot.direct_role'),
+      report.changes.some((change) => change.path === 'collaborators.tanaabot.effective_role'),
     );
     assert.deepEqual(mutatingCommands(remote), []);
   });
@@ -192,23 +192,51 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     assert.ok(report.applied.includes('update-main-protection'));
   });
 
-  it('should add a direct bot grant when write access is only inherited', () => {
-    const remote = createRemote({ directCollaborators: [] });
+  it('should accept inherited write and admin access without adding direct grants', () => {
+    const remote = createRemote({
+      directCollaborators: [{ login: 'emoriwan', role_name: 'write' }],
+    });
+    const report = clientFor(remote).apply(TARGET);
+    assert.equal(report.status, 'aligned');
+    assert.equal(report.current.collaborators.tanaabot.direct_role, 'none');
+    assert.equal(report.current.collaborators.pirog.effective_role, 'admin');
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  it('should leave stronger roles and custom roles with write access alone', () => {
+    const remote = createRemote({
+      permission: { permission: 'write', role_name: 'release-manager' },
+      ownerPermission: { permission: 'maintain', role_name: 'maintain' },
+    });
+    assert.equal(clientFor(remote).apply(TARGET).status, 'aligned');
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  it('should grant missing write access only to the approved accounts', () => {
+    const remote = createRemote({
+      directCollaborators: [{ login: 'emoriwan', role_name: 'write' }],
+      permission: null,
+      ownerPermission: { permission: 'read', role_name: 'read' },
+    });
     const client = clientFor(remote);
     const before = client.inspect(TARGET);
-
     assert.deepEqual(
-      before.changes.find((change) => change.path === 'collaborators.tanaabot.direct_role'),
-      {
-        current: 'none',
-        desired: 'write',
-        path: 'collaborators.tanaabot.direct_role',
-      },
+      before.changes.map(({ path }) => path),
+      ['collaborators.pirog.effective_role', 'collaborators.tanaabot.effective_role'],
     );
+    assert.deepEqual(mutatingCommands(remote), []);
+    assert.deepEqual(client.apply(TARGET).applied, ['grant-pirog-write', 'grant-tanaabot-write']);
+    assert.equal(remote.directCollaborators[0].login, 'emoriwan');
+    assert.deepEqual(client.apply(TARGET).applied, []);
+    assert.equal(mutatingCommands(remote).length, 2);
+  });
 
-    const after = client.apply(TARGET);
-    assert.equal(after.status, 'aligned');
-    assert.ok(after.applied.includes('grant-tanaabot-write'));
+  it('should stop before changing access when the permission response is incomplete', () => {
+    for (const permission of [{}, { role_name: 'unknown' }]) {
+      const remote = createRemote({ permission });
+      assert.throws(() => clientFor(remote).apply(TARGET), /Cannot verify collaborator access/);
+      assert.deepEqual(mutatingCommands(remote), []);
+    }
   });
 
   it('should establish main when the repository owner defaults new repositories to master', () => {
@@ -326,16 +354,9 @@ describe('skills/project-author/lib/repository-policy-client', () => {
 
     assert.throws(
       () => clientFor(remote).apply(TARGET),
-      (error) =>
-        error instanceof RepositoryPolicyError && /invitation may be pending/.test(error.message),
+      (error) => error instanceof RepositoryPolicyError && /pending invitation/.test(error.message),
     );
-    assert.equal(
-      remote.commands.some(
-        ({ args }) =>
-          args[1] === `/repos/${TARGET}/branches/main/protection` && args.includes('PUT'),
-      ),
-      false,
-    );
+    assert.deepEqual(mutatingCommands(remote), []);
   });
 
   it('should stop policy writes on denied reads and surface partial protection failures', () => {

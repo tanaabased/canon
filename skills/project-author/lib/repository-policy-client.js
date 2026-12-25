@@ -52,7 +52,6 @@ function makeDesiredState(policy, defaultBranch = MAIN_BRANCH) {
     policy.collaborators.map((entry) => [
       entry.username,
       {
-        direct_role: entry.expected_role,
         effective_role: entry.expected_role,
         pending_invitation: false,
       },
@@ -80,10 +79,10 @@ function normalizeRepositorySettings(repository, policy = canonicalPolicy) {
   );
 }
 
-function normalizeCollaborator(permission, directCollaborator, pendingInvitation) {
+function normalizeCollaborator(role, directCollaborator, pendingInvitation) {
   return {
     direct_role: directCollaborator?.role_name ?? directCollaborator?.permission ?? 'none',
-    effective_role: permission?.role_name ?? permission?.permission ?? 'none',
+    effective_role: role ?? 'none',
     pending_invitation: Boolean(pendingInvitation),
   };
 }
@@ -255,8 +254,16 @@ export class RepositoryPolicyClient {
       const directCollaborator = directCollaborators.find(
         (entry) => entry?.login?.toLowerCase() === collaborator.username.toLowerCase(),
       );
+      const permission = permissionResponse.data;
+      const role = permission?.permission ?? permission?.role_name;
+      if (
+        !permissionResponse.missing &&
+        !['none', 'read', 'triage', 'write', 'maintain', 'admin'].includes(role)
+      ) {
+        throw new RepositoryPolicyError('Cannot verify collaborator access.');
+      }
       collaborators[collaborator.username] = normalizeCollaborator(
-        permissionResponse.data,
+        role,
         directCollaborator,
         pendingInvitation,
       );
@@ -283,6 +290,13 @@ export class RepositoryPolicyClient {
       repository: normalizeRepositorySettings(repository, this.policy),
     };
     const desired = makeDesiredState(this.policy, defaultBranch);
+    // inherited write access and stronger roles already meet the minimum
+    for (const [login, target] of Object.entries(desired.collaborators)) {
+      const { effective_role: role } = collaborators[login];
+      if (target.effective_role === 'write' && ['maintain', 'admin'].includes(role)) {
+        target.effective_role = role;
+      }
+    }
     const checks = current.branches[defaultBranch].protection?.required_status_checks?.checks;
     if (checks) {
       desired.branches[defaultBranch].protection.required_status_checks.checks = cloneJson(checks);
@@ -528,6 +542,12 @@ export class RepositoryPolicyClient {
         continue;
       }
 
+      if (report.current.collaborators[collaborator.username].pending_invitation) {
+        throw new RepositoryPolicyError(
+          `${collaborator.username} has a pending invitation. Verify access before continuing.`,
+          { report: { ...report, applied }, step: `verify-${collaborator.username}` },
+        );
+      }
       this.request(
         'PUT',
         `/repos/${slug}/collaborators/${collaborator.username}`,

@@ -24,6 +24,32 @@ describe('project-author main push restrictions', () => {
     assert.deepEqual(report.current.branches.main.protection.restrictions, ALLOWLIST);
   });
 
+  it('should enforce admin protection and correct PR bypasses independently of push access', () => {
+    const remote = createRemote();
+    remote.protection.enforce_admins.enabled = false;
+    remote.protection.required_pull_request_reviews.bypass_pull_request_allowances.users = [
+      { login: 'emoriwan' },
+    ];
+    const client = clientFor(remote);
+    const before = client.inspect(TARGET);
+    assert.deepEqual(
+      before.changes.map(({ path }) => path),
+      [
+        'branches.main.protection.enforce_admins',
+        'branches.main.protection.required_pull_request_reviews.bypass_pull_request_allowances.users',
+      ],
+    );
+    assert.deepEqual(mutatingCommands(remote), []);
+    const { protection } = client.apply(TARGET).current.branches.main;
+    assert.equal(protection.enforce_admins, true);
+    assert.deepEqual(protection.restrictions, ALLOWLIST);
+    assert.deepEqual(
+      protection.required_pull_request_reviews.bypass_pull_request_allowances,
+      ALLOWLIST,
+    );
+    assert.deepEqual(client.apply(TARGET).applied, []);
+  });
+
   for (const restrictions of [
     null,
     {
