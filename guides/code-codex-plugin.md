@@ -31,7 +31,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 bun install --frozen-lockfile --ignore-scripts
 ```
 
-For a new Bun setup, prepare the plugin’s [package.json](#inventory) first. Run only the commands for missing tools in that package. Prefer [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/CLI.md) when it supports the chosen manifest. It provisions its own CLI. Add a separate Codex CLI only when project scripts or tests invoke it directly.
+For a new Bun setup, prepare the plugin’s [package.json](#inventory) first. Run only the commands for missing tools in that package. Prefer [`codex-tools`](https://github.com/tanaabased/codex-tools/blob/main/CLI.md) when it supports the chosen manifest. It provisions its own CLI. Install `codex` separately only when project scripts or tests invoke it directly.
 
 ```sh
 # should add the tools for packaging skills and checking isolated installations
@@ -48,7 +48,7 @@ Keep compatible native alternatives and existing pins. When targeting a specific
 1. Check the [plugin format](https://developers.openai.com/plugins/build/plugins) against the supported clients and validators. For a new portable plugin, use root `plugin.json` with the Agent Plugins schema and put OpenAI-specific settings under `extensions.com.openai`. Keep a working `.codex-plugin/plugin.json` compatibility manifest during a distribution change.
 2. Set the native name and version. Connect the skill directories, icons, MCP configuration and hooks the plugin actually provides. Check the relative paths from their declaring files. Keep secrets and machine-specific state out of the plugin.
 3. Select the remaining [inventory](#inventory) files. Follow each template using the actual skill paths, package name and build commands. Skip optional setup when the host or build doesn’t use it.
-4. For [distribution](#distribution), prepare one complete npm package. Stamp any manifest version before building. Build commands, materialize symlinks and explicitly include the manifest, skills, assets and runtime dependencies.
+4. For [distribution](#distribution), prepare one complete `npm` package. Stamp any manifest version before building. Build commands, materialize symlinks and explicitly include the manifest, skills, assets and runtime dependencies.
 5. Document the supported installation source, marketplace registration, upgrade path and first useful request. Keep developer cache instructions separate. [Verify](#verification) each affected path.
 
 ## Inventory
@@ -59,23 +59,24 @@ Use the requested directory or the plugin root. Select only the applicable start
 | ----------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | `.bun-version`    | [.bun-version](../templates/.bun-version.mtpl.txt)       | At the repository root for Bun development.                                                                                                                          | `starter` |
 | `.mcp.json`       | [.mcp.json](../templates/.mcp.json.mtpl.txt)             | When the compatibility manifest points here. Preserve existing server definitions.                                                                                   | `starter` |
-| `.node-version`   | [.node-version](../templates/.node-version.mtpl.txt)     | At the repository root for Node development or npm packaging.                                                                                                        | `starter` |
+| `.node-version`   | [.node-version](../templates/.node-version.mtpl.txt)     | At the repository root for Node development or `npm` packaging.                                                                                                      | `starter` |
 | `Brewfile`        | [Brewfile](../templates/Brewfile.mtpl.txt)               | Required at the repository root for core and project-specific system tools.                                                                                          | `starter` |
 | `cloud.config.js` | [cloud.config.js](../templates/cloud.config.js.mtpl.txt) | At the repository root for [Codex Tools skill selection](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md). Check the glob against tracked skill files. | `starter` |
-| `package.json`    | [package.json](../templates/package.json.mtpl.txt)       | For npm delivery, build commands or dependencies.                                                                                                                    | `starter` |
+| `package.json`    | [package.json](../templates/package.json.mtpl.txt)       | For `npm` delivery, build commands or dependencies.                                                                                                                  | `starter` |
 
 ## Rules
 
-- Preserve the marketplace identity, native name and skill namespace independently of the npm scope. When both formats exist, verify which settings the host reads from each. Keep any compatibility overlay consistent.
-- The installed plugin must work without checkout files, development dependencies or an install script. Use `PLUGIN_ROOT` for shipped files and `PLUGIN_DATA` for writable state where the host provides them. Keep cache ownership selectors such as `managedPaths` separate from the npm file list. Keep injected context small and free of secrets.
-- For tools and hooks, follow [host ownership](../standards/agents.md#plugin-runtime-ownership). Take identity and permissions from the verified invocation. Keep user choices explicit and bind retries to the original target. Use host lifecycle events even when optional progress records are missing.
+- Preserve the marketplace identity, native name and skill namespace independently of the `npm` scope. When both formats exist, verify which settings the host reads from each. Keep any compatibility overlay consistent.
+- The installed plugin must work without checkout files, development dependencies or an install script. Use `PLUGIN_ROOT` for shipped files and `PLUGIN_DATA` for writable state where the host provides them. Keep cache ownership selectors such as `managedPaths` separate from the `npm` file list. Keep injected context small and free of secrets.
+- Follow the [delegation rules](../standards/agents.md#delegated-tools). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
+- Bind retries to the original target. Use host lifecycle events and pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
 - Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 
 ### Distribution
 
-Codex-only plugins ship to npm. Follow [Configure npm releases](./release-npm-package.md) for the [release job](./release-npm-package.md#release-job) and [PR rehearsal](./release-npm-package.md#pull-request-rehearsal). Add the plugin’s version stamp and extracted-package checks to both. For a package that also supports native OpenClaw, reuse the same npm release and add ClawHub for OpenClaw.
+Codex-only plugins ship to `npm`. Follow [Configure `npm` releases](./release-npm-package.md) for the [release job](./release-npm-package.md#release-job) and [PR rehearsal](./release-npm-package.md#pull-request-rehearsal). Add the plugin’s version stamp and extracted-package checks to both. For a package that also supports native OpenClaw, reuse the same `npm` release and add ClawHub for OpenClaw.
 
-Before replacing archive delivery with npm, prove fresh installation and upgrade parity, then switch the marketplace and install instructions. Retain historical assets and any delivery path with an identified consumer, such as an offline installer.
+Before replacing archive delivery with `npm`, prove fresh installation and upgrade parity, then switch the marketplace and install instructions. Retain historical assets and any delivery path with an identified consumer, such as an offline installer.
 
 ## Examples
 
@@ -96,4 +97,4 @@ test -f "$candidate/skills/setup/SKILL.md" && test -f "$candidate/skills/setup/g
 - Run [validate-codex-plugin](https://github.com/tanaabased/actions/tree/main/validate-codex-plugin) against the extracted candidate. Compare names and versions and resolve every declared path, including those inside skills. For shipped commands, exercise one against a temporary fixture outside the checkout and check its result. Help alone can skip runtime imports.
 - When discovery changes, use a disposable Codex home and marketplace. Use a fresh app-server `skills/list` and check the expected names with the [native discovery example](https://github.com/tanaabased/codex-tools/tree/main/examples/native). For upgrades, start with a supported older cache. Remove an owned file and add unrelated content. Verify sync restores missing resources, retires obsolete owned paths and preserves unrelated files. Retain cleanup selectors while supported caches need them.
 - Exercise changed bindings with isolated adapters. Use sanitized, independently reviewed captures for real response shapes when needed. Replay them through production parsing without live fallback. Reject spoofed identity and stale targets, preserve concurrent inputs and reconcile uncertain effects without duplicate writes. For hooks, check handler output directly. Prove native delivery separately in a fresh, trusted test session when needed.
-- For npm delivery, verify that the dry run uses the tested archive. Report payload checks, discovery, upgrades and live results separately. Leave live caches, trust settings and publication untouched during routine verification.
+- For `npm` delivery, verify that the dry run uses the tested archive. Report payload checks, discovery, upgrades and live results separately. Leave live caches, trust settings and publication untouched during routine verification.

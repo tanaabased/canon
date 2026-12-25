@@ -51,7 +51,7 @@ Keep the supported host range in `peerDependencies.openclaw` when the plugin rel
 2. Select applicable [inventory](#inventory) files and follow their templates. In `package.json#openclaw`, declare source entries, installed runtime entries, compatibility and build details from the actual build. Pair each `extensions` entry with its corresponding `runtimeExtensions` entry in order when shipping both.
 3. Select the narrowest supported [SDK entrypoint](https://docs.openclaw.ai/plugins/sdk-entrypoints). Check the pinned SDK and official documentation for supported callers, trust requirements and registration modes. Register only the declared capabilities, using the manifest ID. Keep heavy imports and service startup out of discovery and setup.
 4. For a plugin-owned CLI, follow [Commands](#commands). Document the supported installation sources, compatibility, activation, permissions, side effects and one useful first check.
-5. For distribution, select the [registry jobs](#distribution). Use the [ClawHub release job](#clawhub-release-job) and [PR rehearsal](#clawhub-rehearsal) alongside the corresponding npm jobs.
+5. For distribution, select the [registry jobs](#distribution). Use the [ClawHub release job](#clawhub-release-job) and [PR rehearsal](#clawhub-rehearsal) alongside the corresponding `npm` jobs.
 6. Build the shipped entries before packing. Include the manifest, runnable modules, dependencies, referenced skills, assets and public docs. [Verify](#verification) the prepared package for each supported installation path.
 
 ## Inventory
@@ -61,16 +61,17 @@ Use the requested directory or the plugin root. Select only the starters the plu
 | Destination     | Template                                             | When needed                                                                 | Ownership |
 | --------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
 | `.bun-version`  | [.bun-version](../templates/.bun-version.mtpl.txt)   | At the repository root for Bun development.                                 | `starter` |
-| `.node-version` | [.node-version](../templates/.node-version.mtpl.txt) | At the repository root for Node development or npm packaging.               | `starter` |
+| `.node-version` | [.node-version](../templates/.node-version.mtpl.txt) | At the repository root for Node development or `npm` packaging.             | `starter` |
 | `Brewfile`      | [Brewfile](../templates/Brewfile.mtpl.txt)           | Required at the repository root for core and project-specific system tools. | `starter` |
 | `package.json`  | [package.json](../templates/package.json.mtpl.txt)   | Required for native package metadata, dependencies and entrypoints.         | `starter` |
 | `tsconfig.json` | [tsconfig.json](../templates/tsconfig.json.mtpl.txt) | For type-checked sources without an effective project configuration.        | `starter` |
 
 ## Rules
 
-- Keep the native ID distinct from the npm scope, ClawHub owner and listing. Use the supported registry specifier for installation and the plugin ID for configuration, enablement and inspection. Stamp a declared manifest version from the package release.
+- Keep the native ID distinct from the `npm` scope, ClawHub owner and listing. Use the supported registry specifier for installation and the plugin ID for configuration, enablement and inspection. Stamp a declared manifest version from the package release.
 - Use public `openclaw/plugin-sdk/*` imports and injected runtime APIs. An exported type or use by a bundled plugin alone cannot establish support for an external plugin. Keep registration thin and isolate testable decisions from host state.
-- Follow [host ownership](../standards/agents.md#plugin-runtime-ownership). Resolve caller and workspace from the verified invocation. Expose real task choices, preserve targets during retries and let authorized work proceed without optional progress records.
+- Follow the [delegation rules](../standards/agents.md#delegated-tools). Take caller identity, workspace, permissions and any assigned task from the verified invocation. Reject model-supplied values for those fields even when they match. Expose only the choices the caller can make.
+- Bind retries to the original target. Pass verified context to child tasks when they start. A missing progress record alone must never block authorized work.
 - Keep internal IDs, receipts and concurrency checks in plugin code. When a tool’s inputs change, update its schema, callers and recovery paths together.
 - Route diagnostics through the closest injected `PluginLogger`. Preserve levels and routing. When the logger lacks attribution, prefix once with the resolved `api.id` minus one leading `openclaw-`, for example `[devguard] watcher: ...`. Keep credentials, styling and command results out of diagnostics.
 
@@ -82,7 +83,7 @@ Use the host’s primary output API for results and the registrar’s logger for
 
 ### Distribution
 
-Publish native OpenClaw plugins to both npm and ClawHub. Follow [Configure npm releases](./release-npm-package.md) for the npm jobs and trusted publisher. Use separate jobs from the same release commit, as in [Agent System’s release workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/.github/workflows/release.yml). A package that also supports Codex uses the same npm job.
+Publish native OpenClaw plugins to both `npm` and ClawHub. Follow [Configure `npm` releases](./release-npm-package.md) for the `npm` jobs and trusted publisher. Use separate jobs from the same release commit, as in [Agent System’s release workflow](https://github.com/tanaabased/openclaw-agent-system/blob/main/.github/workflows/release.yml). A package that also supports Codex uses the same `npm` job.
 
 In `package.json`, record the supported plugin API range in `openclaw.compat.pluginApi` and the build host version in `openclaw.build.openclawVersion`. Neither comes from the plugin’s own version. Verify the ClawHub owner, plugin family, source commit and tags.
 
@@ -92,7 +93,7 @@ Each job can pack independently with lifecycle scripts disabled. Compare both pa
 
 ### Manifest
 
-A plugin with no settings can declare this manifest. Registration must use `weather` even when the npm package is `@example/openclaw-weather`.
+A plugin with no settings can declare this manifest. Registration must use `weather` even when the `npm` package is `@example/openclaw-weather`.
 
 ```json
 {
@@ -105,13 +106,13 @@ If development loads `./index.ts` and users load `./dist/index.js`, put the path
 
 ### ClawHub release job
 
-Add this job beside the [npm release job](./release-npm-package.md#release-job) under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt) with both destinations selected.
+Add this job beside the [`npm` release job](./release-npm-package.md#release-job) under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt) with both destinations selected.
 
 Use the actual ClawHub handle and a GitHub Actions secret with publishing access to that owner. Pass the secret only to the live step. The example uses `tanaab` and `CLAWHUB_TOKEN`.
 
 With `tags` omitted, the [ClawHub publisher](https://github.com/tanaabased/actions/tree/main/publish-clawhub) needs `contents: read` to look up the GitHub release status. Check its behavior against [all three release statuses](../standards/releases.md#github-releases). Flag any publisher that moves `edge` for a regular non-Latest release.
 
-This example builds a versioned plugin. Use the same manifest stamping, build and `check:tarball` script in the npm job. The script takes an archive path, extracts it outside the checkout and checks the [installed entries](#installed-entries). Omit the manifest stamp when the plugin declares no version.
+This example builds a versioned plugin. Use the same manifest stamping, build and `check:tarball` script in the `npm` job. The script takes an archive path, extracts it outside the checkout and checks the [installed entries](#installed-entries). Omit the manifest stamp when the plugin declares no version.
 
 ```yaml
 publish-clawhub:
@@ -169,7 +170,7 @@ publish-clawhub:
 
 ### ClawHub rehearsal
 
-Add this job beside the [npm rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both destinations selected. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
+Add this job beside the [`npm` rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both destinations selected. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
 
 ```yaml
 publish-clawhub:

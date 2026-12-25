@@ -1,7 +1,7 @@
 ---
 id: agents
-tags: [agents, codex, openclaw, codex-cloud, automation, voice]
-status: needs-review
+tags: [agents, codex, openclaw, codex-cloud, codex-dot, agent-system, automation, voice]
+status: complete
 ---
 
 <!--
@@ -14,48 +14,51 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-An agent must preserve the operator’s authority when work crosses tools or hosts.
+This is how we build, run and work with agents at Tanaab.
 
-- **Roles.** Choose a [host](#hosts) for personal assistance or autonomous team work.
-- **Delegation.** Check which [tools](#plugin-tools) support the host and whose [permissions](#delegated-tools) apply.
-- **Recovery.** Keep [plugin operations](#plugin-runtime-ownership) bound to the original caller, task and destination.
+- **Agent System.** See [what our agents share and where they run](#agent-system).
+- **Design.** Give each agent [a specialty and a voice](#agent-design).
+- **Access.** Protect [agent machines and credentials](#access).
+- **Delegation.** Know [whose authority a tool uses](#delegated-tools).
 
-These decisions apply to people delegating work, automation operators and authors of Codex and OpenClaw plugins.
+These decisions apply to every Tanaab agent and the people, plugins and automations that work with it.
 
-## Hosts
-
-<!-- canon-section: inventory -->
-
-These are the hosts and services we use for agent work.
-
-| Host or service                                                     | Use                                                                                                                            | Skills                                                                                             | Guides                                                                          |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Codex                                                               | Pirog’s personal assistant.                                                                                                    | <ul><li>[`$tanaab-codex-plugin-advisor`](../skills/codex-plugin-advisor/README.md)</li></ul>       | <ul><li>[Build a Codex plugin](../guides/code-codex-plugin.md)</li></ul>        |
-| OpenClaw                                                            | Autonomous team roles on Mac minis.                                                                                            | <ul><li>[`$tanaab-openclaw-plugin-advisor`](../skills/openclaw-plugin-advisor/README.md)</li></ul> | <ul><li>[Build an OpenClaw plugin](../guides/code-openclaw-plugin.md)</li></ul> |
-| [`agentbox`](https://github.com/tanaabased/agentbox#quickstart)     | Set up a host and check its health.                                                                                            |                                                                                                    |                                                                                 |
-| [Agent System](https://github.com/tanaabased/openclaw-agent-system) | Bind workspaces, register agents and configure [automations](https://github.com/tanaabased/openclaw-agent-system#automations). |                                                                                                    |                                                                                 |
-
-## Plugin tools
+## Agent System
 
 <!-- canon-section: inventory -->
 
-| Tool                                                               | Use                                                                               | Skills                                                                                       | Guides                                                                   |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [`@tanaab/codex-tools`](https://github.com/tanaabased/codex-tools) | Check a Codex plugin’s installed cache against its source and sync it on request. | <ul><li>[`$tanaab-codex-plugin-advisor`](../skills/codex-plugin-advisor/README.md)</li></ul> | <ul><li>[Build a Codex plugin](../guides/code-codex-plugin.md)</li></ul> |
+We build every Tanaab agent on [Agent System](https://github.com/tanaabased/openclaw-agent-system). Each agent has its own repository with a [`.agent-system/agent.yaml` manifest](https://github.com/tanaabased/openclaw-agent-system/blob/main/MANIFEST.md) that defines its identity, setup and automations.
+
+We support only the platforms below. Add a platform to this standard before adopting it.
+
+| Type       | Platform                                                                                | Common use                                                             | Agents                                                                                                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assistant  | [Codex Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) | Handle delegated requests and recurring work in Codex Cloud.           | <ul><li>[TANAABOT](https://github.com/tanaabased/tanaabot)</li></ul>                                                                                                               |
+| Autonomous | [OpenClaw](https://openclaw.ai/)                                                        | Own ongoing team responsibilities and take assignments through review. | <ul><li>[EMORI](https://github.com/tanaabased/emori)</li><li>[SMUTLORD](https://github.com/tanaabased/smutlord)</li><li>[TEMENOS](https://github.com/tanaabased/temenos)</li></ul> |
+| Personal   | [Codex](https://openai.com/codex/)                                                      | Work alongside a person using their tools and preferences.             | <ul><li>[PIROG](https://github.com/pirog/me)</li></ul>                                                                                                                             |
+
+## Agent design
+
+<!-- canon-section: rules -->
+
+- **Give each agent a specialty.** Define the work it owns and when it should ask someone else to take over.
+- **Give each agent a personality.** People should recognize an agent by its replies. Describe its voice in its repository and include examples.
+- **Make it portable.** Keep enough configuration and instructions in the repository to set up the agent on another supported host without copying private state.
+- **Share what’s common.** Keep individual preferences with the agent. Put capabilities that several agents need in shared skills and plugins.
+
+## Access
+
+<!-- canon-section: rules -->
+
+- **Keep dedicated hosts on our network.** Connect dedicated agent machines we manage to Tanaab’s [Tailscale tailnet](https://tailscale.com/kb/1136/tailnet) for remote administration.
+- **Keep secrets out of repositories.** Store agent secrets in [1Password](https://developer.1password.com/docs/service-accounts/). Grant each agent access only to what its role requires.
 
 ## Delegated tools
 
 <!-- canon-section: rules -->
 
-- **Preserve the selected identity.** Use the host’s selected account, workspace and permissions throughout delegation. Choosing a resource grants no additional access.
-- **Check the requested operation.** A successful read establishes only read access. Report a denial through the selected tool. Never switch credentials, executables or transports to bypass it.
-
-## Plugin runtime ownership
-
-<!-- canon-section: rules -->
-
-- **Use host capabilities first.** Prefer supported mechanisms for conversation, scheduling, authorization and lifecycle at the plugin’s installation and trust level. Keep a necessary fallback with the existing owner and explain the missing capability.
-- **Keep authority with the host.** The host supplies the verified caller, workspace, task and authority. The model supplies content and choices such as which issue to edit. Reject attempts to supply bound fields before any effect, even if the values match.
-- **Preserve the target.** Keep the selected source, revision and destination through queues and recovery. Surface ambiguous choices when native evidence cannot resolve them.
-- **Reconcile before retrying.** Check uncertain effects through the original owner. Keep durable state and gates only where they prevent a concrete wrong effect or resource loss.
-- **Let authorized work proceed.** A missing progress record cannot establish failure or block otherwise authorized work. Give child tasks verified creation context without waiting for a coordinator to record progress.
+- **Use the host first.** Prefer the host’s built-in support for conversations, scheduling and permissions. If a plugin needs a fallback, document which capability the host lacks.
+- **Preserve identity.** Carry the host’s verified caller, account, workspace and permissions through each handoff. Choosing a resource grants no additional access.
+- **Respect the limits.** Permission to read doesn’t grant permission to write. Report a denial instead of switching accounts, tools or connections to get around it.
+- **Keep work moving.** Carry out authorized work without asking for the same approval again. Ask when the scope or target is unclear.
+- **Check before retrying.** Preserve the original target and revision across handoffs. If the outcome is uncertain, check with the service that handled the request before repeating it.

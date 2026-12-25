@@ -35,7 +35,7 @@
 ## Runtime Boundaries
 
 - Keep support material local to the owning skill by default.
-- Preserve the [host’s identity and permissions](./standards/agents.md#delegated-tools). For GitHub CLI calls, invoke bare `gh` through the inherited `PATH`, environment and working directory. Select the repository with an explicit argument or API endpoint. Use [the shared runner](./lib/run-github-cli.js) in Canon scripts. Preserve the command’s streams and exit status, including host denials.
+- Preserve the [host’s identity and permissions](./standards/agents.md#delegated-tools). Invoke bare `gh` through the inherited `PATH`, environment and working directory. Select the repository with an explicit argument or API endpoint. Use [the shared runner](./lib/run-github-cli.js) in Canon scripts. Preserve the command’s streams and exit status, including host denials.
 - Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
 - A hoisted file must reduce total complexity instead of merely moving it.
 - Hoisted files with only one meaningful live consumer should be reviewed for demotion.
