@@ -14,56 +14,61 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-We track work in GitHub so everyone can tell what’s ready, what’s blocked and what’s done.
+This is how we plan, track and finish work at Tanaab.
 
-- **Planning.** Choose the [record](#records), describe the [task](#task-metadata) and identify [relationships](#relationships) between outcomes.
-- **Delivery.** Check [authority](#authority-and-evidence) before making a change and [completion evidence](#completion) before reporting it done.
+- **GitHub.** Find [the right record](#records) and [the details it needs](#task-metadata).
+- **Planning.** Decide [when to split work, group it or record a dependency](#relationships).
+- **Delivery.** Check [what’s authorized](#authority-and-evidence) and [what counts as done](#completion).
 
-These decisions govern people and agents planning, changing or closing work across Tanaab projects.
+These decisions apply to people and agents working on Tanaab [projects](../definitions/project.md).
 
 ## Records
 
 <!-- canon-section: inventory -->
 
-Use these GitHub records for project work. A GitHub Projects board can display work across repositories. Each task’s state stays with its issue.
+GitHub is our system of record for project work. Each [task](../definitions/task.md) owns its state and acceptance criteria. Record both on the issue, even when you use a GitHub Projects board to plan across repositories.
 
-| Record                                                   | Use                                                                                                                                     | Skills                                                                               | Guides                                                                                                                                                                 |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Project](../definitions/project.md)                     | One GitHub repository per project. Organization definitions apply across projects. Each project owns its labels and can add local ones. | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>     | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>                                                                            |
-| [Task](../definitions/task.md)                           | Each task owns one outcome and its state, recorded in a GitHub issue. Child tasks follow the same conventions.                          | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>           | <ul><li>[Create a GitHub issue](../guides/work-task-authoring.md)</li><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul>             |
-| [Project milestone](../definitions/project-milestone.md) | Group tasks by outcome or timebox.                                                                                                      | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul> | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li><li>[Check issue dependencies](../guides/work-issue-dependencies.md)</li></ul> |
-| [Change](../definitions/change.md)                       | Deliver repository work through a linked [pull request](../templates/task-completion-pull-request.md).                                  |                                                                                      | <ul><li>[Take a task from intake to completion](../guides/work-task-lifecycle.md)</li></ul>                                                                            |
+| Concept                                                  | GitHub record | Use                                                       | Skills                                                                               | Guides                                                                                                                                                     |
+| -------------------------------------------------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project                                                  | Repository    | Keep each project in one repository.                      | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>     | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>                                                                |
+| Task                                                     | Issue         | Track one outcome and how to verify it.                   | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>           | <ul><li>[Create a GitHub issue](../guides/work-task-authoring.md)</li><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul> |
+| [Project milestone](../definitions/project-milestone.md) | Milestone     | Group tasks around a shared outcome or timebox.           | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul> | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul>                                                              |
+| [Change](../definitions/change.md)                       | Pull request  | Review and deliver repository work for one or more tasks. |                                                                                      | <ul><li>[Take a task from intake to completion](../guides/work-task-lifecycle.md)</li></ul>                                                                |
 
 ## Task metadata
 
 <!-- canon-section: rules -->
 
-- **Use the project’s definitions.** Repository forms determine what to ask. GitHub issue types, fields and labels determine what the project can assign. Native values take precedence over suggestions and fallback metadata.
-- **Separate estimates from commitments.** Estimates describe work and uncertainty. Priority and dates need human direction or established policy. An estimate never authorizes a change.
+- **Use the project’s definitions.** The organization defines issue types and fields. Repository forms determine what to ask. Each repository manages its labels and can add local ones. Native GitHub values take precedence over suggestions and fallback metadata.
+- **Keep estimates separate from commitments.** Work size, complexity and impact describe the work. An estimate never authorizes a change. Set priority and dates only with human direction or an established policy.
 
 ## Relationships
 
 <!-- canon-section: rules -->
 
-- **Split by outcome.** A child task owns an independently assignable and verifiable part of its parent’s outcome. Assess a split explicitly at work size 13 and normally split at 21. Consider complexity as well as size.
-- **Require a real dependency.** A blocker supplies a result another task needs. Parentage, milestone membership and preferred order alone do not establish dependencies. Check proposed links together with existing ones and reject self-links and cycles.
+- **Split by outcome.** Give each child task its own acceptance criteria and a result someone can verify independently. Keep the steps of a single fix together. Consider both size and complexity when [deciding whether to split](../guides/work-task-decomposition.md#rules).
+- **Group by purpose.** Group tasks from the same repository by the outcome or deadline they share. A prerequisite can sit outside the milestone.
+- **Name the blocker.** Record a dependency only when one task needs a result from another. A shared parent, milestone or preferred order alone doesn’t make a task a blocker. [Check new links against existing ones](../guides/work-issue-dependencies.md) and reject self-links and cycles.
 
 ## Authority and evidence
 
 <!-- canon-section: rules -->
 
-- **Confirm the target.** Use the selected repository and issue or verify one unambiguous project binding. A directory name alone is insufficient.
-- **Match authority to the effect.** Previews and proposed text are read-only. Writing a GitHub draft, assigning values, changing definitions, implementing work and publishing each require authority for that effect. A clear instruction can authorize it without a second confirmation.
-- **Protect private information.** Keep credentials, private context and restricted values out of public text and reports. Use the project’s private reporting route for sensitive vulnerabilities. Preserve safe evidence.
-- **Verify before retrying.** Check the exact target and report partial and uncertain outcomes separately. Reconcile an uncertain write before retrying. Never widen permissions or change definitions to compensate for a failed update.
+- **Confirm the target.** Verify the intended repository and any affected issues. A directory name alone is insufficient.
+- **Act within the request.** Previews and proposed wording are read-only. Check that the request covers each action, including saving a draft on GitHub, changing metadata, implementing work or publishing it. One clear request can authorize several actions.
+- **Protect private information.** Keep secrets and private context out of public reports. Use the project’s private reporting channel for sensitive vulnerabilities.
+- **Check before retrying.** Report partial results and verify uncertain writes against the original target before retrying. Never expand permissions or change definitions to get around a failed update.
 
 ## Completion
 
 <!-- canon-section: rules -->
 
-| Work                 | Required evidence                                                                         |
+- **Show the result.** Match each acceptance criterion to a check, artifact or observable result. For a milestone, verify the shared outcome even when every issue is closed.
+- **Trace the work.** Link each [pull request](../templates/task-completion-pull-request.md) to the issues it delivers. Start [issue-backed commit subjects](../guides/work-commit-subject.md) with the issue number. [`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md) can write or check them.
+
+| Work                 | What counts as done                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------- |
 | Repository change    | The linked pull request merged into the default branch and the issue closed as completed. |
-| No repository change | The issue closed as completed.                                                            |
+| No repository change | The outcome was verified and the issue closed as completed.                               |
 
-Closing as duplicate or not planned, queuing a check or accepting a request cannot establish delivery.
+Queuing a check or accepting a request doesn’t establish delivery. Neither does closing an issue as a duplicate or as **Not planned**.
