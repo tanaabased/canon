@@ -21,7 +21,7 @@
 
 ## Documentation House Style
 
-- All contributors use the shared [documentation style](./standards/documentation.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
+- All contributors use the shared [documentation style](./standards/documentation.md#style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
 - This choice governs documentation expression only; contributors retain their own identity, credentials, judgment, permissions, and conversational persona.
 
 ## Project Management Model

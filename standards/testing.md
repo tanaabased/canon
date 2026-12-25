@@ -27,13 +27,13 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 This is how we test software at Tanaab, decide when we’ve tested enough and interpret the results. Our goal is to catch the failures that matter with as little test code as possible.
 
-- **Test levels.** Choose [what to exercise and which tools to use](#test-levels).
-- **Coverage.** Decide [how much to test](#how-much-to-test) and [how to design reliable tests](#test-design).
+- **Levels.** Choose [what to exercise and which tools to use](#levels).
+- **Coverage.** Decide [how much to test](#how-much-to-test) and [how to design reliable tests](#design).
 - **Evidence.** Decide [which conclusions the results support](#evidence).
 
 These decisions govern our software tests. The evidence rules also apply to reviews.
 
-## Test levels
+## Levels
 
 <!-- canon-section: inventory -->
 
@@ -60,7 +60,7 @@ Use these supporting tools across levels as needed.
 
 Coverage percentages can reveal untested code. They can’t tell us whether we’ve tested enough.
 
-## Test design
+## Design
 
 <!-- canon-section: rules -->
 

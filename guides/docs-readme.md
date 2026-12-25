@@ -146,7 +146,7 @@ For CLI and configuration tables, use the published spelling and order. Show lit
 
 Check for generation markers and repository scripts first. Reuse the existing generator. For a new reference, prefer [`jsdoc-to-markdown`](https://github.com/jsdoc2md/jsdoc-to-markdown) for JSDoc comments or [TypeDoc](https://typedoc.org/) for TypeScript exports.
 
-Use the API partial to assess coverage. Keep [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) in JSDoc source comments. Published descriptions follow the [page’s voice and sentence case](../standards/documentation.md#documentation-style). For example, `returns the GITHUB login` becomes “Returns the GitHub login” while the function name `getLogin` stays exact.
+Use the API partial to assess coverage. Keep [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) in JSDoc source comments. Published descriptions follow the [page’s voice and sentence case](../standards/documentation.md#style). For example, `returns the GITHUB login` becomes “Returns the GitHub login” while the function name `getLogin` stays exact.
 
 Correct facts in the source and presentation in the generator or its template. Regenerate and run the repository’s freshness check. Preserve generated regions and markers. If regeneration is out of scope or unavailable, report the gap and leave the generated text alone. Use the API partial directly for hand-authored content.
 

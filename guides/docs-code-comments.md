@@ -82,4 +82,4 @@ export function booleanFromEnv(env, key, fallback = false) {
 
 ## Verification
 
-Compare the comment with actual defaults, side effects, return values and failure paths. Check literal casing and required directives. If the comment feeds a published reference, check that the rendered prose follows the [reader-facing style](../standards/documentation.md#documentation-style) and preserves identifiers.
+Compare the comment with actual defaults, side effects, return values and failure paths. Check literal casing and required directives. If the comment feeds a published reference, check that the rendered prose follows the [reader-facing style](../standards/documentation.md#style) and preserves identifiers.

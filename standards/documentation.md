@@ -17,8 +17,8 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 This is how we decide what to document at Tanaab, how much to write, where it belongs and how we write it.
 
 - **Coverage.** [What to explain](#what-to-document) and [when to stop](#how-much-to-document).
-- **Placement.** [Who needs the answer](#documentation-types), [where they’ll look](#organization) and [when to write a separate example](#examples).
-- **Voice.** How to adapt our [writing style](#documentation-style) to the reader.
+- **Placement.** [Who needs the answer](#types), [where they’ll look](#organization) and [when to write a separate example](#examples).
+- **Voice.** How to adapt our [writing style](#style) to the reader.
 
 These decisions apply to documentation for people and agents who use, build and maintain our software.
 
@@ -48,7 +48,7 @@ These decisions apply to documentation for people and agents who use, build and 
 
 We’re working toward self-documenting CLIs. The [CLI Kit proposal](../ideas/code-cli-kit.md#self-documenting-commands) describes how a command could supply both terminal help and a published Markdown reference from one source.
 
-## Documentation types
+## Types
 
 <!-- canon-section: inventory -->
 
@@ -67,7 +67,7 @@ Write for people by default. Use these common cases as a starting point and adap
 
 - **Start with the README.** Make the root `README.md` the entry point. Keep the first useful example there and link to more detailed instructions.
 - **Grow as needed.** Move a standalone procedure or reference into a [companion document](../guides/docs-readme.md#choose-a-companion-type) in `docs/`. Use a [VitePress site](../guides/docs-vitepress.md#move-repository-documentation) when readers need several starting points or shared navigation. Preserve links when moving content.
-- **Keep instructions close.** Independently usable components can follow the same progression in their own directories. Link to their documentation from the root README. Use `AGENTS.md` to point agents to the applicable guides, references and examples.
+- **Keep instructions close.** Independently usable components can follow the same progression in their own directories. Keep their docs [reachable from the root README](./projects.md#organize-by-capability). Use `AGENTS.md` to point agents to the applicable guides, references and examples.
 - **Prefer Markdown.** Use [GitHub Flavored Markdown](https://github.github.com/gfm/) for repository docs and [Markdown with Vue](https://vitepress.dev/guide/using-vue) for interactive documentation pages.
 - **Publish from one source.** Generate readable Markdown for agents from the same pages people read on a documentation site. Link to those pages from [`llms.txt`](../guides/docs-vitepress.md#markdown-for-agents).
 
@@ -81,7 +81,7 @@ Write for people by default. Use these common cases as a starting point and adap
 
 For example, state which configuration source wins in the reference. Link from that rule to a worked example of diagnosing conflicting values across three environments.
 
-## Documentation style
+## Style
 
 <!-- canon-section: rules -->
 
@@ -91,7 +91,7 @@ Apply [Tanaab’s voice](./brand.md#voice) to the reader’s task.
 - **Get to the point.** Lead with what the reader needs to do or decide. Keep implementation constraints with the code and temporary debugging notes in the pull request.
 - **Show how it works.** Prefer a working example to a long explanation. Use numbered steps for procedures and tables for lookup.
 - **Show the limits.** State prerequisites before the first step that needs them. Pair likely failures with a way to recover.
-- **Match the destination.** Use [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md) for source comments (including JSDoc), CLI help, debug messages and commit messages. Published prose, including generated API descriptions, follows the page’s voice and sentence case. Keep product names, code, quotes and version pins exact. Put commands, identifiers, paths and versions in backticks.
+- **Match the destination.** Follow [Naming](./naming.md#styles) for technical text. For example, write JSDoc comments in [`lower w EMPHACASE`](../definitions/lower-w-emphacase.md). Published prose, including generated API descriptions, follows the page’s voice and sentence case. Keep product names, code, quotes and version pins exact. Put commands, identifiers, paths and versions in backticks.
 
 ## Local conventions
 

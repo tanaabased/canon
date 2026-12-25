@@ -1,12 +1,12 @@
 import runGitHubCli from '../../../lib/run-github-cli.js';
 
 /**
- * Runs the internal `gh` process boundary without shell interpolation.
+ * run `gh` without shell interpolation.
  *
  * @param {string[]} args `gh` arguments.
- * @param {{input?: string}} [options] Optional standard input.
- * @param {{spawnSync?: Function}} [dependencies] Injectable process boundary for tests.
- * @returns {{error: Error | null, status: number, stderr: string, stdout: string}} Command result.
+ * @param {{input?: string}} [options] optional standard input.
+ * @param {{spawnSync?: Function}} [dependencies] injectable process boundary for tests.
+ * @returns {{error: Error | null, status: number, stderr: string, stdout: string}} command result.
  */
 export default function runGh(args, options = {}, dependencies = {}) {
   const result = runGitHubCli(

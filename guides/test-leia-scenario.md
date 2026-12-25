@@ -55,7 +55,7 @@ Use the package that owns the examples unless a different target was requested. 
 
 ### Scope and placement
 
-Use the [smallest test boundary](../standards/testing.md#test-levels) that catches the failure. Filesystem, socket and process checks can belong in a component test. Prefer Leia when the installed executable, public import, host integration or released file layout matters. Keep one end-to-end harness per contract unless another covers a distinct risk.
+Use the [smallest test boundary](../standards/testing.md#levels) that catches the failure. Filesystem, socket and process checks can belong in a component test. Prefer Leia when the installed executable, public import, host integration or released file layout matters. Keep one end-to-end harness per contract unless another covers a distinct risk.
 
 - Add a check only when it advances the declared path or protects an essential guarantee. Explain a proposed scope change before expanding the example to accommodate it.
 - Before adding an install, restart, model turn, or live provider request, identify the required behavior existing evidence cannot establish and its execution cost. Retain representative convergence or duplicate-prevention checks when they are part of the declared result; route independent recovery cases and permutations to their narrowest owner.

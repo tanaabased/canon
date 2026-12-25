@@ -19,7 +19,7 @@ This is how Tanaab looks and sounds.
 
 These principles apply wherever we speak or design for Tanaab, from a status message to a website.
 
-## Brand resources
+## Resources
 
 <!-- canon-section: inventory -->
 
@@ -28,7 +28,7 @@ Start with these resources when creating something for Tanaab.
 | Concern         | Where to look                                                                                                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Company name    | [Naming](./naming.md#company) gives the short, full and legal names and when to use them.                                                                                            |
-| Documentation   | [Documentation style](./documentation.md#documentation-style) applies our voice to instructions, examples and reference material.                                                    |
+| Documentation   | [Documentation style](./documentation.md#style) applies our voice to instructions, examples and reference material.                                                                  |
 | Visual identity | [Tanaab Theme](https://github.com/tanaabased/theme) supplies the assets and components. Its [styleguide](https://theme.tanaab.dev/styleguide) covers logos, colors, type and layout. |
 
 ## Visual identity
@@ -44,5 +44,5 @@ Start with these resources when creating something for Tanaab.
 <!-- canon-section: rules -->
 
 - **Say what matters.** Be clear, concise, direct and candid. Make a specific claim people can check. Be equally clear about limitations.
-- **Sound human.** Let people and [agents](./agents.md#agent-design) keep their personalities. A little wit or a hidden reference is welcome when the message still works for someone who misses the joke.
+- **Sound human.** Let people and [agents](./agents.md#design) keep their personalities. A little wit or a hidden reference is welcome when the message still works for someone who misses the joke.
 - **Read the room.** Keep warnings, incidents and recovery instructions calm and plain. Someone trying to get their work back needs the next step.

@@ -37,7 +37,7 @@ These are the tools and rules we use to build software at Tanaab.
 - **System dependencies.** [Homebrew](#homebrew) installs the tools each [project](../definitions/project.md) needs.
 - **Runtime and builds.** [Bun](#bun) runs our code, manages packages and builds applications.
 - **Technology choices.** Find the approved [languages](#languages), [frameworks](#frameworks) and [styling options](#styling) for your project.
-- **Code quality.** Use the [code checks](#code-checks) for linting, formatting and type checking.
+- **Code quality.** Use the [code checks](#checks) for linting, formatting and type checking.
 - **Libraries.** Start with our [preferred packages](#libraries) for common tasks.
 - **Design decisions.** Check the [rules](#rules) for reusing code and adopting tools, and the [exceptions](#exceptions) for existing projects and installers.
 
@@ -73,7 +73,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 
 [Bun](https://bun.com/docs) is our primary JavaScript and TypeScript runtime.
 
-- Run TypeScript directly and [check types](#code-checks) separately.
+- Run TypeScript directly and [check types](#checks) separately.
 - Manage dependencies in the [owning package](../guides/code-typescript-module.md).
 - Run project scripts and test suites.
 - Build and bundle applications for their target runtimes.
@@ -109,7 +109,7 @@ Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm`
 | -------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | [SCSS](https://sass-lang.com/documentation/syntax/#scss) | Style components and themes. Use plain CSS when requested or required. | <ul><li>[`$tanaab-vue-advisor`](../skills/vue-advisor/README.md)</li><li>[`$tanaab-vitepress-theme-advisor`](../skills/vitepress-theme-advisor/README.md)</li></ul> | <ul><li>[Build a Vue component](../guides/code-vue-component.md)</li><li>[Build a VitePress theme](../guides/code-vitepress-theme.md)</li></ul> |
 
-## Code checks
+## Checks
 
 <!-- canon-section: inventory -->
 

@@ -47,7 +47,7 @@ Keep the supported host range in `peerDependencies.openclaw` when the plugin rel
 
 ## Steps
 
-Check whether OpenClaw already handles the job. Use [built-in capabilities](../standards/agents.md#agent-design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
+Check whether OpenClaw already handles the job. Use [built-in capabilities](../standards/agents.md#design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
 
 1. Write the root [openclaw.plugin.json](https://docs.openclaw.ai/plugins/manifest). Give it a stable `id`, a strict `configSchema` and any static capability, activation and UI declarations the host needs before loading code.
 2. Select applicable [inventory](#inventory) files and follow their templates. In `package.json#openclaw`, declare source entries, installed runtime entries, compatibility and build details from the actual build. Pair each `extensions` entry with its corresponding `runtimeExtensions` entry in order when shipping both.

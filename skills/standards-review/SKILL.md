@@ -61,6 +61,8 @@ Read the first sentence of **Scope** on its own. Flag an opening that gives one 
 
 Compare each section with **Scope** once per standard, even if no downstream files match. Identify the independent consumers that need to agree and what would break if they differed. Check that defined terms keep their meaning across the standard and the provider-specific guidance.
 
+When two standards cover the same decision, keep the local application or exception. Flag a restatement if a link to the owning section would suffice. Verify that the linked section answers the reader’s question. A global standard applies even when unlinked.
+
 Check individual sentences and links even in a section that belongs. Separate adoption from implementation. If removing a sentence leaves the shared decision clear, flag redundant setup steps, template defaults or detours into other tasks. Keep scope navigation, necessary examples, exceptions and context needed to apply the decision. One command illustrating a shared prerequisite can stay. Never run it during review.
 
 Cite the passage, explain why it belongs elsewhere and name its owner. Check neighboring standards for shared decisions, guides for task steps, templates for generated details, references for lookups and skills for agent instructions. Verify the destination before recommending a cut. If it lacks the detail, recommend moving it first. A rule repeated downstream for standalone use can still belong in the standard.

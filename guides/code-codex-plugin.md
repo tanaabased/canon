@@ -45,7 +45,7 @@ Keep compatible native alternatives and existing pins. When targeting a specific
 
 ## Steps
 
-Check whether Codex already handles the job. Use [built-in capabilities](../standards/agents.md#agent-design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
+Check whether Codex already handles the job. Use [built-in capabilities](../standards/agents.md#design) for conversations, scheduling and permissions where possible. Document what the host lacks before adding a fallback.
 
 1. Check the [plugin format](https://developers.openai.com/plugins/build/plugins) against the supported clients and validators. For a new portable plugin, use root `plugin.json` with the Agent Plugins schema and put OpenAI-specific settings under `extensions.com.openai`. Keep a working `.codex-plugin/plugin.json` compatibility manifest during a distribution change.
 2. Set the native name and version. Connect the skill directories, icons, MCP configuration and hooks the plugin actually provides. Check the relative paths from their declaring files. Keep secrets and machine-specific state out of the plugin.
