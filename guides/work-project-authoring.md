@@ -65,7 +65,9 @@ For a personal repository, skip organization settings. Only on an explicit accou
 
 Use [repository-policy.js](../scripts/repository-policy.js) for the complete managed settings. Confirm a missing repository with its owner when access is uncertain. Creation makes a public repository with a README and configures it. Never use creation to recover from a failed read.
 
-Manage ordinary branch access through a GitHub team. The [repository settings](../references/work-repository-settings.json) require at least Write for `pirog` and `tanaabot`. Inherited access counts. Before creating or normalizing a repository, review missing grants, default-branch push restrictions and pull request bypasses separately. Keep other contributors’ access intact. Apply protection to administrators too. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
+Manage contributor access through GitHub teams. In [`work-repository-settings.json`](../references/work-repository-settings.json), `collaborators` lists accounts that need at least Write access. Inherited access counts. Keep other contributors’ access intact.
+
+Under `branches.main.protection`, use `restrictions` for accounts allowed to push to the default branch and `required_pull_request_reviews.bypass_pull_request_allowances` for those allowed to bypass pull requests. Review each list independently before normalization. Apply protection to administrators too. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
 
 ```sh
 # should create the agreed public repository using the About proposal below

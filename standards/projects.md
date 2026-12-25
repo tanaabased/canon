@@ -17,7 +17,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 This is how we establish, organize and maintain [projects](../definitions/project.md) at Tanaab.
 
-- **GitHub.** Start with our [tools and repository defaults](#github).
+- **GitHub.** Start with our [tools](#github) and [repository defaults](#repository-defaults).
 - **Boundaries.** Decide [when to start a project](#boundaries) and when to extend an existing one.
 - **Organization.** [Group work by capability](#organize-by-capability) and decide what to share.
 
@@ -27,11 +27,7 @@ These decisions and [exceptions](#exceptions) apply to code, tests, documentatio
 
 <!-- canon-section: inventory -->
 
-Each project has one GitHub repository. We prefer `main` as the default branch. Keep another branch name when a project requires it or a rename would break an existing workflow or integration.
-
-Give contributors, including agents, Write access to the projects they work on through GitHub teams. Keep the default branch protected. Only `pirog` for merges and `tanaabot` for release preparation belong on the push and pull request bypass lists. [Security](./security.md#access) governs access.
-
-[Work](./work.md#records) covers how we track project [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
+Each project has one GitHub repository. [Work](./work.md#records) covers how we track project [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
 
 | Tool                                    | Use                                                    |
 | --------------------------------------- | ------------------------------------------------------ |
@@ -43,6 +39,14 @@ We use two Canon skills to set up and review projects.
 
 - **Set up or normalize a project.** [`$tanaab-project-author`](../skills/project-author/README.md) applies our [standard settings](../guides/work-project-authoring.md#repository-settings) for repository features, merges, branch protection and collaborator access. It can create a project, inspect an existing one or update selected settings, descriptions, topics, labels and issue definitions. For instructions, see [Set up a GitHub project repository](../guides/work-project-authoring.md).
 - **Review project contents.** [`$tanaab-project-review`](../skills/project-review/README.md) runs Canon advisors on the whole checkout or selected paths. It reports findings, conflicts across capabilities and gaps in coverage.
+
+## Repository defaults
+
+<!-- canon-section: rules -->
+
+- **Start with `main`.** Use `main` as the default branch unless the project requires another name or a rename would break an existing workflow or integration.
+- **Grant access by team.** Give contributors, including agents, Write access through GitHub teams [only for the projects they work on](./security.md#access).
+- **Protect the default branch.** Restrict who can push to it and who can bypass pull requests. Record approved actors for each permission in `work-repository-settings.json` before [normalizing a project](../guides/work-project-authoring.md#repository-settings). [CI checks](./ci.md#rules) still apply.
 
 ## Boundaries
 
