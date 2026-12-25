@@ -68,14 +68,14 @@ bun -e '
   }
 '
 
-# should ship the skill templates and the exact codex companion
+# should ship the skill templates and the exact CODEX companion
 cd "$TMPDIR/package"
 for source in templates/guide.md.mtpl.txt templates/skill-*.md.mtpl.txt templates/openai.yaml.mtpl.txt; do
   file="skills/skill-advisor/$source"
   test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
 done
 
-# should ship the same readme template and partials in both advisors
+# should ship the same README template and partials in both advisors
 cd "$TMPDIR/package"
 for skill in readme-advisor skill-advisor; do
   for source in templates/readme*.md.mtpl.txt; do
@@ -84,7 +84,7 @@ for skill in readme-advisor skill-advisor; do
   done
 done
 
-# should run both project commands from the installed guide without contacting GitHub
+# should run both project commands from the installed guide without contacting GITHUB
 cd "$TMPDIR/package/skills/project-author/guides"
 cmp "$TMPDIR/package/guides/work-project-authoring.md" work-project-authoring.md
 bun --no-install ../scripts/repository-policy.js --help | grep -F 'inspect OWNER/REPO'
@@ -132,7 +132,7 @@ test "$status" -eq 1
 grep -F 'frontmatter' "$TMPDIR/malformed.log"
 grep -F 'agents/openai.yaml' "$TMPDIR/malformed.log"
 
-# should reject missing openclaw metadata
+# should reject missing OPENCLAW metadata
 mkdir -p "$TMPDIR/tanaab-example/agents"
 cp missing-openclaw.md "$TMPDIR/tanaab-example/SKILL.md"
 cp empty-interface.yaml "$TMPDIR/tanaab-example/agents/openai.yaml"

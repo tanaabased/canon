@@ -55,7 +55,7 @@ Use the package that owns the examples unless a different target was requested. 
 
 ### Scope and placement
 
-Use the [smallest test boundary](../standards/testing.md#choose-the-test-boundary) that catches the failure. Filesystem, socket and process checks can belong in a component test. Prefer Leia when the installed executable, public import, host integration or released file layout matters. Keep one end-to-end harness per contract unless another covers a distinct risk.
+Use the [smallest test boundary](../standards/testing.md#test-levels) that catches the failure. Filesystem, socket and process checks can belong in a component test. Prefer Leia when the installed executable, public import, host integration or released file layout matters. Keep one end-to-end harness per contract unless another covers a distinct risk.
 
 - Add a check only when it advances the declared path or protects an essential guarantee. Explain a proposed scope change before expanding the example to accommodate it.
 - Before adding an install, restart, model turn, or live provider request, identify the required behavior existing evidence cannot establish and its execution cost. Retain representative convergence or duplicate-prevention checks when they are part of the declared result; route independent recovery cases and permutations to their narrowest owner.
@@ -89,10 +89,10 @@ Use the [smallest test boundary](../standards/testing.md#choose-the-test-boundar
 
 ### Scenario style
 
-- Start every test with one lowercase `# should ...` line.
+- Start every test with one `# should ...` line in `lower w EMPHACASE`. Use lowercase for ordinary words and all caps for proper names, acronyms and emphasis.
 - Keep one observable behavior per `# should ...` block.
 - Prefer one command per line. Avoid `command && next-command` when the selected shell's fail-fast mode makes ordinary newline sequencing equivalent; retain conditional chaining when it is the behavior being expressed.
-- Preserve exact casing only for literals and conventional identifiers such as commands, flags, paths, environment variables, formats, product names, acronyms, HTTP methods, status codes, and expected output.
+- Preserve the exact spelling of literals such as commands, flags, paths, environment variables, HTTP methods, status codes and expected output.
 - Split a block when it mixes unrelated contracts, needs `and` or `or` to describe its purpose, or grows beyond roughly 12 to 15 command lines without being one coherent multiline command.
 
 ### Fixture and support ownership
@@ -178,7 +178,7 @@ Fixtures prepare inputs; they should not bypass the public surface being tested.
 
 ### Model-backed scenarios
 
-Use a strict mock to exercise the agent and tool loop when the model’s judgment is incidental. Follow [Record and refresh a test fixture](./test-recorded-responses.md) when response shape matters. Use a live model only for behavior a fixture cannot establish.
+Use a strict mock such as [`@copilotkit/aimock`](https://github.com/CopilotKit/aimock) to exercise the agent and tool loop when the model’s judgment is incidental. Follow [Record and refresh a test fixture](./test-recorded-responses.md) when response shape matters. Use a live model only for behavior a fixture cannot establish.
 
 - Do not invoke a live AI model when model execution is not part of the contract and static configuration, fixtures, or deterministic assertions can truthfully prove the behavior.
 - When a live model is required and exact model identity or model quality is not under test, use the lowest-cost, generally available, non-specialized model that supports the required provider and capabilities.

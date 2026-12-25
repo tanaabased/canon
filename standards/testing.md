@@ -12,7 +12,7 @@ tags:
   - regression
   - review
   - audit
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -25,68 +25,56 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-This is how we choose tests and decide what the evidence from a test or review establishes.
+This is how we test software at Tanaab, decide when we’ve tested enough and interpret the results. Our goal is to catch the failures that matter with as little test code as possible.
 
-- **Coverage.** Match the [test boundary](#choose-the-test-boundary) and [tools](#test-tools) to the behavior at risk.
-- **Evidence.** Check the [consumer runtime](#consumer-runtime) and the [limits of the evidence](#evidence-and-cost).
-- **Cost.** Decide [which checks to run](#selecting-checks) and [which to keep](#keeping-useful-coverage).
+- **Test levels.** Choose [what to exercise and which tools to use](#test-levels).
+- **Coverage.** Decide [how much to test](#how-much-to-test) and [how to design reliable tests](#test-design).
+- **Evidence.** Decide [which conclusions the results support](#evidence).
 
-The evidence rules apply to tests and reviews. The subject of a review determines its criteria. Test levels and tools apply only when testing software. CI governs when checks run and which results gate a change.
+These decisions govern our software tests. The evidence rules also apply to reviews.
 
-## Choose the test boundary
-
-<!-- canon-section: rules -->
-
-**Test the behavior at risk.** Use the smallest test that catches a consequential mistake. Classify each assertion by what it exercises. One file can cover several levels.
-
-| Level      | What can go wrong?                                       | What to exercise                                                                                                                          |
-| ---------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit       | A decision or transformation gives the wrong answer.     | Supply controlled inputs and isolate incidental effects.                                                                                  |
-| Component  | Correct pieces fail to cooperate.                        | Exercise real internal wiring through the subsystem’s interface. Substitute external services and use small native fixtures where needed. |
-| End-to-end | A supported user journey fails in the delivered product. | Exercise the real entrypoint in the promised environment.                                                                                 |
-
-Choose coverage by risk. A single product can need all three levels, and component tests can cover backend subsystems as well as UI components.
-
-## Test tools
+## Test levels
 
 <!-- canon-section: inventory -->
 
-Use the project’s effective suite. Prefer these tools for new coverage where they fit.
+Classify each assertion by what it exercises. A single file can cover several levels. Keep an effective existing suite and prefer these tools for new coverage where they fit.
 
-| Tool                             | Use                                                                            | Skills                                                                                                                                                                                                                    | Guides                                                                                                                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mocha` and `node:assert/strict` | Test JavaScript and TypeScript units and non-framework components.             | <ul><li>[`$tanaab-typescript-unit-test-advisor`](../skills/typescript-unit-test-advisor/README.md)</li><li>[`$tanaab-typescript-component-test-advisor`](../skills/typescript-component-test-advisor/README.md)</li></ul> | <ul><li>[Write a TypeScript or JavaScript unit test](../guides/test-typescript-unit.md)</li><li>[Write a TypeScript or JavaScript component test](../guides/test-typescript-component.md)</li></ul> |
-| `c8`                             | Measure or enforce coverage when needed.                                       |                                                                                                                                                                                                                           |                                                                                                                                                                                                     |
-| `vitest` and Vue Test Utils      | Check Vue interactions. Use a browser when rendering or focus depends on it.   | <ul><li>[`$tanaab-vue-advisor`](../skills/vue-advisor/README.md)</li></ul>                                                                                                                                                | <ul><li>[Build a Vue component](../guides/code-vue-component.md)</li></ul>                                                                                                                          |
-| `leia`                           | Run documented examples as tests against the installed product.                | <ul><li>[`$tanaab-leia-advisor`](../skills/leia-advisor/README.md)</li></ul>                                                                                                                                              | <ul><li>[Write a Leia scenario](../guides/test-leia-scenario.md)</li></ul>                                                                                                                          |
-| Recorded responses               | Replay reviewed examples of external data through the code that consumes them. |                                                                                                                                                                                                                           | <ul><li>[Record and refresh a test fixture](../guides/test-recorded-responses.md)</li></ul>                                                                                                         |
+| Level      | What we test                                       | Tools                                                                                                                                                                                                        | Skills                                                                                                                                                                                  | Guides                                                                                                                                                                       |
+| ---------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit       | A single decision or transformation.               | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li></ul>                                                                                             | <ul><li>[`$tanaab-typescript-unit-test-advisor`](../skills/typescript-unit-test-advisor/README.md)</li></ul>                                                                            | <ul><li>[Write a TypeScript or JavaScript unit test](../guides/test-typescript-unit.md)</li></ul>                                                                            |
+| Component  | How parts work together, including Vue components. | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li><li>[`vitest`](https://vitest.dev/) and [Vue Test Utils](https://test-utils.vuejs.org/)</li></ul> | <ul><li>[`$tanaab-typescript-component-test-advisor`](../skills/typescript-component-test-advisor/README.md)</li><li>[`$tanaab-vue-advisor`](../skills/vue-advisor/README.md)</li></ul> | <ul><li>[Write a TypeScript or JavaScript component test](../guides/test-typescript-component.md)</li><li>[Build a Vue component](../guides/code-vue-component.md)</li></ul> |
+| End-to-end | A user task through the delivered product.         | <ul><li>[`leia`](https://github.com/lando/leia)</li></ul>                                                                                                                                                    | <ul><li>[`$tanaab-leia-advisor`](../skills/leia-advisor/README.md)</li></ul>                                                                                                            | <ul><li>[Write a Leia scenario](../guides/test-leia-scenario.md)</li></ul>                                                                                                   |
 
-## Evidence and cost
+Use these supporting tools across levels as needed.
 
-<!-- canon-section: rules -->
+- [`c8`](https://github.com/bcoe/c8) measures code coverage.
+- [`@copilotkit/aimock`](https://github.com/CopilotKit/aimock) supplies predictable responses for [agent scenarios](../guides/test-leia-scenario.md#model-backed-scenarios) when the model’s judgment is incidental.
 
-- **Define success independently.** Derive expected behavior from the contract, independently of the implementation and mocked answers. Name `mocha` cases and executable scenario assertions with a lowercase `should` phrase. Distinguish setup comments where the runner allows it.
-- **Limit the claim to the evidence.** A parsed workflow can establish permissions and a package listing can show file presence. Neither proves the product runs. Keep static checks for concrete gaps and avoid snapshots of incidental details.
-- **Separate gaps from defects.** State what you checked, what you sampled and what remains unverified. Explain how missing evidence limits the result and continue independent checks.
-- **Keep replay independent.** Use sanitized, reviewed fixtures. Ordinary test runs must never refresh or approve them. Replay proves local handling of recorded inputs. Current provider compatibility, model judgment and host behavior need separate evidence.
-
-## Consumer runtime
+## How much to test
 
 <!-- canon-section: rules -->
 
-- **Run what users receive.** Test the prepared executable, library exports or plugin entrypoint outside the checkout under the promised runtime. A test harness running under `bun` can launch a CLI with `node`. Running the CLI under `bun` alone cannot establish Node.js compatibility.
-- **Exercise each supported adapter.** Where hosts interpret shared configuration differently, cover omitted, explicit, invalid and unavailable inputs. Keep runtime setup with the workflow and concrete checks with the product guide.
+- **Start with a risk.** Name a plausible mistake and its cost to users. Prioritize consequential failures and known regressions. For partial failures, check side effects and whether a retry is safe.
+- **Use the smallest effective test.** Choose the least expensive test that reliably catches the mistake. A new function alone doesn’t justify a new test.
+- **Make tests earn their keep.** Stop when existing tests cover the risk. Weigh each test’s value against its running and maintenance costs. Before removing it, identify what still catches the failure or why the risk no longer warrants a test.
 
-## Selecting checks
+Coverage percentages can reveal untested code. They can’t tell us whether we’ve tested enough.
 
-<!-- canon-section: rules -->
-
-- **Start with the narrowest reliable check.** Broaden for distinct risks, repository rules or explicit requests. Preserve required gates. Honor explicit selections, report zero matches and distinguish focused local results, full suites and hosted runs.
-- **Recheck for a reason.** Reuse verified results while the relevant inputs stay the same. Check again for an unmet requirement, a known defect, a material risk or an explicit request. Limit retries for delayed results and distinguish pending checks from failures.
-
-## Keeping useful coverage
+## Test design
 
 <!-- canon-section: rules -->
 
-- **Keep tests for distinct failures.** A new function alone does not require another test. Before retiring a check, identify the failure it catches. Preserve coverage of identity, authorization, destinations, duplicate effects, uncertain outcomes and protocol or platform differences.
-- **Weigh cost against risk.** Resolve conflicting expectations against the contract. Retire redundant or obsolete cases and explain any deliberate gap. Speed alone cannot determine value.
+- **Test what we own.** Check what we promise callers and how we use dependencies. Leave dependency internals to their maintainers. A mock can supply inputs, but our code must make the decision under test. Use real collaborators when a substitute could hide the failure.
+- **Test the test.** Identify a plausible mistake the assertion would catch. For a regression, confirm the test fails for the right reason before the fix and passes afterward whenever practical.
+- **Make tests repeatable.** Isolate mutable state and control incidental dependencies so tests can run independently and in any order.
+- **Keep tests simple.** Apply the same care to test code as to production code. Choose inputs and helpers that make the expected outcome easy to see.
+- **Fail clearly.** A failure should tell you which behavior broke, what you expected and what actually happened.
+
+For installation or runtime compatibility, test the delivered product outside the checkout in the supported environment.
+
+## Evidence
+
+<!-- canon-section: rules -->
+
+- **Match the claim to the check.** Draw only the conclusions the evidence supports. A package listing can establish which files shipped. It can’t establish that the package works.
+- **Separate gaps from defects.** Report demonstrated violations as findings. Explain what sampling, substitutions or skipped checks leave unverified. A [recorded response](../guides/test-recorded-responses.md) can show how we handle that input. It can’t tell us what the provider returns today.

@@ -64,5 +64,5 @@ Connect deployment services to GitHub so reviewers can see results on the pull r
 - **Keep workflows focused.** Prefer separate workflow files when combining tasks would require extensive conditional steps or passing secrets through jobs that don’t need them.
 - **Use what the project uses.** Run the project’s scripts and read its configuration and runtime version files instead of maintaining separate copies in CI.
 - **Test what changed.** Run the smallest set of tests that reliably covers the change and its dependencies. If you can’t determine that set, run the full suite. Always run required checks.
-- **Test what ships.** Test the [production build or distribution package](./testing.md#consumer-runtime) when behavior depends on packaging, installation or the user’s runtime.
+- **Test what ships.** Test the [production build or distribution package](./testing.md#test-design) when behavior depends on packaging, installation or the user’s runtime.
 - **Don’t repeat yourself.** Reuse passing results while the relevant inputs stay the same. Release jobs verify [the artifacts they publish](../guides/ci-github-workflow.md#release-composition) without repeating source checks that already passed for the approved revision.

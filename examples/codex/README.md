@@ -38,7 +38,7 @@ for skill in "${retired[@]}"; do
 done
 test "$(cat "$cached/node_modules/local-sentinel/marker")" = 'consumer-owned'
 
-# should discover project review and the npm release advisor in a fresh native session after upgrade
+# should discover project review and the NPM release advisor in a fresh native session after upgrade
 codex_bins=("$TMPDIR/cache/codex-tools/codex/"*/*/codex)
 test "${#codex_bins[@]}" -eq 1
 env HOME="$TMPDIR/home" CODEX_HOME="$TMPDIR/codex" XDG_CACHE_HOME="$TMPDIR/cache" CODEX_TOOLS_TEST_CODEX="${codex_bins[0]}" bun "$TMPDIR/fresh-skills.ts" "$TMPDIR/home" tanaab:tanaab-project-review tanaab:tanaab-npm-release-advisor

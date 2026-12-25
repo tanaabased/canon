@@ -7,7 +7,7 @@ This scenario covers installation, runtime inspection, model-visible skill disco
 ## Setup
 
 ```bash
-# should prepare an unauthenticated openclaw profile
+# should prepare an unauthenticated OPENCLAW profile
 openclaw-setup
 ```
 
@@ -20,7 +20,7 @@ openclaw plugins inspect tanaab --runtime --json | jq -e \
   --arg version "$(jq -r '.version' "$GITHUB_WORKSPACE/package.json")" \
   '.plugin | .status == "loaded" and .format == "openclaw" and .version == $version'
 
-# should expose every canon skill to the model
+# should expose every CANON skill to the model
 expected=$(find "$GITHUB_WORKSPACE/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sed 's/^/tanaab-/' | jq -Rsc 'split("\n")[:-1] | sort')
 openclaw skills list --json | jq -e --argjson expected "$expected" \
   '[.skills[] | select(.name | startswith("tanaab-"))] | (map(.name) | sort) == $expected and all(.modelVisible)'

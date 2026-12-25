@@ -151,9 +151,11 @@ The default slot holds the content revealed by the button.
 In `test/disclosure-panel.test.js`, exercise the public controls with Vue Test Utils. Use the project's Vue suite or configure Vitest with `@vitejs/plugin-vue`, a `jsdom` environment and a test pattern that keeps component tests separate from any Mocha specs.
 
 ```js
-import { mount } from '@vue/test-utils';
-import { expect, it } from 'vitest';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { afterEach, expect, it } from 'vitest';
 import DisclosurePanel from '../components/DisclosurePanel.vue';
+
+enableAutoUnmount(afterEach);
 
 it('shows delivery details and reports each toggle', async () => {
   const wrapper = mount(DisclosurePanel, {
@@ -164,7 +166,9 @@ it('shows delivery details and reports each toggle', async () => {
   const button = wrapper.get('button');
   const panel = wrapper.get('div');
   expect(button.text()).toBe('Delivery');
-  expect(button.attributes('aria-controls')).toBe(panel.attributes('id'));
+  const panelId = panel.attributes('id');
+  expect(panelId).toMatch(/\S/);
+  expect(button.attributes('aria-controls')).toBe(panelId);
   expect(button.attributes('aria-expanded')).toBe('false');
   expect(panel.isVisible()).toBe(false);
 
@@ -176,7 +180,6 @@ it('shows delivery details and reports each toggle', async () => {
   await button.trigger('click');
   expect(panel.isVisible()).toBe(false);
   expect(wrapper.emitted('toggle')).toEqual([[true], [false]]);
-  wrapper.unmount();
 });
 ```
 
