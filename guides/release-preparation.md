@@ -25,7 +25,7 @@ Identify the GitHub repository and the package you intend to release. You'll nee
 
 ## Steps
 
-1. [Check readiness](#check-readiness) on the repository’s default branch. For [maintenance releases](../standards/releases.md#exceptions), check the requested maintenance branch or earlier revision instead. For a readiness or next-tag question, report what you found and stop here.
+1. [Check readiness](#check-readiness) on the repository’s default branch. For [maintenance releases](../standards/releases.md#delivery), check the requested maintenance branch or earlier revision instead. For a readiness or next-tag question, report what you found and stop here.
 2. For a draft, confirm the clean checkout points at the intended repository and fetch tags. For a branch, switch to it, pull with fast-forward only and confirm the commit matches the remote head. For a fixed revision, check out the reviewed commit. Repeat the checks against that revision.
 3. Correct missing entries using the [selected changelog guide](#select-the-changelog-guide). Deliver authorized corrections through the project's normal review or push process. Use the [commit convention](./work-commit-subject.md) for issue-backed changes. Wait until the correction reaches the target, then recheck the revision and its checks.
 4. [Prepare the draft](#prepare-the-draft). [Verify it](#verification) and give the publisher the draft URL, reviewed commit and intended status. Leave it unpublished unless publication was explicitly requested.
