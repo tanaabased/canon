@@ -158,6 +158,7 @@ Fixtures prepare inputs; they should not bypass the public surface being tested.
 - Store runtime-derived paths, process IDs, snapshots, and stateful command results under the scenario's `TMPDIR` when later Leia blocks need them.
 - Do not treat those runtime artifacts as fixtures; they are evidence produced by the flow.
 - When product behavior mutates a checked-in input tree, copy it under the scenario's `TMPDIR` first and run against the copy; keep the checked-in source deterministic.
+- Give resources created in shared services a unique name per scenario and run so concurrent tests can’t interfere with each other.
 - Prefer readiness polling against a meaningful product signal over fixed sleeps.
 - Bound every readiness and shutdown wait. Allow enough time for cold CI startup and report the relevant process or log state when the bound expires.
 - Keep genuine operational waits in the owning installed flow. Inject deterministic time and process boundaries in units; keep component readiness waits bounded around the native contract being exercised. Review slow fixtures and duplicate flows before increasing timeouts.
