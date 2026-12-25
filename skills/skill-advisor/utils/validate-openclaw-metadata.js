@@ -14,8 +14,8 @@ function validateStringList(value, path, errors) {
 /**
  * validates the canonical OPENCLAW skill metadata surface.
  *
- * @param {unknown} openclaw Parsed metadata.openclaw value.
- * @returns {string[]} Validation errors.
+ * @param {unknown} openclaw parsed metadata.openclaw value.
+ * @returns {string[]} validation errors.
  */
 export default function validateOpenClawMetadata(openclaw) {
   const errors = [];

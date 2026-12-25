@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import findNamed from './find-named.js';
 
-/** Build a visibility-only plan for every managed organization issue field. */
+/** build a visibility-only plan for every managed organization issue field. */
 export function buildFieldVisibilityPlan(inspection, currentFields, policy) {
   const blockers = [];
   if (inspection.repository.ownerType !== 'Organization') {
@@ -47,7 +47,7 @@ export function buildFieldVisibilityPlan(inspection, currentFields, policy) {
   };
 }
 
-/** Require separate exact authorization for visibility-only field PATCHes. */
+/** require separate exact authorization for visibility-only field PATCHes. */
 export function evaluateFieldVisibilityAuthorization(plan, authorization = {}) {
   const reasons = [];
   const unsafe =

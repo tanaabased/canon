@@ -3,10 +3,10 @@ function displayValue(value) {
 }
 
 /**
- * Renders a stable human-readable policy report.
+ * renders a stable human-readable policy report.
  *
- * @param {object} report Repository policy report.
- * @returns {string} Newline-terminated report.
+ * @param {object} report repository policy report.
+ * @returns {string} newline-terminated report.
  */
 export default function renderRepositoryPolicyReport(report) {
   const lines = [`target: ${report.target}`, `status: ${report.status}`];

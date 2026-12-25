@@ -23,7 +23,7 @@ function modeNames(text) {
   );
 }
 
-// A heading is optional when it disappears with its conditional block.
+// a heading is optional when it disappears with its conditional block.
 function sectionContract(text) {
   const skeleton = text.replace(/\{%\s*fill\s+[\s\S]*?%\}/g, 'placeholder');
   const fixed = skeleton.replace(/\{%\s*if\s+[\s\S]*?\{%\s*endif\s*%\}/g, '');
@@ -33,7 +33,7 @@ function sectionContract(text) {
   const required = extractTopLevelSkillHeadings(fixed);
   const modes = modeNames(fixed);
   const procedures = [];
-  // Only check a mode's procedure when its entire section comes from one include.
+  // only check a mode's procedure when its entire section comes from one include.
   for (const title of required) {
     const heading = title.slice(3);
     if (!modes.includes(heading.toLowerCase())) continue;

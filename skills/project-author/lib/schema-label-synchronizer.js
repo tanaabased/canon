@@ -19,7 +19,7 @@ function inspectLabels(input, client, policy) {
   };
 }
 
-/** Synchronize canonical repository label definitions without changing associations. */
+/** synchronize canonical repository label definitions without changing associations. */
 export function synchronizeGitHubIssueLabels(
   input,
   { authorization = {}, client = new GitHubLabelClient(), policy = taskManagementSchema } = {},

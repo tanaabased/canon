@@ -11,13 +11,13 @@ function comparable(value) {
 }
 
 /**
- * Returns stable field-level drift for managed desired-state keys.
- * Current-only keys are ignored so unmanaged remote state is preserved.
+ * returns stable field-level drift for managed desired-state keys.
+ * current-only keys are ignored so unmanaged remote state is preserved.
  *
- * @param {unknown} current Normalized current state.
- * @param {unknown} desired Normalized desired state.
- * @param {string} [pathPrefix] Dot path used for recursive calls.
- * @returns {Array<{current: unknown, desired: unknown, path: string}>} Sorted managed changes.
+ * @param {unknown} current normalized current state.
+ * @param {unknown} desired normalized desired state.
+ * @param {string} [pathPrefix] dot path used for recursive calls.
+ * @returns {Array<{current: unknown, desired: unknown, path: string}>} sorted managed changes.
  */
 export default function diffManagedValues(current, desired, pathPrefix = '') {
   if (equalValues(current, desired)) {

@@ -33,7 +33,7 @@ const fields = new Map([
   ['pins', planGitHubIssueFieldPinning],
 ]);
 
-/** Recheck the selected changes immediately before writing. Never expand a label batch on apply. */
+/** recheck the selected changes immediately before writing. never expand a label batch on apply. */
 export function runProjectIssues(argv, dependencies = {}) {
   const [command, ...targets] = argv;
   const apply = targets.at(-1) === '--apply';

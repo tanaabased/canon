@@ -47,7 +47,7 @@ function typeGuides(table) {
   return [...files];
 }
 
-// Check advisor routing and adoption independently of the build configuration.
+// check advisor routing and adoption independently of the build configuration.
 export default function advisorGuide(content, skillId) {
   const workflow = section(content, 'Workflow');
   const files = guideLinks(workflow);
@@ -80,7 +80,7 @@ export default function advisorGuide(content, skillId) {
     const instructions = section(content, 'Adopt the guide');
     if (!instructions.includes('`' + artifact + '`'))
       throw new Error('Adopt the guide must use ' + artifact + '.');
-    // A single-guide advisor must load the same guide it offers to seed and refresh.
+    // a single-guide advisor must load the same guide it offers to seed and refresh.
     for (const text of [workflow, instructions, section(content, 'Update the guide')]) {
       for (const [, folder, name] of text.matchAll(/`(contributors|portable)\/([^`\n]+\.md)`/g)) {
         if (name !== filename)

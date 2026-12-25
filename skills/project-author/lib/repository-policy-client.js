@@ -14,7 +14,7 @@ function cloneJson(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-/** Error carrying a recoverable repository-policy report. */
+/** error carrying a recoverable repository-policy report. */
 export class RepositoryPolicyError extends Error {
   constructor(message, options = {}) {
     super(message);
@@ -131,7 +131,7 @@ function defaultSleep(milliseconds) {
 
 /**
  * GITHUB repository-policy boundary with an injectable `gh` command runner.
- * Public mutation methods are non-interactive; callers own user authorization.
+ * public mutation methods are non-interactive; callers own user authorization.
  */
 export class RepositoryPolicyClient {
   constructor(options = {}) {

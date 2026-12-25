@@ -8,7 +8,7 @@ function labelWithUse(label, classification) {
   };
 }
 
-/** Compare canonical labels and classify every remaining repository label without deleting anything. */
+/** compare canonical labels and classify every remaining repository label without deleting anything. */
 export function classifySchemaLabels(policy, observedLabels) {
   if (observedLabels.status !== 'ok') {
     return {

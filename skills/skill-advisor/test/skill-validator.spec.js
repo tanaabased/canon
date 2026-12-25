@@ -15,7 +15,7 @@ import extractTopLevelSkillHeadings from '../../../utils/extract-top-level-skill
 const advisor = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFile(path.join(advisor, file), 'utf8');
 
-// Inspect the fixed text of every branch, leaving conditions and fills intact.
+// inspect the fixed text of every branch, leaving conditions and fills intact.
 function assembledTemplate(type) {
   const file = path.join(advisor, 'templates', 'skill-' + type + '.md.mtpl.txt');
   const text = readTemplate(file).replace(

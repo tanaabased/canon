@@ -1,8 +1,8 @@
 /**
- * Read section order without treating author notes or examples as sections.
+ * read section order without treating author notes or examples as sections.
  *
  * @param {string} content skill MARKDOWN or template content.
- * @returns {string[]} Normalized title and level-two headings.
+ * @returns {string[]} normalized title and level-two headings.
  */
 export default function extractTopLevelSkillHeadings(content) {
   const headings = [];

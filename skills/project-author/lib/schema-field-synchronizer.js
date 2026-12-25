@@ -182,7 +182,7 @@ function verifyPersonalFieldAdditions(client, target, owner, expected, inventory
   };
 }
 
-/** Preview or apply only missing Work size, Complexity, and Impact fields. */
+/** preview or apply only missing Work size, Complexity, and Impact fields. */
 export function addMissingGitHubIssueFields(
   input,
   { authorization = {}, client = new GitHubIssueFieldClient(), policy = taskManagementSchema } = {},
@@ -247,7 +247,7 @@ export function addMissingGitHubIssueFields(
   });
 }
 
-/** Preview or apply only canonical colors while retaining every existing select option. */
+/** preview or apply only canonical colors while retaining every existing select option. */
 export function synchronizeGitHubIssueFieldColors(
   input,
   { authorization = {}, client = new GitHubIssueFieldClient(), policy = taskManagementSchema } = {},
@@ -294,7 +294,7 @@ export function synchronizeGitHubIssueFieldColors(
   });
 }
 
-/** Preview or apply the separately authorized canonical visibility projection. */
+/** preview or apply the separately authorized canonical visibility projection. */
 export function synchronizeGitHubIssueFieldVisibility(
   input,
   { authorization = {}, client = new GitHubIssueFieldClient(), policy = taskManagementSchema } = {},

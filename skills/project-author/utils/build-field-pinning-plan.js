@@ -23,7 +23,7 @@ function projectedPinning(pinning, desiredFields) {
   });
 }
 
-/** Build an exact browser execution manifest for canonical managed-field pinning. */
+/** build an exact browser execution manifest for canonical managed-field pinning. */
 export function buildFieldPinningPlan(inspection, restFields, policy) {
   const blockers = [];
   if (inspection.repository.ownerType !== 'Organization') {

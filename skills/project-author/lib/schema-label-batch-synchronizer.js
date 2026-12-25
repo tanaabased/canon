@@ -44,9 +44,9 @@ function resolveSelection(input, client) {
 }
 
 /**
- * Inspect or synchronize a label batch using the existing per-repository writer.
- * Apply re-plans the entire selection before comparing it with the preview, then rechecks each
- * repository at its write boundary. Partial or uncertain writes stop the batch.
+ * inspect or synchronize a label batch using the existing per-repository writer.
+ * apply re-plans the entire selection before comparing it with the preview, then rechecks each
+ * repository at its write boundary. partial or uncertain writes stop the batch.
  */
 export function synchronizeGitHubLabelBatch(
   input,

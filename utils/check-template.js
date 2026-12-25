@@ -118,7 +118,7 @@ export default function checkTemplate(
       );
   }
 
-  // A partial can target a decision after its include, such as a footer.
+  // a partial can target a decision after its include, such as a footer.
   for (const { name, start } of includes) {
     if (overrides.size) fail(start, 'A partial cannot include another template.');
     const child = path.join(path.dirname(file), name);

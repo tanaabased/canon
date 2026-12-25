@@ -1,10 +1,10 @@
 import { stat } from 'node:fs/promises';
 
 /**
- * Checks whether a filesystem path can be statted.
+ * checks whether a filesystem path can be statted.
  *
- * @param {string} targetPath Path to inspect.
- * @returns {Promise<boolean>} Whether the path exists.
+ * @param {string} targetPath path to inspect.
+ * @returns {Promise<boolean>} whether the path exists.
  */
 export default async function pathExists(targetPath) {
   try {

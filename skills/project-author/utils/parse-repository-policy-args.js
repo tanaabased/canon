@@ -1,10 +1,10 @@
 /**
- * Parses the internal repository-policy command contract.
+ * parses the internal repository-policy command contract.
  *
- * @param {string[]} argv Arguments without the executable path.
+ * @param {string[]} argv arguments without the executable path.
  * @returns {{command: string | null, help: boolean, initialize: boolean, json: boolean,
- *   metadataPath: string | null, renameDefault: boolean, slug: string | null}} Parsed command options.
- * @throws {Error} When command, positionals, or option combinations are unsupported.
+ *   metadataPath: string | null, renameDefault: boolean, slug: string | null}} parsed command options.
+ * @throws {Error} when command, positionals, or option combinations are unsupported.
  */
 export default function parseRepositoryPolicyArgs(argv) {
   const positionals = [];

@@ -8,7 +8,7 @@ const STATUS_RANK = Object.freeze({
   unresolved: 4,
 });
 
-/** Return the highest-risk stable schema status from one or more surface statuses. */
+/** return the highest-risk stable schema status from one or more surface statuses. */
 export function highestSchemaStatus(statuses) {
   return statuses.reduce(
     (highest, status) =>

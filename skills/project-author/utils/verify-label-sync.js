@@ -1,6 +1,6 @@
 import findNamed from './find-named.js';
 
-/** Verify canonical definitions while proving all preexisting noncanonical labels remain. */
+/** verify canonical definitions while proving all preexisting noncanonical labels remain. */
 export function verifyLabelSync(plan, inspection, policy) {
   const errors = [];
   const checks = [];

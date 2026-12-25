@@ -6,10 +6,10 @@ function stringValues(value) {
 }
 
 /**
- * Parse agents/openai.yaml into the string-valued inputs used by skill validation.
+ * parse agents/openai.yaml into the string-valued inputs used by skill validation.
  *
  * @param {string} content agents/openai.yaml content.
- * @returns {{dependencyTools: object[], hasDependencyToolsSection: boolean, interfaceValues: object}} Parsed validation inputs.
+ * @returns {{dependencyTools: object[], hasDependencyToolsSection: boolean, interfaceValues: object}} parsed validation inputs.
  */
 export default function parseOpenAiSkillMetadata(content) {
   const parsed = YAML.parse(String(content ?? ''));

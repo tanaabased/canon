@@ -124,7 +124,7 @@ async function checkGuide(root, guide, metadata, errors) {
   }
   if (fields && hasManagementMetadata(fields))
     errors.push(guide + ': only portable guide copies carry managed-by, source or version.');
-  // Literal examples may teach guided templating or other placeholder syntax.
+  // literal examples may teach guided templating or other placeholder syntax.
   checkPlaceholders(
     markdown.render(guideText, { code: () => '', codespan: () => '' }),
     guide,
@@ -318,11 +318,11 @@ async function validateOpenAiMetadata({
 }
 
 /**
- * Check an authored directory without generating or editing a skill.
+ * check an authored directory without generating or editing a skill.
  *
- * @param {string} skillDir Directory containing SKILL.md.
- * @param {object} options Expected org, namespace, container and optional expectedType.
- * @returns {Promise<object>} Structural errors, warnings and outstanding manual checks.
+ * @param {string} skillDir directory containing SKILL.md.
+ * @param {object} options expected org, namespace, container and optional expectedType.
+ * @returns {Promise<object>} structural errors, warnings and outstanding manual checks.
  */
 export async function validateSkillDir(skillDir, options = {}) {
   const skillPath = path.resolve(skillDir);

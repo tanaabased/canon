@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-// Expand only against the skill's inputs. Generated files cannot feed another rule.
+// expand only against the skill's inputs. generated files cannot feed another rule.
 export default function externalize(canon, files) {
   const rules = canon?.externalize ?? [];
   const outputs = new Map();

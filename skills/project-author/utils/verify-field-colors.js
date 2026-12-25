@@ -8,7 +8,7 @@ function optionShape(options) {
   }));
 }
 
-/** Verify colors plus every field and option property that the color update must preserve. */
+/** verify colors plus every field and option property that the color update must preserve. */
 export function verifyFieldColors(plan, observed) {
   if (!observed.ok) {
     return {

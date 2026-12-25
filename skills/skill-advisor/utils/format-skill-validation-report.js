@@ -7,10 +7,10 @@ function formatList(title, items) {
 }
 
 /**
- * Renders a data-only skill validation result for command output.
+ * renders a data-only skill validation result for command output.
  *
- * @param {{errors: string[], manualChecks: string[], skillDir: string, warnings: string[]}} result Validation result.
- * @returns {string} Stable human-readable report.
+ * @param {{errors: string[], manualChecks: string[], skillDir: string, warnings: string[]}} result validation result.
+ * @returns {string} stable human-readable report.
  */
 export default function formatSkillValidationReport(result) {
   return [

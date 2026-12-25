@@ -180,7 +180,7 @@ describe('skills/project-author/lib/schema-field-synchronizer additions', () => 
     assert.equal(wrongApproval.status, 'approval_required');
     assert.equal(wrongApproval.mutatesGitHub, false);
 
-    // Another process added one field after the preview. The stale approval cannot authorize the smaller plan.
+    // another process added one field after the preview. the stale approval cannot authorize the smaller plan.
     client.createPersonalIssueField({ login: plan.account }, plan.operations[0].body);
     const refreshed = addMissingGitHubIssueFields(target, {
       client,

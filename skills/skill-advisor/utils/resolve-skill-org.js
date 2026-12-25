@@ -1,10 +1,10 @@
 import { DEFAULT_SKILL_ORG, SKILL_ORG_IDS } from './skill-identity.js';
 
 /**
- * Resolves explicit skill publisher independently of its public namespace.
+ * resolves explicit skill publisher independently of its public namespace.
  *
- * @param {unknown} value Requested org; omission retains the default.
- * @returns {string} Supported org id.
+ * @param {unknown} value requested org; omission retains the default.
+ * @returns {string} supported org id.
  */
 export default function resolveSkillOrg(value = DEFAULT_SKILL_ORG) {
   if (typeof value !== 'string' || !SKILL_ORG_IDS.includes(value)) {

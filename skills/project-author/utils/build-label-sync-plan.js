@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import findNamed from './find-named.js';
 
-/** Build a canonical repository-label create/update plan without renames or deletions. */
+/** build a canonical repository-label create/update plan without renames or deletions. */
 export function buildLabelSyncPlan(inspection, policy) {
   const blockers = [];
   const classified = inspection.labels.repository;
@@ -87,7 +87,7 @@ export function buildLabelSyncPlan(inspection, policy) {
   };
 }
 
-/** Require exact repository authorization for definition-only label sync. */
+/** require exact repository authorization for definition-only label sync. */
 export function evaluateLabelSyncAuthorization(plan, authorization = {}) {
   const reasons = [];
   const unsafe =

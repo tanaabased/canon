@@ -3,7 +3,7 @@ import { buildFieldPinningPlan } from '../utils/build-field-pinning-plan.js';
 import { GitHubIssueFieldClient } from './github-issue-field-client.js';
 import { inspectGitHubIssueSchema } from './schema-inspector.js';
 
-/** Prepare a browser-only canonical issue-field pinning manifest. */
+/** prepare a browser-only canonical issue-field pinning manifest. */
 export function planGitHubIssueFieldPinning(
   input,
   { client = new GitHubIssueFieldClient(), policy = taskManagementSchema } = {},

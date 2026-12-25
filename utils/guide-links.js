@@ -61,7 +61,7 @@ export function guideTarget(guide, file) {
   return target;
 }
 
-// Resolve against the canonical guide path even when packaging renamed it.
+// resolve against the canonical guide path even when packaging renamed it.
 export function portableGuide(text, guide, revision, isDirectory, include = () => true) {
   if (!releaseTag.test(revision) && !/^[0-9a-f]{40}$/.test(revision))
     throw new Error('Expected a release tag or full source SHA.');

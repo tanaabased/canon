@@ -19,7 +19,7 @@ function pinnedTypeNames(issueTypes, fieldName) {
     .map(({ name }) => name);
 }
 
-/** Compare managed fields while preserving every field that the policy does not own. */
+/** compare managed fields while preserving every field that the policy does not own. */
 export function compareIssueFields(desiredFields, observedFields, observedTypes, preservedNames) {
   if (observedFields.status !== 'ok') {
     return {

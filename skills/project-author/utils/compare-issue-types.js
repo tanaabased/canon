@@ -50,7 +50,7 @@ function compareSurface(desiredTypes, observed) {
   };
 }
 
-/** Compare organization definitions and repository-effective issue type availability. */
+/** compare organization definitions and repository-effective issue type availability. */
 export function compareIssueTypes(desiredTypes, organizationTypes, repositoryTypes) {
   return {
     organization: compareSurface(desiredTypes, organizationTypes),

@@ -40,11 +40,11 @@ function renderError(error) {
 }
 
 /**
- * Runs the non-interactive repository-policy command.
+ * runs the non-interactive repository-policy command.
  *
- * @param {string[]} argv Command arguments without the executable path.
- * @param {object} [dependencies] Injectable client and output streams for tests.
- * @returns {number} Process-style exit status.
+ * @param {string[]} argv command arguments without the executable path.
+ * @param {object} [dependencies] injectable client and output streams for tests.
+ * @returns {number} process-style exit status.
  */
 export function runCli(argv, dependencies = {}) {
   const stdout = dependencies.stdout ?? process.stdout;

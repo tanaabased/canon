@@ -1,8 +1,8 @@
 /**
- * Parses the internal skill validator command arguments.
+ * parses the internal skill validator command arguments.
  *
- * @param {string[]} argv Raw argument tokens.
- * @returns {object} Parsed options.
+ * @param {string[]} argv raw argument tokens.
+ * @returns {object} parsed options.
  */
 export default function parseValidateSkillArgs(argv) {
   const parsed = {};

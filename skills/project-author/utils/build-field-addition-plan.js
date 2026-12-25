@@ -26,7 +26,7 @@ function additionEndpoint(plan) {
     : `/orgs/${plan.organization}/issue-fields`;
 }
 
-/** Build an additive plan from the selected owner's observed field definitions. */
+/** build an additive plan from the selected owner's observed field definitions. */
 export function buildFieldAdditionPlan(inspection, { personalInventory, policy } = {}) {
   const blockers = [];
   const { ownerType, ownerLogin } = inspection.repository;
@@ -77,7 +77,7 @@ export function buildFieldAdditionPlan(inspection, { personalInventory, policy }
   return { blockers, plan, expected };
 }
 
-/** Require the selected owner and an unchanged plan for additive operations. */
+/** require the selected owner and an unchanged plan for additive operations. */
 export function evaluateFieldAdditionAuthorization(plan, authorization = {}) {
   const reasons = [];
   const personal = Object.hasOwn(plan, 'account');

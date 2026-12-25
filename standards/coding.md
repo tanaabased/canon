@@ -55,7 +55,7 @@ Every software repository keeps a `Brewfile` at its root. Running `brew bundle` 
 - [`jq`](https://formulae.brew.sh/formula/jq) for working with JSON in shell scripts
 - [`ssh`](https://formulae.brew.sh/formula/openssh) from OpenSSH for remote access
 
-Runtime installation depends on the version files at the repository root.
+The root `.bun-version` and `.node-version` files declare the runtime versions for development and CI. Homebrew handles initial setup without enforcing exact pins.
 
 - [`bun`](https://bun.com/docs) from the current Bun formula when `.bun-version` exists
 - [`node`](https://nodejs.org/en) at the major version specified by `.node-version` when that file exists
@@ -78,7 +78,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 - Run project scripts and test suites.
 - Build and bundle applications for their target runtimes.
 
-Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm` tooling require it. The root `.bun-version` and `.node-version` files are the source of truth for runtime versions in development and CI.
+Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm` tooling require it.
 
 ## Languages
 

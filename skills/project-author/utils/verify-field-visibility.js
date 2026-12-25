@@ -5,7 +5,7 @@ function snapshot(field, visibility) {
   };
 }
 
-/** Verify visibility changed while every other field property stayed identical. */
+/** verify visibility changed while every other field property stayed identical. */
 export function verifyFieldVisibility(plan, result) {
   const errors = result.ok ? [] : [result.error];
   const fields = result.ok ? result.value : [];

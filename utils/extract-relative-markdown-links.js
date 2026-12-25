@@ -4,7 +4,7 @@ import { markdown as parser } from 'bun';
  * extracts repo-relative MARKDOWN targets while skipping anchors and external links.
  *
  * @param {string} markdown MARKDOWN content.
- * @returns {string[]} Relative link targets to validate.
+ * @returns {string[]} relative link targets to validate.
  */
 export default function extractRelativeMarkdownLinks(markdown) {
   const links = [];

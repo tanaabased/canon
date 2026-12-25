@@ -20,7 +20,7 @@ function optionShape(options = []) {
   }));
 }
 
-/** Verify the expected definitions against a normalized field read. */
+/** verify the expected definitions against a normalized field read. */
 export function verifyAddedFields(plan, observedFields) {
   if (observedFields?.status !== 'ok' || observedFields.complete === false) {
     return {

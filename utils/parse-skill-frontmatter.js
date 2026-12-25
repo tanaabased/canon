@@ -4,7 +4,7 @@ import { YAML } from 'bun';
  * parses YAML frontmatter used by CANON skills.
  *
  * @param {string} content SKILL.md content.
- * @returns {object | null} Parsed frontmatter or null when absent or malformed.
+ * @returns {object | null} parsed frontmatter or null when absent or malformed.
  */
 export default function parseSkillFrontmatter(content) {
   const match = String(content ?? '').match(/^---\n([\s\S]*?)\n---/);

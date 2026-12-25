@@ -53,7 +53,7 @@ function unavailable(reason) {
   return { status: 'unavailable', values: [], reason };
 }
 
-/** Read repository field definitions, recording whether omissions are safe to interpret. */
+/** read repository field definitions, recording whether omissions are safe to interpret. */
 export function readRepositoryIssueFields(runner, target) {
   const values = [];
   const cursors = new Set();
@@ -118,7 +118,7 @@ export function readRepositoryIssueFields(runner, target) {
   return { status: 'ok', values, complete };
 }
 
-/** Read basic repository issue types independently of any pinning query. */
+/** read basic repository issue types independently of any pinning query. */
 export function readRepositoryIssueTypes(runner, target) {
   const { payload, error } = readJson(
     runner,

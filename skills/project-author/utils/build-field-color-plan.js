@@ -15,7 +15,7 @@ function same(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
-/** Build a color-only field update plan that retains every existing option identity. */
+/** build a color-only field update plan that retains every existing option identity. */
 export function buildFieldColorPlan(inspection, currentFields, policy) {
   const blockers = [];
   if (inspection.repository.ownerType !== 'Organization') {
@@ -90,7 +90,7 @@ export function buildFieldColorPlan(inspection, currentFields, policy) {
   };
 }
 
-/** Require exact organization authorization and reject non-color option changes. */
+/** require exact organization authorization and reject non-color option changes. */
 export function evaluateFieldColorAuthorization(plan, authorization = {}) {
   const reasons = [];
   const unsafe =
