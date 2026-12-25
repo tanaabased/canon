@@ -2,7 +2,7 @@
 id: brand
 global: true
 tags: [brand, identity, voice, design, accessibility]
-status: needs-review
+status: complete
 ---
 
 <!--
