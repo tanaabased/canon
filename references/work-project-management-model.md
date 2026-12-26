@@ -22,6 +22,8 @@ A GitHub Projects board is optional. A linked pull request can close its issue w
 
 ## Task metadata
 
+The organization defines issue types and fields. Each repository manages its forms and labels.
+
 | Canonical concept          | Native representation                | Fallback key  | Initial contract                                                                            |
 | -------------------------- | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------- |
 | Task kind                  | Issue type: Task, Bug, or Feature    | `type`        | Required                                                                                    |

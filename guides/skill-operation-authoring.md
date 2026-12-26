@@ -41,7 +41,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 ## Rules
 
 - Keep modes for the same outcome together, even when they need different permissions. For example, reviewing, drafting and publishing one release belong together. Split independent outcomes when combining them makes authorization or recovery harder.
-- Choose the [modes](../standards/skills.md#modes) the job needs. Keep the action independent of the [output format](../standards/skills.md#output). A JSON preview of a new issue must leave GitHub unchanged.
+- Choose the modes the job needs. Keep [the action independent of the output format](../standards/skills.md#behavior). A JSON preview of a new issue must leave GitHub unchanged.
 - Give each mode a way to verify the result and recover from failure. A caller should know what succeeded, what remains uncertain and which action is safe next.
 
 ### Authoritative inputs
@@ -50,13 +50,13 @@ Choose the source that a person would trust for each decision. For example, Task
 
 ### Repository materials
 
-Declare each guide the operation distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files, adopt existing files or refresh [managed files](../standards/skills.md#repository-materials). Use the governing guide’s **Inventory** for supporting files. If the operation owns setup, put the inventory in **Seed materials** instead. Keep access to a local input independent of permission to change it.
+An operation can offer several guides for adoption. Declare each guide it distributes in the [build configuration](./skill-packaging.md#portable-guides). Decide separately whether it can seed missing files, adopt existing files or refresh [managed files](../standards/skills.md#repository-materials). Use the governing guide’s **Inventory** for supporting files. If the operation owns setup, put the inventory in **Seed materials** instead. Keep access to a local input independent of permission to change it.
 
 Distinguish a required setup offer from a prerequisite. For example, Task Author checks all managed forms and offers missing ones, but filing an issue never requires accepting setup.
 
 ### Identity and discovery
 
-- Start the description with the action, target and distinguishing trigger. Check the collection for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
+- [Choose automatic or explicit invocation](./skill-authoring.md#discovery). Check neighboring skills for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
 - Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Assign [metadata](../standards/skills.md#metadata) for the operation's own job. Using a guide to format output doesn't add its tags.

@@ -14,7 +14,7 @@ tags:
     labels,
     commits,
   ]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -27,43 +27,76 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Scope
 
-This is how we organize work, communicate and keep records at Tanaab.
+This is how we work together at Tanaab, from taking on a [task](../definitions/task.md) to delivering the result.
 
-- **Records.** Choose [where to track the work](#records) and [how to connect related information](#record-keeping).
-- **Coordination.** Decide [how to plan tasks](#planning) and [where to share decisions](#communication).
-- **Delivery.** Check [what counts as done](#completion).
+- **Workspaces.** Manage [projects](../definitions/project.md) in [GitHub](#github) and collaborate in [Google Workspace](#google-workspace).
+- **Coordination.** Choose [where to talk](#communication), [share decisions and handoffs](#coordination) and agree on [what counts as done](#completion).
+- **Records.** Decide [where information belongs](#record-keeping) and how to connect it across tools.
 
 These decisions apply to people and agents handling both project work and day-to-day company business.
 
-## Records
+## GitHub
 
 <!-- canon-section: inventory -->
 
-### GitHub
+[GitHub](https://github.com/tanaabased) is where we manage project work. Track each project task as an issue in its repository, even when it requires no repository change. A GitHub Projects board is an optional view across issues.
 
-[GitHub](https://github.com/tanaabased) is our primary home for project work. If a [project](../definitions/project.md) owns a [task](../definitions/task.md), track it in that repository’s issues, even when the outcome requires no code change. A GitHub Projects board is an optional view across issues.
+We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). Work on a short-lived branch and link the [pull request](../templates/task-completion-pull-request.md) to the issues it addresses. Once review is complete and [CI checks](./ci.md#rules) pass, merge directly into the intended branch. Use the [default branch](./projects.md#repository-defaults), usually `main`, unless the work targets another branch, as with a [maintenance fix](./releases.md#delivery).
 
-| Concept                                                  | GitHub record | Use                                                       | Skills                                                                                           | Guides                                                                                                                                                     |
-| -------------------------------------------------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Project                                                  | Repository    | Keep each project in one repository.                      | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>                 | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>                                                                |
-| Project task                                             | Issue         | Track one outcome and how to verify it.                   | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>                       | <ul><li>[Create a GitHub issue](../guides/work-task-authoring.md)</li><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul> |
-| [Project milestone](../definitions/project-milestone.md) | Milestone     | Group tasks around a shared outcome or timebox.           | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul>             | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul>                                                              |
-| [Change](../definitions/change.md)                       | Pull request  | Review and deliver repository work for one or more tasks. |                                                                                                  | <ul><li>[Take a task from intake to completion](../guides/work-task-lifecycle.md)</li></ul>                                                                |
-| Commit                                                   | `git` commit  | Start issue-backed subjects with the issue number.        | <ul><li>[`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md)</li></ul> | <ul><li>[Write an issue-backed commit subject](../guides/work-commit-subject.md)</li></ul>                                                                 |
+| Concept                                                   | GitHub record | Use                                                       | Skills                                                                                           | Guides                                                                                                                                                     |
+| --------------------------------------------------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Project](../definitions/project.md)                      | Repository    | Keep each project in one repository.                      | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>                 | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>                                                                |
+| [Project task](../definitions/task.md)                    | Issue         | Track one outcome and how to verify it.                   | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>                       | <ul><li>[Create a GitHub issue](../guides/work-task-authoring.md)</li><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul> |
+| [Project milestone](../definitions/project-milestone.md)  | Milestone     | Group tasks around a shared outcome or timebox.           | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul>             | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul>                                                              |
+| [Change](../definitions/change.md)                        | Pull request  | Review and deliver repository work for one or more tasks. |                                                                                                  | <ul><li>[Take a task from intake to completion](../guides/work-task-lifecycle.md)</li></ul>                                                                |
+| [Commit](https://git-scm.com/docs/gitglossary#def_commit) | `git` commit  | Start issue-backed subjects with the issue number.        | <ul><li>[`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md)</li></ul> | <ul><li>[Write an issue-backed commit subject](../guides/work-commit-subject.md)</li></ul>                                                                 |
 
-### Google Workspace
+## Google Workspace
 
-Prefer these [Google Workspace](https://workspace.google.com/) tools for everyday collaboration and administration. Choose the account, list, calendar or folder where the people responsible can find the work.
+<!-- canon-section: inventory -->
 
-| Tool         | Use                                                                               |
-| ------------ | --------------------------------------------------------------------------------- |
-| Calendar     | Meetings, appointments and time commitments.                                      |
-| Contacts     | People and their contact details.                                                 |
-| Docs         | Collaborative writing and planning.                                               |
-| Drive        | Shared files and business documents.                                              |
-| Gmail        | Email correspondence.                                                             |
-| Sheets       | Tabular records, calculations and analysis.                                       |
-| Google Tasks | Administrative reminders and delegated follow-ups without a natural project home. |
+We use [Google Workspace](https://workspace.google.com/) for everyday collaboration and administration. Keep shared work where the people responsible can find it.
+
+| Tool     | Use                                                                               |
+| -------- | --------------------------------------------------------------------------------- |
+| Calendar | Meetings, appointments and time commitments.                                      |
+| Contacts | People and their contact details.                                                 |
+| Docs     | Collaborative writing and planning.                                               |
+| Drive    | Shared files and business documents.                                              |
+| Gmail    | Email correspondence.                                                             |
+| Sheets   | Tabular records, calculations and analysis.                                       |
+| Tasks    | Administrative reminders and delegated follow-ups without a natural project home. |
+
+## Communication
+
+<!-- canon-section: inventory -->
+
+These are our usual channels. Check who can see the conversation before sharing [private information](./security.md#protecting-information).
+
+| Channel  | Usual visibility | Use                                                                                |
+| -------- | ---------------- | ---------------------------------------------------------------------------------- |
+| GitHub   | Public           | Discuss project work on the relevant issue or review a change on its pull request. |
+| Codex    | Private          | Talk directly with a personal or assistant agent.                                  |
+| Gmail    | Private          | Send correspondence and reports, such as updates for TANAABOT to compile.          |
+| iMessage | Private          | Reach someone away from their computer when both parties have it set up.           |
+| OpenClaw | Private          | Talk directly with an autonomous agent.                                            |
+
+## Coordination
+
+<!-- canon-section: rules -->
+
+- **Work in the open.** Discuss project work publicly on GitHub by default. Keep sensitive discussions with the people who need to know.
+- **Agree on the outcome.** Record who’s taking the task and how to tell when it’s done.
+- **Keep estimates separate from commitments.** Set priorities and dates only with human direction or an established policy.
+- **Keep decisions with the work.** If a conversation elsewhere changes the plan, record the decision and next step on the task without exposing private details.
+- **Close the loop.** Tell the people counting on the result when it’s ready, blocked or needs a decision. For a handoff, name who’s taking over and what remains.
+
+## Completion
+
+<!-- canon-section: rules -->
+
+- **Verify the outcome.** Match each acceptance criterion to evidence. For a milestone, verify the shared result even when every issue is closed.
+- **Close the task.** For repository changes, merge the linked pull request into the intended branch first. Close project issues as completed and mark other tasks done where they’re tracked.
 
 ## Record keeping
 
@@ -71,37 +104,3 @@ Prefer these [Google Workspace](https://workspace.google.com/) tools for everyda
 
 - **Start with the native record.** Keep each fact in the tool that already manages it. Link to the original from reports, reminders and other records. Update a task’s status in one place.
 - **Store what’s missing.** Prefer PostgreSQL on [Crunchy Bridge](https://www.crunchydata.com/products/crunchy-bridge) for records without a natural home or relationships specific to Tanaab. For example, a CRM can link a contact, a task and a proposal by ID while the originals stay in Google Workspace.
-
-## Planning
-
-<!-- canon-section: rules -->
-
-- **Define the outcome.** Describe how to tell when the task is done. Record who’s responsible when someone takes it on. Keep estimates separate from commitments. Set priorities and dates only with human direction or an established policy.
-- **Split by outcome.** Give each child task its own acceptance criteria and a result someone can verify independently. Keep the steps of a single fix together. Consider both size and complexity when [deciding whether to split](../guides/work-task-decomposition.md#rules).
-- **Group by purpose.** Use a project milestone for tasks that share an outcome or deadline in one repository. A prerequisite can sit outside the milestone.
-- **Name the blocker.** Record a dependency only when one task needs a result from another. A shared parent, milestone or preferred order alone doesn’t make a task a blocker. [Check new links](../guides/work-issue-dependencies.md) and reject self-links and cycles.
-
-For [GitHub issues](../references/work-project-management-model.md#task-metadata), the organization defines issue types and fields. Each repository manages its forms and labels. Native values take precedence over suggestions and fallback metadata.
-
-## Communication
-
-<!-- canon-section: rules -->
-
-- **Keep decisions with the work.** Discuss a task where people track it. If a conversation elsewhere changes the plan, record the decision and next step on the task. Keep [private information](./security.md#protecting-information) with its intended audience.
-- **Close the loop.** Tell the people counting on the result when it’s ready, blocked or needs a decision. For a handoff, name who’s taking over and what remains.
-
-## Completion
-
-<!-- canon-section: rules -->
-
-**Verify the outcome.** Match each acceptance criterion to a check, artifact or observable result. For a milestone, verify the shared outcome even when every issue is closed. Report partial results as partial.
-
-| Work                                     | What counts as done                                                                       |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Project task with a repository change    | The linked pull request merged into the default branch and the issue closed as completed. |
-| Project task without a repository change | The outcome was verified and the issue closed as completed.                               |
-| Administrative task outside a project    | The outcome was verified and the task marked complete where it’s tracked.                 |
-
-Link each [pull request](../templates/task-completion-pull-request.md) to the issues it delivers.
-
-Queuing a check or accepting a request doesn’t establish delivery. Neither does closing an issue as a duplicate or as **Not planned**.

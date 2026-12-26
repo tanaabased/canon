@@ -61,9 +61,9 @@ ranges. Keep existing tools. For ESLint with Prettier include eslint,
 @eslint/js, globals, eslint-config-prettier and prettier. Add typescript
 and typescript-eslint for TypeScript linting, eslint-plugin-vue and
 vue-eslint-parser only for Vue linting. For TypeScript in Vue components,
-include typescript-eslint and retain the framework’s type checker.
-Match host declarations to
-the type-checking target. Add mocha and any required test declarations
+keep a compatible checker or use vue-tsc with a supported TypeScript
+version. Use typescript-eslint when linting those scripts.
+Match host declarations to the type-checking target. Add mocha and any required test declarations
 only for suites using them. Do not invent versions or install every option. %},
 {% endif %}
   "scripts": {
@@ -77,9 +77,10 @@ only for suites using them. Do not invent versions or install every option. %},
     only when appending to the standard block. Leave empty when there
     are no more scripts. Preserve custom lint, format, lifecycle and
     build commands, including additional checks such as ShellCheck.
-    Keep lint read-only. For a single Bun TypeScript project use
-    "typecheck": "bun run --bun tsc --noEmit" unless another checker
-    or multiple configs apply. Set "test" to the owning suite, such as
+    Keep lint read-only. For TypeScript in Vue components use
+    "typecheck": "vue-tsc --noEmit". For other Bun TypeScript projects
+    use "typecheck": "bun run --bun tsc --noEmit". Preserve compatible
+    checkers and multi-config scripts. Set "test" to the owning suite, such as
     "bun test" or "bun run test:unit". Add test:unit and test:component
     only for distinct suites. Escape quotes in globs. For local Leia
     use "leia": "bun ./node_modules/.bin/leia". %}

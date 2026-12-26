@@ -52,7 +52,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 ### Primary guidance
 
-Check the [scope of the change](../standards/skills.md#primary-guidance) before choosing a guide. Can a contributor request the work, find its review targets, verify the result and adopt the guidance independently? If two tasks have different answers, try separate guides. Give each an advisor when it benefits from its own discovery, review or normalization.
+Check the [scope of the change](../standards/skills.md#design) before choosing a guide. Can a contributor request the work, find its review targets, verify the result and adopt the guidance independently? If two tasks have different answers, try separate guides. Give each an advisor when it benefits from its own discovery, review or normalization.
 
 For example, writing a TypeScript function and testing it can be separate requests with different review targets. Running the project’s formatter is a shared check. Keep it in verification wherever it applies. Try the narrowest request against the proposed guide. A contributor writing one function should be able to use the project's formatter without reconfiguring it.
 
@@ -72,9 +72,10 @@ Decide whether to offer [setup for supporting files](../standards/skills.md#repo
 
 ### Identity and discovery
 
-- Check neighboring skills for contradictory instructions, missing handoffs and obsolete callers.
+- [Choose automatic or explicit invocation](./skill-authoring.md#discovery). Check neighboring skills for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
-- Follow the [inheritance rules](../standards/skills.md#tags) for `standard`, `owner` and `tags`. If primary guides disagree on the standard or owner, resolve the scope before filling the template.
+- Copy [`standard`, `owner` and `tags`](../standards/skills.md#metadata) from the bundled primary guide. Ignore supporting guides.
+- With several primary guides, check `standard` and `owner` separately. Each field must agree across all guides or be absent from all of them. Resolve differences before filling the template. Combine tags without duplicates, keeping the standard ID first when assigned.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve custom host settings. Include a remote prompt only when the agent can work from source.
 
 ### Artwork

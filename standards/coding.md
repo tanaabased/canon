@@ -119,6 +119,7 @@ Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm`
 | [`prettier`](https://prettier.io/)                                          | Format source files independently of linting.                                     |
 | [`shellcheck`](https://www.shellcheck.net/)                                 | Lint [Bash and sh scripts](../guides/code-shell-cli.md).                          |
 | [`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html) | Check TypeScript and any JavaScript included in the project’s type configuration. |
+| [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#project-setup) | Check TypeScript in Vue projects, including single-file components.               |
 
 ## Libraries
 

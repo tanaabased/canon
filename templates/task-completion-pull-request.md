@@ -1,5 +1,7 @@
 ## Task
 
+<!-- for a non-default target, use "Refs" instead of "Closes" and link the issue manually. -->
+
 Closes #{{ issue_number }}
 
 ## Outcome

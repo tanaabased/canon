@@ -36,11 +36,11 @@ Omit empty optional sections. Preview each finished page and [check the reader�
 
 ## Inventory
 
-| Destination   | Template                                         | When needed                                                                        | Ownership |
-| ------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- | --------- |
-| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Offer when writing a Tanaab repository’s root README if the project has no policy. | `starter` |
+| Destination   | Template                                         | When needed                                                | Ownership |
+| ------------- | ------------------------------------------------ | ---------------------------------------------------------- | --------- |
+| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Required for every Tanaab project. Seed only when missing. | `starter` |
 
-Check `.github/SECURITY.md`, `SECURITY.md` and `docs/SECURITY.md` in the checkout and on the default branch. Keep existing policies, including inherited ones. If the policy is missing, get approval before adding the starter. If you can’t verify a private reporting route, flag the gap and omit the link.
+Check only that the project has a `.github/SECURITY.md`, `SECURITY.md` or `docs/SECURITY.md` and the README links to it. Leave the policy’s contents to the project. If the file is missing, report it and offer to add the starter at the repository root with approval. If you can’t check the file, report that separately. Add the link once the file exists.
 
 ## Rules
 
@@ -276,7 +276,7 @@ Expect the package name, version and number of skills.
 
 - Compare today’s interface with the [companion criteria](#decide-when-to-move-a-section). Identify missing references and details already covered by help or another page.
 - Render each requested page from its own directory. Check for one type, working navigation and no unresolved instructions. For a README, check the applicable badges, introduction and contributor credit against its layout.
-- From the root README, follow **Security** to the project’s private reporting instructions. Flag a missing or broken link.
+- When the policy exists, follow **Security** from the root README to the project’s `SECURITY.md`. Flag a missing or broken link.
 - For each companion, follow the link from the owning README and the backlink. Follow the contents links, including those to other documents. Compare the listed commands and keys with help and the schema. Count entries documented elsewhere toward coverage. Check public exports or procedures where applicable. Verify names, defaults, direct overrides, environment fallbacks, shared CLI behavior, precedence and examples where applicable. For generated output, use the repository’s check when available.
 - Compare the claims, examples and table entries with the shipping product. For a catalog, check each identifier and destination against the published inventory. Look for missing or retired items. Check each list of choices against its source.
 - Where safe, try the documented example with its stated prerequisites. Check that the result matches the description. Confirm each highlighted feature links to a useful next step when one exists. Verify applicable images, anchors, badge filters and external destinations. Report anything you could only inspect.

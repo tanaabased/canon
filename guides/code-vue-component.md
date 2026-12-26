@@ -21,7 +21,7 @@ A component is easier to reuse when you can try it, copy the example and get the
 
 ## Before you start
 
-Find a nearby component, a caller, its tests and the project’s component docs. Identify the supported Vue version and whether the project uses JavaScript or TypeScript. Reuse its tooling. For Bun projects, select the [setup files](#inventory) you need and run only the applicable commands.
+Find a nearby component, a caller, its tests and the project’s component docs. Use TypeScript for new projects. Match the language, Vue version and tooling of existing projects. For Bun projects, select the [setup files](#inventory) you need and run only the applicable commands.
 
 ```sh
 # should install missing system tools from the repository root
@@ -32,6 +32,9 @@ bun install --frozen-lockfile --ignore-scripts
 
 # should add VUE to a new app
 bun add vue@3
+
+# should check single-file components in a new VUE project
+bun add --dev typescript@6 vue-tsc
 
 # should add SASS for SCSS if the project lacks a compatible compiler
 bun add --dev sass
@@ -44,7 +47,12 @@ bun add --dev vite @vitejs/plugin-vue vitest @vue/test-utils@2 jsdom
 
 # should support VUE files in an existing ESLINT setup
 bun add --dev eslint-plugin-vue vue-eslint-parser
+
+# should parse TYPESCRIPT in VUE scripts when linting
+bun add --dev typescript-eslint
 ```
+
+Keep an existing checker that covers `.vue` files. For a new TypeScript setup, use `vue-tsc --noEmit` as the `typecheck` script and include the components in `tsconfig.json`. The command above uses TypeScript 6 because `vue-tsc` 3.4.4 can’t load TypeScript 7’s compiler.
 
 ## Steps
 
@@ -91,11 +99,11 @@ In `components/DisclosurePanel.vue`, let the caller supply the button label and 
   <div v-show="open" :id="panelId"><slot /></div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, useId } from 'vue';
 
-defineProps({ label: { type: String, default: 'Details' } });
-const emit = defineEmits(['toggle']);
+const { label = 'Details' } = defineProps<{ label?: string }>();
+const emit = defineEmits<{ toggle: [open: boolean] }>();
 const panelId = useId();
 const open = ref(false);
 
@@ -185,7 +193,7 @@ it('shows delivery details and reports each toggle', async () => {
 
 ## Verification
 
-Run the project's component suite, lint and docs build. For the example with Vitest and a VitePress site rooted at `docs/`, run these commands from the project root.
+For TypeScript, run `bun run typecheck` from the owning package. Run the project’s component suite, lint and docs build. For the example with Vitest and a VitePress site rooted at `docs/`, run these commands from the project root.
 
 ```sh
 # should exercise the public interaction

@@ -27,7 +27,7 @@ These decisions and [exceptions](#exceptions) apply to code, tests, documentatio
 
 <!-- canon-section: inventory -->
 
-Each project has one GitHub repository. [Work](./work.md#records) covers how we track project [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
+Each project has one GitHub repository. [Work](./work.md#github) covers how we track project [tasks](../definitions/task.md), [milestones](../definitions/project-milestone.md) and [changes](../definitions/change.md).
 
 | Tool                                    | Use                                                    |
 | --------------------------------------- | ------------------------------------------------------ |

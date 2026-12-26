@@ -52,6 +52,12 @@ Check each section against Scope and the standard template. Verify the required 
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
+<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
+
+<!-- packaged-execution -->
+
+<!-- /model-template-partial -->
+
 ## Search criteria
 
 Start with the requested files or supplied draft. For a catalog review, scan `standards/*.md`, including unmarked files. Resolve domain IDs through front matter, since an ID can differ from its filename. Check for duplicate IDs, overlapping scopes and missing standards named in the request or referenced by in-scope material.

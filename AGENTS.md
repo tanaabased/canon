@@ -26,11 +26,11 @@
 
 ## Project Management Model
 
-- Use GitHub to track Tanaab project work. Follow [Work](./standards/work.md#records) for administrative tasks outside a project.
+- Use GitHub to track Tanaab project work. Follow [Work](./standards/work.md#google-workspace) for administrative tasks outside a project.
 - In Canon terminology, a project is represented by one GitHub repository, a project task by one GitHub issue, a project milestone by one GitHub milestone, a change by a pull request, validation by checks or Actions results, and a release by a tag plus GitHub Release.
-- The issue owns the project task’s state. For repository changes, merge the linked completion pull request into the default branch and close the issue as completed. For a project task that needs no repository change, verify the outcome and close the issue as completed.
+- The issue owns the project task’s state. Follow [Work](./standards/work.md#completion) to verify delivery and close the issue.
 - Refer to an optional planning board explicitly as a GitHub Projects board; it is a view over project work, not the project's identity or source of truth.
-- Use the [GitHub mapping](./references/work-project-management-model.md) for provider terms and [Work](./standards/work.md) for issues, relationships and completion. Follow the [task lifecycle](./guides/work-task-lifecycle.md) for delivery evidence. Cross-project strategic goals remain outside this initial model.
+- Use the [GitHub mapping](./references/work-project-management-model.md) for provider terms. Follow [Check issue dependencies](./guides/work-issue-dependencies.md) for blockers. Cross-project strategic goals remain outside this initial model.
 
 ## Runtime Boundaries
 
@@ -47,12 +47,12 @@
 ## Skill Design
 
 - Prefer small atomic skills with one clear owned surface.
-- When writing or reviewing an advisor, check that a human can complete and verify the task using the [primary guide](./standards/skills.md#primary-guidance) and its resources alone. Move any instructions that reader needs out of `SKILL.md` and into the guide or its templates.
+- When writing or reviewing an advisor, check that a human can complete and verify the task using the [primary guide](./standards/skills.md#design) and its resources alone. Move any instructions that reader needs out of `SKILL.md` and into the guide or its templates.
 - Avoid umbrella routers and mega-skills as the long-term steady state.
 - Deterministic orchestrators are acceptable only when they call fixed sub-steps and do not act as dynamic routers.
 - Prefer `merge`, `move`, `extract`, or `delete` before `add`.
 - When consolidating skills, check their consumers and preserve distinct behavior. Leave aligned material alone.
-- Treat description quality as the highest-leverage part of a skill because discovery depends on name plus description.
+- Choose a distinctive skill name. Some hosts omit descriptions from the initial catalog. Follow the [discovery checks](./guides/skill-authoring.md#verification).
 - Choose one primary owner for a multi-surface task and add companions only when the work truly crosses their surfaces.
 - Treat user-facing artifacts such as generated `dist/` outputs and executable example suites as real ownership surfaces during skill design.
 - Use the [Skills standard](./standards/skills.md) for skill types, modes and metadata. Apply the [skill contribution instructions](./skills/AGENTS.md) for this repository.
@@ -82,7 +82,7 @@
 - Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
 - Put instructions for a recognizable task in `guides/`. Start new guides there using the [guide format](./guides/docs-guide-authoring.md). Keep proposals for future guides in `ideas/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
 - Use `references/` for information readers look up, such as supported file formats, mappings, and schemas. Keep the first useful example in the guide. Link to the governing standard when a guide or reference applies a shared decision.
-- Maintain one complete source for each advisor guide in `guides/`. Use [relative links](./guides/docs-guide-authoring.md#links) within Canon and [mirror required resources](./guides/skill-packaging.md) inside the skill. Follow the [adoption rules](./standards/skills.md#guide-adoption) for repository copies.
+- Maintain one complete source for each advisor guide in `guides/`. Use [relative links](./guides/docs-guide-authoring.md#links) within Canon and [mirror required resources](./guides/skill-packaging.md) inside the skill. Follow the [adoption rules](./standards/skills.md#repository-materials) for repository copies.
 - In `definitions/`, use one file per independently referenced concept. Name it for the term (for example, `task.md`). Keep aliases and qualifications in the same entry. Link to the definition wherever the term needs explaining. Keep provider mappings and workflow instructions with their owners.
 - In `values/`, name the file for the adopted value. Prefer one word when that is its name. Preserve a multiword name in kebab-case.
 - Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
@@ -99,7 +99,8 @@
 
 ## Change Discipline
 
-- When reviewing Canon, trace a disputed instruction to the source that governs it. Cite the conflicting passages and their practical effect. Correct the consumer when the decision still stands. If the difference suggests a better company decision, propose the source change for review first, then carry an adopted change through affected guides and skills.
+- Edit `standards/` only when the task explicitly includes that change or the operator approves it. If other work suggests a standards change, cite the decision, explain the impact and ask for approval with a specific recommendation. Continue independent work.
+- Propose standards changes through a pull request. Update affected consumers in the same change. When the existing decision still stands, correct the consumer.
 - Apply the shared [commit-subject convention](./guides/work-commit-subject.md) when authoring issue-backed commits.
 - When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
 - Call out ambiguity directly when two skills claim overlapping ownership.

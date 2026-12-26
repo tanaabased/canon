@@ -37,7 +37,7 @@ Cloud Reader Format Probe asks the installed reader to open [sample files](./ref
 
 [Install Canon for Codex](https://github.com/tanaabased/canon/blob/main/docs/installation.md#codex) and open a fresh Codex Cloud chat where the installed skill is available. A local checkout alone can't test the Cloud reader. If a read fails, an inventory from the exact installed artifact can help explain why.
 
-Try one request at a time. You can replace the sample paths with others from the index.
+Invoke `$tanaab-cloud-reader-format-probe` explicitly. Try one request at a time. You can replace the sample paths with others from the index.
 
 ```text
 # check the full set of installed samples

@@ -23,7 +23,7 @@ Unless a case states otherwise, its populated Priority and date values are suppl
 - Keep Complexity model-neutral and Impact independent of delivery cost.
 - Leave previews read-only. After authorized writes, re-read every managed value.
 - Report partial success honestly rather than treating an issue URL as complete success.
-- For repository work, expect a merged delivery pull request to the default branch and an issue closed as completed. For work outside the repository, an issue closed as completed suffices. An issue closed as not planned or duplicate is unfulfilled. Keep sensitive evidence private.
+- For repository work, expect a delivery pull request merged into the intended branch and an issue closed as completed. For work outside the repository, an issue closed as completed suffices. An issue closed as not planned or duplicate is unfulfilled. Keep sensitive evidence private.
 
 ## Fixture Matrix
 

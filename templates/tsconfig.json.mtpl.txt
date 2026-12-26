@@ -3,7 +3,7 @@
   "extends": "{% fill the existing base configuration path or package %}",
 {% endif %}
 {% if the project limits this check to specific sources or tests %}
-  "include": {% fill the JSON array of owned paths and globs. Respect separate build, script and test configurations. %},
+  "include": {% fill the JSON array of owned paths and globs. Include owned Vue components with a glob such as "src/**/*.vue" when checking Vue. Respect separate build, script and test configurations. %},
 {% endif %}
 {% if the project needs explicit exclusions %}
   "exclude": {% fill a JSON array of generated directories and other exclusions. Keep all intended sources and tests covered. %},

@@ -121,11 +121,11 @@ bun ../scripts/project-issues.js labels acme/widgets --apply
 
 ## Inventory
 
-| Destination   | Template                                         | When needed                                                                | Ownership |
-| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------- | --------- |
-| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Offer during Tanaab project setup when the project has no security policy. | `starter` |
+| Destination   | Template                                         | When needed                                                | Ownership |
+| ------------- | ------------------------------------------------ | ---------------------------------------------------------- | --------- |
+| `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Required for every Tanaab project. Seed only when missing. | `starter` |
 
-Look for `SECURITY.md` in `.github/`, the repository root and `docs/` on the default branch and in the checkout. Keep existing policies, including inherited ones. For Tanaab projects, flag missing private reporting instructions or a reporting address that differs from the starter. If no policy exists, offer to copy the starter to the repository root. The settings commands leave policy files alone.
+Check the checkout and default branch for `.github/SECURITY.md`, `SECURITY.md` or `docs/SECURITY.md`. Check only that the project has the file. Leave its contents to the project. If the file is missing, report it and offer to add the starter at the repository root with approval. Report an unavailable check separately. The settings commands leave policy files alone.
 
 ## Rules
 
@@ -152,6 +152,6 @@ If you can create the repository but lack permission to add an organization fiel
 
 ## Verification
 
-For a new `SECURITY.md`, check the rendered instructions and email link against the agreed private reporting route. After publication, confirm GitHub shows the intended policy.
+For a new `SECURITY.md`, confirm the file exists at the repository root.
 
 Repeat the applicable inspections. Compare the saved settings, About values and labels with the agreed changes. Verify organization definitions and effective repository fields separately. A partial field list only proves what was visible. Record manual checks and outstanding work separately. For batches, reconcile each target and resume with only the remaining repositories.

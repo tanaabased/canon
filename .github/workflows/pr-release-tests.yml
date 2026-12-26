@@ -118,7 +118,6 @@ jobs:
           tarball: ${{ steps.pack.outputs.tarball-path }}
           owner: tanaab
           tags: edge
-          source-commit: ${{ github.event.pull_request.head.sha }}
           dry-run: true
 
   publish-repo:

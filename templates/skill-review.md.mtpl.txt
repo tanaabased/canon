@@ -1,7 +1,10 @@
 ---
 name: {% fill the full kebab-case skill ID including the project's public namespace %}
-description: {% fill a YAML string starting with the action, target and distinguishing trigger %}
+description: {% fill a single-line YAML string under 160 characters. Lead with the action and target. Distinguish the skill from its closest alternative. %}
 license: MIT
+{% if the skill requires explicit invocation %}
+disable-model-invocation: true
+{% endif %}
 metadata:
   type: review
   org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}

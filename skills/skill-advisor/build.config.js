@@ -7,7 +7,7 @@ import render from '../../lib/skill-render.js';
 export const canon = { externalize: ['standards/*.md'] };
 
 export default {
-  entrypoints: ['scripts/validate-skill.js'],
+  entrypoints: ['scripts/validate-guide.js', 'scripts/validate-skill.js'],
   copy: [],
   render,
 };

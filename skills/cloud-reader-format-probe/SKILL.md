@@ -1,7 +1,8 @@
 ---
 name: tanaab-cloud-reader-format-probe
-description: Check which installed skill file formats the Codex Cloud reader can open when asked to probe reader compatibility. Compare direct reads with the installed package inventory when available.
+description: Check which bundled sample files the Codex Cloud skill reader can open. Run only on explicit request.
 license: MIT
+disable-model-invocation: true
 metadata:
   type: review
   org: tanaab

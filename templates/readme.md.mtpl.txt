@@ -76,10 +76,10 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% include readme-site.md.mtpl.txt %}
 {% endif %}
 
-{% if this is the repository root README and the project has a verified private reporting policy, including one added with this README %}
+{% if this is the repository root README and the repository contains a SECURITY.md, including one added with this README %}
 ## Security
 
-[Report a vulnerability privately]({% fill the relative path to the project's security policy or the verified URL of an inherited policy. Link directly to reporting instructions when possible. %}). Keep the details out of public issues and pull requests.
+[Report a vulnerability privately]({% fill the relative path to the existing .github/SECURITY.md, SECURITY.md or docs/SECURITY.md %}). Keep the details out of public issues and pull requests.
 
 {% endif %}
 {% if [contributors] include by default %}

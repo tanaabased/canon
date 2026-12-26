@@ -8,3 +8,5 @@ interface:
   icon_large: './assets/icon-large.png'
   brand_color: '#ffb000'
   default_prompt: 'Use $tanaab-cloud-reader-format-probe to check which installed sample files the Codex Cloud skill reader can open.'
+policy:
+  allow_implicit_invocation: false

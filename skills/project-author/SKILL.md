@@ -37,7 +37,7 @@ Use `preview` with `create` or `normalize` to show the proposed changes without 
 
 ## Target and inputs
 
-Require an explicit `OWNER/REPO` for project changes. Accept an organization for shared issue definitions or a label inventory. Resolve the requested scope, expected outcome and verified GitHub identity. A project is a repository. Exclude Projects boards, issue contents, releases, secrets and local scaffolding beyond the optional [security policy](#seed-materials).
+Require an explicit `OWNER/REPO` for project changes. Accept an organization for shared issue definitions or a label inventory. Resolve the requested scope, expected outcome and verified GitHub identity. A project is a repository. Exclude Projects boards, issue contents, releases, secrets and local scaffolding beyond [seeding a missing `SECURITY.md`](#seed-materials) with approval.
 
 ## Workflow
 

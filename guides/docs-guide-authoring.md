@@ -46,7 +46,7 @@ bun install --frozen-lockfile --ignore-scripts
 - Name the file `<standard-id>-<subject>.md` in kebab-case. Use the governing standard's ID even when another domain maintains the guide.
 - Keep selection decisions, essential examples and checks in the guide. Let the template own shared structure and its partials own variant choices. Readers should be able to finish with the guide and its templates. Put instructions for invoking a skill in its README.
 - Give readers the same verification command in Canon and in the bundled guide. Follow the guide template's **Verification** instructions for shared scripts and tools supplied by the target project.
-- Leave `managed-by`, `source` and `version` out of source guides. The build adds [management metadata](../standards/skills.md#management-metadata) only to portable copies for adoption.
+- Leave `managed-by`, `source` and `version` out of source guides. The build adds these fields only to portable copies for adoption.
 
 ### Inventory
 
@@ -58,7 +58,7 @@ Treat the table as a non-exhaustive set of choices. Include only files this task
 
 Resolve destinations from the target repository root by default. If the task uses another base, describe it above the table, for example “Destinations are relative to the directory containing `SKILL.md`.” Honor an explicit target directory. Keep template links relative to the document. If setup would require changing a parent project, identify the owner and leave that change separate.
 
-Use `starter` or `managed` for [ownership](../standards/skills.md#repository-materials). A required file can be a starter. Label repository-root exceptions when other rows use a narrower base.
+Use `starter` or `managed` for [ownership](../standards/skills.md#repository-materials). Use `starter` for strict JSON and other formats that can’t carry management metadata, even when the file is required. Label repository-root exceptions when other rows use a narrower base.
 
 If a command in **Before you start** depends on an inventory file, link the table and prepare that file first. For example, prepare runtime selectors and the root `Brewfile` before running `brew bundle install`. Use **Steps** for the remaining selections and their template inputs. Explain how to check the result in **Verification**.
 
@@ -136,7 +136,7 @@ Follow the guide without loading a skill or looking up the standard for missing 
 
 For a shared script, try the documented command against a file in a separate project. Check that it inspects the requested target even when the project has no Canon scripts or package shortcuts.
 
-The optional checker accepts guides marked `needs-review` or `complete`. From the project root, set `target` to the guide you're checking, for example, `target="$PWD/guides/docs-changelog.md"`. Then run the command from the directory containing this guide.
+The [optional checker](../scripts/validate-guide.js) accepts guides marked `needs-review` or `complete`. From the project root, set `target` to the guide you're checking, for example, `target="$PWD/guides/docs-changelog.md"`. Then run the command from the directory containing this guide.
 
 ```sh
 # should validate the guide structure and local links

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
+  globSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -463,14 +464,30 @@ describe('CANON guide distribution', () => {
     }
   });
 
-  it('should check the same project from the source and bundled guide directories', () => {
+  it('should check the same project from every copy of the guide authoring instructions', async () => {
     const file = path.join(root, 'guides/docs-demo.md');
     const check = (directory) =>
       spawnSync(process.execPath, ['../scripts/validate-guide.js', file], {
         cwd: path.resolve(import.meta.dir, '..', directory),
         encoding: 'utf8',
       });
-    const directories = ['guides', 'skills/guide-advisor/guides'];
+    const checkout = path.resolve(import.meta.dir, '..');
+    const source = path.join(checkout, 'guides/docs-guide-authoring.md');
+    const directories = ['guides'];
+    for (const guide of globSync('skills/*/guides/*.md', { cwd: checkout })) {
+      if (realpathSync(path.join(checkout, guide)) !== source) continue;
+      const directory = path.dirname(guide);
+      const { default: config } = await import(
+        '../' + path.dirname(directory) + '/build.config.js'
+      );
+      assert.ok(
+        config.entrypoints?.some((pattern) =>
+          path.matchesGlob('scripts/validate-guide.js', pattern),
+        ),
+        guide,
+      );
+      directories.push(directory);
+    }
     for (const directory of directories) {
       const valid = check(directory);
       assert.equal(valid.status, 0, valid.stderr);

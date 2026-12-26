@@ -22,7 +22,7 @@ For a project task tracked in GitHub, a linked change tells reviewers where to f
 ## Steps
 
 1. Start with the [issue](./work-task-authoring.md), discussion and linked work. Identify the outcome, constraints, responsible project and evidence needed for each acceptance criterion. Inspect the affected work and propose an approach and a way to verify it. Resolve open decisions before making changes that depend on them.
-2. For a repository change, use the [commit convention](./work-commit-subject.md) and link the delivery pull request to the issue through a closing reference or development link. Keep it in draft while implementation is underway.
+2. For a repository change, use the [commit convention](./work-commit-subject.md) and open a draft pull request against the intended branch. Use a closing keyword for the default branch. For another target, [link the issue manually](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) and close it as completed after merge when authorized.
 3. Fill the [completion pull request template](../templates/task-completion-pull-request.md). Map each criterion to a check, artifact or safe external result. Omit unused sections. Mark the change ready when it can be assessed.
 4. Check [completion](../standards/work.md#completion) against the actual issue state and merge target. For work outside the repository, verify the outcome and close the issue as completed when authorized.
 
@@ -38,4 +38,4 @@ For a broken package export, link the failing import from the original tarball a
 
 ## Verification
 
-Confirm the linked pull request merged into the default branch and the issue closed as completed. For work without a repository change, confirm the evidence and closure reason directly. Report any remaining gap.
+Confirm the linked pull request merged into the intended branch and the issue closed as completed. For work without a repository change, confirm the evidence and closure reason directly. Report any remaining gap.
