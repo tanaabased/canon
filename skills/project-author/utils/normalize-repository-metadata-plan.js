@@ -38,7 +38,7 @@ function metadata(value, label, desired = false) {
   return { description: value.description, topics: [...value.topics].sort() };
 }
 
-/** Validates an exact, target-bound metadata proposal; current is null only for creation. */
+/** validates an exact, target-bound metadata proposal; current is null only for creation. */
 export default function normalizeRepositoryMetadataPlan(value, slug) {
   exactKeys(value, ['target', 'current', 'desired'], 'Metadata plan');
   const target = normalizeRepositorySlug(value.target);

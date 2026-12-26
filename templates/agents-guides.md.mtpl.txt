@@ -1,0 +1,10 @@
+## Making changes
+
+{% fill point to the applicable contributors/ directory with a relative link. Name the component when the directory covers only part of the repository. If several directories apply, identify each scope. %}
+
+- Before {% fill the task in a few words, including the component when needed %}, read [{% fill the guide title %}]({% fill the local guide path relative to this AGENTS.md %}).
+{% if the section lists more than one guide %}
+{% fill repeat the bullet for each remaining guide, naming the task and scope that make it relevant %}
+{% endif %}
+
+If no guide covers the change, follow the repository's written instructions. Where they leave a choice open, match the conventions in nearby files that serve the same purpose.

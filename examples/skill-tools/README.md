@@ -2,7 +2,7 @@
 
 Run Canon's bundled commands from the extracted npm tarball on GitHub Actions. The Examples workflow supplies `CANON_TARBALL`, Bun, and Leia's isolated `TMPDIR`.
 
-This scenario exercises skill scaffolding and validation, read-only task inspection against a fixture, and issue-form rendering. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
+This scenario exercises the authoring advisors' verification commands, Project Author commands, shared issue dependency guidance, and Task Author's bundled issue forms. Native plugin loading belongs in [OpenClaw installation](../openclaw/README.md), and standalone starter behavior belongs in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
@@ -14,68 +14,153 @@ tar -xzf "$CANON_TARBALL" -C "$TMPDIR/package" --strip-components=1
 
 ## Testing
 
+Choose the target in its project, then run the verification command from the directory containing the advisor's guide. The same relative path finds the script in Canon and in the installed skill.
+
 ```bash
-# should scaffold and validate a skill with both icons
-cd "$TMPDIR"
-skill="$TMPDIR/package/skills/skill-author"
-bun --no-install "$skill/scripts/init-skill.js" --type generic --slug example-skill --display-name 'Example Skill' --description 'Scaffold a focused example skill.' --openclaw-emoji '🧩' --openclaw-homepage https://example.com/skills/example-skill --container standalone --output-dir "$TMPDIR/standalone"
-generated="$TMPDIR/standalone/tanaab-example-skill"
-cd "$generated/assets"
-shasum -a 256 --check <<'SHA256'
-991a99c4e07f2d6c44966965b4ea2518f2beaccb6e3ea60a1386d8d62077b771  icon-large.png
-6be13090673ec8f21e504d68f2799b900efda96ebab590b88b64327273a01c3c  icon-small.svg
-SHA256
-cd "$TMPDIR"
-bun --no-install "$skill/scripts/validate-skill.js" --skill-dir "$generated" --container standalone
-bun -e 'import assert from "node:assert/strict"; const s=await Bun.file(process.argv[1]).text(); const f=Bun.YAML.parse(s.split("---")[1]); assert.equal(f.name,"tanaab-example-skill"); assert.equal(f.metadata.openclaw.emoji,"🧩"); assert.equal(f.metadata.openclaw.homepage,"https://example.com/skills/example-skill");' "$TMPDIR/standalone/tanaab-example-skill/SKILL.md"
+# should check a guide against the linked standard in another project
+mkdir -p "$TMPDIR/project/guides" "$TMPDIR/project/standards" "$TMPDIR/project/templates"
+cd "$TMPDIR/project"
+cp "$TMPDIR/package/guides/docs-changelog.md" guides/
+cp "$TMPDIR/package/standards/documentation.md" standards/
+cp "$TMPDIR/package/templates/CHANGELOG.md.mtpl.txt" templates/
+target="$PWD/guides/docs-changelog.md"
+cd "$TMPDIR/package/skills/guide-advisor/guides"
+bun --no-install ../scripts/validate-guide.js "$target" | grep -Fx "$target passed"
+mv "$TMPDIR/project/standards/documentation.md" "$TMPDIR/project/standards/moved.md"
+if bun --no-install ../scripts/validate-guide.js "$target" > "$TMPDIR/guide.log" 2>&1; then exit 1; fi
+grep -F 'missing or out-of-tree link: ../standards/documentation.md' "$TMPDIR/guide.log"
 
-# should inspect a fixture issue with Task Decomposer
-mkdir -p "$TMPDIR/fixture-bin"
-cp ./inspector-gh.sh "$TMPDIR/fixture-bin/gh"
-chmod +x "$TMPDIR/fixture-bin/gh"
-bun_path="$(command -v bun)"
-cd "$TMPDIR"
-PATH="$TMPDIR/fixture-bin" "$bun_path" --no-install "$TMPDIR/package/skills/task-decomposer/scripts/inspect-task-decomposition.js" acme/widgets#7 --json > evidence.json
-jq -e '.status == "ready" and .mutatesGitHub == false and .target.slug == "acme/widgets" and .issue.number == 7 and .issue.title == "fixture parent" and .warnings == []' evidence.json
+# should check the requested template and report an unfinished condition
+mkdir -p "$TMPDIR/project/templates"
+cd "$TMPDIR/project"
+target="$PWD/templates/example.md.mtpl.txt"
+cp "$TMPDIR/package/templates/guide.md.mtpl.txt" "$target"
+cd "$TMPDIR/package/skills/template-advisor/guides"
+bun --no-install ../scripts/validate-template.js "$target" | grep -Fx "$target passed"
+printf '%s\n' '{% if the project has a website %}' >> "$target"
+if bun --no-install ../scripts/validate-template.js "$target" > "$TMPDIR/template.log" 2>&1; then exit 1; fi
+grep -F 'Missing endif' "$TMPDIR/template.log"
 
-# should preserve a custom namespace and plugin identity
-cd "$TMPDIR"
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/init-skill.js" --type integration --namespace agent-system --container openclaw-plugin --slug github-cli --display-name 'Agent System GitHub CLI' --description 'Agent System GitHub CLI guidance for agent-scoped operations.' --brand-color '#123456' --openclaw-emoji '🐙' --openclaw-homepage https://example.com/skills/github-cli --output-dir "$TMPDIR/custom"
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/validate-skill.js" --skill-dir "$TMPDIR/custom/github-cli" --namespace agent-system --container openclaw-plugin
-bun -e 'import assert from "node:assert/strict"; const s=await Bun.file(process.argv[1]).text(); const f=Bun.YAML.parse(s.split("---")[1]); assert.equal(f.name,"agent-system-github-cli"); assert.equal(f.description,"Agent System GitHub CLI guidance for agent-scoped operations."); assert.equal(f.metadata.owner,"tanaab"); const a=Bun.YAML.parse(await Bun.file(process.argv[2]).text()); assert.equal(a.interface.brand_color,"#123456"); assert.match(a.interface.default_prompt,/\$agent-system-github-cli/); assert.doesNotMatch(JSON.stringify(a),/Tanaab-based/);' "$TMPDIR/custom/github-cli/SKILL.md" "$TMPDIR/custom/github-cli/agents/openai.yaml"
+# should validate the installed advisor and its bundled guide
+cd "$TMPDIR/package"
+skill=skills/skill-advisor
+bun --no-install "$skill/scripts/validate-skill.js" --skill-dir "$skill" --container codex-plugin
+test -s "$skill/README.md"
+cmp "$skill/assets/icon-small.svg" assets/composer-advisor.svg
+cmp "$skill/assets/icon-large.png" assets/icon-large.png
 
-# should scaffold and validate explicit ownership independently of namespace
-cd "$TMPDIR"
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/init-skill.js" --type generic --owner pirog --namespace piro --container codex-plugin --category-tag skills --slug example --display-name 'Example' --description 'Create a focused example skill.' --openclaw-emoji '🧩' --openclaw-homepage https://example.com/skills/example --output-dir "$TMPDIR/pirog"
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/validate-skill.js" --skill-dir "$TMPDIR/pirog/example" --owner pirog --namespace piro --container codex-plugin
-bun -e 'import assert from "node:assert/strict"; const s=await Bun.file(process.argv[1]).text(); const f=Bun.YAML.parse(s.split("---")[1]); assert.equal(f.name,"piro-example"); assert.equal(f.metadata.owner,"pirog"); assert.deepEqual(f.metadata.tags,["pirog","generic","skills"]);' "$TMPDIR/pirog/example/SKILL.md"
+# should keep the bundled guides identical to their sources
+cd "$TMPDIR/package"
+for guide in guides/skill-authoring.md guides/skill-*-authoring.md guides/skill-packaging.md guides/docs-guide-authoring.md guides/docs-readme.md; do
+  cmp "$guide" "skills/skill-advisor/$guide" || exit 1
+done
+cmp guides/docs-changelog.md skills/changelog-advisor/guides/changelog.md
+
+# should identify the same release in task author, both advisors and the portable changelog guide
+cd "$TMPDIR/package"
+bun -e '
+  import parse from "./utils/parse-skill-frontmatter.js";
+  const version = require("./package.json").version;
+  for (const file of ["task-author/SKILL.md", "skill-advisor/SKILL.md", "changelog-advisor/SKILL.md", "changelog-advisor/portable/changelog.md"]) {
+    const text = await Bun.file("skills/" + file).text();
+    const fields = parse(text);
+    if ((fields.metadata ?? fields).version !== version) throw Error("Wrong version in " + file);
+  }
+'
+
+# should ship the skill templates and the exact CODEX companion
+cd "$TMPDIR/package"
+for source in templates/guide.md.mtpl.txt templates/skill-*.md.mtpl.txt templates/openai.yaml.mtpl.txt; do
+  file="skills/skill-advisor/$source"
+  test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
+done
+
+# should ship the same README template and partials in both advisors
+cd "$TMPDIR/package"
+for skill in readme-advisor skill-advisor; do
+  for source in templates/readme*.md.mtpl.txt; do
+    file="skills/$skill/$source"
+    test -f "$file" && test ! -L "$file" && cmp "$source" "$file" || exit 1
+  done
+done
+
+# should run both project commands from the installed guide without contacting GITHUB
+cd "$TMPDIR/package/skills/project-author/guides"
+cmp "$TMPDIR/package/guides/work-project-authoring.md" work-project-authoring.md
+bun --no-install ../scripts/repository-policy.js --help | grep -F 'inspect OWNER/REPO'
+bun --no-install ../scripts/project-issues.js --help | grep -F 'inspect ORG|OWNER/REPO'
+test ! -d "$TMPDIR/package/skills/github-issue-schema-author"
+
+# should expose dependency checks directly from both operations in the installed package
+cd "$TMPDIR/package"
+for skill in task-author milestone-author; do
+  file="skills/$skill/guides/work-issue-dependencies.md"
+  test -f "$file" && test ! -L "$file" && cmp guides/work-issue-dependencies.md "$file" || exit 1
+  grep -Fq '](./guides/work-issue-dependencies.md)' "skills/$skill/SKILL.md" || exit 1
+done
+cmp guides/work-task-decomposition.md skills/task-author/guides/work-task-decomposition.md
+
+# should validate an independent publisher and namespace without changing the files
+cd "$TMPDIR/package"
+mkdir -p "$TMPDIR/custom/example/agents"
+printf '# Example\n\nUse $piro-example to describe a topic.\n' > "$TMPDIR/custom/example/README.md"
+cp -R skills/skill-advisor/assets "$TMPDIR/custom/example/"
+sed -e 's/tanaab-skill-advisor/piro-example/g' -e 's/skill-advisor/example/g' -e 's/org: tanaab/org: pirog/' -e 's/type: advisor/type: generic/' -e '/^## Modes/,$d' skills/skill-advisor/SKILL.md > "$TMPDIR/custom/example/SKILL.md"
+printf '## Modes\n\n| Mode | Effect | Instructions |\n| --- | --- | --- |\n| `describe` | Describe a topic. | [Workflow](#workflow) |\n\n## Workflow\n\nDescribe the selected topic.\n' >> "$TMPDIR/custom/example/SKILL.md"
+sed -e 's/tanaab-skill-advisor/piro-example/g' -e 's/#00c88a/#db2777/g' skills/skill-advisor/agents/openai.yaml > "$TMPDIR/custom/example/agents/openai.yaml"
+cp "$TMPDIR/custom/example/agents/openai.yaml" "$TMPDIR/original.yaml"
+cd "$TMPDIR/custom"
+target="$PWD/example"
+cd "$TMPDIR/package/skills/skill-advisor/guides"
+bun --no-install ../scripts/validate-skill.js --skill-dir "$target" --org pirog --namespace piro --container openclaw-plugin
+cmp "$TMPDIR/custom/example/agents/openai.yaml" "$TMPDIR/original.yaml"
+
+# should reject the same skill under the wrong publisher
+cd "$TMPDIR/package"
 status=0
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/validate-skill.js" --skill-dir "$TMPDIR/pirog/example" --namespace piro --container codex-plugin > "$TMPDIR/owner.log" 2>&1 || status=$?
-cat "$TMPDIR/owner.log"
+bun --no-install skills/skill-advisor/scripts/validate-skill.js --skill-dir "$TMPDIR/custom/example" --namespace piro --container codex-plugin > "$TMPDIR/owner.log" 2>&1 || status=$?
 test "$status" -eq 1
-grep -F 'must match the requested owner' "$TMPDIR/owner.log"
+grep -F 'Expected metadata.org to be tanaab' "$TMPDIR/owner.log"
 
 # should reject missing frontmatter and interface metadata
 mkdir -p "$TMPDIR/malformed"
 cp missing-frontmatter.md "$TMPDIR/malformed/SKILL.md"
 status=0
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/validate-skill.js" --skill-dir "$TMPDIR/malformed" > "$TMPDIR/malformed.log" 2>&1 || status=$?
+bun --no-install "$TMPDIR/package/skills/skill-advisor/scripts/validate-skill.js" --skill-dir "$TMPDIR/malformed" > "$TMPDIR/malformed.log" 2>&1 || status=$?
 cat "$TMPDIR/malformed.log"
 test "$status" -eq 1
 grep -F 'frontmatter' "$TMPDIR/malformed.log"
 grep -F 'agents/openai.yaml' "$TMPDIR/malformed.log"
 
-# should reject missing openclaw metadata
+# should reject missing OPENCLAW metadata
 mkdir -p "$TMPDIR/tanaab-example/agents"
 cp missing-openclaw.md "$TMPDIR/tanaab-example/SKILL.md"
 cp empty-interface.yaml "$TMPDIR/tanaab-example/agents/openai.yaml"
 status=0
-bun --no-install "$TMPDIR/package/skills/skill-author/scripts/validate-skill.js" --skill-dir "$TMPDIR/tanaab-example" > "$TMPDIR/metadata.log" 2>&1 || status=$?
+bun --no-install "$TMPDIR/package/skills/skill-advisor/scripts/validate-skill.js" --skill-dir "$TMPDIR/tanaab-example" > "$TMPDIR/metadata.log" 2>&1 || status=$?
 cat "$TMPDIR/metadata.log"
 test "$status" -eq 1
-grep -F "metadata must contain 'openclaw'" "$TMPDIR/metadata.log"
+grep -F "metadata.openclaw must be a mapping" "$TMPDIR/metadata.log"
 
-# should render every issue form
-cd "$TMPDIR"
-bun --no-install "$TMPDIR/package/skills/github-issue-form-author/scripts/render-issue-forms.js" render --repository-mode organization --json | bun -e 'import assert from "node:assert/strict"; const r=await Bun.stdin.json(); assert.equal(r.mutatesGitHub,false); assert.deepEqual(r.files.map(f=>f.path).sort(),[".github/ISSUE_TEMPLATE/bug.yml",".github/ISSUE_TEMPLATE/config.yml",".github/ISSUE_TEMPLATE/feature.yml",".github/ISSUE_TEMPLATE/task.yml"]); for(const f of r.files) assert.ok(Bun.YAML.parse(f.content));'
+# should ship three managed forms and a repository-owned chooser with task author
+cd "$TMPDIR/package"
+bun --no-install skills/skill-advisor/scripts/validate-skill.js --skill-dir skills/task-author --container codex-plugin
+bun -e '
+  import assert from "node:assert/strict";
+  import { lstatSync, readFileSync } from "node:fs";
+  const { version } = require("./package.json");
+  for (const kind of ["bug", "feature", "task", "config"]) {
+    const source = "templates/" + kind + ".yml.mtpl.txt";
+    const bundled = "skills/task-author/" + source;
+    assert.ok(lstatSync(bundled).isFile(), bundled);
+    const text = readFileSync(bundled, "utf8");
+    if (kind === "config") {
+      assert.deepEqual(Bun.YAML.parse(text), { blank_issues_enabled: false });
+      assert.doesNotMatch(text, /canon_management|managed-by:|source:|version:/);
+      continue;
+    }
+    const header = "# managed-by: tanaab/canon\n# source: " + source + "\n# version: " + version;
+    assert.equal(text, readFileSync(source, "utf8").replace("# {{ canon_management }}", header));
+  }
+'
 ```

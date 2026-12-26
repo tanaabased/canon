@@ -1,0 +1,19 @@
+# model-template: .prettierignore.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+node_modules
+dist
+coverage
+{% if Bun manages dependencies %}
+bun.lock
+{% endif %}
+{% if the project builds a VitePress site %}
+.vitepress/cache
+.vitepress/dist
+{% endif %}
+{% if the project has additional generated files, caches or formatting exceptions %}
+{% fill one project-relative pattern per line. Inspect generators, fixtures
+and local exceptions. Preserve existing comments and negations in order.
+Exclude only files that should stay out of formatting checks. %}
+{% endif %}

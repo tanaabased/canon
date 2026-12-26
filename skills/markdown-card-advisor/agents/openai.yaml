@@ -1,0 +1,10 @@
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+interface:
+  display_name: 'Markdown Card Advisor'
+  short_description: 'Write and check Markdown cards for docs, reports and chat.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-markdown-card-advisor to review the status cards in reports.md for misleading outcomes and formatting problems.'

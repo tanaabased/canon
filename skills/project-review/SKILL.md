@@ -1,163 +1,133 @@
 ---
 name: tanaab-project-review
-description: Tanaab-based read-only project review. Use when a user wants to audit a whole project or selected surfaces such as skills, documentation, code, and tests, prioritize substantial improvements and small concrete cleanup, and plan implementation while making retained decisions and uncertainty explicit.
+description: Review a repo or selected paths with Canon advisors. Check code, docs, tests and config for conflicts, overlapping ownership and gaps in advisor coverage.
 license: MIT
 metadata:
-  type: workflow
-  owner: tanaab
-  tags:
-    - tanaab
-    - workflow
-    - optimization
+  type: review
+  org: tanaab
+  standard: test
+  owner: test
+  tags: [test, review, audit, architecture, optimization]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '🧭'
-    homepage: 'https://github.com/tanaabased/canon/tree/main/skills/project-review'
-    requires:
-      bins:
-        - git
+    emoji: '🔎'
+    homepage: https://github.com/tanaabased/canon/tree/main/skills/project-review
 ---
+
+<!--
+model-template: skill-review.md.mtpl.txt
+model-template-partials:
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
 # Project Review
 
-## Overview
+## Modes
 
-Own breadth and prioritization across a project or requested surfaces. Review checked-in files and material their contracts require through the applicable surface owners; identify straightforward problems directly and use specialist procedures only where depth is needed. Report both substantial improvements and small concrete cleanup from observed evidence. Review the whole local project unless an explicit target narrows the scope, and include relevant, bounded public upstream release metadata. Keep the review read-only and report in chat by default; write Markdown only when requested at a specified or agreed destination. Finish when every observed or explicitly required area in scope is classified and actionable findings have a dependency-ordered plan.
+| Mode     | Effect                                  | Instructions      |
+| -------- | --------------------------------------- | ----------------- |
+| `review` | Report findings without making changes. | [Review](#review) |
 
-## Required Reading
+Start with [Scope](#scope) and [Method](#method).
 
-Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
+## Scope
 
-- **Always:** [Optimization Operations](./references/optimization-operations.md), [Project Management Model](./references/project-management-model.md), and [Verification Boundaries](./references/verification-boundaries.md).
-- **Always:** [Review Standard](./references/review-standard.md), including criteria loading, completeness, and the shared report format. Apply it to the requested scope and every selected owner.
-- **Before assessing repository surfaces:** Discover and read applicable guidance under [Repository Optimization Guidance](#repository-optimization-guidance).
-- **Before assessing tool adoption or freshness:** [Review Standard — Preferred Tool Assessment](./references/review-standard.md#preferred-tool-assessment) and [Documentation Standards — Compatibility and Links](./references/documentation-standards.md#compatibility-and-links).
-- **Before writing a requested report or auditing documentation:** [Documentation Standards](./references/documentation-standards.md), including style selection for the target repository.
+What do the selected advisors find, how do their results fit together and what remains unchecked? Default to the whole local checkout. Honor narrower questions, paths, advisors and exclusions. Follow a dependency far enough to check a claim without expanding the audit to everything it touches.
 
-## When to Use
+Read applicable repository instructions and accepted decisions in `.github/OPTIMIZATION.md` or the designated equivalent when present. Note the revision and existing edits when available. Use one inventory for the review, including relevant untracked files. Count a missing item as a defect only when an applicable contract requires it. Inspect hosted settings only on explicit request for an identified repository. Leave files and external state unchanged. Skip checks that would install, generate, publish or otherwise change state.
 
-- Run a repeatable alignment and maintainability audit of a whole project or an explicitly targeted subset.
-- Reconcile documentation, code, package, workflow, skill, required-but-absent, and other applicable surfaces through their existing Tanaab owners.
-- Distinguish substantial improvements, small concrete cleanup, deliberately retained decisions, and unavailable evidence.
-- Turn actionable findings into a proportionate implementation and validation plan before any changes are made, even when only small fixes remain.
-- Include GitHub-hosted repository settings only when the user explicitly requests remote coverage and supplies or confirms the repository slug.
+## Method
 
-## When Not to Use
+1. [Select advisors](#select-advisors) for the caller's request.
+2. [Check coverage](#check-coverage) against the requested concerns and repository inventory.
+3. Run an [individual review](#individual-review) for each selected advisor that can run.
+4. When two or more advisors ran, perform a [collective review](#collective-review) across their work.
+5. [Reconcile findings](#reconcile-findings) and report the result.
 
-- Do not use for an ordinary single-surface implementation request that already has a clear owning skill.
-- Do not modify audited source, apply recommendations, or perform destructive actions or remote mutations during the review. Only explicitly requested report artifacts may be written.
-- Do not automatically invoke every review, recursively invoke Project Review, or require it before direct specialist use. Do not manufacture findings for an aligned or not-applicable surface.
-- Do not treat approval of the audit as approval of its implementation plan.
+### Select advisors
 
-## Preconditions
+Start with the caller's paths, exclusions, named advisors and requested subjects. Use the host's catalog or the Canon collection explicitly supplied for review. Read the candidates' `SKILL.md` front matter. Keep `metadata.type: advisor` and select one copy per public name from the chosen source. A skill file in the audited repository is a review target unless the caller selected that collection as the source.
 
-- Resolve the local repository root and read its applicable `AGENTS.md` guidance.
-- Require `git` and record the initial tracked and untracked state so existing user changes remain distinguishable from audit activity.
-- Confirm the request is for a read-only review and a disposition for its selected scope.
-- For optional remote repository coverage, require an explicit request plus a supplied or confirmed `OWNER/REPO` slug before invoking any integration skill.
+Translate the request into filters on `standard` (governing domain), `owner` (maintaining domain) and `tags` (topics). Honor explicit names and filters. Combine separate areas by union and qualifiers by intersection. Use the catalog's actual IDs.
 
-## Workflow
+| Request            | Selection                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| Review the repo    | All applicable advisors within scope                                                     |
+| Code and docs      | `standard` is `code` or `docs`                                                           |
+| Docs-owned work    | `owner` is `docs`                                                                        |
+| Frontend           | `tags` includes `frontend`                                                               |
+| Backend JavaScript | `tags` includes both `backend` and `javascript`                                          |
+| Review our tests   | Include the `test` standard and advisors whose search criteria cover the requested tests |
 
-1. Resolve the target and scope under [Scope Selection](#scope-selection), read [repository optimization guidance](#repository-optimization-guidance) and directly applicable shared canon, then inventory in-scope tracked surfaces, including manifests, entrypoints, documentation, automation, tests, templates, generated artifacts, repo-native validation commands, and explicitly required surfaces that are absent.
-2. Classify each observed or contract-required area as live, cold-path, generated, missing, or not applicable before recommending changes. Declare an absent surface missing only when applicable checked-in guidance or directly linked canon makes it an expectation; otherwise preserve uncertainty or classify it not applicable.
-3. Identify owners from observed contracts, not a fixed registry. Use the applicable owner’s Review Criteria for ordinary maintenance findings. When consequential architecture or test questions need depth, read and apply `$tanaab-architecture-review` or `$tanaab-testing-review` within the selected scope, or recommend a bounded follow-up when evidence or scope is insufficient. Do not start a second inventory or a recursive project audit.
-4. When the selected scope includes multiple live `SKILL.md` files, select Skill Author and review that collection individually and collectively even when no single skill has obvious drift. A whole-project review includes every live skill; a targeted review does not pull in unrelated skills.
-5. Apply the shared loading rule before assessing each surface: read the owner’s general Review Criteria, any specialist entry point needed for the selected depth, and their applicable required sections and references. Use a specialist’s review workflow only for selected depth; retain its coverage gaps in the combined result.
-6. Resolve overlap through the skills' existing ownership boundaries. Assign each finding one primary owner and one primary operation, adding a companion only when the work genuinely crosses surfaces. Consolidate findings about the same source of truth and reuse existing validation evidence for an unchanged snapshot instead of repeating each owner's checks.
-7. Report every inventoried surface as aligned, drifted, or not applicable, distinguishing inspected evidence from sampling and unexamined areas under [Review Completeness](./references/review-standard.md#review-completeness). Resolve consequential leads across the inventory before prioritizing; the first inspected surface must not determine the whole plan. Treat unavailable evidence as uncertainty rather than drift or alignment, and do not manufacture findings to exercise every operation.
-8. Review in-scope documentation through [Documentation Placement Review](./references/documentation-standards.md#documentation-placement-review) and its existing surface owner. Keep that procedure authoritative; name concrete sources and destinations for justified moves.
-9. Apply Finding Disposition across the complete finding set; do not suppress a concrete correction because its impact or effort is small.
-10. Plan every actionable finding in dependency order with proportional, repo-native validation and reviewable commit boundaries. A small-cleanup-only pass still gets a plan; omit implementation stages only when there are no actionable findings.
-11. Deliver in chat using the shared [report format](./references/review-standard.md#report-format), including its four-bucket coverage summary before findings. Write only explicitly requested Markdown reports at the specified or agreed destination; otherwise create no files. Stop before implementation. A later explicit implementation request may invoke the owning skills against an approved plan.
+For broad requests, use descriptions and search criteria to check applicability, including required but absent targets. Keep explicit filters intact when matches are sparse. Record the filters and selected names.
 
-### Scope Selection
+## Review
 
-- State the resolved repository and requested surfaces before the audit. Default to the whole project only when the user has not named a narrower target. Honor explicit paths, collections, and exclusions; ask only when the target cannot be resolved from the request and repository evidence.
-- Treat natural-language targets as scope, not special command syntax or a fixed routing registry. A repository name identifies the project; “review Canon” is a whole-project review, while “review Canon skills” narrows it to the skill collection. Combined targets such as “review code and tests” form one bounded review.
-- Select owners dynamically from the observed in-scope surfaces. Read adjacent code, docs, configuration, or references when needed to judge a scoped contract, without turning those dependencies into another general audit. Report directly coupled corrections; flag independent out-of-scope discoveries separately for a scope decision.
-- Keep inventory, required-but-absent checks, preferred-tool assessment, documentation placement, validation, and the final disposition within that boundary. Mark unrelated surfaces outside scope, not aligned or not applicable; a scoped convergence result says nothing about the rest of the project.
+### Check coverage
 
-Common scope examples, not an exhaustive menu:
+Map each requested concern to the selected advisors' search criteria and review instructions. For a broad audit, also identify substantial work within the requested scope, such as a CLI or a test suite. When the caller limits the review to named advisors, assess only their responsibilities. Group by responsibility. A file may be covered for one concern and unchecked for another. Reading a CLI entrypoint to verify a README example doesn't assess its implementation.
 
-| Request                      | Review surfaces                                                                                                                                  |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Review documentation         | README, guides, docs site, examples, and source comments; clarity, placement, and the applicable comment casing.                                 |
-| Review code and architecture | Owned implementation; naming, responsibility boundaries, unnecessary abstractions, and cohesive units.                                           |
-| Review tests and examples    | Unit tests, Leia scenarios, and necessary build/test wiring; meaningful coverage, readable examples, and packaged or compiled consumer behavior. |
-| Review CI and delivery       | Workflows, runtime setup, package artifacts, and release wiring; consistency, readability, and distinct delivery boundaries.                     |
-| Review Canon skills          | Canon's live skill collection and governing resources; discovery, required reading, ownership, overlap, and policy consistency.                  |
+Honor exclusions and skip unrelated concerns. Treat generated copies separately only when the output itself is in scope. A missing required artifact is for the responsible advisor to assess. An unmatched file alone doesn't justify a new advisor.
 
-### Repository Optimization Guidance
+- If an in-scope concern has no matching advisor, identify the missing check. Suggest extending an existing advisor when it owns that responsibility or creating one for a distinct concern.
+- If the right advisor lacks a `review` mode, recommend migrating it. If a filter, incomplete catalog, missing resource or unavailable evidence prevents assessment, name that limit and how to resolve it before proposing a new advisor.
 
-- Read applicable root and nested `AGENTS.md` files before assessing the surfaces they govern; narrower instructions take precedence within their scope. Then read repository-root `.github/OPTIMIZATION.md` when present and any applicable guidance explicitly linked by these files. If applicable repository guidance explicitly names another repository-owned file as the owner, read that file instead of assuming the conventional path owns the policy. Resolve conflicting ownership from applicable instructions; report unresolved conflicts or unavailable linked guidance and pause only dependent assessment.
-- `.github/OPTIMIZATION.md` is an optional home for repository-owned audit constraints and accepted decisions. Each entry should give a concise reason and concrete conditions for reconsideration. Its absence alone is not drift or a missing requirement, and an audit must not create it. Apply entries only within their stated scope and subject to `AGENTS.md` precedence; they neither exempt surfaces from review nor authorize mutation.
-- Keep temporary findings, implementation plans, debug history, and validation evidence in chat or an explicitly requested report; publish to GitHub only when separately authorized. Link durable contracts instead of copying them, and keep detailed workflow logic with its owning skills.
+Record the gap and continue independent reviews. Never replace missing checks with general advice, legacy criteria or a standalone investigation.
 
-### Preferred Tool Adoption
+### Individual review
 
-- During step 5, apply the [shared adoption and freshness assessment](./references/review-standard.md#preferred-tool-assessment) to each relevant Preferred Tools entry. Check both missing preferred tools and newer compatible releases; meeting a minimum does not establish freshness.
-- Collect upstream release evidence once per tool project and release line, then share it across selected owners. Record current, update recommended, adoption recommended, retain with reason, or unverified; apply Finding Disposition using concrete benefit, compatibility, and migration cost.
-- Read-only public upstream checks are part of this assessment; they do not authorize GitHub-hosted target-repository settings inspection or changes. Honor local-only requests and mark freshness unverified when upstream evidence is unavailable. Requests to refresh Canon's tool recommendations belong to [Skill Author — Review Preferred Tools](https://github.com/tanaabased/canon/blob/main/skills/skill-author/SKILL.md#review-preferred-tools), rather than expanding a consuming-project audit into a catalog review.
+Read each selected advisor and follow its `review` mode once within the requested scope. Let it find targets, choose guidance and verify its findings. Keep the review read-only. Never run setup, normalization or another repository review.
 
-### Dependency Ordering
+Retain the files inspected, evidence, exclusions, gaps and optional inventory updates, including those from passing reviews. Even when checks pass, keep track of decisions other artifacts rely on, who makes them, who consumes them and what verifies them.
 
-- Audit every applicable surface against the same initial repository snapshot before sequencing implementation; audit order must not decide the findings.
-- Order findings rather than whole skills. One finding precedes another when it can change the downstream finding's owner, location, name, command, public contract, generated output, or documented truth.
-- Prefer these implementation waves when applicable: authority and ownership; target structure and tooling baseline; implementation and tests; public interfaces, generated artifacts, and automation; documentation and changelog; then separately authorized remote state.
-- When structure and behavior both drift, decide the final owning scopes and destinations first, refactor directly into them, and use the structural owner for final verification instead of performing two full reorganizations.
-- Run independent findings within one wave together, validate each completed wave through its owning skills, and revisit downstream surfaces only when an upstream change affected their inputs.
-- During authorized implementation, finish small, directly related corrections within the approved scope when their benefit is clear and existing checks can validate them. Surface broader changes for a scope decision instead of silently expanding the work.
-- End the approved implementation with one read-only convergence audit of the initially selected and newly exposed surfaces rather than repeatedly restarting the entire project review.
+### Collective review
 
-### Finding Disposition
+Compare evidence from different advisors. Trace architecture and test behavior where those relationships warrant it. If one side of a comparison lacks coverage, record the gap and continue with supported comparisons.
 
-- Within the shared report format, group substantial improvements, small concrete cleanup, and deliberately retained decisions under Findings; put unverified areas under Limits. A group may be empty; never invent findings to fill it.
-- Substantial improvements require meaningful design, coordination, migration, or review. Small concrete cleanup has an observed defect or contract mismatch, a clear local correction, and proportionate validation. Size determines priority and sequencing, not whether the finding is reported or planned.
-- For each actionable finding, identify the affected location, evidence, correction, primary owner and operation, and validation. Recommend corrections whose benefit justifies their implementation and review cost; do not require a large payoff for a small fix.
-- For deliberately retained observations, give a specific reason and a condition for reconsideration. Small size alone is not a reason to defer concrete drift. Preference-only rewrites and speculative abstractions do not become work merely because they are easy.
-- Identify missing evidence and what would resolve it under unverified areas. Do not treat uncertainty as alignment or invent a correction before establishing the problem.
-- Apply [verification boundaries](./references/verification-boundaries.md) when recommending validation changes. Remove duplicate post-success checks; propose new checks only for concrete uncovered risks, not to make an aligned surface appear more thoroughly verified.
-- Report `improvements recommended` whenever either actionable group is nonempty. Report `converged — no actionable findings` only when the requested audit is complete and neither group has findings; otherwise report `assessment incomplete` with the unresolved evidence gaps. Retained decisions remain visible in every disposition.
-- Reuse prior evidence and retained decisions when their inputs are unchanged. Cite each applicable retained decision's source, reason, and reconsideration conditions. Reopen it when a stated condition is met, requirements change, or current evidence contradicts it, naming that evidence in the finding. Report missing reasons, unclear conditions, or unavailable evidence as uncertainty rather than inventing support or treating the decision as immunity from review. Do not repeatedly rediscover or silently drop known small corrections.
+1. **Find relationships.** Group evidence across advisors by shared decisions, dependencies, handoffs and overlapping responsibilities. Include successful checks. Look for obligations each side assumes the other handles. Follow actual relationships instead of comparing every pair of advisors. If none connect, say so and stop this pass.
+2. **Trace representative scenarios.** Prioritize the caller's question, consequential failures, widely used dependencies and changes that require coordination. Follow a real use from entrypoint to observable result, including what reaches the user. Where relevant, trace a failure through recovery or retry, then follow a realistic change through the places that would need updating. Distinguish observed results from predictions.
+3. **Assess each relationship.** Use the relevant questions below. Check the underlying evidence on both sides, even when the individual reports agree.
+4. **Challenge the conclusion.** Check local decisions and look for counterexamples, overlooked consumers and intentional differences in permissions, versions or environments. Distinguish what a caller may do from what the delegated service does on its behalf. Check dynamic and generated uses before recommending removal. Explain what a change would improve, what it might lose and how to verify the result. Leave unresolved comparisons open when evidence is missing.
 
-## Checkpoints
+| Concern      | Questions                                                                                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ownership    | Who owns each decision? Prefer one appropriate owner and one authoritative source. Where ownership is shared, who decides what and how are conflicts resolved? Distinguish distributed copies from independent authorities.                            |
+| Consistency  | Do promises, inputs, defaults, outputs and behavior agree under the same conditions? Could the governing guidance itself be stale?                                                                                                                     |
+| Completeness | Can someone finish the task across handoffs? Where could a required value, resource, permission or recovery step go missing?                                                                                                                           |
+| Cohesion     | What changes together? Would moving a responsibility reduce coordination or keep independent work from having to change together?                                                                                                                      |
+| Simplicity   | What could be removed, combined or reused while preserving behavior? Compare the work saved with the new dependencies, configuration and maintenance that would result.                                                                                |
+| Verification | What failure would each check catch? Would the check pass with a plausible defect, such as an unwanted sort when the fixture is already sorted? Before dropping a check, show where its protection remains. Distinguish measured costs from estimates. |
 
-- Resolve the target before reviewing it. Missing owners, applicable criteria, or policy decisions pause only dependent judgments; continue supported assessment and report the coverage gap under the shared loading rule.
-- Skip GitHub-hosted settings by default. Remote inspection requires the user's explicit request and an explicit or confirmed slug, and remains read-only during the audit.
-- Treat later implementation authorization as scoped to the approved local plan. Obtain separate authorization for remote, destructive, or otherwise distinct effects.
-- Preserve the initial working-tree state and call out any dirty-tree constraint that limits evidence or implementation sequencing.
+### Reconcile findings
 
-## Completion Criteria
+Compare actual checks with the original scope. Merge overlapping gaps, including skipped checks reported by advisors. Remove gaps resolved by another advisor covering the same concern. Keep any explicitly requested advisor that could not run visible. Revisit conflicting evidence with the responsible advisors. Distinguish samples from complete reviews. Count each defect once, with its evidence, impact and primary owner. Identify any unresolved ownership decision.
 
-- The repository and scope are explicit; every in-scope tracked or contract-required surface is accounted for as live, cold-path, generated, missing, or not applicable.
-- Every in-scope live or contract-required surface is reported as aligned, drifted, missing, not applicable, or unverified with concrete repository evidence and its owning skill where resolved. Missing applicable criteria and unresolved ownership remain explicit coverage gaps.
-- Relevant owner criteria and any selected specialist findings are accounted for within the agreed depth; bounded follow-ups and unavailable evidence remain explicit. Documentation additions or extraction must pass the [documentation change gate](./references/documentation-standards.md#documentation-change-gate); completeness does not require edits to every inspected surface.
-- Documentation placement was reviewed explicitly; proposed moves identify an existing relevant example and its discovery link, while essential user requirements and useful general references retain their appropriate homes.
-- Scopes containing multiple skills receive an individual and portfolio-wide Skill Author review covering contradictions, duplication, consolidation, splitting, extraction, placement, tightening, and obsolete identities.
-- Every drift finding names one primary owner and applicable operation; aligned and not-applicable surfaces do not acquire synthetic work.
-- The report groups substantial improvements, small concrete cleanup, deliberately retained decisions, and unverified areas, and states the disposition required by Finding Disposition.
-- Every actionable finding appears in a proportionate plan, including when only small cleanup remains. The plan is ordered by dependency and leverage and does not invent work to fill an output shape.
-- Every planned finding either names its upstream dependencies or is explicitly independent, with source-of-truth changes ordered before downstream projections and one final convergence audit included.
-- Retained observations have specific reasons and reconsideration conditions; missing evidence is explicit and small actionable corrections are not dismissed as convergence.
-- Optional remote coverage is clearly labeled and was performed only after explicit request and target confirmation.
-- A final working-tree check confirms the audit made no repository changes beyond explicitly requested report artifacts.
+Merge optional updates by effective destination across advisors. Combine compatible suggestions and resolve conflicting advice with the applicable templates and project requirements. If a defect already covers the same change, keep only the defect.
 
-## Bundled Resources
+Compare proposed fixes for conflicts. Where one change would resolve several findings, group the affected IDs under that change. Order fixes by dependency and payoff. Correct the source before its consumers and name a focused check for each change. Retain small, supported fixes even when they can ship together. Separate preferences from defects and explain intentional differences worth keeping.
 
-- [./references/optimization-operations.md](./references/optimization-operations.md): shared evidence-led operation lenses; domain skills remain the source of truth for each surface
-- [./references/project-management-model.md](./references/project-management-model.md): GitHub-backed project mapping, lifecycle ownership, and required repository task-management projections
+## Output
 
-## Validation
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
 
-- Compare `git status --short` before and after the review; only explicitly requested report artifacts may change.
-- Confirm remote GitHub inspection was skipped unless the user explicitly requested it and supplied or confirmed a slug.
-- Confirm the inventory, owner selection, recommendations, and convergence claim honor the requested scope; adjacent evidence did not silently broaden the audit.
-- Confirm every selected owner matched an observed in-scope contract; specialist procedures were used only for needed depth and never recursively invoked the broad review.
-- Confirm contract-required but absent surfaces were inventoried when applicable canon establishes the expectation, without treating every conceivable surface as required.
-- Confirm applicable authoring criteria, facets, and selected specialist procedures were read and applied without duplicating their audits or authorizing implementation.
-- Confirm scopes containing multiple live skills selected Skill Author for both individual and portfolio review.
-- Confirm every drift finding has one primary operation and that the audit did not force every operation onto every surface.
-- Confirm the report includes aligned and not-applicable results where supported instead of manufacturing drift.
-- Confirm relevant preferred tools were checked for adoption and newer compatible releases, with upstream uncertainty explicit and shared lookups deduplicated.
-- Confirm all four finding groups are accounted for and the disposition distinguishes actionable work, completed assessment without actionable findings, and incomplete assessment.
-- Confirm every actionable finding is planned, including small corrections; retained decisions have reasons and reconsideration conditions, and uncertainty is not presented as alignment.
-- When maintaining this skill, review a repository with accepted decisions, one without the optional file, and a changed-evidence case that reopens a decision with named evidence. Check scoped `AGENTS.md` precedence and explicitly linked owners; report scenario evidence separately from structural validation and unverified future instruction compliance.
+Return the report in chat as separate Markdown cards in the order below. Use tables for summaries and inventories. Give findings and recommendations their own headings and supporting details.
+
+### Markdown cards
+
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching [report example](./examples/cards.md) before formatting. Use only the current review's evidence. Leave an unquoted blank line between cards.
+
+Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Use an unordered list in the most relevant advisor card. Start each bullet with ℹ️ **Optional update**. Exclude them from finding IDs, severity totals and numbered fixes.
+
+1. **🔎 PROJECT REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings. When optional updates exist, show their distinct count separately, even with zero findings.
+2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.
+3. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked. Give the reason in the coverage card.
+4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, give the reviewed scope and **✅ All applicable checks passed.** Keep the verdict on its own line above any optional updates.
+5. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
+6. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
+
+When gaps remain, lead with **🔎 PROJECT REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ PROJECT REVIEW FAILED** with the cause and recovery step.
+
+<!-- /model-template-partial -->

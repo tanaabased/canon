@@ -1,0 +1,113 @@
+---
+id: {% fill the existing stable domain ID or a new unique kebab-case ID,
+e.g. code for Coding. Confirm an ambiguous ID with the domain owner. %}
+{% if every standards compliance review must consider this domain regardless of the requested topic %}
+global: true
+{% endif %}
+tags: {% fill a YAML list of unique kebab-case topics. Start with the id above.
+Include topics downstream guides can select. Keep IDs already in use unless
+their consumers are being migrated. %}
+status: {% fill the standard's own editorial status. Use todo for a stub,
+in-progress while drafting, needs-review for a reviewable draft or a
+decision due for review, and complete only after acceptance. %}
+---
+
+<!--
+model-template: standard.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill the domain name, e.g. Coding %}
+
+## Scope
+
+{% fill one plain sentence telling readers what the whole standard
+covers. Save individual rules and recommendations for the body.
+Throughout the standard, link each Canon concept to its entry in
+../definitions/ at first use in prose or a table. Skip ordinary uses
+of the same word. %}
+
+{% if a short list clarifies the scope or helps readers navigate %}
+- **{% fill a topic, e.g. System dependencies %}.** {% fill one sentence
+  explaining the choice with a link to its section. Repeat this bullet
+  for other useful topics. Avoid restating the opening sentence. %}
+{% endif %}
+
+{% fill one sentence stating where those decisions and exceptions
+apply. Account for global scope when relevant. Omit lists of other
+owners and exclusions. %}
+{% if a shared prerequisite governs the whole domain %}
+
+## {% fill the prerequisite, e.g. Homebrew %}
+
+<!-- canon-section: rules -->
+
+{% fill the shared requirement. Link the source or setup instructions.
+Include a single example command only when it illustrates the common
+entrypoint. Keep task-specific installation steps in the guides. %}
+{% endif %}
+
+## {% fill the first inventory title, e.g. Languages %}
+
+<!-- canon-section: inventory -->
+
+{% fill a short statement of whether the choices are exhaustive or
+preferred, and when alternatives are allowed. Omit when a shared rule
+already covers the inventory. %}
+
+{% fill a Markdown table of adopted choices and their uses. Every
+standard needs at least one inventory. A single row is enough. For a
+standard focused on rules, list the tools that support the work, as
+Projects does under GitHub with `gh`, `git` and GitHub.
+
+Choose the columns readers need, e.g. Tool | Use, Use | Style | Examples
+or Language | Use | Skills | Guides.
+Lead with the field readers know. Sort alphabetically by that field
+unless the order conveys priority or sequence.
+
+Choose Skills and Guides independently. Include a column when readers
+can use it to find the right skill or guide for each choice. Leave
+unmatched cells empty. Link a resource that applies to the whole table
+once in the surrounding text. A single useful link can go in its row.
+Skip incidental references.
+
+Use relative links. In Skills link the backticked public name with $
+to its README.
+In Guides link the guide title. Format populated cells in these columns
+as unordered lists, e.g.
+<ul><li>[`$tanaab-skill-advisor`](../skills/skill-advisor/README.md)</li></ul>.
+Repeat the H2, comment and table for distinct inventories. Keep existing
+anchors where possible. Link setup instructions instead of copying them. %}
+
+## {% fill the first rules title, e.g. Compatibility %}
+
+<!-- canon-section: rules -->
+
+{% fill the shared constraints on those choices. Start each bullet
+with a short bold principle, then state the action or outcome a reader
+can check. Use a decision table for comparisons or numbered outcomes
+when order matters across consumers. Distinguish requirements from
+defaults. Keep local exceptions beside the rule. Repeat the H2, marker
+and content for each distinct set. Keep proposals and procedures out.
+Aim for about five rules in total. At ten, check for overlap or
+task-specific detail. Keep every necessary decision. %}
+{% if an exception applies to several choices or rules %}
+
+## {% fill a descriptive title for the exception group %}
+
+<!-- canon-section: exceptions -->
+
+{% fill a list or table identifying the affected rule, the condition
+and the permitted alternative. Start each bullet with a short bold
+summary. Repeat the H2, marker and content for distinct groups. Aim
+for five or fewer exceptions. At ten, check for overlap. Keep every
+necessary exception. %}
+{% endif %}
+{% if several terms need a lookup beyond the links in the inventories and rules %}
+
+## Definitions
+
+{% fill links to the relevant entries in ../definitions/. Omit terms
+already linked where used. %}
+{% endif %}

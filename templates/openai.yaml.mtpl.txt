@@ -1,0 +1,18 @@
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+interface:
+  display_name: {% fill the display name from SKILL.md as a YAML string %}
+  short_description: {% fill a short outcome for the skill picker as a YAML string %}
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '{% fill the project brand color or the skill type's hex color from the guide, including the leading # %}'
+  default_prompt: 'Use ${% fill the complete public name from SKILL.md %} to {% fill a short example request including its final punctuation, doubling any single quotes for YAML %}'
+{% if the skill requires explicit invocation %}
+policy:
+  allow_implicit_invocation: false
+{% endif %}
+{% if the skill has required Codex tools %}
+dependencies:
+  tools: {% fill the YAML list of required tools, each with type and value %}
+{% endif %}

@@ -38,7 +38,7 @@ describe('lib/run-github-cli', () => {
     );
   });
 
-  it('should expose the shared GitHub response contract', () => {
+  it('should expose the shared GITHUB response contract', () => {
     assert.equal(GITHUB_API_VERSION_HEADER, 'X-GitHub-Api-Version: 2026-03-10');
     assert.equal(githubCliResultStatus({ returncode: 7, status: 0 }), 7);
     assert.equal(githubCliResultStatus({ status: 0 }), 0);

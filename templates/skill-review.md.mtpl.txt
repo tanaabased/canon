@@ -1,0 +1,91 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a single-line YAML string under 160 characters. Lead with the action and target. Distinguish the skill from its closest alternative. %}
+license: MIT
+{% if the skill requires explicit invocation %}
+disable-model-invocation: true
+{% endif %}
+metadata:
+  type: review
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the assigned standard ID %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID %}
+{% endif %}
+  tags: {% fill the skill's assigned tags as a YAML list of unique topic
+    IDs. Start with the governing standard ID when assigned. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
+  openclaw:
+    emoji: '🔎'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+<!--
+model-template: skill-review.md.mtpl.txt
+model-template-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode        | Effect                                   | Instructions            |
+| ----------- | ---------------------------------------- | ----------------------- |
+| `review`    | Report findings without making changes.  | [Review](#review)       |
+{% if the review supports normalization %}
+| `normalize` | Review, correct and verify the target.   | [Normalize](#normalize) |
+
+Use `preview` with `normalize` to show proposed changes without applying them.
+{% endif %}
+
+Start with [Scope](#scope) and [Method](#method).
+
+## Scope
+
+{% fill the question to answer, what to examine by default and how the
+caller can narrow it. Identify any exclusions or access limits. %}
+
+## Method
+
+{% fill the order of work and any choices that change which checks run.
+For delegated work, explain how to select the sources of the checks.
+Link to the applicable procedure in Review. Keep simple cases short. %}
+
+{% include skill-packaged-execution.md.mtpl.txt %}
+
+## Review
+
+{% fill the procedure that answers this skill's question. Use direct
+checks, delegated checks or both. For direct checks, explain how to find
+targets, collect evidence and judge the result. For delegated checks,
+name the instructions to follow and reuse their results. Explain any
+comparisons this skill makes and how to handle incomplete evidence.
+Use descriptive subsections where helpful. Keep the target unchanged. %}
+
+{% if the review supports normalization %}
+## Normalize
+
+{% fill how to review first, preview without writing, apply only authorized
+corrections and verify the result. Identify any work to delegate. Recheck
+affected findings until resolved or progress stalls. Report remaining
+gaps and decisions. %}
+{% endif %}
+
+## Output
+
+{% include skill-output.md.mtpl.txt %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

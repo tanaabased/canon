@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { runCli } from '../scripts/repository-policy.js';
+import { runCli } from '../../../scripts/repository-policy.js';
 import { CREATION_PLAN, TARGET } from './fake-github.js';
 
 function captureStream() {

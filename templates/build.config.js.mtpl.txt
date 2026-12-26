@@ -1,0 +1,36 @@
+// model-template: build.config.js.mtpl.txt
+// model-template-partials: []
+// model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+import render from '{% fill the relative import from this skill to the
+plugin’s shared skill renderer, normally ../../lib/skill-render.js %}';
+{% if the skill bundles standards or externalizes Markdown links %}
+
+export const canon = {
+  externalize: [
+    {% fill skill-relative rules. Include 'standards/*.md' for bundled
+standards. A string rewrites links in place. For each guide offered for
+adoption, map its local path to a separate copy, e.g.
+{ 'guides/demo.md': 'portable/demo.md' }. Map a glob to
+'portable/{basename}' only when every match should ship. Use {path}
+to preserve subdirectories below the glob prefix. %}
+  ],
+};
+{% endif %}
+{% if additional resources need build-time rendering %}
+
+{% fill define targets by extending render with the required resource
+paths, delimiters and value providers. Keep the shared SKILL.md stamp.
+Preserve existing per-resource transforms such as managed form headers.
+Keep model template directives for later rendering by the consumer. %}
+{% endif %}
+
+export default {
+{% if the skill runs bundled commands %}
+  entrypoints: [{% fill quoted paths to the runnable scripts relative
+to this skill, separated by commas. Exclude import-only helpers. %}],
+{% endif %}
+  copy: [],
+  render: {% fill targets when additional resources need build-time
+rendering, otherwise render %},
+};

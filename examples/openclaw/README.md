@@ -1,13 +1,13 @@
 # OpenClaw Installation
 
-Install Canon's npm tarball in an isolated OpenClaw profile and verify native loading, skill discovery, and optional guidance. Run through the [Examples workflow](../../.github/workflows/pr-examples-tests.yml), which provides `CANON_TARBALL`, the pinned OpenClaw runtime, and setup helpers without credentials or a live Gateway.
+Install Canon's npm tarball in an isolated OpenClaw profile and verify native loading, skill discovery, and optional guidance. Run through the [Examples workflow](https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml), which provides `CANON_TARBALL`, the pinned OpenClaw runtime, and setup helpers without credentials or a live Gateway.
 
 This scenario covers installation, runtime inspection, model-visible skill discovery, a materialized companion file, and guidance-hook registration with guidance enabled and disabled. It checks the companion on disk rather than through `skills_read`. It does not run a model turn or prove that a live Gateway delivers the reminder. Bundled command behavior belongs in [skill tools](../skill-tools/README.md), and standalone starters belong in [CLI templates](../cli-templates/README.md).
 
 ## Setup
 
 ```bash
-# should prepare an unauthenticated openclaw profile
+# should prepare an unauthenticated OPENCLAW profile
 openclaw-setup
 ```
 
@@ -20,15 +20,19 @@ openclaw plugins inspect tanaab --runtime --json | jq -e \
   --arg version "$(jq -r '.version' "$GITHUB_WORKSPACE/package.json")" \
   '.plugin | .status == "loaded" and .format == "openclaw" and .version == $version'
 
-# should expose every canon skill to the model
+# should install every CANON skill and keep only the CLOUD reader probe explicit-only
 expected=$(find "$GITHUB_WORKSPACE/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sed 's/^/tanaab-/' | jq -Rsc 'split("\n")[:-1] | sort')
 openclaw skills list --json | jq -e --argjson expected "$expected" \
-  '[.skills[] | select(.name | startswith("tanaab-"))] | (map(.name) | sort) == $expected and all(.modelVisible)'
+  '[.skills[] | select(.name | startswith("tanaab-"))]
+   | (map(.name) | sort) == $expected
+     and all(if .name == "tanaab-cloud-reader-format-probe"
+             then .commandVisible and .modelVisible == false
+             else .modelVisible end)'
 
-# should install the shared coding stack reference as a regular companion file
-skill_file=$(openclaw skills info tanaab-javascript-author --json | jq -er '.filePath')
-companion="$(dirname "$skill_file")/references/coding-stack-preferences.md"
-test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/references/coding-stack-preferences.md" "$companion"
+# should install the shared coding standard as a regular companion file
+skill_file=$(openclaw skills info tanaab-typescript-module-advisor --json | jq -er '.filePath')
+companion="$(dirname "$skill_file")/standards/coding.md"
+test -f "$companion" && test ! -L "$companion" && cmp "$GITHUB_WORKSPACE/skills/typescript-module-advisor/standards/coding.md" "$companion"
 
 # should register guidance when conversation access is granted
 openclaw config set plugins.entries.tanaab.hooks.allowConversationAccess true

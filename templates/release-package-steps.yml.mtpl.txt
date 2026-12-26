@@ -1,0 +1,67 @@
+# model-template-partial: release-package-steps.yml.mtpl.txt
+      - name: Checkout release source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Install Node.js
+        uses: tanaabased/actions/setup-node@v1
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Prepare release
+        uses: tanaabased/actions/prepare-release@v1
+        with:
+{% if the parent template is pr-release-tests.yml.mtpl.txt %}
+          version: v9.9.9-ci.${{ github.event.pull_request.head.sha }}
+          release-date: '2026-01-01T00:00:00Z'
+          release-url: ${{ github.event.pull_request.html_url }}
+{% endif %}
+          commands: |
+            {% fill the project's preparation commands, normally bun run format:write.
+            The action stamps package.json. Stamp versioned host manifests with
+            PREPARE_RELEASE_VERSION, e.g. version-injector openclaw.plugin.json
+            --style json --version "$PREPARE_RELEASE_VERSION" on one line.
+            Use the same preparation and artifact checks for each destination.
+            Keep Git synchronization out. Indent each command by twelve spaces. %}
+{% if the package ships generated output %}
+      - name: Build prepared package
+        run: |
+          {% fill the build command from the project's scripts, indented by ten spaces %}
+{% endif %}
+      - name: Validate prepared files
+        run: |
+          {% fill the project's final checks, normally bun run format:check.
+          Indent each command by ten spaces. %}
+      - name: Pack prepared package
+        id: pack
+        uses: tanaabased/actions/npm-pack@v1
+{% if the prepared manifest lives outside the repository root %}
+        with:
+          package-directory: '{% fill the directory relative to the checkout, e.g. dist.
+          Confirm the built manifest location first. Double embedded single quotes. %}'
+{% endif %}
+      - name: Check packed package
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball-path }}
+        run: |
+          {% fill commands that inspect and exercise "$TARBALL" without repacking.
+          Use the project's archive checks and isolated consumer tests. Require
+          a working check before publishing. Indent each command by ten spaces. %}
+{% if this is the publish-npm job %}
+      - name: Dry-run npm publication
+        uses: tanaabased/actions/publish-npm@v1
+        with:
+          tarball: ${{ steps.pack.outputs.tarball-path }}
+          dry-run: true
+{% endif %}
+{% if this is the publish-clawhub job %}
+      - name: Dry-run ClawHub publication
+        uses: tanaabased/actions/publish-clawhub@v1
+        with:
+          tarball: ${{ steps.pack.outputs.tarball-path }}
+          owner: {% fill the confirmed ClawHub publisher handle, e.g. tanaab. Use the same owner in both jobs and the live step. %}
+          dry-run: true
+{% endif %}
+# /model-template-partial

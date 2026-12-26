@@ -29,7 +29,7 @@ describe('utils/extract-relative-markdown-links', () => {
     ]);
   });
 
-  it('should check prose links around a Markdown starter containing its own fences', () => {
+  it('should check prose links around a MARKDOWN starter containing its own fences', () => {
     const markdown = [
       '[starter](./references/readme-example.md)',
       '````markdown',

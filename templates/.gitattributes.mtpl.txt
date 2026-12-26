@@ -1,0 +1,19 @@
+# model-template: .gitattributes.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+* text=auto
+{% if the project ships shell scripts %}
+*.sh text eol=lf
+{% endif %}
+{% if the project contains JavaScript %}
+*.js text eol=lf
+{% endif %}
+{% if the project contains TypeScript %}
+*.ts text eol=lf
+{% endif %}
+{% if other tracked files need explicit checkout or diff behavior %}
+{% fill one rule per pattern from the project's actual formats. Preserve
+existing exceptions, binary rules, filters and large file tracking.
+Keep more specific overrides after the patterns they override. %}
+{% endif %}

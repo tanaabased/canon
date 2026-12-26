@@ -1,0 +1,12 @@
+<!-- model-template-partial: skill-guide-links.md.mtpl.txt -->
+
+Show proposed document edits in the adoption offer. Check both documents after each successful adoption or explicit refresh, even for a current guide. Skip declines, previews, failed refreshes and ordinary use.
+
+1. From the guide directory up to the repository root, find the nearest `AGENTS.md` and `CONTRIBUTING.md` independently. Never bypass unreadable files. Create missing documents beside the project's `contributors/` directory. Start new or empty files with `# Agent instructions` or `# Contributing`, respectively.
+2. Read both documents. Follow the [agent section](./templates/agents-guides.md.mtpl.txt) and [contributor section](./templates/contributing-guides.md.mtpl.txt) instructions. Describe the task from the local guide. Resolve links relative to each document. Name the component in shared documents.
+3. Derive **Applies to** from this skill's **Search criteria** for the guide's full scope, otherwise its declared targets and guide scope. Exclude context-only resources. Make patterns and exclusions relative to the selected `CONTRIBUTING.md`, choosing exact paths when globs overreach. Describe non-file targets in plain language, such as “Commit messages” even for file-backed drafts.
+4. Use the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build revision for the contributor source comment. Never guess from a development version. If uncertain, retain the local link and report missing provenance.
+5. Match by resolved local path across headings. Update in place, reusing equivalent sections or inserting the filled section. Rename **Files** to **Applies to** in existing guide tables. Keep one entry per guide and one fallback per section. Preserve local instructions, other entries and file markers. Report conflicts without overwriting.
+6. Verify links and the agent instruction. Check descriptions or patterns against intended targets, nested exclusions and neighboring components. Correct misses or overreach and recheck. Leave matching content unchanged.
+
+<!-- /model-template-partial -->

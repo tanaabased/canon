@@ -1,0 +1,13 @@
+<!-- model-template-partial: skill-update-materials.md.mtpl.txt -->
+
+Use existing files without update prompts. On explicit request, confirm destinations using setup's scope and ownership. A marker or version alone cannot establish management.
+
+For supported starter edits, prefer native dependency commands. Otherwise render on a copy. Propose only necessary changes, preserve local choices, verify approved edits and retain repository ownership.
+
+Refresh only requested managed files. Skip starters and unmanaged files. If any check or render fails, or edits conflict, skip the file unchanged and explain why.
+
+1. Verify local and distributed copies carry `managed-by: tanaab/canon`, matching expected `source` and a `version`. Check the distribution against the installed version. Recover the recorded baseline.
+2. Compare baseline, local file and distribution in destination format. Use `$tanaab-render-model-template` to preview each template version with its own inputs and matching partials. Compare finished bodies only. Use finished files directly, even portable guides containing template examples.
+3. Merge compatible local edits. Skip unchanged files. Verify before recording the new version.
+
+<!-- /model-template-partial -->

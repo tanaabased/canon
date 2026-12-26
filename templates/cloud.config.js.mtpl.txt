@@ -1,0 +1,9 @@
+// model-template: cloud.config.js.mtpl.txt
+// model-template-partials: []
+// model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+export default {
+  skills: '{% fill the repository-relative glob for tracked skill manifests.
+Use skills/*/SKILL.md for Canon’s layout. Check which files match and
+preserve any other configured plugin settings on updates. %}',
+};

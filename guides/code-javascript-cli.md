@@ -1,0 +1,151 @@
+---
+standard: code
+owner: code
+tags: [code, cli, javascript, typescript, bun]
+status: needs-review
+---
+
+<!--
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Build a JavaScript or TypeScript CLI
+
+**STANDARD:** [Coding](../standards/coding.md)
+
+## Why
+
+A command can work from source and still fail after installation. Design the public interface and check the executable that users actually receive.
+
+## Before you start
+
+Identify the supported runtimes, callers, existing commands and shipped files. Reuse the project's tooling and [setup files](#inventory). Run only the commands needed for this change.
+
+```sh
+# should install missing system tools from the repository root
+brew bundle install --file=./Brewfile --no-upgrade
+
+# should restore the project's dependencies at the lockfile root
+bun install --frozen-lockfile
+
+# should add argument parsing when using the starter’s parser
+bun add yargs-parser
+
+# should add styling when using the starter’s colors
+bun add ansis
+
+# should add diagnostics when using a debug namespace
+bun add debug
+
+# should add type checking for a TYPESCRIPT CLI when missing
+bun add --dev typescript @types/bun
+
+# should add LEIA to a project that needs installed command scenarios
+bun add --dev @lando/leia@^2
+```
+
+## Steps
+
+1. Identify the public entrypoint, supported arguments, environment variables, streams and exit codes. Follow [Design command-line output](./code-cli-output.md) for help, colors, logging, version reporting, option precedence and machine-readable results.
+2. Reuse an existing command or adapt the [Bun starter](../templates/bun-cli.js). Keep only the options, environment variables, helpers and dependencies the command uses. For example, drop the sample `--item` flag and its list handling unless the command accepts repeated values.
+3. Set the command name, version fallback, defaults and runner. Match help to the parser and any debug namespace to the command. For TypeScript, type the parser, environment and runtime boundaries without changing behavior. In `package.json`, point `bin` at the executable consumers receive.
+4. Build for the declared runtime and [test the shipped command](#verification) outside the source tree.
+
+## Inventory
+
+Use the directory that owns the command unless another scope was requested. Reuse inherited settings. Root-only files belong at the repository root. Select only what this command needs.
+
+| Destination          | Template                                                       | When needed                                                                                         | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the root when the project uses Bun.                                                              | `starter` |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for CLI files.                   | `starter` |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when CLI files need explicit checkout or line-ending rules.         | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise show up in Git.             | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                          | `starter` |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                    | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                         | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on CLI files. Respect existing ESM and CommonJS boundaries.              | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.                | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for CLI files and lacks shared settings.                    | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the command needs type checking. Keep existing emit and declaration configs separate. | `starter` |
+
+## Rules
+
+### Entrypoints
+
+- Keep true CLI entrypoints in `bin/` when package metadata is in scope.
+- Keep JavaScript or TypeScript CLI entrypoints friendly to `bun build` when the built artifact is the real product surface.
+- Omit the hashbang and treat the file as an ordinary script when it does not expose normal CLI behavior.
+
+### Implementation
+
+- Put package CLI entrypoints in `bin/`, automation entrypoints in `scripts/`, orchestration in `lib/`, helpers in `utils/`, and flat tests in `test/` within the owning scope.
+- Retain Bun source shebangs and let the build emit the consumer runtime shebang and target.
+- Prefer static imports and avoid source-layout assumptions when the CLI is meant to ship as a `bun build` artifact.
+- Prefer TypeScript for new CLIs that span operating systems, expose multiple commands or need complex logic. Preserve the existing language unless a conversion is requested.
+- Bun can run a `.ts` entrypoint directly. Keep the declared JavaScript output contract for shipped builds.
+- Directly executed files need a shebang and the executable bit. Keep scripts without a shebang non-executable.
+- In Bun CLIs, prefer one shared styling mechanism for both semantic colors and branded colors so calling code only deals with style names, not raw ANSI escapes.
+
+### Version reporting
+
+For [release stamping](./code-cli-output.md#version-surface), prefer `let SCRIPT_VERSION;` in the entrypoint. If the build leaves it unset, use Git metadata or a fixed fallback for `--version`.
+
+Set the build target explicitly. Use Node for a typical npm executable or Bun when promised to consumers. The build must emit the matching shebang and executable permissions without changing the source.
+
+### Documentation
+
+- Change documentation when a reader needs it to install, configure, use, operate, or recover the product.
+- Treat `--help`, `--version`, displayed defaults, and maintained examples as the CLI's primary user-facing documentation.
+- Keep sparse inline comments around non-obvious parser behavior, option precedence, environment handling, build-artifact assumptions, or shell/runtime edge cases.
+- Do not duplicate the full CLI contract in prose when help output and examples already expose it clearly.
+
+### Testing
+
+Test parser decisions and option precedence in units. Use component tests for command wiring with injected services. Keep the existing runner for those checks.
+
+Use Leia to catch failures specific to the entrypoint, packaging or runtime. Run built executables outside the checkout under the declared consumer runtime. For Node, avoid Bun overrides that redirect the shebang. Cover distinct stdin, stream, help, exit status and file effects. Repeat installations or snapshot help only when those differences matter to callers.
+
+For [multiple commands](./code-cli-output.md#multiple-commands), check routing and option scope. Keep one observable flow per `examples/<scenario>/README.md`. Follow [Write a Leia scenario](./test-leia-scenario.md) for local setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Run machine-changing scenarios in isolated CI by default.
+
+### GitHub Actions
+
+For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Build the executable, put it on `PATH` and use `setup-bun` for the build and harness. Add `setup-node` for Node targets.
+
+## Examples
+
+### Repeatable options
+
+For a repeatable option, select the source before normalizing the values. With `TANAAB_ITEM=a,b tool --item c --item d` the effective list is `["c", "d"]`. For a parser that leaves an absent option undefined:
+
+```js
+const items = values.item ?? env.TANAAB_ITEM?.split(',') ?? [];
+```
+
+### Command checks
+
+Use the shipped command name and path in the scenario.
+
+```bash
+# should print help output
+my-cli --help | grep -F 'USAGE: my-cli'
+
+# should print a version string
+test -n "$(my-cli --version)"
+```
+
+## Verification
+
+- Build with Bun and run the project's type check for TypeScript. Verify the source uses `#!/usr/bin/env bun`, the built executable names the consumer runtime and the package’s `bin` works outside the checkout.
+- Try help, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and `SCRIPT_VERSION` against the [output conventions](./code-cli-output.md).
+- Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
+- When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
+
+For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.
+
+```sh
+# should check the selected scenario against the prepared executable
+bun run leia examples/command/README.md
+```

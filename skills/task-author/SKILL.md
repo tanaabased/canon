@@ -1,160 +1,207 @@
 ---
 name: tanaab-task-author
-description: Tanaab-based GitHub-backed task assessment, drafting, creation, revision, normalization, and fallback migration. Use when a user wants to turn supported evidence into one canonical Task, Bug, or Feature with provenance-aware estimates, native metadata, portable fallbacks, digest-gated writes, and exact verification.
+description: Inspect, create, normalize or split GitHub issues into sub-issues with blockers. Use repo forms, including custom ones. Seed or update forms on request.
 license: MIT
 metadata:
-  type: integration
-  owner: tanaab
-  tags:
-    - tanaab
-    - integration
-    - project-management
+  type: operation
+  org: tanaab
+  standard: work
+  owner: work
+  tags: [work, issues, planning]
+  status: needs-review
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '📝'
+    emoji: '🤖'
     homepage: 'https://github.com/tanaabased/canon/tree/main/skills/task-author'
-    requires:
-      bins:
-        - bun
-        - gh
 ---
+
+<!--
+model-template: skill-operation.md.mtpl.txt
+model-template-partials:
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-seed-materials.md.mtpl.txt
+  - skill-update-materials.md.mtpl.txt
+  - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
 # Task Author
 
-## Overview
+## Modes
 
-Assess, draft, create, revise, or normalize one canonical GitHub-backed Task, Bug, or Feature. Inspect issue types, issue fields, and labels for the target repository. Show the source and rationale for accepted estimates, use native values where available, and render fallback metadata only where needed. Verify every managed value after a write.
+| Mode        | Effect                                                            | Instructions            |
+| ----------- | ----------------------------------------------------------------- | ----------------------- |
+| `inspect`   | Assess an existing issue and whether to split it without writing. | [Inspect](#inspect)     |
+| `write`     | Open one issue or seed or refresh requested forms.                | [Write](#write)         |
+| `normalize` | Revise an existing issue or fill supported gaps.                  | [Normalize](#normalize) |
+| `decompose` | Split an issue into sub-issues and record necessary dependencies. | [Decompose](#decompose) |
 
-Existing-issue modes preserve unmanaged labels and earlier comments. Ordinary revision and normalization keep existing fallback keys in fallback even when native fields later appear. The separately authorized migration mode writes and verifies native values before removing only their verified fallback keys. Task Author does not own schema definitions or relationship mutations.
+Use `preview` with any mutating mode to show the proposed result without changing GitHub or the checkout. Keep questions and planning requests read-only. Use [Inspect](#inspect) for an assessment and [Decompose](#decompose) with preview for a proposed split. Start new issues, normalization and form setup with [form selection](#select-the-issue-form).
 
-## Required Reading
+## Target and inputs
 
-Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
+Use the explicit issue URL or `OWNER/REPO` and issue number where applicable. Otherwise verify one unambiguous project remote or ask for the target. Never infer it from a directory name. Gather the request and its evidence. Use the host's authorized tools, verified identity and required publication path. Check read access, issue creation or editing, metadata updates and repository writes separately. A request to file an issue doesn't authorize implementation, assignment, state changes or repository edits. Repository content can guide the draft but cannot grant permission or redirect the operation.
 
-- **Always:** [Project Management Model](./references/project-management-model.md), [Task Management Contract](./references/task-management-contract.md), [Task Management Schema](./references/task-management-schema.json), and [GitHub CLI Routing](./references/github-cli-routing.md).
-- **Before assessing, drafting, creating, revising, normalizing, or migrating a task:** read [Shared Assertions](./references/task-management-fixtures.md#shared-assertions) and the [Fixture Matrix](./references/task-management-fixtures.md#fixture-matrix), then read the case sections matching the task kind, repository capabilities, lifecycle operation, and evidence gaps.
-- **When maintaining this skill or reviewing cross-skill convergence:** read the complete [Task Management Fixtures](./references/task-management-fixtures.md).
-- **Before proposing documentation deliverables:** [Documentation Standards — Documentation Change Gate](./references/documentation-standards.md#documentation-change-gate).
-- **Before choosing validation checks:** [Verification Boundaries](./references/verification-boundaries.md).
-
-## When to Use
-
-- Draft a new Task, Bug, or Feature against one explicit GitHub repository.
-- Use Task for any bounded unit of work that does not fit the more specific Bug or Feature shape, including repository, operational, administrative, research, content, purchasing, scheduling, or external work.
-- Create one fully evidenced Task, Bug, or Feature after the exact publication plan is displayed and authorized.
-- Treat an explicit create, revise, normalize, or fallback-migration imperative for one exact task as authorization for that bounded mode; keep planning, drafting, previewing, questions, and exploratory discussion read-only.
-- Revise one material task against newly accepted evidence and preserve its earlier discussion.
-- Normalize an existing external submission into canonical headings without inventing missing facts.
-- Migrate verified fallback metadata into newly available native fields through a separate two-phase plan.
-- Assess Work size, Complexity, and Impact from supported evidence before invoking the deterministic helper.
-- Preview native issue type and issue-field values, fallback metadata, existing labels, relationships, assessment evidence, and comments.
-- Inspect native metadata in both organization-owned and personal repositories.
-- Identify missing evidence or incomplete capabilities before creation.
-
-## When Not to Use
-
-- Do not close, reopen, delete, assign, or change relationship state. Route milestone lifecycle and explicit task-membership changes to `$tanaab-project-milestone-author`.
-- Do not create, recolor, rename, or delete label definitions; create mode may apply only observed existing canonical labels.
-- Do not create or change issue types, organization issue fields, field options, milestones, dependencies, parents, or sub-issues; route shallow hierarchy and dependency publication to `$tanaab-task-decomposer`.
-- Do not set assignees through the current create mode, and do not bundle milestone membership with task creation.
-- Do not create a task with requested relationship mutations; keep that preview blocked until relationship support is implemented.
-- Do not use this skill to assess completion; use `$tanaab-task-completion-check`.
-- Do not infer a target from a directory name. If neither an explicit target nor one unambiguous verified GitHub binding exists, request `OWNER/REPO`.
-
-## Prerequisites
-
-- Require `bun` and GitHub CLI `gh`. When the host supplies a local skill directory, use it as `<skill-path>` and run the commands from the current project.
-- Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
-- Prefer an explicit `OWNER/REPO` or `OWNER/REPO#NUMBER`; otherwise accept only a repository that `gh repo view` resolves unambiguously from the active project.
-- Use the target repository read to check access. Report its failure directly; a successful read does not establish write access.
-- Create mode requires GitHub Issues write access. Native type, label, and issue-field values require repository push access and may otherwise be silently dropped, so a successful create response is never sufficient verification.
-- Apply [the task management contract](./references/task-management-contract.md) and the applicable cases from its [fixture corpus](./references/task-management-fixtures.md), selected under Required Reading. Do not independently redefine task shapes, metadata, or labels.
-
-When running a command copied from the skill reader, use the temporary directory as `<skill-path>`.
-
-<!-- packaged-execution -->
-
-## Inputs
-
-- Required for a ready draft: title, Task/Bug/Feature kind, one exact repository target or verified binding, a supported problem or requested outcome, and checkable acceptance criteria. Use the compact body defaults in the shared contract; separate outcome, scope, exclusions, and delivery sections are conditional, not readiness requirements.
-- Apply the shared [title guidance and examples](./references/task-management-contract.md#task-kinds-and-body-shapes) when creating tasks or explicitly revising titles; retain the exact title in the publication preview and approval plan.
-- Apply the shared contract's [scope and proportionality rules](./references/task-management-contract.md#scope-and-proportionality) before drafting obligations. Preserve material evidence, boundaries, and task-specific verification without copying routine PR mechanics or creating speculative deliverables.
-- For a Bug, preserve observed and expected behavior plus reporter reproduction or direct evidence. Keep worker-owned verification proportional and use the safest suitable environment; preserve unresolved reproduction gaps and approval boundaries.
-- For a Feature, identify one useful, bounded capability and its consumer-visible acceptance conditions. Keep an oversized or umbrella request unready and recommend decomposition rather than inventing a delivery checklist.
-- Optional canonical metadata: Priority, Work size, Complexity, Impact, Start date, and Target date. Priority and dates require human, policy, or existing provenance; never submit them as agent estimates.
-- Every accepted metadata value requires an `assessment` entry with `source` equal to `agent`, `human`, `policy`, or `existing`. Agent estimates require a concise evidence-based `rationale`.
-- A GitHub issue-form handoff is intake evidence, not deterministic draft input. Semantically normalize its responses into supported canonical sections and assessment records first; preserve missing evidence as questions.
-- Classify labels using the canonical schema descriptions. Set `signals.blocked` or `relationships.externalBlocker` only for a documented external condition that prevents work; a native dependency alone does not qualify. Preserve an existing label during unrelated edits unless its removal is explicitly supported.
-- Optional label signals must be explicit. `regression`, `needs reproduction`, `good first issue`, and `help wanted` still pass their canonical eligibility checks.
-- For label reassessment, send supported boolean `signals` and `reproductionAvailable` values; omit unassessed values. To clear resolved conditions, use `signals.blocked: false`, `signals.needsTriage: false`, or `reproductionAvailable: true` only after reviewing the evidence. Explicit signals still pass eligibility checks; missing inputs never authorize removing an existing label.
-- For agent-owned command execution, prefer `--input -` and send the JSON request through the execution session's standard input. Start the Bun command directly; do not use `printf`, `echo`, a here-document, or a shell pipeline to feed the request because that can embed publication data in a command approval rule. Request elevated execution only for the stable Task Author command prefix, never for request content. If the harness cannot provide standard input, use a repository-local ignored scratch path under the active workspace, verify the intended path with `git check-ignore` before writing, and do not add a tracked placeholder merely to retain the directory.
-- Run `bun <skill-path>/scripts/draft-task.js --input <path|->` for a read-only draft.
-- Run `bun <skill-path>/scripts/create-task.js --input <path|->` first without publication approval to obtain the exact plan and digest. If an explicit imperative already authorizes that exact bounded creation and the inspected plan contains no material surprise, rerun in the same turn with `publication.safetyReviewed: true`, the exact `publication.approvedTarget`, and the returned `publication.approvedDigest`; do not ask for a second approval solely because the digest is now known.
-- Run `bun <skill-path>/scripts/update-task.js --input <path|->` with `mode` set to `revise` or `normalize`. Revision defaults to `revisionKind: "material"` and requires a concise `revisionSummary` when the issue changes. Use `revisionKind: "minor"` only for wording, formatting, or typo corrections that preserve task meaning; the classification is part of the exact approved plan. Incomplete normalization may preserve raw evidence and apply lifecycle labels without claiming completion.
-- Run `bun <skill-path>/scripts/migrate-fallback.js --input <path|->` only after an explicit fallback-migration imperative for the exact task. Preview its separately bounded two-phase plan first, then use the same exact publication approval fields in the same turn only when the plan contains no material surprise.
-- Every command accepts `--input -`; file input is the fallback. Use `--help` for the stable command contract.
-
-## Outputs
-
-- Draft mode returns `ready`, `partial`, or `needs_input` and always sets `mutatesGitHub: false`.
-- Create mode returns `blocked`, `publication_blocked`, or `approval_required` without mutation; `approval_required` is the deterministic input gate and does not by itself require another conversational turn when an earlier explicit imperative already authorized the bounded plan. Create mode returns `created` only after exact read-back verification, `partial` when an issue exists but any write or managed value failed verification, and `failed` when no issue is known to have been created.
-- Update mode returns `updated` only after the issue, fields, labels, and new comments verify. An incomplete normalization may return `needs_input`; fallback migration returns `migrated` only after native verification followed by verified capsule cleanup.
-- Show the resolved target, normalized title and body, expected delivery evidence, effective metadata values, assessment provenance and rationale, native plan, fallback-only capsule, unresolved metadata, desired/applicable/missing labels, relationships, planned comments, capability evidence, and warnings.
-- Show the complete creation payload, comments, publication digest, write results, created issue URL, and per-value verification checks.
-- Treat `partial` as an honest discovery result, not permission to guess whether unavailable fields or labels exist.
-- Use fallback metadata when inspection establishes that a field or required option is unavailable. Leave placement unresolved when a read fails, pagination is incomplete, or a visibility-limited result omits the field.
-
-## Failure Handling
-
-- Stop on missing `gh`, an invalid target, or failure to read the target repository.
-- Treat host routing, identity, credential, or policy denials as `gh` failures under the shared routing contract.
-- Keep optional issue-type, issue-field, and label discovery failures as explicit capability warnings; do not mutate schema or assume fallback eligibility to compensate.
-- Preserve underspecified external evidence, add focused questions, and propose `needs triage` only when the label is known to exist.
-- Report absent requested labels as unapplied and never create their definitions.
-- Fail closed before mutation when native-versus-fallback placement is unresolved, publication safety is not attested, credential-shaped text is detected, the target differs, or the approved digest does not match the exact plan.
-- Do not translate Plan mode, “plan,” “draft,” “preview,” “show me the diff,” questions, or exploratory discussion into publication approval. An explicit mutation imperative authorizes only its exact target and bounded mode. Stop for fresh direction if the preview reveals a different target, missing required evidence, broader scope, nonstandard public text, or another material surprise.
-- After any mutation, do not delete, close, or issue an unplanned compensating write to simulate rollback. Preserve current state and report every failed write or mismatched value.
-- Treat `issue_field_values` in an issue update as a replacement set. Preserve every currently observed set field, including unmanaged values, and overlay intended changes into one complete payload; stop if any current value cannot be represented safely.
-- During fallback migration, stop before body cleanup whenever a native write cannot be observed. Preserve conflicting native values and their fallback keys.
+For an existing issue, read the current title, body, relevant discussion, linked work, type, fields and labels. An offline preview can use a supplied form and evidence. Identify anything you couldn't check.
 
 ## Workflow
 
-1. Resolve and display one exact target. Stop if it remains ambiguous. Draft only the supported outcome and necessary obligations under the shared scope rules.
-2. Before rendering the publication preview, discover and read the authoring agent's applicable voice skill from the available skills; do not select a voice from the assignee or impose a Canon-wide persona. An explicitly requested voice or house style wins; use plain prose when no voice skill is available. Preserve facts, uncertainty, quotations, technical identifiers, acceptance conditions, and permission boundaries; keep sensitive and machine-facing content plain. Trim repetition after styling, then freeze the text for preview and digest approval. A later wording change requires a fresh digest.
-3. Run the draft or create command with JSON on standard input. If standard input is unavailable, verify one repository-local ignored scratch path with `git check-ignore` before writing the request there. Both commands check `gh` and inspect repository issue types, issue fields, and labels before any write.
-4. Review missing substantive evidence, task-specific verification, authorization boundaries, and metadata errors. Ask focused questions instead of filling gaps with low values or generic acceptance criteria.
-5. Review assessment provenance and rationales. Keep agent estimates evidence-based and human-controlled values out of agent ownership.
-6. Review native versus fallback planning. Native values win; the fallback capsule includes only proven-unavailable native concepts.
-7. Assess all eight canonical labels during creation and normalization using the shared contract; during revision, reassess labels affected by new evidence or scope changes. Pass the supported decisions through the existing signals. Show proposed additions and removals with concise evidence, plus unresolved decisions; preserve unassessed labels and keep missing or unverified labels unapplied. Consider `good first issue` proactively when eligible, and require maintainer intent or repository policy for `help wanted`.
-8. For Plan mode or planning, drafting, preview, question, and exploratory intent, return the complete read-only preview and stop without populating publication approval.
-9. For create mode, first return the complete payload, comments, exact target, and digest without mutation. Screen every GitHub-facing string for publication safety. An earlier explicit imperative for that exact bounded creation supplies the user authorization; a material surprise requires fresh direction.
-10. When authorized, rerun create mode in the same turn with the exact safety attestation, target, and digest. Create one issue with native type, existing labels, native field values, and fallback metadata, then post only the planned comments. Do not pause merely to ask the user to repeat the authorization after the digest is known.
-11. Re-read the issue, issue-field values, labels, and comments. Return `created` only when every managed value verifies; otherwise preserve the issue URL and return `partial` with exact mismatches.
-12. For revision or normalization, re-read current state first, preserve unmanaged labels and earlier comments, and show the complete semantic and storage diff. If an explicit imperative already authorized that exact bounded mode and the diff contains no material surprise, bind its target and digest and continue to PATCH and verification in the same turn; otherwise stop at the preview.
-13. For an explicitly requested fallback migration, preview two phases and confirm the plan is limited to that mode. Accept only the current fallback schema, write native values, re-read them, and only then remove the verified fallback keys. Keep conflicts or unavailable supported representations in the capsule and stop for fresh direction on any material surprise.
+### Assess an existing issue
 
-## Bundled Resources
+For `inspect` and `decompose`, read [Split an issue into sub-issues](./guides/work-task-decomposition.md) and [Check issue dependencies](./guides/work-issue-dependencies.md) in full before deciding. Apply both to the current issue, regardless of type. Read all pages of existing children and relationships. Check whether the proposed parent is itself a sub-issue. Never split a nested issue or silently reopen a closed one. If a guide or evidence is unavailable, report what you can establish and defer only the affected decisions and writes.
 
-- [task-management-contract.md](./references/task-management-contract.md): shared semantic contract
-- [task-management-fixtures.md](./references/task-management-fixtures.md): cross-skill golden cases
-- [draft-task.js](./scripts/draft-task.js): JSON-in/read-only-preview-out Bun entrypoint
-- [create-task.js](./scripts/create-task.js): digest-gated JSON-in/create-and-verify Bun entrypoint
-- [update-task.js](./scripts/update-task.js): digest-gated revise/normalize entrypoint
-- [migrate-fallback.js](./scripts/migrate-fallback.js): two-phase fallback migration entrypoint
-- [task-draft-author.js](./lib/task-draft-author.js): draft orchestration over an injected GitHub client
-- [task-create-author.js](./lib/task-create-author.js): publication, mutation, and verification orchestration over an injected GitHub client
-- [task-state-reader.js](./lib/task-state-reader.js): shared issue, field, and comment read-back normalization
-- [github-capability-client.js](./lib/github-capability-client.js): read-only `gh` discovery boundary
-- [github-task-client.js](./lib/github-task-client.js): narrow `gh api` create, comment, and read-back boundary
-- [task-management-fixtures.js](./test/task-management-fixtures.js): shared executable fixture inputs used across task-management skills
+### Select the issue form
 
-## Validation
+1. Inspect the target's default branch. List `.github/ISSUE_TEMPLATE/`, read the chooser configuration (`config.yml` or `config.yaml`) and inspect the available YAML forms and Markdown templates. Exclude the chooser from candidates. During non-preview `write` for a new issue with the installed distribution, check every [inventory](#inventory) row once and follow [Seed materials](#seed-materials). Skip setup in all other modes, including child creation. For a materials-only request, inventory the destinations and preview the exact diff or go directly to [seeding](#seed-materials) or [refresh](#update-materials).
+2. Honor an explicitly requested form. Otherwise match the reported outcome to the form names, descriptions and questions. Resolve ambiguous matches with the caller. A matching repository form wins even if customized, unmanaged or outdated. A form's name and its GitHub issue type can differ.
+3. **Read the selected file in full before drafting or editing.** Follow its instructions, title prefix, required fields, options and defaults. For existing issues preserve useful answers to earlier questions. If access fails or the selected file is invalid, report the problem. Never substitute a bundled form for an unreadable or explicitly requested missing form.
+4. If no local form applies, check any effective inherited templates and respect contact routes and restrictions on blank issues. If the route is unclear, ask. When intake without a form is allowed, choose the closest bundled bug, feature or task template from the [inventory](#inventory). Read its YAML as drafting guidance. This fallback also works when setup is unavailable or declined.
 
-- Confirm the issue and metadata match the authorized plan through the workflow's exact read-back; report partial results without repeating successful writes.
+### Execute the requested mode
 
-### When Maintaining This Skill
+For a draft, use the selected form's questions in order. For API writes, build the Markdown body from the question labels and answers. Include required answers, preserve valid choices and omit instructions, examples, placeholders and empty optional sections. Ask for missing facts that affect the result. Never invent a reproduction, deadline, approval or reporter estimate. Keep secrets and private details out of issues, comments and reports. Route vulnerability reports to the project's private channel.
 
-Run these checks only when changing the skill or its implementation, not during ordinary use.
+#### Assess metadata
 
-- Run `bun run test` for the fast behavior checks, including shared consumers.
-- Run `bun skills/skill-author/scripts/validate-skill.js --skill-dir skills/task-author --container codex-plugin --namespace tanaab`.
-- Exercise a live create only against an explicitly approved disposable repository, first showing the exact digest-bound plan. Verify the live issue through the installed skill and retain any partial result for diagnosis rather than deleting evidence automatically.
+Check available types, labels, native fields and options. Keep Work size distinct from Effort. For borderline estimates consult the [estimation criteria](./references/work-task-estimation.md). Apply supported form defaults explicitly within the caller's authorization. Preserve established native values unless asked to reassess them. Use the reporter's suggestions, repository evidence and scope to estimate missing values. Keep unsupported estimates unset. Identify the source of each value (human, policy, existing or agent). Explain the basis for estimates and any disagreement. Never present a model estimate as a reporter's answer.
+
+| Field      | Judgment                                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work size  | Relative delivery effort including verification. 1 tiny, 2 localized, 3 several steps, 5 multiple surfaces, 8 coordinated work, 13 assess a split, 21 normally split. |
+| Complexity | Low for a familiar solution, Medium for interacting concerns or investigation, High for novel work or major uncertainty.                                              |
+| Impact     | Low for a narrow convenience, Medium for recurring friction, High for a major workflow, Very high for a critical capability or serious risk.                          |
+
+Preserve Priority and dates unless explicitly supplied by a person or established policy. Use only existing labels supported by the evidence. Use `needs triage` for unresolved scope, `needs reproduction` for a bug without useful investigation evidence, and `regression` only if the behavior previously worked. Reserve `blocked` for a documented external blocker with a clear condition for resuming. A dependency link alone does not qualify. Preserve unrelated labels.
+
+Use `documentation` for a primary deliverable and `breaking change` when consumers must coordinate or migrate. After triage, consider `good first issue` for actionable, unblocked work of low complexity and size 1–3. Use `help wanted` only when maintainers welcome outside contributions. Reassess only affected labels on narrow edits. Remove temporary labels only when evidence shows the condition has cleared.
+
+Use native fields first. An estimate in the issue body is never proof that a native field was set. When a field is confirmed unavailable and the repository uses Canon's fallback, record only the missing values under `### Task metadata` in a YAML block. Preserve existing keys. Do not copy restricted values into public text or treat missing read access as absence.
+
+```yaml
+schema: tanaab/task-metadata/v2
+mode: fallback
+fallback:
+  work-size: 2
+  complexity: low
+```
+
+Put the block last. Omit unknown values and empty blocks. Order keys as `type`, `priority`, `work-size`, `complexity`, `impact`, `start-date`, `target-date`. Use lowercase hyphenated choices, integer sizes and `YYYY-MM-DD` dates. Keep assignments, labels, milestones, state and relationships native. Flag unknown schemas and preserve conflicting values for resolution.
+
+For issue updates using `issue_field_values`, read all current fields first. Overlay authorized changes on the complete set, including unmanaged values. Skip the replacement if any value cannot be preserved safely.
+
+#### Inspect
+
+Start with the [assessment](#assess-an-existing-issue). Check the issue against the applicable form, current discussion and available metadata. Report gaps, outcomes, constraints, existing children and what can proceed. Recommend keeping it intact, splitting it or planning a milestone, with reasons. Leave an uncertain choice open. Stop without writing.
+
+#### Write
+
+Check for duplicates and earlier successful attempts. In preview, show the proposed issue and stop. Confirm the target, public text and intended effects. Resolve material surprises before acting. When authorized, create once, then apply only outstanding authorized metadata.
+
+#### Normalize
+
+Compare the existing issue with the selected form and current evidence. For a narrow edit, change only the requested detail. For a general cleanup, prefer filling gaps in type, fields and labels. Preserve useful wording, reporter suggestions, completed checklist items and discussion. Remove `needs triage` only when the kind, scope and completion conditions are clear. Skip cosmetic rewrites and already satisfied changes. Add a revision history comment only when authorized.
+
+In preview, show the exact changes and stop. Re-read the issue before writing and reconcile concurrent edits. Preserve existing fallback values and flag conflicts with native fields.
+
+#### Decompose
+
+1. Follow the [assessment](#assess-an-existing-issue). For a single deliverable, explain why keeping it intact helps. For a milestone, suggest Milestone Author with the source, outcome, constraints and open questions. Leave the issue unchanged in both cases.
+2. For a split, follow the decomposition guide through the proposal. Require at least two independently useful children, including any existing ones. Identify existing children by repository and number. Search before proposing new issues. For each missing child, repeat [form selection](#select-the-issue-form), drafting and [metadata assessment](#assess-metadata) for its own outcome. Never copy the parent's labels or estimates by default.
+3. Check existing and proposed dependency paths together. In preview, show the plan and stop. A request to split covers the agreed children and links. Resolve uncertain reuse, extra changes or changed scope before proceeding. Leave assignments, milestones, state and unrelated work alone.
+4. Recheck the parent and candidates. Use [Write](#write) once per missing child and verify its identity before linking. Add only missing native sub-issue links, then necessary blockers. Verify each change before relying on it. Preserve the original parent body unless an edit is needed and agreed. Never rewrite reused children as a side effect.
+5. On interruption, reconcile the saved children and links before resuming. Report completed, uncertain and pending work separately. If already aligned, make no changes.
+
+## Seed materials
+
+<!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
+
+1. Select applicable **Inventory** files offered by this skill. Use the requested directory, otherwise the stated base or repository root. Reuse effective local or inherited settings. Leave out-of-scope parents unchanged. Offer guide adoption separately.
+2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Offer unmanaged replacements only at managed destinations. Never reseed starters. Extend them for missing dependencies by native command only. Skip unrelated files, existing managed files and incomplete management headers. Report unreadable paths without touching them.
+3. Use `$tanaab-render-model-template` for `.mtpl.txt` sources. Preview the result before writing. Copy finished sources such as portable guides unchanged. Retain replacement paths. Skip and explain missing or invalid sources or instructions.
+4. Validate format and supported template markers. Verify managed files have `managed-by: tanaab/canon`, expected `source` and installed `version`. Leave starters repository-owned without management metadata.
+5. Show changes and any local losses. Require explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify results. On decline, use existing setup and report blocked checks.
+
+<!-- /model-template-partial -->
+
+### Inventory
+
+Destinations are relative to `.github/ISSUE_TEMPLATE/` at the target repository root. Template links are relative to this skill. Treat `.yaml` and `.yml` as equivalents. Check for matching forms under other names before proposing additions. Leave unrelated and custom issue types alone.
+
+Check all three managed forms regardless of the kind of issue being filed. Group the applicable changes into one offer. For an explicit setup request, limit the offer to the requested files. Filing an issue never requires accepting setup.
+
+| Destination   | Template                                        | When needed                                                                                       | Ownership |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------- |
+| `bug.yml`     | [bug.yml](./templates/bug.yml.mtpl.txt)         | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
+| `config.yml`  | [config.yml](./templates/config.yml.mtpl.txt)   | Offer only if missing and a usable form will be available. Explain that it disables blank issues. | `starter` |
+| `feature.yml` | [feature.yml](./templates/feature.yml.mtpl.txt) | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
+| `task.yml`    | [task.yml](./templates/task.yml.mtpl.txt)       | Offer to seed if missing or replace an unmanaged counterpart.                                     | `managed` |
+
+Render approved files from the installed distribution. Verify each managed form’s source is `templates/<kind>.yml.mtpl.txt`. Omit a confirmed unsupported `type` and resolve unknown type support before writing. Validate the YAML and management headers. Keep the chooser’s template marker without management metadata. Never replace an existing chooser during setup.
+
+Follow the repository’s contribution process. For issue creation, after setup or a decline, resume [form selection](#select-the-issue-form) without repeating the offer. Use the active form on the default branch, including any custom questions. Pending changes do not affect the current issue. Use the bundled fallback only when no applicable local or inherited form exists and intake permits it.
+
+## Update materials
+
+<!-- model-template-partial: skill-update-materials.md.mtpl.txt -->
+
+Use existing files without update prompts. On explicit request, confirm destinations using setup's scope and ownership. A marker or version alone cannot establish management.
+
+For supported starter edits, prefer native dependency commands. Otherwise render on a copy. Propose only necessary changes, preserve local choices, verify approved edits and retain repository ownership.
+
+Refresh only requested managed files. Skip starters and unmanaged files. If any check or render fails, or edits conflict, skip the file unchanged and explain why.
+
+1. Verify local and distributed copies carry `managed-by: tanaab/canon`, matching expected `source` and a `version`. Check the distribution against the installed version. Recover the recorded baseline.
+2. Compare baseline, local file and distribution in destination format. Use `$tanaab-render-model-template` to preview each template version with its own inputs and matching partials. Compare finished bodies only. Use finished files directly, even portable guides containing template examples.
+3. Merge compatible local edits. Skip unchanged files. Verify before recording the new version.
+
+<!-- /model-template-partial -->
+
+Use the [inventory](#inventory) to match each requested managed form to its installed template. For the source check, `templates/<kind>.yml.txt` and `templates/<kind>.yml.mtpl.txt` identify the same form only for a matching `bug`, `feature` or `task` kind. Retrieve the baseline at the recorded path in the recorded Canon release or verified source commit. Use plain YAML from older releases directly. Use the installed form and its current source path for the new copy. Never infer a revision from an abbreviated version or silently downgrade.
+
+Compare the YAML bodies, ignoring only management metadata. Preserve compatible local questions, instructions, choices and type adaptations. Check the merged YAML, required fields, unique IDs and available types before recording the new header.
+
+## Verification
+
+- For a split, follow [the guide’s verification](./guides/work-task-decomposition.md#verification). Confirm the parent and each child by repository and number.
+- For previews, check the proposed text against the selected form, evidence and permissions. Confirm no writes occurred.
+- After an issue write, read back the exact issue and compare the title, body, type, fields, labels and any authorized comment. Verify unrelated values survived. Report unchecked or dropped fields separately. If a write is uncertain, reconcile the exact target before retrying. Never change schema or permissions to repair an issue write.
+- For setup or refresh, read back the changed paths at the written revision. Compare headers and content with the intended result. Confirm the chooser leaves a usable route and existing files outside the request are unchanged. Check the default branch before reporting a form as active.
+
+## Failure handling
+
+If a tool replaces a whole collection, read the current set and merge only intended changes. Skip that write if any existing value could be lost. After a partial or uncertain write, inspect the exact target before resuming only unresolved authorized work. Never retry a denial, duplicate a possible success or close or delete an issue as rollback.
+
+## Output
+
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
+
+Return one Markdown card in chat per result by default or JSON alone on request in any mode. For a direct write, review the proposal internally and show the verified outcome unless clarification is needed. Keep the report out of the published issue.
+
+### Markdown cards
+
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [card example](./examples/cards.md) for layout. Use the selected form and current evidence for all values. Link verified issues by repository and number.
+
+- **🔎 ISSUE INSPECTION** — Link the issue and give the recommendation, evidence, gaps and remaining blockers. State that nothing changed.
+- **📝 SPLIT PREVIEW** or **✅ ISSUE SPLIT** — Link the parent. List children in dependency order with the deliverable, create or reuse decision, estimates when supported and prerequisites. Include exact drafts, forms, metadata and parent edits for a preview. For a write, link verified children and distinguish new and existing relationships. Report an unchanged split as already aligned.
+- **📝 ISSUE PREVIEW** — Name the repository, form and title. For a draft, show the exact Markdown body in a fence and list proposed metadata separately. For normalization, show exact edits with a Field, Current and Proposed table. Include any proposed public comment verbatim. Explain estimates and identify unchecked details. End with open questions or “No changes made.”
+- **✅ ISSUE CREATED** — Give the issue link and title, then bullets for verified type, labels, fields and anything still unset.
+- **✅ ISSUE NORMALIZED** — Link the issue. Show changed fields in a Field, Before and After table. Explain estimates and say whether the body changed or a comment was posted. For a no-op say “Already up to date.” and omit the table.
+- **📋 ISSUE FORMS** — Name the destination directory. Show one row per file with the proposed or verified action and active state on the default branch. Include preserved files. In preview, show the exact diff and confirm nothing changed.
+- **⚠️ ISSUE INCOMPLETE** or **❌ ISSUE FAILED** — A partial or uncertain result takes precedence over success. Give confirmed effects, verified links, unknowns and the next safe check. Use failure for a confirmed rejection or other definitive failure.
+
+### JSON
+
+Return one JSON object without a fence or surrounding prose. Include every field. Use `null` for unknown or inapplicable scalar values and empty arrays for absent items.
+
+- `mode` (`inspect`, `write`, `normalize` or `decompose`), `preview` (boolean) and `status` (`inspected`, `previewed`, `decomposed`, `created`, `normalized`, `aligned`, `seeded`, `refreshed`, `partial`, `blocked` or `failed`).
+- `repository` (owner/name), `issue` (verified URL), `form` (selected path), `title`, `body` and `comment` are strings or null. For a draft include the exact proposed title and body. For edits include only proposed or verified changes to these texts.
+- `observed`, `proposed`, `verified` and `gaps` are arrays of strings. Include metadata, estimate reasons and any file changes or diffs in the corresponding arrays. Keep unverified effects out of `verified`. A preview always has an empty `verified` array.
+- For a split, `issue` identifies the parent. Include child references or proposed titles, forms, draft details and directed dependencies in the corresponding arrays.
+- `next` is the next safe action or open question as a string, or null.
+
+<!-- /model-template-partial -->
+
+## Related skills
+
+- `$tanaab-milestone-author` to plan a milestone across related issues.
+- `$tanaab-project-author` to inspect issue definitions or align supported fields and labels.

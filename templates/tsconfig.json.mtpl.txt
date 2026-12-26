@@ -1,0 +1,40 @@
+{
+{% if the project extends a shared configuration %}
+  "extends": "{% fill the existing base configuration path or package %}",
+{% endif %}
+{% if the project limits this check to specific sources or tests %}
+  "include": {% fill the JSON array of owned paths and globs. Include owned Vue components with a glob such as "src/**/*.vue" when checking Vue. Respect separate build, script and test configurations. %},
+{% endif %}
+{% if the project needs explicit exclusions %}
+  "exclude": {% fill a JSON array of generated directories and other exclusions. Keep all intended sources and tests covered. %},
+{% endif %}
+  "compilerOptions": {
+    "lib": {% fill the JSON library array for the target, such as ["ESNext"] for Bun. Include DOM libraries for browser code. %},
+    "target": "{% fill the supported runtime target, normally ESNext for Bun %}",
+    "module": "{% fill Preserve for Bun or the module setting paired with the project's runtime resolution %}",
+    "moduleResolution": "{% fill bundler for Bun or the matching resolution strategy, such as NodeNext for a NodeNext project %}",
+    "moduleDetection": "force",
+{% if the check includes JavaScript %}
+    "allowJs": true,
+{% endif %}
+{% if the project explicitly type-checks included JavaScript %}
+    "checkJs": true,
+{% endif %}
+    "types": {% fill a JSON array of installed global declarations. Use bun or node for the actual host, add mocha only for tests using its globals and preserve other needed types. Use [] when none are needed. %},
+{% if the project imports TypeScript files by their native extensions %}
+    "allowImportingTsExtensions": true,
+{% endif %}
+{% if the project needs other compiler options %}
+    {% fill remaining JSON members for applicable settings such as paths,
+JSX and framework support, separated by commas with no trailing comma.
+Preserve local choices. Use a separate build config for emitting files. %},
+{% endif %}
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true
+  }
+}

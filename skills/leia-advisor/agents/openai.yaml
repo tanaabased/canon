@@ -1,0 +1,10 @@
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+interface:
+  display_name: 'Leia Advisor'
+  short_description: 'Turn Markdown examples into installed product tests.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-leia-advisor to review examples/install/README.md. Would it catch a missing executable in the package?'

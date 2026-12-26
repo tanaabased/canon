@@ -1,0 +1,50 @@
+# model-template: .gitignore.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+.DS_Store
+._*
+.*.swp
+*.log
+.temp/
+{% if the project uses local environment files %}
+
+.env
+.env.*
+!.env.example
+{% endif %}
+{% if the project installs JavaScript dependencies %}
+
+node_modules/
+{% endif %}
+{% if the project packs npm tarballs %}
+*.tgz
+{% endif %}
+{% if TypeScript produces incremental build state %}
+*.tsbuildinfo
+{% endif %}
+{% if ESLint writes a local cache %}
+.eslintcache
+{% endif %}
+{% if tests generate coverage reports %}
+
+coverage/
+*.lcov
+.nyc_output/
+{% endif %}
+{% if dist is generated locally and no dist deliverables belong in Git %}
+
+dist/
+{% endif %}
+{% if the project builds a VitePress site %}
+
+.vitepress/cache/
+.vitepress/dist/
+{% endif %}
+{% if the project has additional exclusions or exceptions %}
+
+{% fill preserve local comments, patterns, ordering and negations.
+Add only confirmed generated or private paths. Keep lockfiles, fixtures,
+distributed assets and example configuration trackable. Verify sensitive
+paths and exceptions with git check-ignore before applying changes. %}
+{% endif %}

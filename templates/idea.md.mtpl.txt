@@ -1,0 +1,38 @@
+---
+author: {% fill the original proposer's verified GitHub username without @, or null for an unattributed legacy idea %}
+created: {% fill the original proposal date in YYYY-MM-DD, or null if unknown %}
+updated: {% fill the date of the last substantive change in YYYY-MM-DD, initially the creation date %}
+impact: {% fill high for immediate priorities, medium by default or low for longer-term exploration %}
+{% if the idea has one clear primary standard %}
+standard: {% fill the existing standard's front matter id %}
+{% endif %}
+tags: {% fill a nonempty YAML list of distinct kebab-case topics, usually two to five. Reuse relevant tags from standards and other ideas. %}
+---
+
+<!--
+model-template: idea.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill a short title that distinguishes this proposal from similar ideas %}
+
+**{% fill 🔥 High, 🟡 Medium or 🌱 Low to match impact %} impact** · By `{% fill author from above or unknown %}` · Created {% fill created from above or unknown %} · Updated {% fill updated from above or unknown %}
+
+## Problem
+
+{% fill who runs into the problem, what happens and why it matters %}
+
+## Proposal
+
+{% fill the smallest useful approach, preserving any evidence, examples, alternatives and constraints that affect the decision. Use subheadings when they help. %}
+
+## Deliverable
+
+{% fill the concrete result someone could inspect or try and what it would tell them. Link an existing task here if the work has been taken up. %}
+{% if an unresolved decision could change whether or how to proceed %}
+
+## Open questions
+
+{% fill the questions that still matter and what would resolve them %}
+{% endif %}

@@ -5,9 +5,9 @@ import path from 'node:path';
 import { collectPluginInfo } from '../../../lib/plugin-info.js' with { type: 'macro' };
 
 const args = process.argv.slice(2);
-const usage = 'Usage: bun plugin-info.js';
+const usage = 'USAGE: bun plugin-info.js';
 if (args.length === 1 && args[0] === '--help') {
-  process.stdout.write(`${usage}\nPrint the Canon package identity and shipped skills as JSON.\n`);
+  process.stdout.write(`${usage}\nprint the CANON package identity and shipped skills as JSON.\n`);
   process.exit(0);
 }
 if (args.length) throw new Error(usage);

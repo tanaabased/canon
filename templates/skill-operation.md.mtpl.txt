@@ -1,0 +1,177 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a single-line YAML string under 160 characters. Lead with the action and target. Distinguish the skill from its closest alternative. %}
+license: MIT
+{% if the skill requires explicit invocation %}
+disable-model-invocation: true
+{% endif %}
+metadata:
+  type: operation
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the assigned standard ID %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID %}
+{% endif %}
+  tags: {% fill the skill's assigned tags as a YAML list of unique topic
+    IDs. Start with the governing standard ID when assigned. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
+  openclaw:
+    emoji: '🤖'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+<!--
+model-template: skill-operation.md.mtpl.txt
+model-template-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode | Effect | Instructions |
+| --- | --- | --- |
+{% fill one row per supported mode. Use a machine name in backticks, state
+what it reads or changes and link to the instructions. Prefer write for
+creation or revision, review for findings and normalize for corrections.
+Use a more specific verb when it clarifies the effect. %}
+
+{% if a mode supports preview %}
+{% fill which modes support preview and what proposed changes and
+side effects to show. A preview makes no changes, including setup. %}
+{% endif %}
+
+## Target and inputs
+
+{% fill how to identify the exact target and intended result. Name the
+required and optional inputs, where to find them and the access each
+action needs. Distinguish opening an issue from changing a repository's
+forms, or drafting a campaign from sending it to subscribers. %}
+
+## Workflow
+
+### {% fill "Resolve inputs" unless a more specific heading such as "Select the issue form" describes the decision better %}
+
+{% fill the ordered checks to run before acting. For each decision, name
+the source that governs it, how to identify the applicable record or
+revision, how to check freshness and what wins if sources disagree.
+For example, take rates from the agreement effective for the billing
+period and hours from approved time entries. Stop on conflicting rates
+unless a stated precedence rule resolves them.
+
+Link required bundled files directly. Require reading the selected form,
+guide or instructions in full. Give self-contained procedures inline.
+Distinguish confirmed absence from denied access, stale data and
+ambiguous matches. Specify when to stop, ask or use a named fallback.
+
+For GitHub issues, inspect the target repository's chooser rules and
+available forms first. Select by the requested outcome, including custom
+forms. An applicable local form governs regardless of who manages it.
+Give the exact fallback for a missing form when setup is unavailable
+or declined and the repository allows it. %}
+
+{% if the operation can act on a batch %}
+### Select the batch
+
+{% fill the selection criteria, exclusions, limits and stable identifier
+for each item. Fix the target list before acting and remove duplicates.
+For example, select eligible CRM contacts once by contact ID, then
+recheck opt-outs before sending. State which failures stop the batch,
+which allow other items to proceed and how to report and resume each
+item without repeating completed or uncertain writes. %}
+{% endif %}
+
+### Execute the requested mode
+
+{% fill the sequence for each mode. Give shared actions once. Check
+authorization before each change, distinguish previews from requests to
+act and keep read-only modes free of writes. For normalization, inspect
+the existing result first and skip changes already satisfied. If the
+operation processes model templates directly, name the sources,
+destinations, evidence for fills and the applicable rendering skill.
+When a guide owns the task, follow that guide. %}
+
+{% if the operation pauses for approval, a handoff or an external result %}
+### Pause and resume
+
+{% fill where to pause, what has already happened, what must wait and
+which record or decision permits the next action. On resume, read back
+the target and recheck the inputs and authorization. Explain what to
+recompute if they changed. For example, an approved invoice draft
+cannot authorize sending a revised amount. %}
+{% endif %}
+
+{% include skill-packaged-execution.md.mtpl.txt %}
+
+{% if the operation offers to seed or adopt repository materials %}
+## Seed materials
+
+{% include skill-seed-materials.md.mtpl.txt %}
+
+{% fill when setup applies, the owning directory and how to verify the result.
+For supporting files, use the governing guide’s **Inventory** and
+prerequisites. If the operation owns setup, put the inventory here.
+Use the target repository root by default. State any different base
+above the table. List each Destination relative to that base in
+alphabetical order. Link each Template or finished source relative to
+the skill. Under When needed, distinguish files the job requires from
+offers the operation must make even when setup can be declined. Under
+Ownership, use `managed` or `starter`. For example, check each managed
+issue form and offer a missing chooser as a repository-owned starter.
+For guides, require the installed portable/<subject>.md, name the
+contributors/ destination and follow [Link contributor guides](#link-contributor-guides).
+Skip guide setup from GitHub or unbuilt source. Explain how to continue
+when setup is declined or a distribution copy is unavailable. %}
+{% endif %}
+
+{% if the operation supports managed refreshes or requested starter edits %}
+## Update materials
+
+{% include skill-update-materials.md.mtpl.txt %}
+
+{% fill how to identify the requested files and verify the result. Use the
+same inventory as setup. For managed refreshes, give the sources for the
+baseline and new distribution copy and the inputs for each.
+For guides, require the installed portable copy and follow
+[Link contributor guides](#link-contributor-guides) after updating each
+guide or confirming it is current. %}
+{% endif %}
+
+{% if the operation adopts or refreshes portable contributor guides %}
+## Link contributor guides
+
+{% include skill-guide-links.md.mtpl.txt %}
+{% endif %}
+
+## Verification
+
+{% fill how to verify each result against its authoritative source. For
+writes, read back the exact target and compare intended and saved values.
+For previews, verify the proposed result without writing. Distinguish a
+confirmed result from an accepted request or an unchecked field. %}
+
+## Failure handling
+
+{% fill what to do when inputs, permissions or evidence are missing.
+For a partial or uncertain write, identify completed effects, inspect the
+target before retrying and resume only unresolved authorized work. Never
+repeat a denied action or duplicate a possible success. %}
+
+## Output
+
+{% include skill-output.md.mtpl.txt %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

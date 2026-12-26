@@ -1,0 +1,7 @@
+<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
+
+{% if build.config.js declares command entrypoints %}
+<!-- packaged-execution -->
+{% endif %}
+
+<!-- /model-template-partial -->

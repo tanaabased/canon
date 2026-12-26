@@ -1,0 +1,97 @@
+---
+name: {% fill the full kebab-case skill ID including the project's public namespace %}
+description: {% fill a single-line YAML string under 160 characters. Lead with the action and target. Distinguish the skill from its closest alternative. %}
+license: MIT
+{% if the skill requires explicit invocation %}
+disable-model-invocation: true
+{% endif %}
+metadata:
+  type: generic
+  org: {% fill the publisher ID from the project, e.g. tanaab for Canon %}
+{% if the skill has a governing standard %}
+  standard: {% fill the assigned standard ID %}
+{% endif %}
+{% if the skill has an editorial owner %}
+  owner: {% fill the maintaining domain ID %}
+{% endif %}
+  tags: {% fill a YAML list of unique kebab-case topics. Start with the
+    governing standard ID when assigned. Reuse relevant project tags and
+    add useful search terms such as plugins, metadata or utility. Omit the
+    publisher and skill type. %}
+  status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
+{% if the skill ships with Canon %}
+  version: '{{ canon_version }}'
+{% endif %}
+  openclaw:
+    emoji: '🧩'
+    homepage: {% fill the HTTPS URL of the skill directory in its source repository %}
+{% if the whole skill requires a specific OS or tool %}
+    {% fill the OpenClaw os or requires entries for those hard dependencies, preserving YAML indentation %}
+{% endif %}
+---
+
+<!--
+model-template: skill-generic.md.mtpl.txt
+model-template-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill the human-readable skill name used in the README and Codex interface %}
+
+## Modes
+
+| Mode | Effect | Instructions |
+| --- | --- | --- |
+{% fill one table row per supported mode with its machine name, effect and link to the matching section %}
+
+{% if a mode supports preview %}
+{% fill the modes that support preview and what each shows without writing %}
+{% endif %}
+
+{% if a similar request needs a different skill or the behavior can outlive the request %}
+## Scope
+
+{% fill what the skill covers, where it stops and how to distinguish the
+closest request outside its scope %}
+{% endif %}
+
+{% if the caller must supply information or the skill must choose between sources %}
+## Inputs
+
+{% fill what to obtain, from whom or where, and how to resolve missing
+or conflicting values. Keep simple defaults in the workflow. %}
+{% endif %}
+
+## Workflow
+
+{% fill the steps for each mode, starting from the caller's request and
+ending with the observable result. Give distinct paths their own H3s.
+Cover any inputs and limits not already stated above. %}
+
+{% include skill-packaged-execution.md.mtpl.txt %}
+
+{% if the result can be checked %}
+## Verification
+
+{% fill what to compare with the source or expected behavior before
+reporting success %}
+{% endif %}
+
+{% if a failure needs a specific response or recovery step %}
+## Failure handling
+
+{% fill how to recognize the failure, what remains trustworthy, when to
+stop and how to recover. Leave presentation to Output when present. %}
+{% endif %}
+
+{% if the skill reports a result to the caller %}
+## Output
+
+{% include skill-output.md.mtpl.txt %}
+{% endif %}
+
+{% if another skill owns a concrete follow-up %}
+## Related skills
+
+{% fill a list of public catalog names and the specific condition for each handoff %}
+{% endif %}

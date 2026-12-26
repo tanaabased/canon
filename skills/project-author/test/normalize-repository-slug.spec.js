@@ -7,7 +7,7 @@ describe('skills/project-author/utils/normalize-repository-slug', () => {
     assert.equal(normalizeRepositorySlug(' tanaabased/canon '), 'tanaabased/canon');
   });
 
-  it('should reject incomplete slugs and GitHub URLs', () => {
+  it('should reject incomplete slugs and GITHUB URLs', () => {
     assert.throws(() => normalizeRepositorySlug('canon'), /OWNER\/REPO/);
     assert.throws(
       () => normalizeRepositorySlug('https://github.com/tanaabased/canon'),

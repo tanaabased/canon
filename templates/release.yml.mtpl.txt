@@ -1,0 +1,40 @@
+# model-template: release.yml.mtpl.txt
+# model-template-partials: {% fill a YAML list with release-package-steps.yml.mtpl.txt once per selected job in order. Choose at least one destination from the package's release policy. %}
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+{% if the package ships to npm %}
+  publish-npm:
+    name: Publish npm
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+      - name: Publish npm
+        uses: tanaabased/actions/publish-npm@v1
+        with:
+          tarball: ${{ steps.pack.outputs.tarball-path }}
+{% endif %}
+{% if the native OpenClaw plugin ships to ClawHub %}
+  publish-clawhub:
+    name: Publish ClawHub
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+      - name: Publish ClawHub
+        uses: tanaabased/actions/publish-clawhub@v1
+        with:
+          tarball: ${{ steps.pack.outputs.tarball-path }}
+          owner: {% fill the same ClawHub publisher handle used for the dry run %}
+          clawhub-token: ${{ secrets.{% fill the repository's ClawHub publishing secret name, e.g. CLAWHUB_TOKEN. Never insert its value. %} }}
+{% endif %}

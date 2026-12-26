@@ -1,0 +1,1 @@
+../../../guides/docs-standard-authoring.md

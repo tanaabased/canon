@@ -1,0 +1,12 @@
+## Guides
+
+Find your task or files below and follow the linked guide. Paths are relative to this document.
+
+| Concern | Category | Applies to | Guide |
+| --- | --- | --- | --- |
+| {% fill a plain-language concern, such as READMEs or JavaScript tests. Name the component when needed %} | {% fill a reader-friendly name for the guide's standard, such as Docs or Code. If absent, use a clear primary tag or a dash %} | {% fill for file targets, list one bullet per pattern relative to this document. Put each glob in backticks, prefix exclusions with `!` inside the backticks and separate bullets with <br>. For example, • `test/**/*.js`<br>• `!test/fixtures/**`. For other targets, use a short plain-language description such as Commit messages. %} | [{% fill the local guide path relative to this CONTRIBUTING.md %}]({% fill the same relative path as the link text %}){% fill for an adopted Canon guide, append a space and an HTML comment containing its verified source URL pinned to the release tag or full commit. Otherwise omit %} |
+{% if the section lists more than one guide %}
+{% fill repeat the row for each remaining guide, keeping each row on one line and escaping literal pipes %}
+{% endif %}
+
+If there’s no guide for your change, check the repository’s instructions and follow the examples in similar files nearby.

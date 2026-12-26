@@ -1,0 +1,1 @@
+../../../templates/release.yml.mtpl.txt

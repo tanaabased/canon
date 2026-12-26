@@ -1,0 +1,1 @@
+../../../templates/.editorconfig.mtpl.txt

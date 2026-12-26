@@ -73,7 +73,7 @@ describe('skills/project-author/lib/repository-policy-client metadata', () => {
     assert.deepEqual(mutatingCommands(remote), []);
   });
 
-  it('should reject invalid plans before any GitHub operation', () => {
+  it('should reject invalid plans before any GITHUB operation', () => {
     const { client, plan, remote } = setup();
     for (const desired of [
       { ...METADATA, description: 'Generic description' },

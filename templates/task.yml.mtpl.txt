@@ -1,0 +1,57 @@
+# model-template: task.yml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+# {{ canon_management }}
+name: Task
+description: Request a specific piece of work, such as research, maintenance, or a report.
+type: task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ## 📋 REQUEST A TASK
+        >
+        > Name the result in the title. For example, **Prepare the December infrastructure cost report**.
+        >
+        > Focus on one outcome. Make it clear where the work should stop and who needs to approve any next step.
+        > Leave out secrets and personal data.
+  - type: textarea
+    id: work
+    attributes:
+      label: What needs to be done, and why?
+      description: Describe the situation, the work you want, and who needs it.
+      placeholder: Finance needs a breakdown of December hosting costs by service to review the January budget.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: How will we know it is complete?
+      description: Describe the deliverable or the change someone can observe.
+      placeholder: A draft lists each service and its cost. The total matches the December invoice.
+    validations:
+      required: true
+  - type: textarea
+    id: task-context
+    attributes:
+      label: What constraints, inputs, or approvals should we know about?
+      description: Include relevant deadlines, budgets, access needs, dependencies, privacy limits, or approvals.
+      placeholder: Use the approved invoice. Leave the draft for review before sending it to Finance.
+    validations:
+      required: false
+  - type: dropdown
+    id: work-size
+    attributes:
+      label: Suggested work size
+      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
+      options: ['1', '2', '3', '5', '8', '13', '21']
+    validations:
+      required: false
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Suggested complexity
+      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
+      options: [Low, Medium, High]
+    validations:
+      required: false

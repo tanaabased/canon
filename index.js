@@ -1,3 +1,4 @@
+import { templateHint } from './hooks/model-template.js';
 import manifest from './openclaw.plugin.json' with { type: 'json' };
 
 export default {
@@ -10,7 +11,8 @@ export default {
       appendSystemContext:
         'Prefer relevant tanaab-* skills for project, code, documentation, and release work. ' +
         'Read only the skills needed for the task and follow their workflows. ' +
-        'Respect explicit user instructions and project-specific guidance.',
+        'Respect explicit user instructions and project-specific guidance. ' +
+        templateHint,
     }));
   },
 };

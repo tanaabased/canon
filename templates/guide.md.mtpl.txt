@@ -1,0 +1,158 @@
+---
+{% if one standard governs the task by its Scope in Canon's standards/*.md %}
+standard: {% fill the id from that file's YAML front matter.
+For example, standards/documentation.md declares docs. %}
+{% endif %}
+{% if the maintaining domain is known %}
+owner: {% fill the domain ID assigned in the request or existing guide.
+When the governing domain also maintains the guide, reuse its id. %}
+{% endif %}
+tags: {% fill a YAML list of unique topic IDs from the relevant standards'
+front matter. Start with the governing ID when assigned, e.g. [docs, changelog].
+Use [] if none apply. Propose missing topics for approval before adding
+them to a standard or using them here. %}
+status: {% fill this guide's editorial status. Use todo for a stub, in-progress
+while drafting, needs-review for a reviewable draft or changed convention
+and complete only after acceptance. %}
+---
+
+<!--
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
+
+{% if one standard governs the task by its Scope in Canon's standards/*.md %}
+**STANDARD:** [{% fill the selected standard's H1 text %}](../standards/{% fill the same file's name including .md %})
+{% endif %}
+
+## Why
+
+{% fill two or three plain sentences explaining the problem, who has it
+and why the result helps. Explain unfamiliar terms as you go.
+
+Throughout the guide, fence commands in sh unless another shell is required.
+Above each command, describe the expected outcome in a `# should` comment.
+Use `lower w EMPHACASE` for code comments and keep literals exact. %}
+
+{% if the reader needs specific tools, access, inputs or configuration %}
+## Before you start
+
+{% fill prerequisites and commands to install missing dependencies at the
+owning scope. Identify optional tools. Include a check only when its result
+changes the next step. Link [Inventory](#inventory) before any command that
+requires a supporting file. Prefer native commands for existing files.
+
+For example, a Bun project with a lockfile might need the following.
+
+```sh
+# should install the locked dependencies with BUN
+bun install --frozen-lockfile
+```
+
+Replace the example with the actual setup or omit it. %}
+{% endif %}
+
+{% if the order of actions matters, the procedure branches or the task uses templates %}
+## Steps
+
+{% fill numbered actions someone can follow without a skill. Give shared
+steps once. Use H3s for branches and explain how to choose. Link each
+output template where it is used and name its destination. If a worked
+example supplies the template, link to that section instead.
+
+Link [Inventory](#inventory) where readers choose supporting files. Check for
+equivalents, identify inputs for each template and explain how to proceed
+when optional setup is skipped. %}
+{% endif %}
+
+{% if the task offers supporting files from model templates %}
+## Inventory
+
+{% fill a short introduction explaining how to choose from this non-exhaustive
+list and recognize local or inherited equivalents. Default to the repository
+root unless the reader selects a directory. State any other base and label
+root exceptions. Include applicable rows from supporting guides with the
+same template links. Leave outputs, variants, the guide itself and files
+the task only reads out of this table. %}
+
+| Destination | Template | When needed | Ownership |
+| --- | --- | --- | --- |
+{% fill one row per destination, alphabetically. Give a base-relative path,
+guide-relative template link, when the file is required or optional, and
+`starter` for repository ownership or `managed` for Canon updates. Use
+`starter` if the format cannot preserve management metadata. %}
+{% endif %}
+
+## Rules
+
+{% fill checkable requirements from the standard, existing guidance and
+requested changes. Explain how to make judgment calls, including when to
+combine or retire work. Use bullets for rules, tables for comparisons and
+H3s for distinct topics. Keep actions in Steps and template decisions in
+their templates. %}
+
+## Examples
+
+{% fill the smallest useful correct result inline. Show a working excerpt
+for an artifact, a quote for prose, a rendered image with alt text for
+a visual or the evidence and choice for a decision. Fence code, configuration
+and output. %}
+
+{% if a plausible or costly mistake is easier to recognize beside a correction %}
+## Violations
+
+{% fill each incorrect example inline with one sentence explaining what
+goes wrong. Put **Corrected:** on its own line above the corrected version.
+Use the same format and change only what fixes the mistake. %}
+{% endif %}
+
+{% if the reader can check the result %}
+## Verification
+
+{% fill a command or manual check, the expected result and what to do if it
+fails. For judgment calls, identify who can confirm what. For partial
+success, explain how to resume without repeating completed actions.
+
+Check applicable template choices, fixed text, partials and fills even when
+automated checks pass. For Inventory, accept effective equivalents, explain
+what missing requirements block and allow omitted optional files.
+
+Give each command's prerequisites, working directory, expected outcome and
+whether it is optional.
+For shared Canon scripts, set the target from the project root before
+changing to this guide's directory. Use the same `../scripts/` command
+in Canon and the bundled guide. Run project tools in their own project.
+Explain manual alternatives when available. A standalone contributor
+guide must work without Canon or an installed skill. %}
+{% endif %}
+
+{% if a rule changes under specific conditions %}
+## Exceptions
+
+{% fill each condition and the alternative rule. Use bullets or a table
+for comparable cases. Keep alternative procedures in Steps. %}
+{% endif %}
+
+{% if a limitation remains when every rule is followed %}
+## Caveats
+
+{% fill the remaining limitations and their practical effects. Keep required
+checks and recovery in Verification. %}
+{% endif %}
+
+{% if further reading is useful %}
+## Related material
+
+{% fill a short bulleted list of linked titles and what readers can learn
+from each. Link required inputs where readers need them. %}
+{% endif %}
+
+{% if a decision has a useful explanation the reader can skip %}
+## Notes
+
+{% fill optional background on the decision. Move anything that changes
+the reader's actions into the relevant step or rule. %}
+{% endif %}
