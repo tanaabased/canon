@@ -1,12 +1,32 @@
+---
+author: pirog
+created: 2026-12-25
+updated: 2026-12-25
+impact: high
+tags: [mission, values, review, skill]
+---
+
+<!--
+model-template: idea.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
 # Mission review
 
-_Proposal_
+**🔥 High impact** · By `pirog` · Created 2026-12-25 · Updated 2026-12-25
 
-Are we living up to [our mission](../MISSION.md) and [values](../values/)? TEMENOS could use a read-only `tanaab-mission-review` skill to compare what we say, what we decide and what people experience.
+## Problem
+
+A decision can comply with every standard we’ve adopted and still work against the people we intend to help. The first place to look is Canon itself, before other projects adopt those decisions.
+
+## Proposal
+
+Are we living up to [our mission](../MISSION.md) and [values](../values/)? TEMENOS could use a manually invoked, read-only `tanaab-mission-review` skill to compare what we say, what we decide and what people experience.
 
 [Standards Review](../skills/standards-review/README.md) checks whether our guides, skills and templates follow our decisions. Mission Review could examine the decisions themselves. A guide can follow a standard perfectly and still give us reason to reconsider that standard.
 
-## Choose what to review
+### Choose what to review
 
 - **Target.** Choose a repository (including Canon), product, engagement, company decision or publication. Narrow the review to a revision, directory, file, web page, blog post or social post as needed.
 - **Criteria.** Use all adopted values by default, or select specific ones. Include the mission by default once we adopt it. While it’s a draft, label any requested comparison with it as exploratory.
@@ -14,7 +34,7 @@ Are we living up to [our mission](../MISSION.md) and [values](../values/)? TEMEN
 
 Suppose we promise maintainers their weekends back. A shorter issue queue tells us little about the person who now checks the agent’s work. How much time do they spend correcting it? Ask them before claiming success.
 
-## Report what we learned
+### Report what we learned
 
 | Assessment               | What to show                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------ |
@@ -36,8 +56,12 @@ When a decision needs human judgment, include a question like this one. The staf
 > - **Concern** · Workers may have no way to change a shift they can’t cover.
 > - **Question** · Which decisions can workers still change, and when could they review a draft?
 
-## First pilots
+### First pilots
 
 1. Review Canon’s [standards](../standards/) against the adopted values. For example, [Agents](../standards/agents.md#design) asks us to define what work an agent owns. Do the people whose jobs will change have a say in that decision?
-2. Review the [agent services proposal](./agent-services.md) against [Workers first](../values/workers-first.md) and [Mutual benefit](../values/mutual-benefit.md). Identify whose time the offer saves and who takes on new work.
+2. Use the [engagement examples](./company-foundations.md#engagements-to-test-the-idea) to review the [agent services proposal](./agent-services.md) against [Workers first](../values/workers-first.md) and [Mutual benefit](../values/mutual-benefit.md). Identify whose time the offer saves and who takes on new work.
 3. Compare one public product claim with the experience of people using it. Report any evidence we still need before drawing a conclusion.
+
+## Deliverable
+
+Three evidence-backed pilot reports. Each should separate decisions we can defend from tensions that need a human judgment and claims we cannot yet check.

@@ -77,7 +77,7 @@
 - Put commands shared by a guide and its skill in root `scripts/`. [Mirror each entrypoint](./guides/skill-packaging.md) inside the skill so the guide can show one command for both readers. A Bun script can wrap that same entrypoint.
 - Keep each scope's `test/` directory flat by default. Put specs, fakes, fixtures, and test-support code directly beneath `test/` with descriptive filenames instead of mirroring source-role folders.
 - Apply the same hoisting test to tests as to source; root `test/` is only for root-owned or intentionally cross-scope coverage.
-- Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
+- Use [Write an idea](./guides/work-idea-authoring.md) for exploratory proposals in `ideas/`. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
 - Keep one readable source for each adopted value, definition, and standard. Values guide judgment and definitions supply shared terms.
 - Use the shared [editorial status](./guides/docs-guide-authoring.md#editorial-status) in guide and standard front matter.
 - Put instructions for a recognizable task in `guides/`. Start new guides there using the [guide format](./guides/docs-guide-authoring.md). Keep proposals for future guides in `ideas/`. A short guide can own an exact convention. Include worked examples alongside the steps they explain. Humans, skills, and repository instructions can use the same guide.
