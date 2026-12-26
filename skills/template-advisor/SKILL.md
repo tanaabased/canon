@@ -1,6 +1,6 @@
 ---
 name: tanaab-template-advisor
-description: Write, review or normalize Canon guided templates, including fixed starters, partials and files with fill, if, endif, include and parent directives.
+description: Write, review or normalize .mtpl.txt model template sources, including literal starters, conditions, fills and partials.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs, templating]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -40,7 +40,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Load primary guidance
 
-The bundled guide is [Write a guided template](./guides/template.md).
+The bundled guide is [Write a model template](./guides/template.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 

@@ -100,4 +100,4 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 ## Related skills
 
 - `$tanaab-guide-advisor` when a decision needs a separate how-to guide.
-- `$tanaab-template-advisor` when an adopted decision requires a change to a guided template.
+- `$tanaab-template-advisor` when an adopted decision requires a change to a model template.

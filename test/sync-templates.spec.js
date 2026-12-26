@@ -17,7 +17,7 @@ const wrap = (body) =>
 const fixed = wrap('Shared instructions');
 const parts = new Map([[name, fixed]]);
 
-describe('guided template synchronization', () => {
+describe('model template synchronization', () => {
   it('should replace only intact fixed copies and preserve surrounding text and fenced examples', () => {
     const example = '~~~md\n' + wrap('example') + '\n~~~\n';
     const old = wrap('Old');

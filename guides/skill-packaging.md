@@ -22,7 +22,7 @@ An installed skill needs to work without a Canon checkout. Package the resources
 ## Steps
 
 1. Use the [inventory](#inventory) to select the build configuration. Follow the template’s instructions for the skill’s entrypoints, resources and portable guides. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
-2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill. For each guided template, also mirror its declared partials at the same paths relative to the template, including conditional variants.
+2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in Git. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill. For each model template, also mirror its declared partials at the same paths relative to the template, including conditional variants.
 3. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker when the skill has commands.
 4. Leave `{{ canon_version }}` in the source skill. Import Canon's shared `render` configuration and include it in the default export. Codex Tools bundles commands from their source paths, replaces symlinks at their skill-local paths and then stamps `metadata.version` in `SKILL.md` with the prepared package version.
 5. Declare [link externalization](#link-externalization) in the named `canon` export. Omit it when no links need rewriting.
@@ -38,7 +38,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 ## Rules
 
 - Use `copy: []` for skill-local files and symlinks.
-- Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve guided template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
+- Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve model template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
 - When [a script is necessary](../standards/skills.md#design), keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests.
 
 ### Link externalization

@@ -36,23 +36,32 @@ Render a single file or follow a guide that selects a template for you.
 
 ## Usage
 
-[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) or use [Direct invocation](#direct-invocation).
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
+
+Provide the template and any selected partials from the same revision. For an update, include the current file. Try one prompt at a time. The first previews an update. The others create files in the current directory.
 
 ```text
-# create a file from a literal starter
-Use $tanaab-render-model-template to create LICENSE from LICENSE.mtpl.txt.
-
 # preview an update
-Use $tanaab-render-model-template to preview README.md from readme.md.mtpl.txt with the project’s current settings.
+Use $tanaab-render-model-template to preview README.md from readme.md.mtpl.txt with the project’s current settings. Keep my local setup notes.
+
+# copy a literal starter
+Use $tanaab-render-model-template to create .mcp.json from .mcp.json.mtpl.txt.
+
+# fill the year and use the default copyright holder
+Use $tanaab-render-model-template to create LICENSE from LICENSE.mtpl.txt for a new Tanaab project.
 ```
+
+<a id="from-github"></a>
 
 ## Direct invocation
 
-Provide the [rendering instructions](./SKILL.md#workflow), the template and its selected partials from the same revision. Include the current file for an update.
+In a [Usage](#usage) prompt, replace only `$tanaab-render-model-template` with the text below. Keep `Use` and `to` in place.
 
 ```text
-Follow the supplied rendering instructions to preview README.md from readme.md.mtpl.txt. Keep my local setup notes.
+the skill at https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)
 ```
+
+The agent needs access to the source and your files. For a different branch or release, use the [SKILL.md](./SKILL.md) URL from the template’s revision.
 
 <!-- /model-template-partial -->
 

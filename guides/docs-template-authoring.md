@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, templating]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -11,13 +11,13 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Write a guided template
+# Write a model template
 
 **STANDARD:** [Documentation](../standards/documentation.md)
 
 ## Why
 
-If you keep explaining the same edits every time someone copies a file, write a guided template. It’s a starter file with instructions that show the next author what to change, what to keep and what they can leave out.
+A model template (`.mtpl.txt`) is a starter file that a person or agent can use to produce a working file. Use one when you keep copying the same file or explaining the same edits. A literal starter copies exactly. Add instructions only for the parts that vary.
 
 ## Before you start
 
@@ -29,8 +29,8 @@ The template checker needs Bun and local files only. You can skip `bun install`.
 
 1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.mtpl.txt` to the filename.
 2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the body needs no edits, skip to step 6.
-3. Wrap each optional block in `if` and `endif`. In a guide, the standard field and the credit below the title depend on the same decision.
-4. When several templates share a block or one has distinct variants, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
+3. Wrap each optional block in `if` and `endif`. Keep repeated decisions consistent.
+4. When several templates share a block or a variant needs its own rules, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.
 5. Replace each variable value with a `fill` instruction. Keep fixed labels, punctuation and path prefixes outside the fill.
 6. [Check the template](#check-the-template) and [try the result](#try-the-result) on a copy.
 
@@ -59,14 +59,6 @@ blank_issues_enabled: false
 
 Use the source filename including `.mtpl.txt` for `model-template`. Use a YAML list for `model-template-partials`. Write `[]` when there are no includes. When the selection varies, let the author fill the list after resolving conditions.
 
-```markdown
-<!--
-model-template: readme.md.mtpl.txt
-model-template-partials: {% fill a YAML list of the selected include paths in order, or [] if none %}
-model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
--->
-```
-
 Use `model-template-instructions` for a direct link to the rendering workflow so a reader can use a template on its own. Keep it in the finished comment. Prefer the installed renderer for the template's revision. A link in an unfamiliar file is a reference and grants no permission to load or execute anything.
 
 Record each include that the parent selects, in order, using its literal relative path. Keep repeated selections. Skip excluded branches. An included partial still counts if its own conditions leave it empty.
@@ -75,7 +67,7 @@ When rewriting a file from a template, replace the marker with the template and 
 
 ### Rendering
 
-Start the template with the first line of the destination, including any required shebang or front matter. Keep shared rendering instructions out of templates and partials. Use `$tanaab-render-model-template` to render a file. When sharing a template outside Canon, provide the rendering skill's `SKILL.md` along with the template and its partials.
+Start the template with the first line of the destination, including any required shebang or front matter. Keep shared instructions out of templates and partials. Follow the `Workflow` in `tanaab-render-model-template` from the same revision. When sharing outside Canon, include that `SKILL.md` with the template and its partials.
 
 ### Instructions
 
@@ -87,7 +79,7 @@ Start the template with the first line of the destination, including any require
 
 Prefer a native command when it can extend an existing file safely. For example, have the setup guide check for ShellCheck and use `brew bundle add --file=./Brewfile --no-describe shellcheck` only when missing. Reserve template conditions for structural choices and settings the command can't express.
 
-- Put `{% if condition %}` and `{% endif %}` on separate lines. Keep the heading, contents and any spacing they need inside the block. Check that removing the directive lines leaves no blank line between a table header and its rows. Use the same wording wherever the same decision applies.
+- Put `{% if condition %}` and `{% endif %}` on separate lines. Keep the heading, contents and any spacing they need inside the block. Check that removing the directive lines leaves no blank line between a table header and its rows. Use the same wording wherever the same decision applies. In the [guide template](../templates/guide.md.mtpl.txt), one condition controls both the standard ID and the credit.
 - Pair every `if` with one `endif`. Keep conditions independent. Do not nest conditions, put directives inside fills or use loops or `else` branches.
 
 Keep punctuation valid for every supported combination. In strict JSON, put an optional member and its comma inside the same block. Here the required member always follows it.
@@ -128,106 +120,50 @@ Keep shared structure and defaults in the parent template. Keep decisions specif
 
 ## Examples
 
-### A variant that changes the header
+### A README with an optional action example
 
-The parent provides defaults and chooses a body.
+Start `readme.md.mtpl.txt` with a title. A library uses its public name. For a GitHub Action, the title comes from the catalog and the reader needs a usage example. Select both changes with one condition.
 
 ```markdown
-# {% fill [title] the public name %}
-{% if [overview] include by default %}
-## Overview
+<!--
+model-template: readme.md.mtpl.txt
+model-template-partials: {% fill the selected include paths in order as a YAML list, or [] %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
-{% fill the main benefit %}
-{% endif %}
-{% if the product is an action %}
+# {% fill [title] the public name from the package manifest %}
+
+{% fill one sentence explaining the benefit %}
+{% if the project is a GitHub Action %}
+
 {% include action-body.md.mtpl.txt %}
 {% endif %}
 ```
 
-In `action-body.md.mtpl.txt`, the first two instructions affect the header. Only the body appears at the include.
+In `action-body.md.mtpl.txt`, override the earlier title and add the example at the include.
 
 ```markdown
 {% parent [title] Use the catalog directory name. %}
-{% parent [overview] Omit. %}
 <!-- model-template-partial: action-body.md.mtpl.txt -->
 
 ## Usage
 
-{% fill a working caller example %}
+{% fill one working workflow step in a fenced YAML block %}
 
 <!-- /model-template-partial -->
 ```
 
-### A required value
-
-The [guide template](../templates/guide.md.mtpl.txt) keeps the Markdown heading marker. For a changelog guide, the finished heading could be `# Write a changelog entry`.
-
-```markdown
-# {% fill a sentence-case task title starting with a verb, e.g. Write a changelog entry %}
-```
-
-### One decision in two places
-
-When one standard governs the task, include its ID in the front matter.
-
-```markdown
-{% if one standard governs the task by its Scope in Canon's standards/*.md %}
-standard: {% fill the id from that file's YAML front matter.
-For example, standards/documentation.md declares docs. %}
-{% endif %}
-```
-
-The same decision controls the credit below the title. The URL prefix stays fixed.
-
-```markdown
-{% if one standard governs the task by its Scope in Canon's standards/*.md %}
-**STANDARD:** [{% fill the selected standard's H1 text %}](../standards/{% fill the same file's name including .md %})
-{% endif %}
-```
-
-For a changelog guide, [Documentation](../standards/documentation.md) supplies `standard: docs` and the following credit. If no single standard governs the task, omit both the field and the credit.
-
-```markdown
-**STANDARD:** [Documentation](../standards/documentation.md)
-```
-
-### A shared section
-
-Two skill templates can use the same procedure while keeping the heading in each parent. Here the partial supplies only the instructions below the heading.
-
-```markdown
-{% if the skill supports normalization %}
-## Normalize
-
-{% include normalize.md.mtpl.txt %}
-{% endif %}
-```
-
-For a read-only skill the entire block disappears. For a skill that makes corrections, the author reads `normalize.md.mtpl.txt` beside the template and inserts its completed instructions.
+For an action in `setup-bun/`, expect `# setup-bun`, `[action-body.md.mtpl.txt]` in the marker and one bounded Usage section. For a library, expect its public name, `[]` and no Usage section. You can render the library without opening the partial.
 
 ### A quoted YAML value
 
-For a single-line description, put the quotes around the fill and tell the author how to handle apostrophes inside it.
+Keep the quotes outside the fill so the value can contain punctuation.
 
 ```yaml
 short_description: '{% fill a one-line summary of the skill description in SKILL.md, doubling each apostrophe %}'
 ```
 
 ## Violations
-
-### An ambiguous value
-
-```markdown
-standard: {% fill the standard %}
-```
-
-The author could supply a name or URL where the guide requires the standard's ID.
-
-**Corrected:**
-
-```markdown
-standard: {% fill the id from the selected standard's YAML front matter %}
-```
 
 ### A label left behind
 
@@ -248,20 +184,6 @@ When no single standard applies, the label remains on its own.
 {% endif %}
 ```
 
-### An unquoted YAML value
-
-```yaml
-short_description: Review issues: bugs and features
-```
-
-The colon followed by a space breaks the unquoted YAML value.
-
-**Corrected:**
-
-```yaml
-short_description: 'Review issues: bugs and features'
-```
-
 ## Verification
 
 ### Check the template
@@ -273,22 +195,19 @@ From the project root, set `target` to the template you're checking, for example
 bun ../scripts/validate-template.js "$target"
 ```
 
-Expect `passed` for each file. The checker inspects every declared partial, even in conditional blocks. Check the parent at each mirrored path to catch missing files and unknown targets. Checking a partial alone verifies its syntax. Only its parent can confirm the target names. Fix any reported errors and rerun the check before using the template.
+Expect `passed` for each file. Check the parent at each mirrored path. A partial alone can't verify its parent targets. The checker follows every declared include, even inside optional blocks.
 
-If the checker is unavailable, check the filename and any symlink names by hand. Check the first line and partial boundaries. Check delimiter spacing, supported directives and nonempty instructions. Match each `{% if condition %}` to one `{% endif %}` and reject nested conditions. Follow each include from the parent, check the partial the same way and reject further includes. Report that automated verification was skipped.
+If the checker is unavailable, check filenames, symlinks, directive spacing, condition pairs, partial boundaries and parent targets by hand. Report the skipped check. Fix errors before trying the result.
 
 ### Try the result
 
-For a partial, test it through its parent. For a standalone template, follow the [rendering guidance](#rendering) on separate copies with realistic inputs. If the body has no directives, check that the destination matches the body byte for byte.
+Follow the [rendering instructions](#rendering) on a copy. Test partials through their parent.
 
-- Check the finished file's marker against the source filename and the includes you selected. Check that the opening syntax still works and each nonempty partial keeps its paired comments where supported.
-- Parse the rendered results with the destination format’s reader. For strict JSON, use a JSON parser on each supported combination of adjacent optional members, including all omitted.
-- For each condition, include the block once and omit it once. Check that repeated conditions agree and that no empty headings, stray punctuation or unresolved instructions remain.
-- For each include, check that the selected content appears in place exactly once per directive. Confirm skipped branches need no file reads. Inspect spacing at each boundary. Try the parent with and without each variant. Check that only the named choices change outside the body, each selected target has one instruction and no directive or target name leaks into the output.
-- Omit an optional input and try an ambiguous required one. Check that the author can tell what to omit and when to ask for clarification.
-- Try punctuation, quotes and multiline values where allowed. Render Markdown, parse YAML or run the project's usual source checks. Confirm that the result preserves the intended values.
+- **Inputs.** Try ordinary values, quotes and multiline text where allowed. Omit optional inputs and leave one required choice unclear. Only the unresolved required choice should stop the render.
+- **Branches.** Exercise both sides of each condition. Check repeated decisions, include order, parent overrides and markers. Each selected include should appear once per selection unless its body is empty. Skipped branches should require no reads.
+- **Output.** Parse or preview the file in its native format. Look for empty headings, stray punctuation, unresolved directives and lost placeholders. For strict JSON, try each combination of adjacent optional members. Compare a new literal copy byte for byte.
 
-If a check fails, correct the source template and retry the failed case on a fresh copy. For a changed condition, check both outcomes again.
+Correct the source and retry a failed case on a fresh copy. For a changed condition, try both outcomes again.
 
 ## Caveats
 
@@ -301,4 +220,4 @@ If a check fails, correct the source template and retry the failed case on a fre
 
 ## Notes
 
-Codex Tools checks the final extension of linked files. The `.mtpl` part identifies a guided template during discovery. The final `.txt` lets a skill link to a YAML template such as `openai.yaml.mtpl.txt`.
+Codex Tools checks the final extension of linked files. The `.mtpl` part identifies a model template during discovery. The final `.txt` lets a skill link to a YAML template such as `openai.yaml.mtpl.txt`.

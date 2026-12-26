@@ -7,17 +7,13 @@ For example, standards/documentation.md declares docs. %}
 owner: {% fill the domain ID assigned in the request or existing guide.
 When the governing domain also maintains the guide, reuse its id. %}
 {% endif %}
-tags: {% fill a YAML list of unique topic IDs. Match standard and owner
-to the id in the YAML front matter of standards/*.md. Read the tags
-of the matching standards only. Start with the governing standard ID
-when assigned, then select only topics that describe this guide.
-For a changelog guide, use [docs, changelog] and leave out readme.
-Add new topics to the relevant standard before using them here.
-Use [] if no tags apply. %}
-status: {% fill the guide's own editorial status. Use todo for a stub,
-in-progress while drafting, needs-review when ready for review or due
-for another review, and complete only after acceptance. Leave managed-by,
-source and version to the portable guide build. %}
+tags: {% fill a YAML list of unique topic IDs from the relevant standards'
+front matter. Start with the governing ID when assigned, e.g. [docs, changelog].
+Use [] if none apply. Propose missing topics for approval before adding
+them to a standard or using them here. %}
+status: {% fill this guide's editorial status. Use todo for a stub, in-progress
+while drafting, needs-review for a reviewable draft or changed convention
+and complete only after acceptance. %}
 ---
 
 <!--
@@ -34,235 +30,129 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Why
 
-{% fill two or three plain-language sentences answering “Why would I do
-the task in the title?” Explain any unfamiliar term and the problem the
-reader solves by taking that action. For “Write a changelog entry,”
-explain how recording a change helps someone decide whether to upgrade. %}
+{% fill two or three plain sentences explaining the problem, who has it
+and why the result helps. Explain unfamiliar terms as you go.
+
+Throughout the guide, fence commands in sh unless another shell is required.
+Above each command, describe the expected outcome in a `# should` comment.
+Use `lower w EMPHACASE` for code comments and keep literals exact. %}
 
 {% if the reader needs specific tools, access, inputs or configuration %}
 ## Before you start
 
-{% fill a short answer to “What needs to be in place before I can begin?”
-Name required tools and inputs. Focus commands on installing missing
-dependencies at the owning scope. State when optional packages apply.
-Include a check only when its result changes the next setup step.
-Keep checks of the finished work in Verification. If a setup command
-needs files first, link to [Inventory](#inventory) and have readers
-prepare those files before running it. Keep other file selection in Steps. Prefer native commands
-to add missing dependencies to existing files.
+{% fill prerequisites and commands to install missing dependencies at the
+owning scope. Identify optional tools. Include a check only when its result
+changes the next step. Link [Inventory](#inventory) before any command that
+requires a supporting file. Prefer native commands for existing files.
 
-If setup requires commands, show them in a fenced code block. Default to
-sh unless the commands require another shell. Above each instruction,
-describe one expected outcome starting with “# should” in `lower w EMPHACASE`.
+For example, a Bun project with a lockfile might need the following.
 
 ```sh
 # should install the locked dependencies with BUN
 bun install --frozen-lockfile
 ```
 
-Replace the example with the actual setup commands or omit the block
-when no commands are needed. %}
+Replace the example with the actual setup or omit it. %}
 {% endif %}
 
 {% if the order of actions matters, the procedure branches or the task uses templates %}
 ## Steps
 
-{% fill numbered actions answering “What do I do to produce the result?”
-Make them usable without a skill. For alternative paths, state how to
-choose one, use H3 headings for the branches and give shared steps once.
-Show commands in fenced code blocks. Default to sh unless the commands
-require another shell. Above each instruction, describe one expected
-outcome starting with “# should” in `lower w EMPHACASE`.
+{% fill numbered actions someone can follow without a skill. Give shared
+steps once. Use H3s for branches and explain how to choose. Link each
+output template where it is used and name its destination. If a worked
+example supplies the template, link to that section instead.
 
-Link each output template here and give its destination. For paired
-release workflows, point to the publishing job in Examples and the
-pull request rehearsal in Verification instead. Name the workflow path
-and trigger beside each job and link to its full template. Match the
-rendered jobs and distinguish rehearsal evidence from live results.
-
-If the task offers supporting files, link to [Inventory](#inventory) at
-the step that selects them. Check for local equivalents first. Identify
-the evidence for fills, tell readers to follow each selected template's
-instructions and explain how to continue when optional setup is skipped. %}
+Link [Inventory](#inventory) where readers choose supporting files. Check for
+equivalents, identify inputs for each template and explain how to proceed
+when optional setup is skipped. %}
 {% endif %}
 
-{% if the task offers supporting files from guided templates %}
+{% if the task offers supporting files from model templates %}
 ## Inventory
 
-{% fill tell readers to select only the supporting files needed for this
-task. The list is not exhaustive. Repeat applicable rows from supporting
-guides here, linking the same templates. Explain how to recognize effective
-local or inherited settings. Use the target repository root by default.
-State any different base here and honor an explicitly selected target
-directory. Label any repository-root exceptions and keep changes
-within the agreed scope. Keep primary outputs and variants in Steps. Omit the guide
-itself and files this task only reads. %}
+{% fill a short introduction explaining how to choose from this non-exhaustive
+list and recognize local or inherited equivalents. Default to the repository
+root unless the reader selects a directory. State any other base and label
+root exceptions. Include applicable rows from supporting guides with the
+same template links. Leave outputs, variants, the guide itself and files
+the task only reads out of this table. %}
 
 | Destination | Template | When needed | Ownership |
 | --- | --- | --- | --- |
-{% fill one row per destination in alphabetical order. Give the path
-relative to the inventory base, a guide-relative template link, the condition
-that makes the file required or optional and exactly one ownership value,
-`starter` for repository-owned or `managed` for Canon-managed files. Use a starter when the format cannot preserve
-management metadata. Keep file contents and format choices in the
-template. For example, a test runner config may be optional when the
-package already declares equivalent discovery settings. %}
+{% fill one row per destination, alphabetically. Give a base-relative path,
+guide-relative template link, when the file is required or optional, and
+`starter` for repository ownership or `managed` for Canon updates. Use
+`starter` if the format cannot preserve management metadata. %}
 {% endif %}
 
 ## Rules
 
-{% fill checkable rules answering “What must the result satisfy?” Draw
-them from the applicable standard, existing guidance and requested changes.
-Use bullets for individual rules and a table to compare choices or match
-conditions to outcomes. Group rules under H3s by topic when that makes
-them easier to find.
-When a rule calls for judgment, say what to look for. For example,
-“Lead with a benefit the intended reader can recognize in their daily work.”
-Include conditions for keeping, combining or retiring work when relevant.
-When a template supplies the result, keep shared structure and defaults
-in the template and variant decisions in the selected partial. Explain
-selection and verification here without repeating those instructions.
-Name a tool here when its use is itself a rule. Keep reasons for the rules in Notes.
-
-“Start each entry with a past-tense verb” is a rule.
-“Compare the change with the latest release” is a step. %}
+{% fill checkable requirements from the standard, existing guidance and
+requested changes. Explain how to make judgment calls, including when to
+combine or retire work. Use bullets for rules, tables for comparisons and
+H3s for distinct topics. Keep actions in Steps and template decisions in
+their templates. %}
 
 ## Examples
 
-{% fill a correct result the reader can use. Show the smallest useful example
-inline even when more examples are linked. Choose the form that best shows
-the result.
+{% fill the smallest useful correct result inline. Show a working excerpt
+for an artifact, a quote for prose, a rendered image with alt text for
+a visual or the evidence and choice for a decision. Fence code, configuration
+and output. %}
 
-Throughout the guide, use `lower w EMPHACASE` for code comments. Write
-ordinary words in lowercase and use all caps for proper names, acronyms
-and deliberate emphasis. Keep literals such as `bun`, `Brewfile` and
-`--dry-run` exact.
-
-- For an artifact, show the finished file or a working excerpt. Fence code,
-  configuration or command output.
-- For a decision, show the situation, the evidence, the choice and why it fits.
-- For prose, quote the words the intended reader would see.
-- For a visual, show the rendered result with descriptive alternative text
-  and point out what to notice.
-
-Use H3 headings only when they help readers find distinct cases. %}
-
-{% if a common, plausible or costly mistake is easier to recognize beside a corrected example %}
+{% if a plausible or costly mistake is easier to recognize beside a correction %}
 ## Violations
 
-{% fill choose mistakes a reader might reasonably make even after reading
-the rules. Prioritize silent failures and mistakes that are expensive to
-discover later. Skip cases already clear from the correct example.
-For each violation, show the incorrect example and explain
-in one sentence what goes wrong. Put **Corrected:** on its own line above
-the corrected example. Use the guidance in Examples to choose the format
-and keep both versions inline in that format.
-Change only what fixes the mistake. %}
+{% fill each incorrect example inline with one sentence explaining what
+goes wrong. Put **Corrected:** on its own line above the corrected version.
+Use the same format and change only what fixes the mistake. %}
 {% endif %}
 
 {% if the reader can check the result %}
 ## Verification
 
-{% fill a command or manual check answering “How do I know it worked?”
-State the expected outcome. When a check calls for judgment, say who
-should review the result and what they should be able to explain or do.
-For example, ask an intended reader to explain what an announcement
-offers them and what to do next.
+{% fill a command or manual check, the expected result and what to do if it
+fails. For judgment calls, identify who can confirm what. For partial
+success, explain how to resume without repeating completed actions.
 
-Where failure or partial success is possible, show how to identify what
-succeeded and how to correct or resume the work safely without repeating
-completed actions. For a regression,
-distinguish the broken case from the fix.
+Check applicable template choices, fixed text, partials and fills even when
+automated checks pass. For Inventory, accept effective equivalents, explain
+what missing requirements block and allow omitted optional files.
 
-When the guide includes Inventory, explain how to check the effective setup, including
-local equivalents. State what an absent required file prevents. Skip
-inapplicable files and allow omitted optional files.
-
-When the task uses templates, compare the finished artifact with the
-applicable conditions, included content, fixed text and fill instructions. Check the result
-against the rules even when an automated check passes.
-
-For each command, say where it runs, what it requires and whether it is
-optional. Explain which failures block success and what readers can check
-by hand if the command is unavailable.
-
-For a verification script supplied by Canon, use ../scripts/ relative
-to the directory containing this guide. The same command must work
-from that directory in Canon and in the skill. Resolve the target
-relative to the project being checked. Show how to set target before
-changing directories, for example, target="$PWD/skills/example".
-Keep Canon's own build and maintenance checks in contributor instructions.
-
-For a tool the target project supplies, show how to run it there. A
-standalone contributor guide must explain how to verify the result
-without access to Canon or the skill.
-
-If verification requires commands, show them in a fenced code block.
-Default to sh unless the commands require another shell. Above each
-instruction, describe one expected outcome starting with “# should”
-in `lower w EMPHACASE`.
-
-```sh
-# should validate the skill files and local links
-bun ../scripts/validate-skill.js --skill-dir "$target"
-```
-
-Replace the example with the actual checks or omit the block when the
-reader can verify the result by hand alone. %}
+Give each command's prerequisites, working directory, expected outcome and
+whether it is optional.
+For shared Canon scripts, set the target from the project root before
+changing to this guide's directory. Use the same `../scripts/` command
+in Canon and the bundled guide. Run project tools in their own project.
+Explain manual alternatives when available. A standalone contributor
+guide must work without Canon or an installed skill. %}
 {% endif %}
 
 {% if a rule changes under specific conditions %}
 ## Exceptions
 
-{% fill the answer to “When does a rule change, and what do I do instead?”
-Name the condition first, then give the alternative. Use one bullet per
-exception. Use a table when readers need to compare the same choices
-across cases, or H3 headings when several exceptions apply to one topic.
-Keep alternative procedures in Steps.
-
-For example, if no single standard governs a guide, use a descriptive
-filename without a standard prefix. %}
+{% fill each condition and the alternative rule. Use bullets or a table
+for comparable cases. Keep alternative procedures in Steps. %}
 {% endif %}
 
 {% if a limitation remains when every rule is followed %}
 ## Caveats
 
-{% fill the answer to “What can still go wrong or remain uncertain if I
-follow every step?” State the limitation and its practical effect in one
-bullet per caveat. Use a table to compare limits across tools or formats.
-Use H3 headings to group several caveats by topic. Keep required checks
-and recovery instructions in Verification.
-
-For example, a link check can confirm that a file exists even when the
-heading named in the link has changed. %}
+{% fill the remaining limitations and their practical effects. Keep required
+checks and recovery in Verification. %}
 {% endif %}
 
 {% if further reading is useful %}
 ## Related material
 
-{% fill a short bulleted list answering “Where can I see more examples
-or learn more?” Link to a useful collection when readers would benefit
-from comparing several examples. Use the resource title as the link text
-and say what the reader can learn from it. Keep the smallest working
-example in Examples and link required inputs where the reader uses them.
-
-For example, a guide about templates could include this link.
-
-- [File formats tested in Codex Cloud](../references/skill-reader-formats.md)
-  shows which templates the skill reader can open.
-
-Replace the example with resources for this task. %}
+{% fill a short bulleted list of linked titles and what readers can learn
+from each. Link required inputs where readers need them. %}
 {% endif %}
 
 {% if a decision has a useful explanation the reader can skip %}
 ## Notes
 
-{% fill optional background answering “Why did we make this choice?”
-Use a short paragraph for one decision or a bullet per independent note.
-Include a reason or a bit of history only when it helps explain the result.
-If skipping the explanation would change what the reader does or checks,
-put that information in the section where they need it.
-
-For example, the .mtpl.txt suffix lets a skill reader open a YAML
-template as plain text. %}
+{% fill optional background on the decision. Move anything that changes
+the reader's actions into the relevant step or rule. %}
 {% endif %}

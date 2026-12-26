@@ -22,7 +22,7 @@ to preserve subdirectories below the glob prefix. %}
 {% fill define targets by extending render with the required resource
 paths, delimiters and value providers. Keep the shared SKILL.md stamp.
 Preserve existing per-resource transforms such as managed form headers.
-Keep guided template directives for later rendering by the consumer. %}
+Keep model template directives for later rendering by the consumer. %}
 {% endif %}
 
 export default {

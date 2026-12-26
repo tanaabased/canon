@@ -6,6 +6,7 @@ tags:
     communication,
     records,
     google-workspace,
+    ideas,
     issues,
     milestones,
     projects,

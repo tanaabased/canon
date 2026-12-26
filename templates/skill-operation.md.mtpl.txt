@@ -96,7 +96,7 @@ item without repeating completed or uncertain writes. %}
 authorization before each change, distinguish previews from requests to
 act and keep read-only modes free of writes. For normalization, inspect
 the existing result first and skip changes already satisfied. If the
-operation processes guided templates directly, name the sources,
+operation processes model templates directly, name the sources,
 destinations, evidence for fills and the applicable rendering skill.
 When a guide owns the task, follow that guide. %}
 

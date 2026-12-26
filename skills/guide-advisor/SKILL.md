@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -95,4 +95,4 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-template-advisor` when the guide needs a new or revised guided template.
+- `$tanaab-template-advisor` when the guide needs a new or revised model template.

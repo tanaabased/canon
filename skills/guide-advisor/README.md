@@ -64,7 +64,7 @@ Use $tanaab-guide-advisor to preview writing a guide for restoring a backup from
 Use $tanaab-guide-advisor to preview normalizing the attached guide. Move prerequisites ahead of the procedure and preserve the working commands.
 ```
 
-To do the work by hand, follow [Write a Canon guide](./guides/guide.md).
+To do the work by hand, follow [Write a Canon guide](./guides/guide.md). Compare [Write an idea](https://github.com/tanaabased/canon/blob/main/guides/work-idea-authoring.md) for a single output with [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md#inventory) for a guide with setup choices.
 
 <a id="from-github"></a>
 

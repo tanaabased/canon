@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Turn a good example into a reusable template that tells the next author exactly what to change.
+  Turn a good example into a reusable model template that tells the next author exactly what to change.
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ Template Advisor helps you decide which parts of a working file to keep, which v
 
 | Mode        | What it does                                                               |
 | ----------- | -------------------------------------------------------------------------- |
-| `write`     | Turn a working file into a guided template or revise one.                  |
+| `write`     | Turn a working file into a model template or revise one.                   |
 | `review`    | Check directives, partials and likely results without changing the source. |
 | `normalize` | Fix the template and verify the affected cases.                            |
 
@@ -57,8 +57,8 @@ Try one prompt at a time. These examples leave your files unchanged.
 # find instructions that leave an author guessing
 Use $tanaab-template-advisor to review templates/guide.md.mtpl.txt for ambiguous fills and incomplete conditions.
 
-# draft a reusable template with an optional section
-Use $tanaab-template-advisor to preview turning the attached deployment checklist into a guided template. Include rollback steps only for reversible releases.
+# draft a reusable model template with an optional section
+Use $tanaab-template-advisor to preview turning the attached deployment checklist into a model template. Include rollback steps only for reversible releases.
 
 # find missing includes in branches that are usually skipped
 Use $tanaab-template-advisor to review the README template and check every declared partial, including the optional layouts.
@@ -67,7 +67,7 @@ Use $tanaab-template-advisor to review the README template and check every decla
 Use $tanaab-template-advisor to preview normalizing this workflow template. Fix the unmatched condition and preserve GitHub Actions expressions.
 ```
 
-To do the work by hand, follow [Write a guided template](./guides/template.md).
+To do the work by hand, follow [Write a model template](./guides/template.md).
 
 <a id="from-github"></a>
 
