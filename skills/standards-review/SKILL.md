@@ -73,13 +73,13 @@ Report misplaced content against the source. Do not enforce it as policy unless 
 
 Use one inventory of the following locations where present. Include explicit targets elsewhere. Resolve mirrors to their source and count it once. Check a distributed result separately when rendering, packaging or local changes could affect the decision.
 
-| Where to look                                        | What to trace                                                                            |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `standards/`                                         | How each selected standard applies global decisions in its own text and rules.           |
-| `guides/`, `skills/`                                 | Guide front matter, skill metadata, instructions, companion files and local resources    |
-| `templates/`, `examples/`, `references/`, `prompts/` | Defaults, partials, examples and contracts that readers or tools rely on                 |
-| Root files, `docs/`, `.github/`                      | Project instructions, documentation, configuration, forms and workflows                  |
-| `definitions/`, `values/`                            | Shared meaning and context. Check these as consumers only where a decision governs them. |
+| Where to look                            | What to trace                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `standards/`                             | How each selected standard applies global decisions in its own text and rules.           |
+| `guides/`, `skills/`                     | Guide front matter, skill metadata, instructions, companion files and local resources    |
+| `templates/`, `examples/`, `references/` | Defaults, partials, examples and contracts that readers or tools rely on                 |
+| Root files, `docs/`, `.github/`          | Project instructions, documentation, configuration, forms and workflows                  |
+| `definitions/`, `values/`                | Shared meaning and context. Check these as consumers only where a decision governs them. |
 
 Follow references into code, tests and other resources when they determine the result. Exclude proposals, dependencies and disposable output. Treat linked skills and guides as leads wherever they appear. Empty cells and omitted columns are valid. Look for direct uses even without metadata or a backlink.
 

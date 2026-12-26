@@ -67,7 +67,29 @@ bun run lint
 
 The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball: [skill tools](https://github.com/tanaabased/canon/blob/main/examples/skill-tools/README.md), [CLI starters](https://github.com/tanaabased/canon/blob/main/examples/cli-templates/README.md), [Codex discovery and cache recovery](https://github.com/tanaabased/canon/blob/main/examples/codex/README.md), and [OpenClaw installation](https://github.com/tanaabased/canon/blob/main/examples/openclaw/README.md). Keep platform-dependent and host-mutating scenarios on isolated CI runners; do not run the OpenClaw scenario against your normal profile.
 
-Follow the [Canon skill contribution guide](./skills/AGENTS.md) when creating or editing skills. The [PR release rehearsal](https://github.com/tanaabased/canon/actions/workflows/pr-release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Use the rehearsal results to check your changes before merging.
+### Skills, guides and templates
+
+Follow [Choose a skill type](./guides/skill-authoring.md) and [Package a Canon skill](./guides/skill-packaging.md). Run the applicable checks from the root, replacing `guide-advisor` and `docs-guide-authoring.md` with your targets. Run the skill’s guide check only if it bundles guides and you trust the checkout. It loads the skill’s `build.config.js`.
+
+```sh
+# should validate the skill and its companion files
+bun run check:skills --skill-dir skills/guide-advisor
+
+# should check the source guide and its links
+bun run check:guides guides/docs-guide-authoring.md
+
+# should verify the skill’s bundled guides and their resources
+bun run check:guides skills/guide-advisor
+
+# should check template syntax, includes and synchronized partials
+bun run check:templates
+```
+
+When a partial changes, run `bun run sync:templates` before committing. Review the affected files, resolve conflicts and run `bun run check:templates` again. Include updated consumers with the partial.
+
+### Plugin build
+
+Track new files and symlinks before building. The [PR release rehearsal](https://github.com/tanaabased/canon/actions/workflows/pr-release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Release jobs and rehearsals pack with lifecycle scripts disabled and validate the extracted plugin with `bun run check:package` and `tanaabased/actions/validate-codex-plugin@v1`. Check the rehearsal results before merging.
 
 Run `bun run sync` to install locked dependencies and rebuild `dist`. If dependencies are current, rebuild after editing tracked inputs with:
 
@@ -105,4 +127,4 @@ Follow the [trusted publisher settings](./guides/release-npm-package.md#trusted-
 
 ClawHub publication is a required release job and uses `TANAAB_LOBSTER_BOAT`, whose actor needs publishing access to owner `tanaab`. Repository synchronization retains `TANAAB_COAXIUM_INJECTOR`. All three jobs stamp the same release version into the package and both plugin manifests.
 
-See [AGENTS.md](./AGENTS.md#canon-design) for directory ownership.
+See [AGENTS.md](./AGENTS.md#organization) for directory ownership.
