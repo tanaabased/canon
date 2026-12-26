@@ -1,18 +1,6 @@
 # CANON NOTES
 
-- POST MIGRATION REVIEW
-  - STANDARDS
-    - templates with hints?
-    - standards compliance skill?
-      - definition extraction skill?
-
-    - canon standard?
-      - guides and skills should be as minimal and self contained as possible
-        - eg no scripts if possilbe
-
-    - we use github
-    - we use google?
-    - documentatin voice?
+- FORMALIZE IDESA
 
 - SKILL
   - bundled guide check
@@ -22,7 +10,6 @@
     - show full color CLI stuff?
 
   - audit skill contents
-    - getting them marked as complete?
 
     - changelog, add sections guidance defualt to unreleased scope but allow for full changelog style review if requested?
 
@@ -39,16 +26,11 @@
       - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
 
     - testing
-      - MOCKAI?
       - code that is documented in readmes should have example as well?
       - unit and component tests next to their code for easier labeling?
       - conditional guidelines on tests
         - if agent is conditionalizing tests steps then they should be separate workflows?
         - CONDITIONAL STEPS = SEPARTE WORKFLOWS INSTEAD eg install OPENCLAW
-
-    - agent system replacements?
-    - figure out which skills should be model invocable in canon/codex?
-    - metadata on when skill is used eg model vs explicit?
 
     - skills
       - skills should separate out testing?
@@ -66,7 +48,33 @@
     - do a pass on setup deps for all skills?
       - codex tools, clawhub etc?
 
+- IDEAS
+  - model template handling in plugin?
+  - kits as a special canon thing?
+  - homnebrew setup action?
+  - NEW IDEAS
+    - canon review skill?
+      - any howto guides based on last month or so
+      - any package extractions?
+      - any removals?
+      - new skills etc?
+    - ideas audit skill?
+    - clikit?
+    - decisions model stuff?
+      - risk assessement - set test score threshold
+      - score - score each test?
+    - distribute to marketplace from monorepo?
+    - give agents $$$ to explore other things?
+    - formatting package?
+    - when do we extract into a package? skill for that
+    - canon kits (ckits)
+    - decision model stuff?
+
+  - define, populate and formalize ideas
+  - create idea advisor skill?
+
 - NEW SKILLS
+  - definition/def extraction skill?
   - repo release skill or merge into release author?
   - clawhub release skill
   - read canon and put into memory?
@@ -94,31 +102,6 @@
   - new project skill?
   - temenos skills moved in
   - find tool or how do? eg a "how do i do this" skill
-
-- IDEAS
-  - model template handling in plugin?
-  - kits as a special canon thing?
-  - homnebrew setup action?
-  - NEW IDEAS
-    - canon review skill?
-      - any howto guides based on last month or so
-      - any package extractions?
-      - any removals?
-      - new skills etc?
-    - ideas audit skill?
-    - clikit?
-    - decisions model stuff?
-      - risk assessement - set test score threshold
-      - score - score each test?
-    - distribute to marketplace from monorepo?
-    - give agents $$$ to explore other things?
-    - formatting package?
-    - when do we extract into a package? skill for that
-    - canon kits (ckits)
-    - decision model stuff?
-
-  - define, populate and formalize ideas
-  - create idea advisor skill?
 
 - VALUES/DEFINITIONS
   - finish company foundations/values/positioning?
