@@ -20,10 +20,14 @@ openclaw plugins inspect tanaab --runtime --json | jq -e \
   --arg version "$(jq -r '.version' "$GITHUB_WORKSPACE/package.json")" \
   '.plugin | .status == "loaded" and .format == "openclaw" and .version == $version'
 
-# should expose every CANON skill to the model
+# should install every CANON skill and keep only the CLOUD reader probe explicit-only
 expected=$(find "$GITHUB_WORKSPACE/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sed 's/^/tanaab-/' | jq -Rsc 'split("\n")[:-1] | sort')
 openclaw skills list --json | jq -e --argjson expected "$expected" \
-  '[.skills[] | select(.name | startswith("tanaab-"))] | (map(.name) | sort) == $expected and all(.modelVisible)'
+  '[.skills[] | select(.name | startswith("tanaab-"))]
+   | (map(.name) | sort) == $expected
+     and all(if .name == "tanaab-cloud-reader-format-probe"
+             then .commandVisible and .modelVisible == false
+             else .modelVisible end)'
 
 # should install the shared coding standard as a regular companion file
 skill_file=$(openclaw skills info tanaab-typescript-module-advisor --json | jq -er '.filePath')
