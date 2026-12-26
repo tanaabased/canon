@@ -1,6 +1,6 @@
 ---
 name: tanaab-leia-advisor
-description: Write, review or normalize executable Markdown scenarios for @lando/leia. Check examples against the installed product, diagnose failing assertions and find gaps in scenario coverage.
+description: Write, review or normalize executable Markdown scenarios for @lando/leia. Check installed behavior, debug assertions and find gaps in example coverage.
 license: MIT
 metadata:
   type: advisor

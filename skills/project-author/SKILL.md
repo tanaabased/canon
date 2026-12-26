@@ -1,6 +1,6 @@
 ---
 name: tanaab-project-author
-description: Create, inspect or normalize a GitHub project repository, its settings, description, topics and labels. Seed a missing SECURITY.md on request. Check organization issue types, fields and pins or add missing personal issue fields.
+description: Create, inspect or normalize GitHub repos, settings and labels. Seed SECURITY.md on request. Check org issue types, fields and pins or add personal fields.
 license: MIT
 metadata:
   type: operation

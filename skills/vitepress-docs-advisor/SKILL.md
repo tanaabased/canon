@@ -1,6 +1,6 @@
 ---
 name: tanaab-vitepress-docs-advisor
-description: Write, review or normalize VitePress pages, navigation, site configuration and local theme wiring. Plan or move README sections and companion docs into a VitePress site.
+description: Write, review or normalize VitePress pages, navigation, site config and local theme setup. Plan or migrate README sections and companion docs to a site.
 license: MIT
 metadata:
   type: advisor

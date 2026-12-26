@@ -1,6 +1,6 @@
 ---
 name: tanaab-plugin-info
-description: Show the version, author or skill inventory of the Canon plugin loaded in this session. Use when someone asks which copy of Canon they are using or what ships with it.
+description: Identify the Canon plugin loaded in this session. Show its version, author or list of bundled skills.
 license: MIT
 metadata:
   type: generic

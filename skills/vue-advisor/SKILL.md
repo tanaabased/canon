@@ -1,6 +1,6 @@
 ---
 name: tanaab-vue-advisor
-description: Write, review or normalize Vue 3 components, their accessible interactions, Vitest and Vue Test Utils behavior tests, and interactive documentation using @tanaab/component-playground.
+description: Write, review or normalize Vue 3 components, accessible interactions, tests with Vitest and Vue Test Utils, and docs with @tanaab/component-playground.
 license: MIT
 metadata:
   type: advisor

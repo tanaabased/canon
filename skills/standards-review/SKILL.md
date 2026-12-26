@@ -1,6 +1,6 @@
 ---
 name: tanaab-standards-review
-description: Audit Canon standards, guides, skills, templates and other consumers for compliance with domain and global standards. Trace conflicting decisions and gaps across consumers.
+description: Audit Canon standards and their consumers for compliance with domain and global rules. Trace conflicts and gaps across guides, skills and templates.
 license: MIT
 metadata:
   type: review

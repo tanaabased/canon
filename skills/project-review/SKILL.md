@@ -1,6 +1,6 @@
 ---
 name: tanaab-project-review
-description: Review a project's repository or selected paths with Canon advisors. Audit code, documentation, tests and configuration. Report conflicts, duplicated responsibilities and gaps in advisor coverage.
+description: Review a repo or selected paths with Canon advisors. Check code, docs, tests and config for conflicts, overlapping ownership and gaps in advisor coverage.
 license: MIT
 metadata:
   type: review

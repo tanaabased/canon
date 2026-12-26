@@ -1,6 +1,6 @@
 ---
 name: tanaab-github-action-advisor
-description: Build, review or normalize a standalone, catalog or repository-local GitHub Action. Check action.yml or action.yaml, implementation, input handling and caller tests.
+description: Build, review or normalize standalone, catalog or local GitHub Actions. Check action.yml or action.yaml, inputs, implementation and caller tests.
 license: MIT
 metadata:
   type: advisor

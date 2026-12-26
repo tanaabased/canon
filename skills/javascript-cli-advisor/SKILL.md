@@ -1,6 +1,6 @@
 ---
 name: tanaab-javascript-cli-advisor
-description: Write, review or normalize JavaScript and TypeScript CLIs built with Bun, including parsers, help, option precedence, package entrypoints and shipped executables.
+description: Write, review or normalize Bun CLIs in JavaScript or TypeScript. Check parsing, help, option precedence, package entrypoints and shipped executables.
 license: MIT
 metadata:
   type: advisor

@@ -1,6 +1,6 @@
 ---
 name: tanaab-render-model-template
-description: Render a .mtpl.txt model template into a new file or update an existing destination, including templates selected by another skill or guide. Skip inspection and edits to the template source.
+description: Render a .mtpl.txt template to create or update a file, including from a skill or guide. Skip requests to inspect or edit the template itself.
 license: MIT
 metadata:
   type: generic

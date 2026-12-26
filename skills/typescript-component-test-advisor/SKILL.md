@@ -1,6 +1,6 @@
 ---
 name: tanaab-typescript-component-test-advisor
-description: Write, review or normalize TypeScript and JavaScript component tests for subsystem behavior, real internal wiring, fixtures and failure recovery. Leave rendered Vue interactions to Vue Advisor.
+description: Write, review or normalize TypeScript and JavaScript component tests for subsystem wiring, fixtures and recovery. Leave rendered Vue tests to Vue Advisor.
 license: MIT
 metadata:
   type: advisor

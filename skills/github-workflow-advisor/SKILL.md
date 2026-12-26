@@ -1,6 +1,6 @@
 ---
 name: tanaab-github-workflow-advisor
-description: Write, review or normalize GitHub Actions workflows in .github/workflows/. Check triggers, permissions, jobs, matrices, required checks, reusable calls and release wiring.
+description: Write, review or normalize GitHub Actions workflows. Check triggers, permissions, jobs, matrices, required checks, reusable workflows and release wiring.
 license: MIT
 metadata:
   type: advisor

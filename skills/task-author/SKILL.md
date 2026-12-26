@@ -1,6 +1,6 @@
 ---
 name: tanaab-task-author
-description: Inspect, create, normalize or split a GitHub issue into sub-issues with blockers using the repository's own forms, including custom forms. Seed missing forms, replace unmanaged forms or refresh managed forms on request.
+description: Inspect, create, normalize or split GitHub issues into sub-issues with blockers. Use repo forms, including custom ones. Seed or update forms on request.
 license: MIT
 metadata:
   type: operation

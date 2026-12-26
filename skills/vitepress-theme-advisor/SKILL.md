@@ -1,6 +1,6 @@
 ---
 name: tanaab-vitepress-theme-advisor
-description: Write, review or normalize reusable VitePress themes and subthemes. Check layouts, base hooks, global components, style and config exports, and the installed package in a consuming site.
+description: Write, review or normalize reusable VitePress themes and subthemes. Check layouts, hooks, global components, exports and installation in a consuming site.
 license: MIT
 metadata:
   type: advisor

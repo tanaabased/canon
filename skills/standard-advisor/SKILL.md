@@ -1,6 +1,6 @@
 ---
 name: tanaab-standard-advisor
-description: Write, review or normalize Canon standards in standards/. Check which domain owns a shared decision and whether its rules and exceptions are clear enough to apply.
+description: Write, review or normalize individual Canon standards in standards/. Check who owns each decision and whether rules and exceptions are clear.
 license: MIT
 metadata:
   type: advisor
