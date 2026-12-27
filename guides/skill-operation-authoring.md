@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -70,21 +70,7 @@ In Canon, create relative symlinks from `assets/icon-small.svg` and `assets/icon
 
 ## Examples
 
-A read-only operation can summarize a GitHub issue without changing it. Use the following layout with the shared `render` import and `export default { copy: [], render };` in `build.config.js`.
-
-```text
-skills/issue-summary/
-├── README.md
-├── SKILL.md
-├── build.config.js
-├── agents/
-│   └── openai.yaml
-└── assets/
-    ├── icon-small.svg
-    └── icon-large.png
-```
-
-### SKILL.md
+This read-only `SKILL.md` shows how to handle an incomplete discussion. Use your skill’s actual homepage and match the README and Codex prompt to its `summarize` mode.
 
 ```markdown
 ---
@@ -103,6 +89,12 @@ metadata:
     emoji: '🤖'
     homepage: https://example.org/skills/issue-summary
 ---
+
+<!--
+model-template: skill-operation.md.mtpl.txt
+model-template-partials: [skill-packaged-execution.md.mtpl.txt, skill-output.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
 # Issue Summary
 
@@ -136,42 +128,16 @@ If the issue is inaccessible, ask for its text. If only part of the discussion i
 
 ## Output
 
-Return a short text summary in chat.
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
+
+Return a short summary in chat.
 
 ### Summary
 
-Lead with the current scope. Cite the source of each decision and list remaining blockers and any gaps in coverage.
+Lead with scope. Cite each decision and list blockers and missing evidence.
+
+<!-- /model-template-partial -->
 ```
-
-### agents/openai.yaml
-
-Use the skill's actual source URL and matching project artwork.
-
-```yaml
-interface:
-  display_name: 'Issue Summary'
-  short_description: 'Summarize a GitHub issue and its blockers.'
-  icon_small: './assets/icon-small.svg'
-  icon_large: './assets/icon-large.png'
-  brand_color: '#db2777'
-  default_prompt: 'Use $tanaab-issue-summary to summarize this GitHub issue.'
-```
-
-### README.md
-
-This excerpt shows **Usage** for a skill with one mode.
-
-````markdown
-## Usage
-
-[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw.
-Give the agent read access to the issue and its comments. Paste the issue URL after the prompt.
-
-```text
-# show the latest decision, its source and any blockers without editing the issue
-Use $tanaab-issue-summary to summarize this GitHub issue.
-```
-````
 
 ## Violations
 
@@ -186,10 +152,11 @@ This description could trigger for almost any repository task.
 ## Verification
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
-- Try a nearby task as well. The example should summarize the issue without changing it. A request to file a bug belongs to an issue author. For operations that write, simulate a partial success and check that recovery skips completed work.
-- For batches, try a duplicate and a failure halfway through. For work that pauses, change an input before resuming. Confirm the operation catches the change and avoids repeating completed work.
-- Try each output format against the same evidence. Check cards against their guide and parse JSON against its schema. Confirm that switching formats never changes the action or turns a preview into a write.
-- When applicable, test a custom repository file, a missing file with setup declined and an unreadable file. Try accepting and declining a proposed replacement of a matching file without management metadata. Try a requested refresh with compatible local edits and then a conflict. Confirm managed refreshes leave starters untouched. If the operation supports starter edits, test a separate request that preserves local settings.
+- Try a nearby request. Issue Summary should summarize an issue without editing it and leave filing bugs to an issue author.
+- Simulate a partial write, a duplicate and a mid-batch failure where applicable. Change an input during a pause. Verify that resume catches the change and recovery skips completed or uncertain writes.
+- Compare formats against the same evidence. Check cards against their guide and JSON against its schema. Switching formats must preserve the action and keep previews read-only.
+- For setup, try a custom file, a missing file with setup declined and an unreadable file. Accept and decline replacement of an unmanaged match in separate trials.
+- Refresh a managed file with compatible edits, then with a conflict. Confirm starters stay untouched. Test supported starter edits separately and preserve local settings.
 
 For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 

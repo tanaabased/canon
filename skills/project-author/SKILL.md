@@ -80,11 +80,11 @@ Resolve only outstanding decisions, including unexpected removals, initial commi
 
 <!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
 
-1. Select applicable **Inventory** files offered by this skill. Use the requested directory, otherwise the stated base or repository root. Reuse effective local or inherited settings. Leave out-of-scope parents unchanged. Offer guide adoption separately.
-2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Offer unmanaged replacements only at managed destinations. Never reseed starters. Extend them for missing dependencies by native command only. Skip unrelated files, existing managed files and incomplete management headers. Report unreadable paths without touching them.
-3. Use `$tanaab-render-model-template` for `.mtpl.txt` sources. Preview the result before writing. Copy finished sources such as portable guides unchanged. Retain replacement paths. Skip and explain missing or invalid sources or instructions.
-4. Validate format and supported template markers. Verify managed files have `managed-by: tanaab/canon`, expected `source` and installed `version`. Leave starters repository-owned without management metadata.
-5. Show changes and any local losses. Require explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify results. On decline, use existing setup and report blocked checks.
+1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
+2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Never reseed starters. Extend them only by native command for missing dependencies. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+3. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+4. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+5. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
 
 <!-- /model-template-partial -->
 

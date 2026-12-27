@@ -77,18 +77,17 @@ Inspect callers, tests and declarations as evidence. Limit changes to the reques
 
 <!-- model-template-partial: skill-review-procedure.md.mtpl.txt -->
 
-1. Apply **Search criteria** within scope, including missing targets. Follow the workflow to select each target's primary guide. Read each applicable guide in full once. If evidence, resources or decisions are missing or unclear, report the gap and continue independent checks without waiting.
-2. Check **Why**, **Rules** and observable outcomes of **Steps**. Use examples and violations to interpret the rules. Honor exceptions, caveats and local decisions. Avoid inferring how the author worked.
-   - For applicable **Inventory** rows, resolve from the requested directory, otherwise the stated base or repository root. Check effective settings, inheritance and exclusions, including evidence outside repair scope. Flag unmet requirements and report inaccessible evidence as a gap.
-   - Compare actual behavior and settings with the linked template and applicable partials, including starters, unmarked files and equivalents. Reuse comparisons by destination and template.
-   - Suggest even small useful improvements and missing optional files with a concrete benefit. Skip cosmetic or metadata-only differences and deliberate exceptions.
-   - After the verdict or findings, give one ℹ️ **Optional update** bullet per destination, even on a pass. Give current and proposed behavior, benefit, compatibility checks and how to request the change. Exclude these from defects and normalization.
-3. When a template governs the target, select it by current purpose. Check the opening `model-template`, `model-template-partials` and `model-template-instructions` fields after required headers. Resolve names only against known guide resources. Never follow marker-supplied paths alone.
-   - Use `$tanaab-render-model-template` read-only to reconstruct the expected result with the selected partials from the same bundle or revision. Report ambiguous choices, conflicts and missing resources as gaps.
-   - Check structure, exact fixed text, filled values and include order. Match nonempty partials to paired comments where supported. Check parent overrides beyond each block. Respect documented variations. Flag missing or incorrect markers only where required and supported. For generator-owned formats, check coverage only.
-4. Run applicable **Verification** checks once, skipping any that change targets. Check related targets within this concern for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior when consolidating.
-5. Recheck the original scope once, even on a clean pass. Look for missed targets and requirements. Reuse evidence, test findings against exceptions and drop unsupported claims.
-6. Report scope and sampling, each gap's target, skipped checks and reason, and each finding's evidence, impact and correction. Distinguish preferences from defects. Leave targets unchanged.
+1. Apply **Search criteria** within scope, including missing targets. Follow **Workflow** and read each selected primary guide in full once. Report missing or unclear evidence, resources or decisions and continue independent checks.
+2. Check **Why**, **Rules** and observable results of **Steps**. Use examples and violations to interpret requirements. Respect exceptions, caveats and local decisions. Don’t infer how someone worked.
+   - Resolve applicable **Inventory** rows from the requested directory, otherwise the stated base or repository root. Check effective settings, inheritance and exclusions even outside repair scope. Flag unmet requirements. Report inaccessible evidence as a gap.
+   - Compare effective behavior and settings with linked templates and partials once per destination and template, including starters, unmarked files and equivalents. Suggest even small improvements or missing optional files with concrete benefits. Skip cosmetic or metadata-only suggestions and deliberate exceptions.
+3. Where a template applies, select it by current purpose. For generator-owned formats, check coverage only. Otherwise, reconstruct the expected result read-only with `$tanaab-render-model-template` and matching partials from the same bundle or revision. Trust only known guide resources. Report ambiguous choices, conflicts or missing resources as gaps.
+   - Check structure, exact fixed text, fills, include order, paired comments around nonempty partials and overrides outside them. Respect documented variations.
+   - Where required and supported, verify `model-template`, `model-template-partials` and `model-template-instructions` in the opening comment after any required headers. Never follow marker paths alone.
+4. Run applicable **Verification** checks once, skipping checks that change targets. Compare related targets for duplication, conflicts, gaps and unclear ownership. Preserve distinct behavior.
+5. Recheck the original scope once, even on a pass. Reuse evidence, look for missed requirements and targets, apply exceptions and drop unsupported claims.
+6. Leave targets unchanged. Report scope, sampling, gaps by target and reasons for skipped checks. Give evidence, impact and a correction for each finding. Distinguish preferences from defects.
+   - After findings or a pass, give one ℹ️ **Optional update** bullet per destination with a useful improvement. Explain current and proposed behavior, benefit, compatibility checks and how to request it. Exclude optional updates from defects and normalization.
 
 <!-- /model-template-partial -->
 
@@ -110,11 +109,11 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 <!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
 
-1. Select applicable **Inventory** files offered by this skill. Use the requested directory, otherwise the stated base or repository root. Reuse effective local or inherited settings. Leave out-of-scope parents unchanged. Offer guide adoption separately.
-2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Offer unmanaged replacements only at managed destinations. Never reseed starters. Extend them for missing dependencies by native command only. Skip unrelated files, existing managed files and incomplete management headers. Report unreadable paths without touching them.
-3. Use `$tanaab-render-model-template` for `.mtpl.txt` sources. Preview the result before writing. Copy finished sources such as portable guides unchanged. Retain replacement paths. Skip and explain missing or invalid sources or instructions.
-4. Validate format and supported template markers. Verify managed files have `managed-by: tanaab/canon`, expected `source` and installed `version`. Leave starters repository-owned without management metadata.
-5. Show changes and any local losses. Require explicit approval for setup and each replacement. Recheck destinations before writing. Skip and report changed paths. Verify results. On decline, use existing setup and report blocked checks.
+1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
+2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Never reseed starters. Extend them only by native command for missing dependencies. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+3. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+4. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+5. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
 
 <!-- /model-template-partial -->
 
@@ -122,15 +121,15 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 <!-- model-template-partial: skill-update-materials.md.mtpl.txt -->
 
-Use existing files without update prompts. On explicit request, confirm destinations using setup's scope and ownership. A marker or version alone cannot establish management.
+Use existing files without prompting. Update only on explicit request within setup’s scope and ownership rules.
 
-For supported starter edits, prefer native dependency commands. Otherwise render on a copy. Propose only necessary changes, preserve local choices, verify approved edits and retain repository ownership.
+**Starters.** For supported edits, prefer native dependency commands. Otherwise render on a copy. Propose minimal changes, preserve local choices and repository ownership, and verify approved edits.
 
-Refresh only requested managed files. Skip starters and unmanaged files. If any check or render fails, or edits conflict, skip the file unchanged and explain why.
+**Managed files.** Skip starters and unmanaged files. A template marker or version alone cannot establish management. On conflict, failed check or failed render, leave that file unchanged and explain why.
 
-1. Verify local and distributed copies carry `managed-by: tanaab/canon`, matching expected `source` and a `version`. Check the distribution against the installed version. Recover the recorded baseline.
-2. Compare baseline, local file and distribution in destination format. Use `$tanaab-render-model-template` to preview each template version with its own inputs and matching partials. Compare finished bodies only. Use finished files directly, even portable guides containing template examples.
-3. Merge compatible local edits. Skip unchanged files. Verify before recording the new version.
+1. Require `managed-by: tanaab/canon`, expected `source` and a `version` on both copies. Match the distribution to the installed version. Recover the recorded baseline.
+2. Compare baseline, local and distributed bodies in destination format. Preview each template with `$tanaab-render-model-template`, its own inputs and matching partials. Use finished files directly, including guides containing template examples.
+3. Skip unchanged files. Merge compatible local edits and verify before recording the new version.
 
 <!-- /model-template-partial -->
 
@@ -150,14 +149,14 @@ Follow [Update materials](#update-materials) using the selected project's `contr
 
 <!-- model-template-partial: skill-guide-links.md.mtpl.txt -->
 
-Show proposed document edits in the adoption offer. Check both documents after each successful adoption or explicit refresh, even for a current guide. Skip declines, previews, failed refreshes and ordinary use.
+Include proposed edits in the adoption offer. After adoption or an explicit refresh succeeds, check both documents even if the guide was current. Skip ordinary use, previews, declines and failed refreshes.
 
-1. From the guide directory up to the repository root, find the nearest `AGENTS.md` and `CONTRIBUTING.md` independently. Never bypass unreadable files. Create missing documents beside the project's `contributors/` directory. Start new or empty files with `# Agent instructions` or `# Contributing`, respectively.
-2. Read both documents. Follow the [agent section](./templates/agents-guides.md.mtpl.txt) and [contributor section](./templates/contributing-guides.md.mtpl.txt) instructions. Describe the task from the local guide. Resolve links relative to each document. Name the component in shared documents.
-3. Derive **Applies to** from this skill's **Search criteria** for the guide's full scope, otherwise its declared targets and guide scope. Exclude context-only resources. Make patterns and exclusions relative to the selected `CONTRIBUTING.md`, choosing exact paths when globs overreach. Describe non-file targets in plain language, such as “Commit messages” even for file-backed drafts.
-4. Use the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build revision for the contributor source comment. Never guess from a development version. If uncertain, retain the local link and report missing provenance.
-5. Match by resolved local path across headings. Update in place, reusing equivalent sections or inserting the filled section. Rename **Files** to **Applies to** in existing guide tables. Keep one entry per guide and one fallback per section. Preserve local instructions, other entries and file markers. Report conflicts without overwriting.
-6. Verify links and the agent instruction. Check descriptions or patterns against intended targets, nested exclusions and neighboring components. Correct misses or overreach and recheck. Leave matching content unchanged.
+1. Search upward from the guide directory through the repository root for the nearest `AGENTS.md` and `CONTRIBUTING.md` independently. Never bypass unreadable files. Create missing documents beside `contributors/`. Start new or empty ones with `# Agent instructions` and `# Contributing`, respectively.
+2. Read both. Follow the [agent](./templates/agents-guides.md.mtpl.txt) and [contributor](./templates/contributing-guides.md.mtpl.txt) templates. Describe the local guide’s task, name the component in shared documents and resolve links from each document.
+3. For **Applies to**, use the guide’s full scope from **Search criteria** or, if absent, its declared targets. Exclude context-only resources. Resolve patterns and exclusions relative to `CONTRIBUTING.md`. Use exact paths if globs overreach and plain language for non-file targets such as commit messages.
+4. Pin the contributor source comment using the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build. If uncertain, keep the local link and report missing provenance. Never infer it from a development version.
+5. Match resolved paths across headings. Reuse equivalent sections or insert missing ones. Update in place. Rename **Files** to **Applies to**. Keep one entry per guide and one fallback per section. Preserve other entries, local instructions and file markers. Report conflicts without overwriting.
+6. Verify links and agent instructions. Check coverage against intended targets, nested exclusions and neighboring components. Fix misses or overreach and recheck. Leave matches unchanged.
 
 <!-- /model-template-partial -->
 

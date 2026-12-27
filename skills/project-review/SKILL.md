@@ -117,7 +117,7 @@ Return the report in chat as separate Markdown cards in the order below. Use tab
 
 ### Markdown cards
 
-Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching [report example](./examples/cards.md) before formatting. Use only the current review's evidence. Leave an unquoted blank line between cards.
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [report example](./examples/cards.md). Use only the current review's evidence. Leave an unquoted blank line between cards.
 
 Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or serious risk, ⚠️ **Improvement** for a substantive correction and ℹ️ **Minor fix** for concrete cleanup. Count each finding once where first reported. Refer to its ID elsewhere. Keep preferences and coverage gaps out of the totals. Use an unordered list in the most relevant advisor card. Start each bullet with ℹ️ **Optional update**. Exclude them from finding IDs, severity totals and numbered fixes.
 

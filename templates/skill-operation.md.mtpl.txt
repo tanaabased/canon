@@ -71,13 +71,9 @@ unless a stated precedence rule resolves them.
 Link required bundled files directly. Require reading the selected form,
 guide or instructions in full. Give self-contained procedures inline.
 Distinguish confirmed absence from denied access, stale data and
-ambiguous matches. Specify when to stop, ask or use a named fallback.
-
-For GitHub issues, inspect the target repository's chooser rules and
-available forms first. Select by the requested outcome, including custom
-forms. An applicable local form governs regardless of who manages it.
-Give the exact fallback for a missing form when setup is unavailable
-or declined and the repository allows it. %}
+ambiguous matches. Honor applicable local inputs regardless of ownership.
+Specify when to stop, ask or use a named fallback if setup is declined
+or unavailable. %}
 
 {% if the operation can act on a batch %}
 ### Select the batch

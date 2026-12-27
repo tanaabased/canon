@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery, adoption]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -40,6 +40,10 @@ For an explicit-only skill, set the flag for each supported host. For automatic 
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Call the skill with `$skill-name`.
 - [OpenClaw](https://docs.openclaw.ai/tools/skills) uses top-level `disable-model-invocation: true` in `SKILL.md`. Leave `user-invocable` at its default of `true` for manual use.
+
+### Collections
+
+Try a real request for each job the collection promises. Can you tell which skill owns it from the names alone? Check descriptions and handoffs for gaps or competing claims. Shared steps alone are a poor reason to merge skills. Keep separate jobs discoverable and preserve their permissions and results.
 
 ### Implementation
 

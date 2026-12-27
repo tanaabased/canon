@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -94,7 +94,7 @@ The instruction changes future replies beyond the requested one.
 ## Verification
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
-- Try a similar request outside the skill's scope. For the voice example, check that the requested reply preserves facts and that the next reply returns to the usual voice.
+- Try a near miss. For the voice example, check that facts stay intact and the next reply returns to the usual voice.
 - Before changing a tool recommendation, check the [upstream evidence and the cost of switching](./code-tool-updates.md).
 
 For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.

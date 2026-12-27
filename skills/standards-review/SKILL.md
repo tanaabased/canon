@@ -129,7 +129,7 @@ Report in chat. Cite the governing heading and exact source or consumer evidence
 
 ### Markdown cards
 
-Read [Format a Markdown card](./guides/docs-markdown-cards.md) and the matching [report example](./examples/cards.md). Use current evidence and verified paths. Leave an unquoted blank line between cards.
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [report example](./examples/cards.md). Use current evidence and verified paths. Leave an unquoted blank line between cards.
 
 1. **🔎 STANDARDS REVIEW** — Verdict, scope, filters, global standards, distinct targets, sampling and severity counts. Append **INCOMPLETE** when gaps remain.
 2. **⚠️ COVERAGE GAPS** — Only for unresolved gaps. State the skipped check, affected targets and how to close it. Stop here if no checks could run.

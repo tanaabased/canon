@@ -31,16 +31,20 @@ describe('skill advisor validation', () => {
   let root;
   let dir;
   let example;
-  let companion;
-  let readme;
+  const companion = `interface:
+  display_name: Issue Summary
+  short_description: Summarize a GitHub issue and its blockers.
+  icon_small: ./assets/icon-small.svg
+  icon_large: ./assets/icon-large.png
+  brand_color: '#db2777'
+  default_prompt: Use $tanaab-issue-summary to summarize this GitHub issue.
+`;
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), 'canon-skills-'));
     dir = path.join(root, 'issue-summary');
     const guide = await read('guides/skill-operation-authoring.md');
     example = guide.split('```markdown\n')[1].split('```')[0];
-    readme = guide.split('````markdown\n')[1].split('````')[0];
-    companion = guide.split('```yaml\n')[1].split('```')[0];
   });
 
   afterEach(async () => {
@@ -51,7 +55,7 @@ describe('skill advisor validation', () => {
     await mkdir(path.join(dir, 'agents'), { recursive: true });
     await mkdir(path.join(dir, 'assets'), { recursive: true });
     await writeFile(path.join(dir, 'SKILL.md'), content);
-    await writeFile(path.join(dir, 'README.md'), readme);
+    await writeFile(path.join(dir, 'README.md'), '# Issue Summary\n');
     await writeFile(path.join(dir, 'agents/openai.yaml'), host);
     for (const icon of ['icon-small.svg', 'icon-large.png']) {
       await copyFile(path.join(advisor, 'assets', icon), path.join(dir, 'assets', icon));
@@ -201,7 +205,7 @@ describe('skill advisor validation', () => {
         })
         .join('\n\n');
       const header = example
-        .split('# Issue Summary')[0]
+        .split('<!--')[0]
         .replace('tanaab-issue-summary', 'tanaab-' + name)
         .replace('type: operation', 'type: ' + type)
         .replace('🤖', contract.emoji);

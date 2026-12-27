@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery, adoption]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -82,7 +82,7 @@ Decide whether to offer [setup for supporting files](../standards/skills.md#repo
 
 Canon's [advisor branding](../standards/skills.md#types) is 🦉 `#00c88a`. Keep the owl in `metadata.openclaw.emoji` in `SKILL.md`. Set `interface.brand_color` in `agents/openai.yaml` to `'#00c88a'` to match the green SVG. For another publisher, preserve its declared branding.
 
-Keep the Codex template's icon paths relative to the skill directory. Use Canon's green `composer-advisor.svg` for `icon_small` and the shared `icon-large.png` for `icon_large`. The [Changelog Advisor example](#changelog-advisor) shows both symlinks.
+Keep the Codex template's icon paths relative to the skill directory. Use Canon's green `composer-advisor.svg` for `icon_small` and the shared `icon-large.png` for `icon_large`. Link both files with relative symlinks under the skill’s `assets/` directory.
 
 ### Choosing checks
 
@@ -103,18 +103,14 @@ skills/skill-advisor/scripts/validate-skill.js -> ../../../scripts/validate-skil
 
 ### Changelog Advisor
 
-For `tanaab-changelog-advisor`, the bundled guide is `guides/changelog.md`. Its standard credit links to `../standards/documentation.md`, so the skill needs that file too. These are the relative symlinks under `skills/changelog-advisor/`.
+Changelog Advisor (`tanaab-changelog-advisor`) bundles its guide as `guides/changelog.md`. The guide links to `../templates/CHANGELOG.md.mtpl.txt`, so mirror that template at the path the reader will follow.
 
 ```text
-assets/icon-small.svg                -> ../../../assets/composer-advisor.svg
-assets/icon-large.png                -> ../../../assets/icon-large.png
-guides/changelog.md                  -> ../../../guides/docs-changelog.md
-standards/documentation.md           -> ../../../standards/documentation.md
-templates/agents-guides.md.mtpl.txt       -> ../../../templates/agents-guides.md.mtpl.txt
-templates/contributing-guides.md.mtpl.txt -> ../../../templates/contributing-guides.md.mtpl.txt
+skills/changelog-advisor/guides/changelog.md -> ../../../guides/docs-changelog.md
+skills/changelog-advisor/templates/CHANGELOG.md.mtpl.txt -> ../../../templates/CHANGELOG.md.mtpl.txt
 ```
 
-The build creates `portable/changelog.md` inside the packaged skill. Adoption copies it to `contributors/changelog.md` in the target repository.
+The build also makes `portable/changelog.md` for adoption as `contributors/changelog.md`.
 
 ## Violations
 
@@ -130,9 +126,10 @@ The reviewer has no boundary for the search or way to spot missing entries.
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
 - Before changing a skill's preferred tool, check the [evidence for the recommendation](./code-tool-updates.md) and the cost of switching.
-- Choose a valid and an invalid target in a separate project. Run the same verification command from the guide's directory in Canon and in the built skill. Both runs should report the same findings without modifying either target.
-- For inventory support, try a missing requirement, a working starter with a useful template change, an intentional override and an unreadable file. Expect a defect, an optional update, no finding and a coverage gap, respectively. Confirm preview writes nothing and a declined setup leaves existing files intact. Verify that guide adoption and file setup can be accepted independently.
-- Try a correct artifact, a violation and a missing item. Confirm that review and preview leave them untouched. Check that normalization fixes only the authorized problems. For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker, then try refreshing a locally edited managed guide. For **Types**, try a mixed collection and confirm each target uses its own guide.
+- For shared commands, check a valid and an invalid target in another project from both the source and packaged guide directories. Expect identical findings and unchanged targets.
+- Try a correct artifact, a violation and a missing item. Review and preview must leave all three untouched. Normalize only authorized findings. For **Types**, check guide selection across a mixed collection.
+- For inventory, try a missing requirement, a working starter with a useful template change, an intentional override and an unreadable file. Expect a defect, an optional improvement, no finding and a coverage gap, respectively. Declining setup must leave files intact.
+- For adoption, try a missing guide, decline replacement of an unmanaged guide with a template marker and refresh a locally edited managed guide. Confirm adoption and setup can be accepted separately.
 
 For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 

@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -126,8 +126,8 @@ One page can't establish coverage of an entire repository.
 ## Verification
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
-- Try matching and conflicting evidence, then remove one source. Expect a supported finding for the conflict and a coverage gap for the missing source. Check that the review leaves its targets untouched.
-- For delegated checks, try a broad request, a narrow selection and an unavailable source. Verify that the report distinguishes sampled evidence from full coverage. State whether you traced the instructions yourself or tested them with an independent model. Confirm the review respects the selected scope and still reports independent results. Check each supported output against the same evidence.
+- Try matching and conflicting evidence, then remove a source. Expect a supported finding for the conflict and a coverage gap for missing evidence. Check each format against the same evidence and confirm targets stayed unchanged.
+- For delegated checks, try broad and narrow requests and an unavailable source. Verify scope, sampling and independent results. Distinguish tracing instructions from testing with an independent model.
 
 For an optional structural check, set `target` to the skill's absolute path (e.g. `target="$PWD/skills/example"` from the project root). Run the checker from this guide’s directory.
 

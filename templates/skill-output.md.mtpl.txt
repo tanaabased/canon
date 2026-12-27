@@ -1,44 +1,38 @@
 <!-- model-template-partial: skill-output.md.mtpl.txt -->
 
-{% fill the default format and destination, how to request alternatives
-and which modes support them. Prefer Markdown cards for chat. Include at
-least one format below. Name the facts the caller needs for each outcome,
-including partial results and any next action. Keep the same evidence
-and authorization boundaries in every format. Separate the caller's report
-from any published content. %}
+{% fill the default format and destination, supported modes, how to
+request alternatives and the facts and next actions for each outcome,
+including partial results. Include at least one format. Prefer Markdown
+cards in chat. Preserve evidence and permissions across formats. Separate
+the caller’s report from published content. %}
 
 {% if the skill returns Markdown cards %}
 ### Markdown cards
 
 Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting.
 
-{% fill when to use each title and emoji, what evidence to show and which
-links to verify. Bundle the linked guide with the skill. Leave shared
-formatting rules in the guide.
-
-Show a complete, rendered example of every distinct card layout, including
-clean, partial and failed outcomes when applicable. For a series of cards,
-show a full report in order and explain when to omit a card. Use realistic
-sample data.
-Keep examples inline or link a bundled examples file and tell the reader
-to consult the matching example. Replace sample facts with evidence from
-the current request. Never copy example values into a result or a write. %}
+{% fill bundle the linked guide and leave shared rules there. Specify
+when to use each title and emoji, evidence to show and links to verify.
+Show each layout rendered with realistic data, including clean, partial
+and failed outcomes where applicable. For a series, show the full report
+in order and when to omit cards. Include examples inline or direct readers
+to the matching bundled example. Never use sample facts in results or writes.
+Use current evidence. %}
 {% endif %}
 
 {% if the skill returns JSON %}
 ### JSON
 
-{% fill the schema inline or link the bundled schema. Define field names,
-types, required and optional values, allowed outcomes and how to represent
-missing evidence, previews and errors where applicable. Return valid JSON
-alone, without a Markdown fence, card or surrounding prose. %}
+{% fill provide or link the bundled schema. Specify fields, types,
+required and optional values, outcomes, missing evidence and applicable
+previews and errors. Return only valid JSON without fences or prose. %}
 {% endif %}
 
 {% if the skill returns another format %}
-### {% fill the name of the other format or a collective heading for several %}
+### {% fill the format name or a collective heading for several %}
 
-{% fill each remaining format's structure, destination and how the caller
-can recognize success or failure. Include a short example when useful. %}
+{% fill each remaining format’s structure, destination and signs of success
+or failure. Give a short example when useful. %}
 {% endif %}
 
 <!-- /model-template-partial -->
