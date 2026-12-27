@@ -1,7 +1,7 @@
 ---
 standard: test
 owner: test
-tags: [test, typescript, javascript, unit]
+tags: [test, typescript, javascript]
 status: needs-review
 ---
 

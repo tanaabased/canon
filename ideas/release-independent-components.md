@@ -4,7 +4,7 @@ created: 2026-12-24
 updated: 2026-12-25
 impact: low
 standard: release
-tags: [distribution, github-actions, marketplace, monorepos]
+tags: [ci, publishing, project]
 ---
 
 <!--

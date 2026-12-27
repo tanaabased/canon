@@ -1,7 +1,7 @@
 ---
 id: naming
 global: true
-tags: [naming, terminology, identifiers, filenames, casing]
+tags: [naming]
 status: complete
 ---
 

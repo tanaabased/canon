@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: test
   owner: test
-  tags: [test, leia]
+  tags: [test]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

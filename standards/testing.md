@@ -1,17 +1,6 @@
 ---
 id: test
-tags:
-  - test
-  - javascript
-  - typescript
-  - unit
-  - component
-  - leia
-  - integration
-  - fixtures
-  - regression
-  - review
-  - audit
+tags: [test, javascript, typescript, fixtures, review]
 status: complete
 ---
 

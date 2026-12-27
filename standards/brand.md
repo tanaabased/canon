@@ -1,7 +1,7 @@
 ---
 id: brand
 global: true
-tags: [brand, identity, voice, design, accessibility]
+tags: [brand]
 status: complete
 ---
 

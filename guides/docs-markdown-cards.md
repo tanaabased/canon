@@ -1,7 +1,7 @@
 ---
 standard: docs
 owner: docs
-tags: [docs, markdown]
+tags: [docs]
 status: needs-review
 ---
 

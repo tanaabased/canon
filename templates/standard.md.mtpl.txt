@@ -5,8 +5,8 @@ e.g. code for Coding. Confirm an ambiguous ID with the domain owner. %}
 global: true
 {% endif %}
 tags: {% fill a YAML list of unique kebab-case topics. Start with the id above.
-Include topics downstream guides can select. Keep IDs already in use unless
-their consumers are being migrated. %}
+The ID alone is enough. Reuse broad filters that group distinct tasks.
+Skip unused topics and synonyms. Check consumers before retiring a tag. %}
 status: {% fill the standard's own editorial status. Use todo for a stub,
 in-progress while drafting, needs-review for a reviewable draft or a
 decision due for review, and complete only after acceptance. %}
@@ -52,9 +52,10 @@ entrypoint. Keep task-specific installation steps in the guides. %}
 
 <!-- canon-section: inventory -->
 
-{% fill a short statement of whether the choices are exhaustive or
-preferred, and when alternatives are allowed. Omit when a shared rule
-already covers the inventory. %}
+{% fill a short statement of whether the adopted decision limits the
+choices, expresses a preference or gives examples. Never infer a closed
+list from the number of rows. State when alternatives are allowed.
+Omit when a shared rule already covers the inventory. %}
 
 {% fill a Markdown table of adopted choices and their uses. Every
 standard needs at least one inventory. A single row is enough. For a
@@ -90,8 +91,9 @@ can check. Use a decision table for comparisons or numbered outcomes
 when order matters across consumers. Distinguish requirements from
 defaults. Keep local exceptions beside the rule. Repeat the H2, marker
 and content for each distinct set. Keep proposals and procedures out.
-Aim for about five rules in total. At ten, check for overlap or
-task-specific detail. Keep every necessary decision. %}
+Aim for about five rules per list. At ten, check for overlap or
+task-specific detail. Check for repetition across lists and keep
+every necessary decision. %}
 {% if an exception applies to several choices or rules %}
 
 ## {% fill a descriptive title for the exception group %}
@@ -101,7 +103,7 @@ task-specific detail. Keep every necessary decision. %}
 {% fill a list or table identifying the affected rule, the condition
 and the permitted alternative. Start each bullet with a short bold
 summary. Repeat the H2, marker and content for distinct groups. Aim
-for five or fewer exceptions. At ten, check for overlap. Keep every
+for about five exceptions per list. At ten, check for overlap. Keep every
 necessary exception. %}
 {% endif %}
 {% if several terms need a lookup beyond the links in the inventories and rules %}

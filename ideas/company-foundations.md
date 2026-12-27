@@ -3,7 +3,7 @@ author: pirog
 created: 2026-12-08
 updated: 2026-12-25
 impact: high
-tags: [mission, values, fit, workers-first]
+tags: [mission]
 ---
 
 <!--

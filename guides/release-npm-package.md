@@ -1,7 +1,7 @@
 ---
 standard: release
 owner: release
-tags: [release, npm, packaging, publishing]
+tags: [release, packaging, publishing]
 status: needs-review
 ---
 

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, standards]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -22,23 +22,33 @@ A standard lets people working on different tasks make the same decision. For ex
 ## Steps
 
 1. Name the decision, two consumers that depend on it and what would break if they disagreed. If one guide or template can serve every use, keep the decision there.
-2. Compare the decision with **Scope** in the [existing standards](../standards/). Update the owner when one fits. Create a domain only when the decision needs a distinct owner.
-3. Use the [standard template](../templates/standard.md.mtpl.txt) for `standards/<domain>.md`. Preserve existing IDs and apply the [editorial status](./docs-guide-authoring.md#editorial-status) independently of downstream work.
-4. [Verify the result](#verification) against actual consumers. Update affected guidance and examples together when the decision is settled. Flag unresolved choices before changing consumers.
+2. Compare the decision with **Scope** in the target project's `standards/*.md`. If an existing decision answers the question, correct any conflicting consumer directly. Create a domain only when the decision needs a distinct owner.
+3. Change a standard only when explicitly requested or approved. Otherwise cite the current decision, explain the impact and recommend a change for approval.
+4. Use the [standard template](../templates/standard.md.mtpl.txt) for `standards/<domain>.md`. Preserve existing IDs. Choose the standard's own editorial status from the template independently of downstream progress.
+5. Update affected guidance, defaults and examples together. [Verify the result](#verification) and propose the changes in one pull request.
 
 ## Rules
 
-- Open **Scope** with a plain answer to “What is this standard about?” Close with where its decisions and exceptions apply. Between them, add bullets only when they clarify a choice or help readers navigate. Start each with a bold topic and link the relevant section in a short explanation.
-- A prerequisite shared across the domain can lead with a rule and one example of the common command. Put task-specific instructions in the guide. For example, Coding can specify ESLint. The module guide explains setup and the configuration template supplies the settings.
-- Keep each decision with one standard. When another standard owns part of the answer, state what changes here and link to the relevant section where readers need it. Global standards apply without a link.
-- Repeat the rules and exceptions readers need to apply in each guide, skill or template. Check those copies against the governing standard. Put lookups in references, agent-only behavior in skills and proposals in `ideas/`.
-- Prefer short headings. Omit the domain name when the title already supplies it, as in **Design** under **Agents**. Keep the template’s hidden role comment directly below each descriptive H2. Include at least one inventory and one set of rules. A single inventory row is enough when it identifies an adopted choice and its use.
-- Say whether an inventory limits the available choices or expresses a preference. For a closed list, explain how a new choice becomes approved. Keep each decision in one place.
-- Start each rule or exception bullet with a short, bold principle followed by a decision the reader can apply. If the principle fits only one task, check whether the guide should own it. If the explanation cannot distinguish two outcomes, make it more specific.
-- Count rules and exceptions separately. Aim for about five or fewer in each list. At ten, look for overlap or misplaced detail. Keep every necessary decision regardless of the count.
-- Use the Canon term for the concept and the provider’s term for its implementation. A task owns its outcome. A GitHub issue has an issue number.
+### Ownership
+
+- Keep each decision with one standard. When another standard owns part of the answer, explain the local effect and link to the relevant section. Global standards apply without a link.
 - Keep `global: true` on the standard alone. Reserve it for decisions every compliance review should consider, such as naming. A widely used tool can still have a narrow scope.
-- Link the first use of a term in its Canon sense to its definition. Skip ordinary uses of the same word. Use **Definitions** when readers need a group of related terms together. Keep the meaning in `definitions/` and provider mappings in the relevant reference. Mirror linked definitions in each skill that bundles the standard.
+- Start `tags` with the standard ID. That can be the whole list. Add a topic only when you can name distinct tasks someone would want to find together. For example, `cli` groups shell and JavaScript tools. A provider name that returns everything in `ci` adds nothing.
+- A prerequisite shared across the domain can lead with a rule and one example of the common command. Put task-specific instructions in the guide. For example, Coding can specify ESLint. The module guide explains setup and the configuration template supplies the settings.
+- Repeat the rules and exceptions readers need to apply in each guide, skill or template. Check those copies against the governing standard. Put lookups in references, agent-only behavior in skills and proposals in `ideas/`.
+
+### Structure
+
+- Open **Scope** with a plain answer to “What is this standard about?” Close with where its decisions and exceptions apply. Between them, add bullets only when they clarify a choice or help readers navigate. Start each with a bold topic and link the relevant section in a short explanation.
+- Prefer short headings, such as **Design** under **Agents**. Put the template’s role comment directly below each inventory, rules or exceptions H2. Leave **Scope** and **Definitions** unmarked.
+- Include at least one inventory and one set of rules. One row naming an adopted choice and its use can be enough. Use the adopted decision to tell readers whether the list gives examples, expresses a preference or limits their choices. For a closed list, explain how to add a choice.
+- Start each rule or exception bullet with a short, bold principle followed by a decision the reader can apply. If the principle fits only one task, check whether the guide should own it. If the explanation cannot distinguish two outcomes, make it more specific.
+- Aim for about five rules or exceptions per list. At ten, check for overlap or task-specific detail. Check the whole standard for repetition across lists. Keep every necessary decision.
+
+### References
+
+- Use the Canon term for the concept and the provider’s term for its implementation. A task owns its outcome. A GitHub issue has an issue number.
+- Link the first use of a term in its Canon sense to its definition. Skip ordinary uses of the same word. Use **Definitions** when readers need a group of related terms together. Keep the meaning in `definitions/` and provider mappings in the relevant reference.
 - Link skills and guides where they help readers act on a decision. Use a dedicated column when the choice in each row helps readers pick a resource. Trace other consumers through declared standards and actual references. Check a template directly when its defaults could change the result.
 
 ## Examples
@@ -65,4 +75,6 @@ Check that section markers match the content. Follow inventory links from the so
 
 Try the standard on two independent consumers and one exception or unrelated target. For each, identify the applicable heading, the evidence and the expected outcome. If you need an unstated rule to decide the result, narrow the scope or clarify the decision.
 
-Check the ID and tags against the catalog. In packaged copies, verify that definitions stay local and links to guides, ideas, skills, templates and unbundled standards and Markdown references point to the reviewed revision. Use `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.
+Check the ID against the catalog. Try each extra tag as a filter. Count a guide and its advisor once. Drop unused topics, combine synonyms and look for a broader term when only one or two tasks match. Keep a small group when it answers a distinct question. Update dependent tags and filter examples together.
+
+Verify links and local definitions in affected skill bundles. Run `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.

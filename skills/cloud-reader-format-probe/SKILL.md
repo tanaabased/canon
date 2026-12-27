@@ -8,7 +8,7 @@ metadata:
   org: tanaab
   standard: test
   owner: test
-  tags: [test, review, audit, codex-cloud, testing]
+  tags: [test, codex, portability]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

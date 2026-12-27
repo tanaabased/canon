@@ -1,6 +1,6 @@
 ---
 id: skill
-tags: [skill, discovery, adoption, metadata, templating, portability]
+tags: [skill, discovery, adoption, templating, portability]
 status: complete
 ---
 
@@ -74,13 +74,13 @@ Required and optional files can have either ownership policy. A template marker 
 
 Keep the public namespace in `name`. These shared fields belong under `metadata` in `SKILL.md`. Advisors inherit `standard`, `owner` and `tags` only from bundled primary guides.
 
-| Field      | Meaning                                                                                   |
-| ---------- | ----------------------------------------------------------------------------------------- |
-| `openclaw` | OpenClaw presentation, source and runtime requirements.                                   |
-| `org`      | Publisher, independent of namespace and editorial owner.                                  |
-| `owner`    | Domain responsible for maintenance, when assigned.                                        |
-| `standard` | Governing standard’s stable ID, when assigned.                                            |
-| `status`   | Editorial status independent of the guide’s status.                                       |
-| `tags`     | Unique topics with the standard ID first when assigned. Keep publisher and type separate. |
-| `type`     | One of the [skill types](#types).                                                         |
-| `version`  | Canon package version shared with bundled resources.                                      |
+| Field      | Meaning                                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| `openclaw` | OpenClaw presentation, source and runtime requirements.                                                  |
+| `org`      | Publisher, independent of namespace and editorial owner.                                                 |
+| `owner`    | Domain responsible for maintenance, when assigned.                                                       |
+| `standard` | Governing standard’s stable ID, when assigned.                                                           |
+| `status`   | Editorial status independent of the guide’s status.                                                      |
+| `tags`     | Unique topics grouping related tasks, standard ID first when assigned. Keep publisher and type separate. |
+| `type`     | One of the [skill types](#types).                                                                        |
+| `version`  | Canon package version shared with bundled resources.                                                     |

@@ -1,6 +1,6 @@
 ---
 id: ci
-tags: [ci, github-actions, workflows, checks, netlify, runners]
+tags: [ci]
 status: complete
 ---
 

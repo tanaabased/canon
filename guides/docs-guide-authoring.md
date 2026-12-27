@@ -31,7 +31,7 @@ bun install --frozen-lockfile --ignore-scripts
 ## Steps
 
 1. Name the result the reader needs. Check for an existing guide before starting another.
-2. Compare the task with **Scope** in the [standards](../standards/). Choose the standard that governs the outcome and the domain that maintains the guide. Use their front matter IDs and topics. Propose missing topics for approval before changing a standard or using a new tag.
+2. Compare the task with **Scope** in the [standards](../standards/). Choose the standard that governs the outcome and the domain that maintains the guide. Start `tags` with the governing ID. Add an existing topic only if it helps readers find related tasks together. Propose new topics for approval before using them.
 3. Use the [guide template](../templates/guide.md.mtpl.txt) for `guides/<standard-id>-<subject>.md`. Use the governing standard for both the prefix and the credit, even when another domain maintains the guide. See [Exceptions](#exceptions) for shared concerns.
 4. Walk through the task in order. Link each output template where readers use it and offer [Inventory](#inventory) where they choose supporting files.
 5. [Verify the guide](#verification) and set its [editorial status](#editorial-status) to `needs-review` when ready.
@@ -76,7 +76,7 @@ Writing a changelog entry and publishing a release have different outcomes. Here
 ---
 standard: docs
 owner: docs
-tags: [docs, changelog]
+tags: [docs]
 status: needs-review
 ---
 ```

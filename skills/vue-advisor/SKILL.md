@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: code
   owner: code
-  tags: [code, frontend, vue]
+  tags: [code, frontend]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

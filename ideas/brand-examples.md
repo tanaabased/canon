@@ -4,7 +4,7 @@ created: 2026-12-25
 updated: 2026-12-25
 impact: medium
 standard: brand
-tags: [design, voice, examples, accessibility, themes]
+tags: [voice, frontend, docs]
 ---
 
 <!--

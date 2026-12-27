@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: code
   owner: code
-  tags: [code, cli, shell, powershell]
+  tags: [code, cli]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

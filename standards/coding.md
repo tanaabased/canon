@@ -1,24 +1,7 @@
 ---
 id: code
 tags:
-  - code
-  - frontend
-  - backend
-  - javascript
-  - typescript
-  - functions
-  - modules
-  - vue
-  - vitepress
-  - themes
-  - bun
-  - cli
-  - shell
-  - powershell
-  - plugins
-  - codex
-  - openclaw
-  - tooling
+  [code, frontend, javascript, typescript, vitepress, bun, cli, plugins, codex, openclaw, tooling]
 status: complete
 ---
 

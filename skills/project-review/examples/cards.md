@@ -10,7 +10,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > - **Scope** · `export/` · source inspection and one local reproduction
 > - **Standards** · `code` or `docs`
-> - **Tags** · Any of `javascript`, `readme`, `changelog`
+> - **Selection** · GitHub Action, README and Changelog requested by name
 > - **Advisors** · 3 selected, 3 completed
 > - **Coverage** · 6 distinct files inspected
 > - **Collective review** · Completed
@@ -183,7 +183,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > **acme/export** · No findings
 >
-> - **Selection** · Standard `docs` and tag `changelog` · 1 advisor selected, 1 completed
+> - **Selection** · Changelog requested by name · 1 advisor selected, 1 completed
 > - **Coverage** · 1 file inspected against the supplied diff · individual review only
 
 > ## 🔎 01 · CHANGELOG
@@ -269,14 +269,14 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > **acme/export** · No advisor matched the requested filters.
 >
-> - **Selection** · Tags `javascript` and `backend` required together
+> - **Selection** · Tags `cli` and `plugins` required together
 > - **Coverage** · 0 advisors selected · 0 files assessed · no collective review
 
 > ## ⚠️ COVERAGE GAPS
 >
-> | Concern            | Unchecked        | Reason                              | Next step                                       |
-> | ------------------ | ---------------- | ----------------------------------- | ----------------------------------------------- |
-> | Backend JavaScript | `server/**/*.js` | No available advisor has both tags. | Confirm the tags or name an advisor explicitly. |
+> | Concern     | Unchecked         | Reason                              | Next step                                       |
+> | ----------- | ----------------- | ----------------------------------- | ----------------------------------------------- |
+> | CLI plugins | `plugins/**/*.js` | No available advisor has both tags. | Confirm the tags or name an advisor explicitly. |
 
 ## Nothing applicable
 

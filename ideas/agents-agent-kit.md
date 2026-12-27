@@ -4,7 +4,7 @@ created: 2026-12-10
 updated: 2026-12-25
 impact: medium
 standard: agents
-tags: [agent-system, automation, kit]
+tags: [agents, tooling, kit]
 ---
 
 <!--

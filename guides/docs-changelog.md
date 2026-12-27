@@ -1,7 +1,7 @@
 ---
 standard: docs
 owner: docs
-tags: [docs, changelog]
+tags: [docs]
 status: needs-review
 ---
 

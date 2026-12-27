@@ -8,7 +8,8 @@ owner: {% fill the domain ID assigned in the request or existing guide.
 When the governing domain also maintains the guide, reuse its id. %}
 {% endif %}
 tags: {% fill a YAML list of unique topic IDs from the relevant standards'
-front matter. Start with the governing ID when assigned, e.g. [docs, changelog].
+front matter. Start with the governing ID when assigned, e.g. [docs].
+Add a topic only to group related tasks, e.g. [code, cli].
 Use [] if none apply. Propose missing topics for approval before adding
 them to a standard or using them here. %}
 status: {% fill this guide's editorial status. Use todo for a stub, in-progress

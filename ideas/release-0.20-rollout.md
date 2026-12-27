@@ -4,7 +4,7 @@ created: 2026-12-14
 updated: 2026-12-25
 impact: high
 standard: release
-tags: [adoption, skill, guides, packaging, discovery]
+tags: [adoption, skill, packaging, discovery]
 ---
 
 <!--

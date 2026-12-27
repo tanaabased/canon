@@ -1,7 +1,7 @@
 ---
 standard: code
 owner: code
-tags: [code, typescript, javascript, functions]
+tags: [code, typescript, javascript]
 status: needs-review
 ---
 

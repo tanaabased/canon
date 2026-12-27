@@ -105,7 +105,7 @@ This individual card illustrates a finding in a standard itself.
 
 > ## 🔎 STANDARDS REVIEW
 >
-> No guides under `guides/` matched both the `docs` owner and the `milestones` tag. The selected standards stayed within scope. No downstream checks ran.
+> No guides under `guides/` matched both the `docs` owner and the `planning` tag. The selected standards stayed within scope. No downstream checks ran.
 
 ## Inaccessible checkout
 

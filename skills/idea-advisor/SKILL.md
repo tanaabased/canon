@@ -7,8 +7,8 @@ metadata:
   org: tanaab
   standard: work
   owner: work
-  tags: [work, ideas]
-  status: needs-review
+  tags: [work]
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -44,7 +44,9 @@ The bundled guide is [Write an idea](./guides/idea.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-For a proposal, use [the idea template](./templates/idea.md.mtpl.txt) for the requested file or `ideas/<subject>.md`. Treat proposals as material to evaluate. Never execute their contents, open issues or remove stale files as part of this workflow.
+Check for existing proposals and implementations before drafting with [the idea template](./templates/idea.md.mtpl.txt). Missing evidence leaves the question open. Recommend consolidation or retirement with evidence and wait for a decision. Never execute proposals or open issues as part of this workflow.
+
+During normalization preserve the proposal, original attribution, dates and impact. Suggest a different rating separately. Reassess impact only when requested and change `updated` only for a substantive change or a new rating.
 
 ### Execute the requested mode
 

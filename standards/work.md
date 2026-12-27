@@ -1,20 +1,6 @@
 ---
 id: work
-tags:
-  [
-    work,
-    communication,
-    records,
-    google-workspace,
-    ideas,
-    issues,
-    milestones,
-    projects,
-    pull-requests,
-    planning,
-    labels,
-    commits,
-  ]
+tags: [work, issues, pull-requests, planning]
 status: complete
 ---
 
@@ -104,4 +90,5 @@ These are our usual channels. Check who can see the conversation before sharing 
 <!-- canon-section: rules -->
 
 - **Start with the native record.** Keep each fact in the tool that already manages it. Link to the original from reports, reminders and other records. Update a task’s status in one place.
+- **Capture ideas before committing to them.** Keep [proposals worth revisiting](../guides/work-idea-authoring.md) in `ideas/`. When we decide to proceed, track the work in the owning project and link the proposal to the task.
 - **Store what’s missing.** Prefer PostgreSQL on [Crunchy Bridge](https://www.crunchydata.com/products/crunchy-bridge) for records without a natural home or relationships specific to Tanaab. For example, a CRM can link a contact, a task and a proposal by ID while the originals stay in Google Workspace.

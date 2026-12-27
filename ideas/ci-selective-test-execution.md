@@ -4,7 +4,7 @@ created: 2026-10-28
 updated: 2026-12-25
 impact: medium
 standard: ci
-tags: [github-actions, test, labels, pull-requests]
+tags: [ci, test, pull-requests]
 ---
 
 <!--

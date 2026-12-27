@@ -509,10 +509,10 @@ describe('CANON guide distribution', () => {
       const primary = plans.find((plan) => plan.file === 'guides/' + kind + '.md');
       assert.equal(primary?.source, 'guides/docs-' + kind + '-authoring.md');
       assert.ok(plans.every((plan) => !plan.portable));
-      const supporting = plans
-        .filter((plan) => plan.guide && plan !== primary)
-        .map((plan) => plan.source);
-      assert.deepEqual(supporting, kind === 'standard' ? ['guides/docs-guide-authoring.md'] : []);
+      assert.deepEqual(
+        plans.filter((plan) => plan.guide),
+        [primary],
+      );
     }
     for (const name of readdirSync(path.join(checkout, 'standards')).filter((f) =>
       f.endsWith('.md'),

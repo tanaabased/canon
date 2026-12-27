@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: docs
   owner: docs
-  tags: [docs, templating, utility]
+  tags: [docs, templating]
   status: complete
   version: '{{ canon_version }}'
   openclaw:

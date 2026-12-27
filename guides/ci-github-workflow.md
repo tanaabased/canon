@@ -1,7 +1,7 @@
 ---
 standard: ci
 owner: ci
-tags: [ci, github-actions, workflows, checks]
+tags: [ci]
 status: needs-review
 ---
 

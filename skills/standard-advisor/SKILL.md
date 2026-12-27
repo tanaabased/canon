@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs, standards]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -44,19 +44,15 @@ The bundled guide is [Write a Canon standard](./guides/standard.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Use the target project's standards as its catalog. Compare the requested decision with neighboring scopes before proposing a new standard. The bundled standards support the guide and do not represent the full catalog. If only a draft is available, check it and report which comparisons remain unverified.
+Use the target project's catalog. The bundled standards are a subset. Compare neighboring scopes before proposing a new standard. For a draft alone, report which comparisons remain unverified.
 
-Check each section against Scope and the standard template. Verify the required inventory and rules, their role comments and their actual content. Accept a single inventory row that identifies an adopted choice and its use. Resolve links from the source standard and check skill names and guide titles against their targets. Never require a consumer for every row. Treat missing or misplaced material as a finding even when the source marker is current. Use downstream examples to test the standard's wording. Keep edits within the requested standards. Report conflicts that need a policy decision and preserve the existing decision until the change is authorized.
+Check actual content against Scope and the [standard template](./templates/standard.md.mtpl.txt), even when markers are current. Require an inventory and rules with the correct roles. One choice and its use suffice. Check links and names at the source. Consumer columns are optional. Test decisions against downstream examples and defaults.
+
+Change a standard only when explicitly requested or approved. In `write` and `normalize`, propagate approved decisions to affected consumers in scope. If policy is unsettled, recommend a decision and keep the existing rule in force. Report out-of-scope follow-ups. Keep `review` and `preview` read-only.
 
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
-
-<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
-
-<!-- packaged-execution -->
-
-<!-- /model-template-partial -->
 
 ## Search criteria
 
@@ -99,4 +95,5 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 ## Related skills
 
 - `$tanaab-guide-advisor` when a decision needs a separate how-to guide.
+- `$tanaab-standards-review` to check consumer compliance across the applicable standards.
 - `$tanaab-template-advisor` when an adopted decision requires a change to a model template.

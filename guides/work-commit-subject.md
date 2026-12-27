@@ -1,7 +1,7 @@
 ---
 standard: work
 owner: work
-tags: [work, commits]
+tags: [work]
 status: needs-review
 ---
 

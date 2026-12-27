@@ -1,7 +1,7 @@
 ---
 standard: test
 owner: test
-tags: [test, leia]
+tags: [test]
 status: needs-review
 ---
 

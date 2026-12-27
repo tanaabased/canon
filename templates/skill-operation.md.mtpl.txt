@@ -15,7 +15,8 @@ metadata:
   owner: {% fill the maintaining domain ID %}
 {% endif %}
   tags: {% fill the skill's assigned tags as a YAML list of unique topic
-    IDs. Start with the governing standard ID when assigned. %}
+    IDs. Start with the governing standard ID when assigned. Add only
+    shared topics that group related tasks. %}
   status: {% fill the skill's own editorial status, e.g. in-progress for a draft %}
 {% if the skill ships with Canon %}
   version: '{{ canon_version }}'

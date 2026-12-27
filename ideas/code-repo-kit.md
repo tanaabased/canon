@@ -4,7 +4,7 @@ created: 2026-12-10
 updated: 2026-12-25
 impact: medium
 standard: code
-tags: [tooling, eslint, prettier, kit]
+tags: [tooling, kit]
 ---
 
 <!--

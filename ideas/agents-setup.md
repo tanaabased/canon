@@ -4,7 +4,7 @@ created: 2026-12-21
 updated: 2026-12-25
 impact: medium
 standard: agents
-tags: [agent-system, codex, openclaw, onboarding, voice]
+tags: [agents, codex, openclaw, onboarding, voice]
 ---
 
 <!--

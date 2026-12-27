@@ -5,7 +5,7 @@ license: MIT
 metadata:
   type: generic
   org: tanaab
-  tags: [plugins, metadata, utility]
+  tags: [plugins]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

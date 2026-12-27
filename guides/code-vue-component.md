@@ -1,7 +1,7 @@
 ---
 standard: code
 owner: code
-tags: [code, frontend, vue]
+tags: [code, frontend]
 status: needs-review
 ---
 

@@ -4,7 +4,7 @@ created: 2026-12-21
 updated: 2026-12-25
 impact: high
 standard: docs
-tags: [agents, instructions, templating]
+tags: [agents, templating]
 ---
 
 <!--

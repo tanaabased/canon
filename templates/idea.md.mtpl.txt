@@ -1,12 +1,12 @@
 ---
 author: {% fill the original proposer's verified GitHub username without @, or null for an unattributed legacy idea %}
 created: {% fill the original proposal date in YYYY-MM-DD, or null if unknown %}
-updated: {% fill the date of the last substantive change in YYYY-MM-DD, initially the creation date %}
-impact: {% fill high for immediate priorities, medium by default or low for longer-term exploration %}
+updated: {% fill the date of the last substantive or impact change in YYYY-MM-DD, initially the creation date, or null if unknown. Preserve it for formatting changes. %}
+impact: {% fill the existing rating unless asked to reassess. For a new rating use high for immediate priorities, medium by default or low for longer-term exploration. %}
 {% if the idea has one clear primary standard %}
 standard: {% fill the existing standard's front matter id %}
 {% endif %}
-tags: {% fill a nonempty YAML list of distinct kebab-case topics, usually two to five. Reuse relevant tags from standards and other ideas. %}
+tags: {% fill a nonempty YAML list of distinct kebab-case topics. One is enough. Reuse broad topics from standards and related ideas. Add a new tag only to group multiple proposals. %}
 ---
 
 <!--

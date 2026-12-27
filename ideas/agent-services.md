@@ -3,7 +3,7 @@ author: pirog
 created: 2026-12-08
 updated: 2026-12-25
 impact: low
-tags: [agents, services, training, onboarding, review]
+tags: [agents, onboarding, review]
 ---
 
 <!--

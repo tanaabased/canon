@@ -1,7 +1,7 @@
 ---
 standard: test
 owner: test
-tags: [test, typescript, javascript, component, fixtures]
+tags: [test, typescript, javascript, fixtures]
 status: needs-review
 ---
 

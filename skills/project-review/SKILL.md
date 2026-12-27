@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: test
   owner: test
-  tags: [test, review, audit, architecture, optimization]
+  tags: [test, review]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:
@@ -53,14 +53,14 @@ Start with the caller's paths, exclusions, named advisors and requested subjects
 
 Translate the request into filters on `standard` (governing domain), `owner` (maintaining domain) and `tags` (topics). Honor explicit names and filters. Combine separate areas by union and qualifiers by intersection. Use the catalog's actual IDs.
 
-| Request            | Selection                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------- |
-| Review the repo    | All applicable advisors within scope                                                     |
-| Code and docs      | `standard` is `code` or `docs`                                                           |
-| Docs-owned work    | `owner` is `docs`                                                                        |
-| Frontend           | `tags` includes `frontend`                                                               |
-| Backend JavaScript | `tags` includes both `backend` and `javascript`                                          |
-| Review our tests   | Include the `test` standard and advisors whose search criteria cover the requested tests |
+| Request          | Selection                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------- |
+| Review the repo  | All applicable advisors within scope                                                     |
+| Code and docs    | `standard` is `code` or `docs`                                                           |
+| Docs-owned work  | `owner` is `docs`                                                                        |
+| Frontend         | `tags` includes `frontend`                                                               |
+| JavaScript CLIs  | `tags` includes both `cli` and `javascript`                                              |
+| Review our tests | Include the `test` standard and advisors whose search criteria cover the requested tests |
 
 For broad requests, use descriptions and search criteria to check applicability, including required but absent targets. Keep explicit filters intact when matches are sparse. Record the filters and selected names.
 

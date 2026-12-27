@@ -1,7 +1,7 @@
 ---
 id: project
 global: true
-tags: [project, layout, ownership, hoisting, discoverability]
+tags: [project]
 status: complete
 ---
 

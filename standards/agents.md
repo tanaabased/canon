@@ -1,6 +1,6 @@
 ---
 id: agents
-tags: [agents, codex, openclaw, codex-cloud, codex-dot, agent-system, automation, voice]
+tags: [agents, codex, openclaw]
 status: complete
 ---
 

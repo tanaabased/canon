@@ -1,7 +1,7 @@
 ---
 id: security
 global: true
-tags: [security, identity, access, secrets, privacy, networking]
+tags: [security]
 status: complete
 ---
 

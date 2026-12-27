@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: code
   owner: code
-  tags: [code, javascript, typescript, bun]
+  tags: [code, javascript, typescript, bun, ci]
   status: needs-review
   version: '{{ canon_version }}'
   openclaw:

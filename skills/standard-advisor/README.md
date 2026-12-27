@@ -37,11 +37,11 @@ Standard Advisor helps Canon maintainers spot conflicting rules before they spre
 
 ## Modes
 
-| Mode        | What it does                                                                                      |
-| ----------- | ------------------------------------------------------------------------------------------------- |
-| `write`     | Draft or revise a standard for an agreed decision.                                                |
-| `review`    | Report gaps, conflicting decisions and unclear ownership without editing files.                   |
-| `normalize` | Correct the selected standards and verify the result. Leave unresolved policy choices for review. |
+| Mode        | What it does                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| `write`     | Draft or revise a standard and carry the agreed decision into affected guidance.                   |
+| `review`    | Report gaps, conflicting decisions and unclear ownership without editing files.                    |
+| `normalize` | Correct the selected standards and affected consumers. Leave unresolved policy choices for review. |
 
 Use `preview` with `write` or `normalize` to see proposed changes without applying them.
 

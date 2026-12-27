@@ -1,7 +1,7 @@
 ---
 standard: work
 owner: work
-tags: [work, projects, issues, labels]
+tags: [work, project, issues]
 status: needs-review
 ---
 

@@ -1,7 +1,7 @@
 ---
 standard: code
 owner: code
-tags: [code, frontend, vitepress, themes]
+tags: [code, frontend, vitepress]
 status: needs-review
 ---
 
