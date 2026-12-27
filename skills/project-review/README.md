@@ -33,7 +33,7 @@ Project Review checks a project’s repository or selected paths against the ava
 - [Review a single concern](./SKILL.md#individual-review) using the selected advisor’s own checks.
 - [Identify coverage gaps](./SKILL.md#check-coverage) and see which checks need an advisor or access to more evidence.
 - [Compare related work](./SKILL.md#collective-review) to find contradictions and decide where to fix them.
-- [See sample reports](./examples/cards.md) for findings and incomplete coverage.
+- [See sample reports](./examples/cards.md) for findings and incomplete coverage. Ask for full detail to see separate cards for passing advisors too.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 

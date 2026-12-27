@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -52,7 +52,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Within the requested scope, inspect Markdown, prompts and GitHub issue form Markdown blocks. Look for quoted headings, bold compact titles and recognizable cards with missing or broken quote markers. Check for explicitly requested cards that are absent. Skip ordinary quotations, native alerts, literal examples and generated copies unless specifically targeted. Review shared sources once.
+Within the requested scope, inspect Markdown, prompts and GitHub issue form Markdown blocks. Include examples that teach a card layout, even inside code fences. Check their claims against the scenario, never as live results.
+
+Look for quoted headings, bold compact titles and recognizable cards with broken or missing quote markers. Check for explicitly requested cards that are absent. Skip ordinary quotations, native alerts, unrelated Markdown examples and generated copies unless specifically targeted. Review shared sources once.
 
 ## Review
 

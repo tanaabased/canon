@@ -9,7 +9,7 @@ metadata:
   standard: test
   owner: test
   tags: [test, codex, portability]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🔎'
@@ -47,7 +47,7 @@ Record the probe date and any reader resource ID. Open the [probe index](./refer
 1. Request each selected path directly, preserving case, dotfiles and compound suffixes. Record the observed sentinel or exact read error. Compare byte counts and SHA-256 hashes with the index when the reader supplies them. Flag discrepancies separately from readability.
 2. When the reader is available, request `references/absent.md` once as a deliberately missing control. Keep it outside the sample totals. Record an unexpected success or an inconclusive error. A similar error on a sample cannot establish that the sample is missing.
 3. Classify each result using the evidence below. The index describes expected files. Only an independent inventory of the exact installed artifact can establish which samples shipped.
-4. Compare selected controls where both results are available. Check `bun.lock` against `sample.lock`, `sample.plist.in` against `sample.in` and `sample.plist`, and template names against their original samples and suffix controls. Explain differences and limits without generalizing one filename to every file with that extension.
+4. Compare selected controls where both results are available. Check `bun.lock` against `sample.lock`, `sample.plist.in` against `sample.in` and `sample.plist`, and template names against their original samples and suffix controls. For `.mtpl.txt`, compare the original filename and `sample.txt`. Explain differences without generalizing one filename to every file with that extension.
 
 | Outcome       | Evidence                                                                                                          |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- |

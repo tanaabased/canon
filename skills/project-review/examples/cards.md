@@ -137,22 +137,12 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 > ## 🔎 INDIVIDUAL REVIEWS
 >
-> | Advisor      | Files | Result    | Findings |
-> | ------------ | ----: | --------- | -------: |
-> | 01 · README  |     2 | ✅ Passed |        0 |
-> | 02 · Package |     2 | ✅ Passed |        0 |
-
-> ## 🔎 01 · README
+> | Advisor      | Files                            | Result    | Findings |
+> | ------------ | -------------------------------- | --------- | -------: |
+> | 01 · README  | `README.md`, `docs/offline.md`   | ✅ Passed |        0 |
+> | 02 · Package | `package.json`, `pack-list.json` | ✅ Passed |        0 |
 >
-> **Reviewed** · `README.md`, `docs/offline.md`
->
-> ✅ All applicable checks passed. The link opens in the checkout.
-
-> ## 🔎 02 · PACKAGE
->
-> **Reviewed** · `package.json`, `pack-list.json`
->
-> ✅ All applicable checks passed. The archive matches the declared file list.
+> The README link opens in the checkout. The archive matches the declared file list.
 
 > ## 🔎 COLLECTIVE REVIEW
 >
@@ -184,11 +174,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > **acme/export** · No findings
 >
 > - **Selection** · Changelog requested by name · 1 advisor selected, 1 completed
-> - **Coverage** · 1 file inspected against the supplied diff · individual review only
-
-> ## 🔎 01 · CHANGELOG
->
-> **Reviewed** · `CHANGELOG.md`
+> - **Coverage** · `CHANGELOG.md` checked against the supplied diff · individual review only
 >
 > ✅ All applicable checks passed. Entries match the supplied changes, preserve release placeholders and follow the formatting conventions.
 

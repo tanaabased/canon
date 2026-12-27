@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -30,7 +30,7 @@ A Markdown card is a short blockquote with a title that helps readers spot an in
 
 ### Choose the title and emoji
 
-Name the action a reader should take or the outcome you can verify. Give recurring cards a consistent emoji for their purpose, such as 🐛 for bug reports or 📅 for calendar review.
+For a report, keep the purpose emoji in the title (📅 for a calendar review) and show each result beside the check it describes. For a standalone outcome, open with its status (⚠️ for an unconfirmed booking).
 
 | Kind        | Opening emoji                                  | What to show                                                                                  |
 | ----------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ For instructions that apply to a whole GitHub issue form, put the card in the fi
 
 ### Agent chat
 
-In Codex, Codex Cloud and OpenClaw, group related items together and put the next action or overall status below them. Omit empty sections and zero counts unless the zero answers the reader's question. Mark missing evidence as unverified.
+In Codex, Codex Cloud and OpenClaw, group related items and close with the next action when needed. Omit empty sections and zero counts unless the zero answers the reader's question. Mark missing evidence as unverified.
 
 An expected wait or a request for clarification is routine information. If a write times out, warn that the outcome is unknown. If the service rejects the write, report the failure. Check the saved state before suggesting a retry.
 
@@ -58,14 +58,14 @@ Keep chat formatting separate from public content. When a card previews an issue
 
 ### Status reports and audits
 
-Keep the report's purpose emoji in the title, even when individual checks have different outcomes. Give the reader an overall result first. Keep long evidence lists and detailed recommendations below the card or link to the full report.
+Lead with the overall result. Keep long evidence lists and detailed recommendations below the summary or link to the full report.
 
-- **Status report:** Use ℹ️ for a general report or an established icon such as 🩺 for Doctor. Group related checks under sentence-case H3 headings. When results differ, give each group a status icon and a short verdict. Use bullets for the evidence and any action needed.
-- **Audit summary:** Use 🔎 unless the audit has its own icon. State what you checked, what you found and what you couldn't verify. Show the consequence of the most important finding and the next action. If you found no issues, say which checks passed and keep any gaps visible.
+- **Status reports.** Use ℹ️ or an established icon such as 🩺 for Doctor. Group checks under H3 headings with a short verdict and status icon for mixed results. Use bullets for evidence and next actions.
+- **Audit summaries.** Use 🔎 unless the audit has its own icon. Say what passed and what remains unverified. Lead with the most consequential finding and how to address it when one exists.
 
 ### Compact summaries
 
-Use a compact card anywhere readers need a quick outcome and can find the details elsewhere. We designed this layout for Codex chat so a worker can report back to its main chat without repeating the full report. In a document, the same layout can introduce a longer report.
+Use the compact layout for any kind of card when readers can find the details elsewhere, such as in a worker chat or the report below it.
 
 Separate each part with a quoted blank line.
 

@@ -46,6 +46,9 @@ Use $tanaab-cloud-reader-format-probe to check which installed sample files the 
 # compare a compound extension with its controls
 Use $tanaab-cloud-reader-format-probe to review only sample.plist.in, sample.in and sample.plist.
 
+# compare model templates with their originals and a plain text file
+Use $tanaab-cloud-reader-format-probe to compare sample.yml, .node-version and LICENSE with their .mtpl.txt copies and sample.txt.
+
 # get machine-readable results for template filenames
 Use $tanaab-cloud-reader-format-probe to check the template extension cohort and return JSON only.
 ```

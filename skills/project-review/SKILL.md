@@ -8,7 +8,7 @@ metadata:
   standard: test
   owner: test
   tags: [test, review]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🔎'
@@ -85,12 +85,10 @@ Retain the files inspected, evidence, exclusions, gaps and optional inventory up
 
 ### Collective review
 
-Compare evidence from different advisors. Trace architecture and test behavior where those relationships warrant it. If one side of a comparison lacks coverage, record the gap and continue with supported comparisons.
-
-1. **Find relationships.** Group evidence across advisors by shared decisions, dependencies, handoffs and overlapping responsibilities. Include successful checks. Look for obligations each side assumes the other handles. Follow actual relationships instead of comparing every pair of advisors. If none connect, say so and stop this pass.
-2. **Trace representative scenarios.** Prioritize the caller's question, consequential failures, widely used dependencies and changes that require coordination. Follow a real use from entrypoint to observable result, including what reaches the user. Where relevant, trace a failure through recovery or retry, then follow a realistic change through the places that would need updating. Distinguish observed results from predictions.
-3. **Assess each relationship.** Use the relevant questions below. Check the underlying evidence on both sides, even when the individual reports agree.
-4. **Challenge the conclusion.** Check local decisions and look for counterexamples, overlooked consumers and intentional differences in permissions, versions or environments. Distinguish what a caller may do from what the delegated service does on its behalf. Check dynamic and generated uses before recommending removal. Explain what a change would improve, what it might lose and how to verify the result. Leave unresolved comparisons open when evidence is missing.
+1. **Find relationships.** Connect shared decisions, dependencies and handoffs across advisors, including passing checks. Look for work each side expects the other to do. If nothing connects, say so and stop this pass.
+2. **Trace a real use.** Prioritize the caller's question, consequential failures and widely shared dependencies. Follow the implementation and its tests through to the user-visible result. Where relevant, trace a retry or recovery and a change that requires coordinated updates. Distinguish observations from predictions.
+3. **Check both sides.** Apply the relevant questions below to the evidence, even when the reports agree. Record missing evidence as a gap and continue independent comparisons.
+4. **Challenge the conclusion.** Look for counterexamples and deliberate differences in versions, environments or permissions. Distinguish caller permissions from delegated access. Check dynamic and generated consumers before recommending removal. Explain the tradeoff and how to verify the change.
 
 | Concern      | Questions                                                                                                                                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -123,8 +121,8 @@ Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or
 
 1. **🔎 PROJECT REVIEW** — Lead with the target and verdict. Summarize the scope, resolved filters or named advisors, selected and completed counts, distinct files inspected and whether a collective review ran. Use paths or patterns if counts are unknown. Separate source inspection from executed checks and live evidence. Show the total findings and breakdown by severity, including collective findings. When optional updates exist, show their distinct count separately, even with zero findings.
 2. **⚠️ COVERAGE GAPS** — Include only when coverage is incomplete. Use one row per distinct gap with **Concern**, **Unchecked**, **Reason** and **Next step**. Name affected paths or patterns when known. Keep these actions here, outside the numbered fixes.
-3. **🔎 INDIVIDUAL REVIEWS** — When several advisors were selected, list each advisor, files inspected, result and finding count. Number the rows to match the detail cards. Files shared by advisors count once in the overall summary. Mark skipped reviews as unchecked. Give the reason in the coverage card.
-4. **🔎 01 · ADVISOR NAME** — Give each advisor that assessed targets a separate numbered card. Identify the files reviewed. Give each finding an H3 with severity, ID and short title. Explain the problem, cite a path and line or verified link, and give the impact, fix and verification. Combine details for small fixes. If every applicable check passed, give the reviewed scope and **✅ All applicable checks passed.** Keep the verdict on its own line above any optional updates.
+3. **🔎 INDIVIDUAL REVIEWS** — For multiple advisors, give each a numbered row with files inspected, result and finding count. Count shared files once overall. Mark skipped reviews as unchecked and explain gaps in the coverage card. Summarize passing checks here, or in the opening card for one advisor. Retain paths or patterns when omitting a detail card.
+4. **🔎 01 · ADVISOR NAME** — Show a card for each advisor with findings or optional updates. Include passing advisors without updates only on request. Keep the advisor's row number and identify the files reviewed. Give each finding an H3 with severity, ID and short title. Cite a path and line or verified link and explain the impact, fix and verification. Combine details for small fixes. If all applicable checks passed, say so on its own line above any optional updates.
 5. **🔎 COLLECTIVE REVIEW** — Include only when at least two advisors ran. Summarize the relationships examined, relevant concerns, results and related finding IDs in a table. Detail new findings as above and identify the owner. Explain important decisions worth keeping. Keep a clean result brief. If no relationships apply, say so instead of claiming checks passed.
 6. **📋 RECOMMENDATIONS** — When there are actionable findings, group every ID into numbered steps in implementation order, including minor fixes. Identify dependencies, independent work and completion checks. Confirm the review made no changes.
 

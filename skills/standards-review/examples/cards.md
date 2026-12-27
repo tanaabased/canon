@@ -6,7 +6,7 @@ These reports use fictional checkouts. Each blockquote is a separate card.
 
 > ## 🔎 STANDARDS REVIEW
 >
-> **Canon · Release channels** · Changes needed. A prerelease can move the stable npm tag.
+> **Canon · Release channels** · Changes needed. A prerelease can move the `npm` tag `latest`.
 >
 > - **Scope** · `guides/release-package.md` and `templates/publish.yml.mtpl.txt` · both checked in full
 > - **Standards** · Releases, CI and Documentation · global Brand, Naming, Projects and Security
@@ -27,29 +27,29 @@ These reports use fictional checkouts. Each blockquote is a separate card.
 
 > ## 🔎 RELEASES
 >
-> ### ❌ R1 · Prereleases can move latest
+> ### ❌ R1 · Prereleases can move `latest`
 >
-> - **Decision** · Releases → Channels reserves `latest` for a regular Latest release.
+> - **Decision** · Under Releases → GitHub Releases, a prerelease advances only `edge`. The Channels table maps `stable` to `latest` on `npm`.
 > - **Evidence** · `templates/publish.yml.mtpl.txt:36` selects `latest` whenever the version has no suffix.
-> - **Impact** · A GitHub prerelease tagged `v2.0.0` reaches stable users.
+> - **Impact** · A GitHub prerelease tagged `v2.0.0` reaches users on `stable`.
 > - **Correction** · The release template owner should select the channel from the published GitHub status.
 
 > ## 🔎 DOCUMENTATION
 >
 > ### ⚠️ D1 · The recovery link is broken
 >
-> - **Decision** · Documentation → Compatibility and links requires reachable instructions.
-> - **Evidence** · `guides/release-package.md:41` links to a missing `#rollback` heading.
+> - **Decision** · Documentation → Organization requires preserving links when moving content.
+> - **Evidence** · `guides/release-package.md:41` still links to `#rollback` after the instructions moved to `#recovery`.
 > - **Impact** · A publisher cannot follow the recovery instructions after a failed publish.
 > - **Correction** · The guide owner should point to the existing `#recovery` section.
 
 > ## 🔎 COLLECTIVE REVIEW
 >
-> **Guide → workflow** · The guide promises edge-only publication for GitHub prereleases. The template breaks that promise in R1. The guide's channel rule can stay.
+> **Guide → workflow** · The guide promises that GitHub prereleases advance only `edge`. The template breaks that promise in R1. The guide's channel rule can stay.
 
 > ## 📋 RECOMMENDATIONS
 >
-> 1. **R1** · Fix the template first. Check that the same version updates only `edge` as a prerelease and updates `latest` when published as regular Latest.
+> 1. **R1** · Test the fixed template with the same version under all three GitHub statuses. A prerelease moves only `edge`, Latest moves both `latest` and `edge`, and any other release moves neither.
 > 2. **D1** · Correct the independent recovery link and follow it from the rendered guide.
 
 ## Scope finding

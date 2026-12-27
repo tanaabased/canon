@@ -8,7 +8,7 @@ metadata:
   standard: test
   owner: test
   tags: [test, review, standards]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🔎'
@@ -95,11 +95,11 @@ Review each in-scope standard as a consumer of every applicable global standard 
 
 Read the `<!-- canon-section: inventory -->` comment below a descriptive H2 as the role of that section through the next H2. Use the same convention for `rules` and `exceptions`. Check every occurrence, regardless of heading title.
 
-| Role         | What to compare                                                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inventory`  | Compare actual choices and uses with each applicable row. Treat named consumers as leads. A preferred choice alone does not prohibit alternatives. |
-| `rules`      | Check the required outcomes, defaults and ordering against observable results.                                                                     |
-| `exceptions` | Apply shared exceptions and any conditions beside the original decision before judging differences.                                                |
+| Role         | What to compare                                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `inventory`  | Check choices and uses against each applicable decision. Only a stated restriction excludes alternatives. Never infer one from preferences, examples or row count. |
+| `rules`      | Check the required outcomes, defaults and ordering against observable results.                                                                                     |
+| `exceptions` | Apply shared exceptions and any conditions beside the original decision before judging differences.                                                                |
 
 Compare terms throughout the selected material with the relevant entries in `definitions/`, even when unlinked. Flag conflicting meanings. For example, a task owns its outcome and a GitHub issue records it. In standards, suggest a missing link at the first use of a defined concept as a minor fix. Skip ordinary uses of the same word.
 
