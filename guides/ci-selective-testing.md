@@ -1,0 +1,83 @@
+---
+standard: ci
+owner: ci
+tags: [ci, test]
+status: complete
+---
+
+<!--
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Adopt selective testing
+
+**STANDARD:** [CI](../standards/ci.md)
+
+## Why
+
+A change to an export flag shouldn’t have to wait for every slow import test. Selective testing lets a pull request (PR) run the groups that cover the change while keeping a reliable set of checks on every push.
+
+## Before you start
+
+Choose a repository and revision. Gather the PR workflows, test commands, required checks and recent run timings. Confirm which checks actually gate merges with a maintainer or the repository rules. Mark missing evidence as unknown.
+
+## Steps
+
+1. **Find the wait.** Compare similar runs. Separate queue time, setup and test execution. Compare both time to feedback and total runner minutes, including repeated setup. [Decide whether a split is worth it](#is-it-worth-it).
+2. **Map the coverage.** For each expensive suite, trace the behaviors it checks to the code, shared dependencies and fixtures that can break them. Compare current and proposed test paths, triggers, jobs, runners and required checks. Separate estimates from measured results.
+3. **Choose groups.** Start with independently runnable capabilities or modules. Split a scenario only when its parts can fail independently, isolate their state and matter to different changes. Map shared code to every affected group. Keep the current layout if there’s no worthwhile split.
+4. **Wire the selection.** Follow [the label flow](#label-flow) and pass the selected files to the project’s runner. Start with a draft or a trial alongside the full run. Keep the existing checks until you’ve [verified coverage](#verification) and agreed on any change to required checks.
+
+## Rules
+
+### Is it worth it?
+
+| Suite                                          | Default                                                     | When to reconsider                                                                                                    |
+| ---------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Lint and fast unit tests                       | Run the whole suite on every push.                          | A slow outlier accounts for most of the time. Investigate that test first.                                            |
+| Component tests                                | Run them together when the whole suite takes a few minutes. | Independent modules have distinct coverage and repeated setup or multiple operating systems make full runs expensive. |
+| Expensive integration tests and Leia scenarios | Look for groups that common changes can safely skip.        | Keep a journey intact when its sequence is what the test proves.                                                      |
+
+Keep required checks and a small set of essential smoke tests on every revision. If a suite finishes while a longer required job runs, splitting it may save runner minutes without getting anyone an answer sooner. Count the cost of maintaining the groups too.
+
+If all the specs live directly in `test/`, discovery gives you one group, `ci:test`. Keep running them together until you have a useful module or capability boundary. Specs beside their code in `import/` and `export/` naturally form two groups. Several components can share one group.
+
+### Label flow
+
+- **Make groups predictable.** Call [`tanaabased/actions/test-discovery`](https://github.com/tanaabased/actions/tree/main/test-discovery) directly with literal repository-relative globs and a verified action ref. The immediate parent directory names the group. A single call matching both `import/test/` and `export/test/` fails because both produce `ci:test`. Use distinct parent names or separate calls with nonoverlapping globs and distinct prefixes. Give independent workflows distinct prefixes too.
+- **Separate selection from execution.** Subscribe to `pull_request` events `labeled` and `synchronize`. An authorized reviewer or agent applies the group labels, then adds `ci:discovery-done` separately. To revise a selection, remove the done label, adjust the groups and reapply it. Use the workflow’s prefix for both kinds of label.
+- **Reassess every push.** With the done label present, a push reruns the previous selection. Check it against the entire current PR diff, including renames, deletions and shared dependencies. A new push can invalidate a perfectly good selection.
+- **Keep a full run available.** While labels are being chosen, an empty result means “waiting.” At the point a revision needs validation, run the full suite if selection is missing, empty, stale or uncertain. Keep a full-run path independent of discovery. If it can’t run, block completion.
+- **Limit setup to what runs.** Start services only in jobs that need them. Use a matrix when parallelism justifies repeating setup. Separate workflows when triggers, permissions or credentials differ. A label never grants access to secrets.
+
+## Examples
+
+An eight-minute component suite runs on three operating systems. Two export components share a module and fixtures. Keep them in one group. A change to a shared format parser needs both import and export coverage. If setup consumes seven of those eight minutes on every runner, keep the suite together unless measurements show a worthwhile saving.
+
+| Pattern                        | Example match                           | Group label     |
+| ------------------------------ | --------------------------------------- | --------------- |
+| `test/components/**/*.spec.js` | `test/components/export/flags.spec.js`  | `ci:export`     |
+| `test/components/**/*.spec.js` | `test/components/import/format.spec.js` | `ci:import`     |
+| `examples/*/README.md`         | `examples/round-trip/README.md`         | `ci:round-trip` |
+
+Keep the round trip together if exporting and reimporting the same file is the behavior under test. Include it for changes to that contract.
+
+For the component job, check out the revision under test, then select the specs. This step expects the default `ci:` prefix.
+
+```yaml
+- id: components
+  uses: tanaabased/actions/test-discovery@v1
+  with:
+    patterns: test/components/**/*.spec.js
+```
+
+Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Keep the full-run fallback in the calling workflow.
+
+## Verification
+
+1. Compare the proposed groups with the full suite. Account for every existing assertion and required runner. Check a narrow change, a combined selection, shared code, docs and an unmapped path. A Markdown file can be an executable example.
+2. Check the exact paths each runner receives, including exclusions and unintended matches. With Node.js 24.8+ and `@tanaab/actions` available, you can use [`buildTestCatalog` and `discoverTests`](https://github.com/tanaabased/actions/blob/main/test-discovery/API.md) against the checkout. Inspect unresolved inputs, indirect calls, job conditions and runner defaults separately.
+3. In an authorized trial, compare a narrow PR with a second push that broadens it. Check that group labels alone don’t start a selected run, the done label does and the new revision gets all affected tests. Verify the fallback with an empty or stale selection. Match actual jobs and results to each revision. Local file matches alone can’t prove this.
+4. Compare coverage and timing with full runs, including a known regression. If a selected check fails, is canceled or never runs, keep the gate closed. If coverage is missing or savings don’t hold up, restore full runs and revisit only the affected groups.

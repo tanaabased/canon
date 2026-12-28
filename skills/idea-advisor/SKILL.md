@@ -1,6 +1,6 @@
 ---
 name: tanaab-idea-advisor
-description: Write, review or normalize proposals in ideas/. Check impact, attribution, overlap and stale ideas before they become tasks.
+description: Write, review, normalize or close proposals in ideas/. Check impact, attribution, overlap and evidence of completion.
 license: MIT
 metadata:
   type: advisor
@@ -44,7 +44,9 @@ The bundled guide is [Write an idea](./guides/idea.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Check for existing proposals and implementations before drafting with [the idea template](./templates/idea.md.mtpl.txt). Missing evidence leaves the question open. Recommend consolidation or retirement with evidence and wait for a decision. Never execute proposals or open issues as part of this workflow.
+Check for existing proposals and implementations before drafting with [the idea template](./templates/idea.md.mtpl.txt). Missing evidence leaves the question open. Never execute proposals or open issues as part of this workflow.
+
+Only `write` can [close an idea](./guides/idea.md#closing-an-idea), and only on explicit request. Check the deliverable and preserve unresolved work. In `preview`, show the proposed deletion, link changes and commit note. Stop before deletion if the file has uncommitted work or no recoverable history. Give the caller the note for the deletion commit. Review and normalization may recommend closure but never remove proposals.
 
 During normalization preserve the proposal, original attribution, dates and impact. Suggest a different rating separately. Reassess impact only when requested and change `updated` only for a substantive change or a new rating.
 

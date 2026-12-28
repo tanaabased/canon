@@ -127,12 +127,13 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 
 ### GitHub and delivery
 
-| Skill                                                                          | Owns                                                                 | Guide                                                             |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md)     | GitHub Action metadata, implementation and caller tests.             | [Build a GitHub Action](./guides/code-github-action.md)           |
-| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/README.md) | GitHub Actions triggers, permissions, jobs and reusable workflows.   | [Write a GitHub Actions workflow](./guides/ci-github-workflow.md) |
-| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/README.md)         | npm package identity, tarball validation, channels, and publication. | [Configure npm releases](./guides/release-npm-package.md)         |
-| [`tanaab-release-author`](./skills/release-author/README.md)                   | Release readiness, tag selection and GitHub Release drafts.          | [Prepare a GitHub Release](./guides/release-preparation.md)       |
+| Skill                                                                              | Owns                                                                 | Guide                                                             |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md)         | GitHub Action metadata, implementation and caller tests.             | [Build a GitHub Action](./guides/code-github-action.md)           |
+| [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/README.md)     | GitHub Actions triggers, permissions, jobs and reusable workflows.   | [Write a GitHub Actions workflow](./guides/ci-github-workflow.md) |
+| [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/README.md)             | npm package identity, tarball validation, channels, and publication. | [Configure npm releases](./guides/release-npm-package.md)         |
+| [`tanaab-release-author`](./skills/release-author/README.md)                       | Release readiness, tag selection and GitHub Release drafts.          | [Prepare a GitHub Release](./guides/release-preparation.md)       |
+| [`tanaab-selective-testing-advisor`](./skills/selective-testing-advisor/README.md) | Selective testing, PR label workflows and full-suite fallbacks.      | [Adopt selective testing](./guides/ci-selective-testing.md)       |
 
 ### Documentation and meta
 

@@ -32,16 +32,17 @@ Idea Advisor helps you decide what’s worth trying before you open an issue.
 - [Describe a proposal](./guides/idea.md#steps) and the result you want to see.
 - [Rate its impact](./guides/idea.md#impact) against the current roadmap.
 - [Check existing ideas](./guides/idea.md#verification) for overlap and work that has already shipped.
+- [Close an idea](./guides/idea.md#closing-an-idea) and keep the decision in `git` history.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
 ## Modes
 
-| Mode        | What it does                                                  |
-| ----------- | ------------------------------------------------------------- |
-| `write`     | Draft a proposal or update an existing idea.                  |
-| `review`    | Report gaps, overlaps and stale ideas without changing files. |
-| `normalize` | Bring selected ideas into the shared format and verify them.  |
+| Mode        | What it does                                                                |
+| ----------- | --------------------------------------------------------------------------- |
+| `write`     | Draft or update a proposal. Remove a tracked idea only on explicit request. |
+| `review`    | Report gaps, overlaps and stale ideas without changing files.               |
+| `normalize` | Bring selected ideas into the shared format and verify them.                |
 
 Use `preview` with `write` or `normalize` to see proposed changes without applying them.
 
@@ -62,6 +63,9 @@ Use $tanaab-idea-advisor to preview a proposal by pirog for generating CLI help 
 
 # preserve evidence when updating older ideas
 Use $tanaab-idea-advisor to preview normalizing ideas/code-cli-kit.md. Keep its experiments and flag any missing attribution.
+
+# check the decision before removing a proposal
+Use $tanaab-idea-advisor to preview closing this idea as completed. Show the evidence, affected links and proposed deletion commit note.
 ```
 
 To do the work by hand, follow [Write an idea](./guides/idea.md).

@@ -156,6 +156,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
+- `$tanaab-selective-testing-advisor` for grouping expensive tests and verifying coverage when PR labels select what runs.
 - `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
 - `$tanaab-github-action-advisor` for action metadata, implementation and caller test steps.
 - `$tanaab-npm-release-advisor` for tarball contents, registry channels and trusted publishing setup.

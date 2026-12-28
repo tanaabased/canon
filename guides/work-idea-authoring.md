@@ -22,7 +22,7 @@ An idea gives someone enough context to decide whether a proposal is worth tryin
 ## Steps
 
 1. Check current implementations and search `ideas/` by problem and deliverable. If the work has shipped or an assumption no longer holds, cite the evidence and recommend what to keep or retire. Say what you couldn’t verify. Draft a proposal only for the remaining gap.
-2. Extend a matching proposal or link related ideas someone could pursue independently. Get a decision before merging or retiring existing files.
+2. Extend a matching proposal or link related ideas someone could pursue independently. Get a decision before merging or [closing an idea](#closing-an-idea).
 3. Use the [idea template](../templates/idea.md.mtpl.txt) for `ideas/<subject>.md`. Keep the folder flat. For a new file, use kebab-case and prefix the subject with the standard ID when one clearly owns it. Preserve existing paths and links during updates.
 4. Describe who has the problem, what to try and what someone could inspect afterward. Pick an [impact](#impact) for a new proposal and explain why the work matters in the problem itself. Keep open questions only when the answers could change the decision.
 
@@ -43,6 +43,26 @@ Choose one rating for the value of doing the work now. Preserve it during routin
 - **🔥 High.** Closes a gap in the current work or settles a decision we need to make now. Say what would suffer if we waited.
 - **🟡 Medium.** A useful improvement without a pressing dependency. Start here when timing is unclear.
 - **🌱 Low.** A longer-term possibility, such as a product waiting for its first customer or a feature outside the current roadmap.
+
+### Closing an idea
+
+Compare the **Deliverable** with the evidence. If useful work remains, narrow the proposal and link what’s done.
+
+Once the owner agrees to close a tracked idea, update incoming links and remove the file. In the deletion commit body, record the path, one reason and a sentence explaining the decision. Keep that note in the final commit message if you squash.
+
+| Reason        | Record                                                             |
+| ------------- | ------------------------------------------------------------------ |
+| `completed`   | The result and where to verify it, such as a PR, commit or report. |
+| `duplicate`   | The surviving proposal and any details carried over.               |
+| `not-planned` | Why the work isn’t worth pursuing.                                 |
+| `superseded`  | The decision or approach that replaced the proposal.               |
+
+For example, a deletion commit might include this note.
+
+```text
+ideas/code-help-export.md — duplicate. moved the markdown export
+example to ideas/code-cli-kit.md.
+```
 
 ## Examples
 
@@ -86,3 +106,15 @@ One command whose default we can change once and see reflected in both places.
 Compare the file with the template. Check the author, dates and rating against the byline. Verify that the tags describe the idea and any standard ID matches its source. Follow the links, including any task that took over the work. Can a reader explain the problem, distinguish the proposal from an adopted decision and tell what a useful first result looks like?
 
 For an update, compare the previous version. Preserve evidence, attribution and unresolved decisions. A second pass with no new information should leave the file unchanged.
+
+For closure, check that no links point to the removed file. After committing, look up the old path from the repository root. If a squash combines the idea’s creation and removal, the path disappears from the diff. Search commit messages for the closure note instead.
+
+```sh
+# should show the deletion commit and its explanation
+git log -1 --diff-filter=D --format=full -- ideas/example.md
+
+# find the closure note even after a squash
+git log -F --grep='ideas/example.md'
+```
+
+If the reason is missing, record it in the associated PR and include it in the final commit message when squashing.
