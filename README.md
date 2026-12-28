@@ -104,6 +104,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)   |
 | [`tanaab-project-review`](./skills/project-review/README.md)                 | Compare advisor findings and identify gaps in repository coverage.  | —                                                                          |
 | [`tanaab-pull-request-advisor`](./skills/pull-request-advisor/README.md)     | Pull request titles, descriptions and suggested metadata.           | [Write a pull request](./guides/work-pull-request.md)                      |
+| [`tanaab-pull-request-review`](./skills/pull-request-review/README.md)       | Review a change and recommend a GitHub verdict.                     | [Review a pull request](./guides/test-pull-request-review.md)              |
 | [`tanaab-standards-review`](./skills/standards-review/README.md)             | Check Canon content against domain and global standards.            | —                                                                          |
 | [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Split an issue](./guides/work-task-decomposition.md)                      |
 
