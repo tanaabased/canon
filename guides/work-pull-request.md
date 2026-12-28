@@ -52,7 +52,7 @@ Reuse the project’s [PR templates](https://docs.github.com/en/communities/usin
 
 ### Test labels
 
-If labels select tests, read the workflow and its group definitions. Suggest the smallest set of groups and exact labels that cover the full diff and affected dependencies. Keep required checks. Recommend the full suite if coverage is uncertain. Reassess after a push.
+If labels select tests, read the workflow and its group definitions. Suggest the smallest set of groups and exact labels that cover the full diff and affected dependencies. If no group applies, explain why for this revision. Keep required checks. Recommend the full suite if coverage is uncertain. Reassess after a push.
 
 Give reviewers a short rationale, separate from results. For example, if `ci:api` selects the retry tests, suggest it for a change to retry handling. Flag any separate label that starts the run.
 

@@ -162,3 +162,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 - Use `$tanaab-github-workflow-advisor` for general workflow design and checks.
 - Use `$tanaab-pull-request-advisor` to suggest test labels in a PR description.
+- Invoke `$tanaab-pull-request-labeler` separately to preview or apply labels on one PR.
