@@ -5,7 +5,11 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 -->
 
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
-{% if the request includes changes to announce %}
+{% if this is the project's confirmed first release, including a prerelease %}
+
+- Initial payload delivery.
+{% endif %}
+{% if this is a later release and the request includes changes to announce %}
 
 {% fill one dash bullet per verified, reader-visible change from the
 requested range. Use the project's changelog conventions. Keep the
