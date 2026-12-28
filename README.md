@@ -103,6 +103,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
 | [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)   |
 | [`tanaab-project-review`](./skills/project-review/README.md)                 | Compare advisor findings and identify gaps in repository coverage.  | —                                                                          |
+| [`tanaab-pull-request-advisor`](./skills/pull-request-advisor/README.md)     | Pull request titles, descriptions and suggested metadata.           | [Write a pull request](./guides/work-pull-request.md)                      |
 | [`tanaab-standards-review`](./skills/standards-review/README.md)             | Check Canon content against domain and global standards.            | —                                                                          |
 | [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Split an issue](./guides/work-task-decomposition.md)                      |
 
