@@ -36,7 +36,7 @@ const fields = new Map([
 
 function requireIssuePolicy(login) {
   const owner = ownerSettings(login);
-  if (owner.mode !== 'manage' || owner.issue_policy !== 'canon') {
+  if (owner.mode !== 'manage' || owner['issue-policy'] !== 'canon') {
     throw new Error(`${login} is preview only. Canon issue changes are disabled for this owner.`);
   }
 }

@@ -119,6 +119,7 @@ describe('skills/project-author/lib/repository-policy-client', () => {
 
     assert.equal(report.status, 'missing');
     assert.equal(report.desired.creation.visibility, 'public');
+    assert.equal(report.desired.creation.initialize_with_readme, true);
     assert.ok(
       report.changes.some((change) => change.path === 'collaborators.tanaabot.effective_role'),
     );

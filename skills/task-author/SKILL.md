@@ -123,7 +123,7 @@ In preview, show the exact changes and stop. Re-read the issue before writing an
 
 #### Decompose
 
-1. Follow the [assessment](#assess-an-existing-issue). For a single deliverable, explain why keeping it intact helps. For a milestone, suggest Milestone Author with the source, outcome, constraints and open questions. Leave the issue unchanged in both cases.
+1. Follow the [assessment](#assess-an-existing-issue). For a single deliverable, explain why keeping it intact helps. For a milestone, suggest `$tanaab-milestone-author` with the source, outcome, constraints and open questions. Leave the issue unchanged in both cases.
 2. For a split, follow the decomposition guide through the proposal. Require at least two independently useful children, including any existing ones. Identify existing children by repository and number. Search before proposing new issues. For each missing child, repeat [form selection](#select-the-issue-form), drafting and [metadata assessment](#assess-metadata) for its own outcome. Never copy the parent's labels or estimates by default.
 3. Check existing and proposed dependency paths together. In preview, show the plan and stop. A request to split covers the agreed children and links. Resolve uncertain reuse, extra changes or changed scope before proceeding. Leave assignments, milestones, state and unrelated work alone.
 4. Recheck the parent and candidates. Use [Write](#write) once per missing child and verify its identity before linking. Add only missing native sub-issue links, then necessary blockers. Verify each change before relying on it. Preserve the original parent body unless an edit is needed and agreed. Never rewrite reused children as a side effect.

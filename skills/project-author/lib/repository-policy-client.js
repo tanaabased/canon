@@ -93,7 +93,10 @@ function normalizeCollaborator(role, directCollaborator, pendingInvitation) {
 
 function makeMissingReport(slug, policy, ownerType) {
   const desired = {
-    creation: cloneJson(policy.creation),
+    creation: {
+      visibility: policy.creation.visibility,
+      initialize_with_readme: policy.creation['initialize-with-readme'],
+    },
     ...makeDesiredState(policy, ownerType),
   };
 

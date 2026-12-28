@@ -51,7 +51,7 @@ Require an explicit `OWNER/REPO` for project changes. Accept an organization for
 
 ### Select the batch
 
-For label batches, verify every owner has `mode: manage` and `issue_policy: canon` before applying any changes. List active repositories once, exclude archived or disabled entries and deduplicate by full name. Confirm the selected set is within scope. Pass the fixed list to the label command. Stop the batch on a failed preflight, changed plan or incomplete write. Report verified, interrupted and remaining targets separately.
+For label batches, verify every owner has `mode: manage` and `issue-policy: canon` before applying any changes. List active repositories once, exclude archived or disabled entries and deduplicate by full name. Confirm the selected set is within scope. Pass the fixed list to the label command. Stop the batch on a failed preflight, changed plan or incomplete write. Report verified, interrupted and remaining targets separately.
 
 ### Execute the requested mode
 

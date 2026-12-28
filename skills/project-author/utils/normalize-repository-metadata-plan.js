@@ -57,7 +57,7 @@ export default function normalizeRepositoryMetadataPlan(value, slug) {
     desired: metadata(
       value.desired,
       'desired',
-      ownerSettings(target.split('/')[0]).description_prefix ?? '',
+      ownerSettings(target.split('/')[0])['description-prefix'] ?? '',
     ),
   };
 }

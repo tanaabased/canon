@@ -1,6 +1,6 @@
 ---
 id: work
-tags: [work, issues, pull-requests, planning]
+tags: [work, issues, planning]
 status: complete
 ---
 

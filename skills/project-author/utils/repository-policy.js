@@ -21,9 +21,9 @@ export default function repositoryPolicy(slug) {
   const { protection } = policy.branches.main;
   protection.enforce_admins = owner.enforce_admins;
   protection.restrictions =
-    owner.restricted_pushes === null ? null : actors(owner.restricted_pushes);
+    owner['restricted-pushes'] === null ? null : actors(owner['restricted-pushes']);
   const reviews = protection.required_pull_request_reviews;
-  reviews.required_approving_review_count = owner.required_approvals;
-  reviews.bypass_pull_request_allowances = actors(owner.pr_bypass);
+  reviews.required_approving_review_count = owner['required-approvals'];
+  reviews.bypass_pull_request_allowances = actors(owner['pr-bypass']);
   return policy;
 }

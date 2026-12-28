@@ -53,7 +53,7 @@ export function buildFieldAdditionPlan(inspection, { personalInventory, policy }
     ? policy.issueFields
     : inspection.issueFields.missing.map(({ desired }) => desired);
   const expected = fields
-    .filter(({ createIfMissing }) => createIfMissing)
+    .filter((field) => field['create-if-missing'])
     .map((desired) => ({
       kind: 'create_issue_field',
       method: 'POST',

@@ -17,7 +17,7 @@
     },
     {
       "key": "workSize",
-      "createIfMissing": true,
+      "create-if-missing": true,
       "name": "Work size",
       "description": "Relative delivery size using 1, 2, 3, 5, 8, 13, and 21.",
       "dataType": "single_select",
@@ -37,7 +37,7 @@
     },
     {
       "key": "complexity",
-      "createIfMissing": true,
+      "create-if-missing": true,
       "name": "Complexity",
       "description": "Model-neutral reasoning difficulty, ambiguity, novelty, and uncertainty.",
       "dataType": "single_select",
@@ -49,7 +49,7 @@
     },
     {
       "key": "impact",
-      "createIfMissing": true,
+      "create-if-missing": true,
       "name": "Impact",
       "description": "Expected local value of completing the task, independent of work size.",
       "dataType": "single_select",

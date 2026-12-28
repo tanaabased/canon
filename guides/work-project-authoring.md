@@ -57,7 +57,7 @@ Preview in order. Repeat an approved `add-fields`, `colors` or `visibility` comm
 Set Work size and Complexity to `all` (anyone who can see the issue). Keep Priority, Impact, Start date and Target date [`restricted`](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields#setting-field-visibility) to organization members and repository collaborators with read access. Leave Effort unmanaged. Use issue state and assignees instead of adding Status or Owner fields.
 
 ```sh
-# should list only missing fields marked createIfMissing
+# should list only missing fields marked create-if-missing
 bun ../scripts/project-issues.js add-fields acme
 
 # should preserve option identities, names and order
@@ -85,8 +85,8 @@ For a personal repository, the script applies general settings and leaves collab
 For organization repositories, review three permissions separately in [repository settings](../references/work-repository-settings.json).
 
 - **Write.** Use teams for contributors. Accounts in the owner’s `collaborators` need at least Write, including inherited access. Preserve other contributors’ access and wait for pending invitations to take effect before applying protection.
-- **Default-branch pushes.** Check the owner’s `restricted_pushes` and `enforce_admins`. A null list leaves pushes unrestricted by actor. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
-- **PR bypass.** Check the owner’s `pr_bypass` separately from push access.
+- **Default-branch pushes.** Check the owner’s `restricted-pushes` and `enforce_admins`. A null list leaves pushes unrestricted by actor. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
+- **PR bypass.** Check the owner’s `pr-bypass` separately from push access.
 
 ```sh
 # should create the agreed public repository using the About proposal below
@@ -105,7 +105,7 @@ bun ../scripts/repository-policy.js apply acme/widgets --json
 
 ### About
 
-Use the brief, README and code to propose a one-line description and three primary topics. Include the owner’s `description_prefix` when configured. Explain the choices and check for private details. Save [about.json](#examples) outside the repository. Copy `current` from inspection for existing projects. Include all topics in `desired.topics` unless removal is agreed.
+Use the brief, README and code to propose a one-line description and three primary topics. Include the owner’s `description-prefix` when configured. Explain the choices and check for private details. Save [about.json](#examples) outside the repository. Copy `current` from inspection for existing projects. Include all topics in `desired.topics` unless removal is agreed.
 
 ```sh
 # should read the existing description and topics
