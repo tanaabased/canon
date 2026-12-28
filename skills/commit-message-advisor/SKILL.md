@@ -1,6 +1,6 @@
 ---
 name: tanaab-commit-message-advisor
-description: Write, review or normalize the commit subject for an issue-backed change, including staged changes and pull request follow-ups.
+description: Write, review or normalize initial and issue-backed commit subjects, including staged changes and pull request follow-ups.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: work
   owner: work
   tags: [work]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -53,11 +53,11 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 
 If the selected `contributors/commit-message.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Write an issue-backed commit subject](./guides/commit-message.md).
+The bundled guide is [Write a commit subject](./guides/commit-message.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-For a draft, use the supplied change or the intended staged diff. Return the subject in chat unless the caller selects a draft file. When another workflow is making the commit, give it the subject to supply. This advisor never stages changes, creates commits or rewrites history.
+Confirm a first commit from repository history or the caller. A shallow checkout alone cannot establish it. For a draft, use the supplied change or the intended staged diff. Return the subject in chat unless the caller selects a draft file. When another workflow is making the commit, give it the subject to supply. This advisor never stages changes, creates commits or rewrites history.
 
 ### Execute the requested mode
 

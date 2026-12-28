@@ -547,7 +547,7 @@ export class RepositoryPolicyClient {
         `/repos/${slug}/contents/README.md`,
         {
           content: Buffer.from(`# ${repoName}\n`, 'utf8').toString('base64'),
-          message: 'initialize repository',
+          message: 'initial payload delivery',
         },
         { step },
       );
@@ -698,10 +698,6 @@ export class RepositoryPolicyClient {
       '--description',
       plan.desired.description,
     ];
-    if (report.desired.creation.initialize_with_readme) {
-      args.push('--add-readme');
-    }
-
     const result = this.runner(args);
     if (result.error || result.status !== 0) {
       throw new RepositoryPolicyError(commandFailureMessage(result, `Unable to create ${slug}.`), {
@@ -713,7 +709,7 @@ export class RepositoryPolicyClient {
     try {
       this.waitForRepository(slug);
       const applied = this.apply(slug, {
-        initialize: true,
+        initialize: report.desired.creation.initialize_with_readme,
         renameDefault: true,
       });
       const metadata = this.applyMetadata(slug, {

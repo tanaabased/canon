@@ -30,13 +30,13 @@ These decisions apply to people and agents handling both project work and day-to
 
 We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). Work on a short-lived branch and [link the pull request](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to the issues it addresses. Once review is complete and [CI checks](./ci.md#rules) pass, merge directly into the intended branch. Use the [default branch](./projects.md#repository-defaults), usually `main`, unless the work targets another branch, as with a [maintenance fix](./releases.md#delivery).
 
-| Concept                                                   | GitHub record | Use                                                       | Skills                                                                                           | Guides                                                                                        |
-| --------------------------------------------------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| [Project](../definitions/project.md)                      | Repository    | Keep each project in one repository.                      | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>                 | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>   |
-| [Project task](../definitions/task.md)                    | Issue         | Track one outcome and how to verify it.                   | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>                       | <ul><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul>      |
-| [Project milestone](../definitions/project-milestone.md)  | Milestone     | Group tasks around a shared outcome or timebox.           | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul>             | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul> |
-| [Change](../definitions/change.md)                        | Pull request  | Review and deliver repository work for one or more tasks. |                                                                                                  |                                                                                               |
-| [Commit](https://git-scm.com/docs/gitglossary#def_commit) | `git` commit  | Start issue-backed subjects with the issue number.        | <ul><li>[`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md)</li></ul> | <ul><li>[Write an issue-backed commit subject](../guides/work-commit-subject.md)</li></ul>    |
+| Concept                                                   | GitHub record | Use                                                                           | Skills                                                                                           | Guides                                                                                        |
+| --------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| [Project](../definitions/project.md)                      | Repository    | Keep each project in one repository.                                          | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>                 | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>   |
+| [Project task](../definitions/task.md)                    | Issue         | Track one outcome and how to verify it.                                       | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>                       | <ul><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul>      |
+| [Project milestone](../definitions/project-milestone.md)  | Milestone     | Group tasks around a shared outcome or timebox.                               | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul>             | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul> |
+| [Change](../definitions/change.md)                        | Pull request  | Review and deliver repository work for one or more tasks.                     |                                                                                                  |                                                                                               |
+| [Commit](https://git-scm.com/docs/gitglossary#def_commit) | `git` commit  | After the initial commit, prefix issue-backed subjects with the issue number. | <ul><li>[`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md)</li></ul> | <ul><li>[Write a commit subject](../guides/work-commit-subject.md)</li></ul>                  |
 
 ## Google Workspace
 
@@ -82,8 +82,9 @@ These are our usual channels. Check who can see the conversation before sharing 
 
 <!-- canon-section: rules -->
 
-- **Verify the outcome.** Match each acceptance criterion to evidence. For a milestone, verify the shared result even when every issue is closed.
+- **Verify the task.** Keep acceptance criteria on the task and match each one to evidence. Give integration work its own issue when it needs a separate check.
 - **Close the task.** For repository changes, merge the linked pull request into the intended branch first. Close project issues as completed and mark other tasks done where they’re tracked.
+- **Close milestones deliberately.** A milestone groups issues around a shared objective and scope. It’s ready to close when it has at least one issue and all its issues are closed, regardless of reason. Close it only on request.
 
 ## Record keeping
 

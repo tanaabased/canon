@@ -27,10 +27,10 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Commit Message Advisor drafts and checks the first line of an issue-backed `git` commit. You keep control of the commit itself.
+Commit Message Advisor drafts and checks the first line of a project’s initial `git` commit and later issue-backed commits. You keep control of the commit itself.
 
 - [Identify the backing issue](./guides/commit-message.md#steps) when the PR has a different number.
-- [Avoid duplicate prefixes](./guides/commit-message.md#prefix-ownership) on Agent System’s first commit.
+- [Avoid duplicate prefixes](./guides/commit-message.md#prefix-ownership) when a tool adds the issue number.
 - [Verify the recorded subject](./guides/commit-message.md#verification) after delivery.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
@@ -39,7 +39,7 @@ Commit Message Advisor drafts and checks the first line of an issue-backed `git`
 
 | Mode        | What it does                                                     |
 | ----------- | ---------------------------------------------------------------- |
-| `write`     | Draft a subject from a change and its issue.                     |
+| `write`     | Draft an initial or issue-backed subject.                        |
 | `review`    | Check drafts or selected commits without changing them.          |
 | `normalize` | Correct a draft or suggest a replacement for a recorded subject. |
 
@@ -49,11 +49,14 @@ Use `preview` with `write` or `normalize` to see proposed changes without applyi
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
 
-Provide the issue number and a summary or open the repository with the intended changes staged. Replace the example numbers with your own. Try one request at a time.
+Identify the first commit or provide the backing issue. Summarize the change or stage it in the repository. Replace the example numbers with your own. Try one request at a time. The last prompt can update the contributor guide and its links in `AGENTS.md` and `CONTRIBUTING.md`.
 
 ```text
 # draft a subject from the staged change
 Use $tanaab-commit-message-advisor to draft a subject for the staged changes for issue #42 without committing.
+
+# draft the first commit even when a scaffolding issue exists
+Use $tanaab-commit-message-advisor to draft the first commit subject for a new repository scaffolded under issue #1.
 
 # check a recorded subject against the issue behind the pull request
 Use $tanaab-commit-message-advisor to review the last commit on PR #73 for issue #42.
@@ -65,7 +68,7 @@ Use $tanaab-commit-message-advisor to preview normalizing "#73: Fix retry handli
 Use $tanaab-commit-message-advisor to refresh contributors/commit-message.md and flag conflicting changes.
 ```
 
-To do the work by hand, follow [Write an issue-backed commit subject](./guides/commit-message.md).
+To do the work by hand, follow [Write a commit subject](./guides/commit-message.md).
 
 ## Seeding
 

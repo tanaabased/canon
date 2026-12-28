@@ -61,7 +61,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find the unreleased section of the target project's `CHANGELOG.md`. Flag a missing file or unreleased heading. Match entries to the requested change, pull request or release range. Check for omissions and duplicates, including changes already covered in previous releases. Leave unrelated entries alone. Include released entries as review targets only for an explicit correction to history.
+Find the unreleased section of the target project's `CHANGELOG.md`. Flag a missing file or unreleased heading. Check for a first release before flagging missing entries. Otherwise match entries to the requested change, pull request or release range. Check for omissions and duplicates, including changes already covered in previous releases. Leave unrelated entries alone. Include released entries as review targets only for an explicit correction to history.
 
 ## Review
 

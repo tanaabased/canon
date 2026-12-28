@@ -215,8 +215,13 @@ describe('skills/project-author/lib/repository-policy-client', () => {
       '--public',
       '--description',
       CREATION_PLAN.desired.description,
-      '--add-readme',
     ]);
+    const seeds = remote.commands.filter(
+      ({ args }) => args[1] === `/repos/${TARGET}/contents/README.md`,
+    );
+    assert.equal(seeds.length, 1);
+    assert.equal(seeds[0].body.message, 'initial payload delivery');
+    assert.equal(Buffer.from(seeds[0].body.content, 'base64').toString(), '# widget\n');
     assert.deepEqual(report.metadata.current, CREATION_PLAN.desired);
     assert.equal(report.status, 'aligned');
     assert.deepEqual(remote.protection.required_status_checks.checks, []);
@@ -300,13 +305,12 @@ describe('skills/project-author/lib/repository-policy-client', () => {
     );
 
     assert.equal(report.status, 'aligned');
-    assert.equal(initializeCommand.body.message, 'initialize repository');
+    assert.equal(initializeCommand.body.message, 'initial payload delivery');
   });
 
   it('should preserve the existing default when initializing an empty repository', () => {
     const remote = createRemote({
       branches: [],
-      emptyInitializationBranch: 'master',
       repository: canonicalRepository({ default_branch: 'master' }),
       protection: null,
     });

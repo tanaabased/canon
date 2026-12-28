@@ -93,7 +93,7 @@ For organization repositories, review three permissions separately in [repositor
 bun ../scripts/repository-policy.js create acme/widgets --metadata /path/to/about.json --json
 ```
 
-New projects start on `main` without named required checks. Choose which checks GitHub should require. For existing repositories, review the diff before applying. For organizations, normalization protects the current default branch and preserves required checks and their providers.
+Creation and approved initialization of an empty repository both seed `README.md` with the commit subject `initial payload delivery`. New projects start on `main` without named required checks. Choose which checks GitHub should require. For existing repositories, review the diff before applying. For organizations, normalization protects the current default branch and preserves required checks and their providers.
 
 - Use `--initialize` for an agreed initial README in an empty repository.
 - Use `--rename-default` only for an agreed rename to `main`. Check clones and workflows first. Resolve any existing `main` branch separately.

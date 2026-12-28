@@ -28,7 +28,15 @@ Write a changelog entry so readers can see what changed for them and decide whet
 
 ### Select the changes
 
-Inspect the existing changelog and use the requested change, pull request, or version range. When the range is open, check the latest versioned tag against the remote if possible and review the commits from that tag through `HEAD`. During review or preview, inspect remote tags without updating local refs. If the tag or part of the history is unavailable, identify the gap before claiming the entries cover a release.
+Check the project’s release history. A missing changelog or unavailable tags alone tell you nothing about earlier releases. For the first published release, including a prerelease, use this single entry and skip the writing and grouping rules below. The README introduces the project.
+
+```md
+- Initial payload delivery.
+```
+
+Preserve existing notes unless asked to replace them. A first `stable` release after an `edge` release counts as a later release.
+
+For later releases, inspect the existing changelog and use the requested change, pull request, or version range. When the range is open, check the latest versioned tag against the remote if possible and review the commits from that tag through `HEAD`. During review or preview, inspect remote tags without updating local refs. If the tag or part of the history is unavailable, identify the gap before claiming the entries cover a release.
 
 Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Git log revision ranges](https://git-scm.com/docs/git-log)
 
@@ -79,4 +87,4 @@ Here are more examples of individual entries.
 
 ## Verification
 
-Read each entry against the underlying diff, issue, or PR. Check the command name, affected behavior, and linked change. Check grouping, order, formatting and links. Look for omissions and duplicate outcomes. Combine fragmented entries about the same change and remove details that don’t help readers. Confirm that previous releases and the machine-readable heading are intact.
+Check the first release against the initial entry above. For later releases, read each entry against the underlying diff, issue or PR. Check the command name, affected behavior, and linked change. Check grouping, order, formatting and links. Look for omissions and duplicate outcomes. Combine fragmented entries about the same change and remove details that don’t help readers. Confirm that previous releases and the machine-readable heading are intact.

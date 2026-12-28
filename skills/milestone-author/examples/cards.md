@@ -6,7 +6,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 
 > ## 🎯 MILESTONE STATUS
 >
-> [Export selected rows](https://github.com/example/reports/milestone/4) · **Open · 0/3 completed · 1 ready · 2 blocked**
+> [Export selected rows](https://github.com/example/reports/milestone/4) · **Open · 3 issues · 3 remaining**
 >
 > | Issue                                                                | Status     | Blocked by                                          |
 > | -------------------------------------------------------------------- | ---------- | --------------------------------------------------- |
@@ -15,6 +15,18 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > | [#19 Export JSON](https://github.com/example/reports/issues/19)      | 🔴 Blocked | [#12](https://github.com/example/reports/issues/12) |
 >
 > **Next up** · Settle row order in #12 so both exporters can proceed in parallel.
+
+## Ready to close
+
+> ## 🎯 MILESTONE STATUS
+>
+> [Export selected rows](https://github.com/example/reports/milestone/4) · **Open · 5 issues · 0 remaining**
+>
+> - ✅ 3 completed
+> - ⚪ 1 duplicate
+> - ⚪ 1 not planned
+>
+> All issues are closed. Want me to close it?
 
 ## Plan
 

@@ -102,7 +102,6 @@ export function createRemote(overrides = {}) {
     commands: [],
     creationDefaultBranch: 'main',
     directCollaborators: [{ login: 'tanaabot', permission: 'write', role_name: 'write' }],
-    emptyInitializationBranch: 'main',
     exists: true,
     failAuth: false,
     failProtection: false,
@@ -132,7 +131,7 @@ export function createRemote(overrides = {}) {
     if (args[0] === 'repo' && args[1] === 'create') {
       const defaultBranch = remote.creationDefaultBranch;
       remote.exists = true;
-      remote.branches = [{ name: defaultBranch }];
+      remote.branches = args.includes('--add-readme') ? [{ name: defaultBranch }] : [];
       remote.repository = canonicalRepository({
         full_name: target,
         default_branch: defaultBranch,
@@ -240,9 +239,7 @@ export function createRemote(overrides = {}) {
       return success();
     }
     if (endpoint === `/repos/${target}/contents/README.md` && method === 'PUT') {
-      const defaultBranch = remote.emptyInitializationBranch;
-      remote.branches = [{ name: defaultBranch }];
-      remote.repository.default_branch = defaultBranch;
+      remote.branches = [{ name: remote.repository.default_branch }];
       return success({ content: { path: 'README.md' } });
     }
     if (endpoint === `${branchPath}/rename` && method === 'POST') {

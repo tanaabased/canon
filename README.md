@@ -98,7 +98,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 | Skill                                                                        | Owns                                                                | Guide                                                                      |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed `git` commit subjects.                                 | [Write an issue-backed commit subject](./guides/work-commit-subject.md)    |
+| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Initial and issue-backed `git` commit subjects.                     | [Write a commit subject](./guides/work-commit-subject.md)                  |
 | [`tanaab-idea-advisor`](./skills/idea-advisor/README.md)                     | Proposals, impact and overlap before work begins.                   | [Write an idea](./guides/work-idea-authoring.md)                           |
 | [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
 | [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)   |

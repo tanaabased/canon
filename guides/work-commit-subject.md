@@ -2,7 +2,7 @@
 standard: work
 owner: work
 tags: [work]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -11,15 +11,19 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Write an issue-backed commit subject
+# Write a commit subject
 
 **STANDARD:** [Work](../standards/work.md)
 
 ## Why
 
-An issue number in `git` history tells readers where to find the reason for a change, even when the pull request has a different number.
+A consistent first subject marks the start of the project. After that, an issue number in `git` history tells readers where to find the reason for a change, even when the pull request has a different number.
 
 ## Steps
+
+For the repository’s first commit, use exactly `initial payload delivery`, even when a scaffolding issue exists. Skip the issue prefix. The first commit on a new branch follows the usual rules if the repository already has history.
+
+For later issue-backed commits, follow these steps.
 
 1. Find the backing issue in the task or linked pull request. Confirm an unclear number before using it.
 2. Describe what this commit changes. Keep explanations in the body and preserve the body, trailers and comments when editing.
@@ -27,26 +31,27 @@ An issue number in `git` history tells readers where to find the reason for a ch
 
 ## Rules
 
-Write `#<issue-number>: <description>`. Use the issue number even on a pull request. Start with a lowercase verb, omit categories like `fix:` and use lowercase prose with ALL CAPS for proper names and terms with established capitalization, such as `EMORI` and `GITHUB`.
+- For later issue-backed commits, write `#<issue-number>: <description>`. Use the backing issue number even on a pull request. Start the description with a lowercase verb and omit categories like `fix:`.
+- Use lowercase prose with ALL CAPS for proper names and acronyms, such as `EMORI` and `GITHUB`. Preserve the exact spelling of commands, paths and identifiers.
 
 ### Prefix ownership
 
-Supply the full subject unless Agent System explicitly supplies the issue prefix on the first lifecycle commit. Only then supply the description alone. Always include the prefix on follow-ups.
+Supply the full subject, including on follow-ups. If the tool making that commit explicitly adds the prefix, supply only the description.
 
 ## Examples
 
-For issue #42 and pull request #73, the recorded subject is `#42: add OPENCLAW delivery support`. If Agent System supplies the prefix, send `add OPENCLAW delivery support`. A follow-up might be `#42: preserve EMORI identity on retry`.
+For issue #42 and pull request #73, the recorded subject is `#42: add OPENCLAW delivery support`. A follow-up might be `#42: fix the retry example in README.md`.
 
 ## Verification
 
-Check the draft against the diff, issue and prefix owner. After delivery, run this in the repository. Append a SHA for an earlier commit.
+Check whether this is the repository’s first commit. For later commits, check the draft against the diff, issue and prefix owner. After delivery, run this in the repository. Append a SHA for an earlier commit.
 
 ```sh
-# should show exactly one issue prefix followed by the change
+# should show the recorded subject
 git log -1 --format=%s
 ```
 
-Check the number, spacing, verb and casing. Report discrepancies without rewriting history.
+Check the exact initial subject or the issue number, spacing, verb and casing. Report discrepancies without rewriting history.
 
 ## Exceptions
 
