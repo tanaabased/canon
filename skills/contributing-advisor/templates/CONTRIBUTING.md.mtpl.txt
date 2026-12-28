@@ -1,0 +1,1 @@
+../../../templates/CONTRIBUTING.md.mtpl.txt

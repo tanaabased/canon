@@ -1,0 +1,47 @@
+<!--
+model-template: CONTRIBUTING.md.mtpl.txt
+model-template-partials: [contributing-guides.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Contributing
+
+{% fill invite the reader to try one concrete change to this project. Link to the README for ordinary use when available. Keep commands in sh fences with a short lowercase comment describing each expected result. %}
+
+{% if contributors need prerequisites before checkout or setup %}
+## Before you start
+
+{% fill only tools, platforms and access the reader must arrange first. Identify any optional access and which task needs it. %}
+{% endif %}
+
+{% if contributors can set up or install a development checkout %}
+## Install from source
+
+{% fill show how to get the source and install dependencies in order. Give the working directory and a safe first result. Show required builds. Separate optional linking or host installation from checkout setup, using a subsection per target when useful. Explain side effects and how to return to the previous installation before changing it. %}
+{% endif %}
+
+{% if there is a development loop to explain %}
+## Development
+
+{% fill walk through one small edit, where to make it, how to see the change and what success looks like. Include rebuilds, reloads, generated files and debugging only where they affect that loop. %}
+{% endif %}
+
+{% if the change can be checked manually, locally or in CI %}
+## Testing
+{% endif %}
+{% if contributors can check the change by hand or with safe local commands %}
+
+{% fill show the narrowest useful local check and any broader checks needed before review. For several commands use a Command and Purpose table. Include a manual check when appropriate. %}
+{% endif %}
+{% if the project runs checks in CI %}
+
+{% fill link to the relevant workflows and explain what they verify. Identify checks to leave to CI and the reason. Warn before any instructions that could change the host or use real credentials. %}
+{% endif %}
+
+{% include contributing-guides.md.mtpl.txt %}
+
+{% if the project accepts changes %}
+## Submitting changes
+
+{% fill point to the project's issue forms and local pull request guide when available. Without a guide, show how to reference the issue, choose the target branch and share evidence for the agreed outcome. Use a draft when work remains. Include a commit example if no local guide covers it. Mention documentation and changelog expectations when relevant. Link to existing reporting and contribution instructions instead of repeating them. %}
+{% endif %}
