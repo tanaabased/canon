@@ -39,7 +39,7 @@ Project Review checks a project’s repository or selected paths against the ava
 
 ## Usage
 
-[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw. Open the checkout you want to inspect. The agent needs access to the files and the advisors you select.
+[Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or use [direct invocation](#direct-invocation). Open the checkout you want to inspect. The agent needs access to the files and the advisors you select.
 
 Try one request at a time. Replace the sample directory and advisor names as needed.
 

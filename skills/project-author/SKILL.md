@@ -75,6 +75,8 @@ Resolve only outstanding decisions, including unexpected removals, initial commi
 
 <!-- packaged-execution -->
 
+When running a guide’s command from the target project, resolve the script path relative to the bundled guide first. Pass the absolute path to the installed or temporary script to `bun`.
+
 <!-- /model-template-partial -->
 
 ## Seed materials

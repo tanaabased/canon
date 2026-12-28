@@ -71,6 +71,8 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 <!-- packaged-execution -->
 
+When running a guide’s command from the target project, resolve the script path relative to the bundled guide first. Pass the absolute path to the installed or temporary script to `bun`.
+
 <!-- /model-template-partial -->
 
 ## Search criteria
