@@ -20,6 +20,40 @@ function clientFor(remote) {
 }
 
 describe('skills/project-author/lib/repository-policy-client', () => {
+  it('should reject a different repository under the same owner for settings and About', () => {
+    const remote = createRemote();
+    const client = clientFor(remote);
+    const { current } = client.inspectMetadata(TARGET);
+    remote.repository.full_name = 'tanaabased/other';
+    remote.repository.has_wiki = true;
+    assert.throws(() => client.apply(TARGET), /repository name/);
+    assert.throws(
+      () => client.applyMetadata(TARGET, { ...CREATION_PLAN, current }),
+      /repository name/,
+    );
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  it('should stop before protection changes if a collaborator recheck loses a required check', () => {
+    const remote = createRemote({ permission: null });
+    remote.protection.required_status_checks.checks = [{ context: 'unit', app_id: 23 }];
+    remote.protection.required_linear_history.enabled = false;
+    const client = new RepositoryPolicyClient({
+      runner(args, options) {
+        const result = remote.runner(args, options);
+        if (args[1]?.endsWith('/collaborators/tanaabot')) {
+          remote.protection.required_status_checks.checks = [];
+        }
+        return result;
+      },
+    });
+    assert.throws(() => client.apply(TARGET), /Required checks changed/);
+    assert.deepEqual(
+      mutatingCommands(remote).map(({ args }) => args[1]),
+      [`/repos/${TARGET}/collaborators/tanaabot`],
+    );
+  });
+
   it('should leave an aligned collaborator on a later page unchanged', () => {
     const remote = createRemote({
       directCollaborators: [

@@ -8,7 +8,7 @@ metadata:
   standard: work
   owner: work
   tags: [work, project, issues]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🤖'
@@ -43,32 +43,33 @@ Require an explicit `OWNER/REPO` for project changes. Accept an organization for
 
 ### Check the target
 
-1. **Read [Set up a GitHub project repository](./guides/work-project-authoring.md) in full before acting in any mode.** Use the [repository settings](./references/work-repository-settings.json) and [issue schema](./references/work-task-management-schema.json) at the same revision for desired state. Read the applicable definitions before proposing changes.
-2. Run the guide's commands using [repository-policy.js](./scripts/repository-policy.js) and [project-issues.js](./scripts/project-issues.js) relative to the guide. Preserve the host's GitHub identity, environment and permissions. If required material or access is unavailable, defer only dependent work.
-3. For a full project request, inspect the target and check its organization before any writes. For a narrower request, restrict reads and changes to the requested concern. Never infer permission from access. Identify organization-wide effects explicitly. Show missing Write access separately from default-branch push and pull request bypass changes. Preserve inherited access. Keep team membership and organization base permissions outside repository normalization. A personal field change needs an explicit account-wide request.
-4. For full Tanaab project setup or a `SECURITY.md` request, check the guide’s [inventory](./guides/work-project-authoring.md#inventory). Report unknown coverage separately from a missing policy. Keep `inspect` and previews read-only. For a policy alone, use `normalize` scoped to [Seed materials](#seed-materials) and skip settings and schema commands.
+1. **Read [Set up a GitHub project repository](./guides/work-project-authoring.md) in full before acting in any mode.** Read the applicable [repository settings](./references/work-repository-settings.json) and [issue definitions](./references/work-task-management-schema.json) at the same revision.
+2. Match the exact owner against `owners`. For `preview` or unlisted owners, including `lando`, stop at read-only comparisons in every mode. Report exceptions and check rulesets separately. Never apply another owner’s actors, branding, labels, fields or security starter.
+3. Run [repository-policy.js](./scripts/repository-policy.js) and [project-issues.js](./scripts/project-issues.js) as directed in the guide, preserving host identity, environment and permissions. Defer only work that needs unavailable resources or access.
+4. Inspect only the requested scope. For full setup, inspect the repository and, when applicable, its organization before writing. Check authorization separately for each change. Show owner-wide effects and distinguish Write access, default-branch push and PR bypass. Preserve inherited access, team membership and organization base permissions. On personal repositories, report skipped collaborator grants and branch protection for manual review. Personal fields require an explicit account-wide request.
+5. For full Tanaab setup or a policy request, check the [inventory](./guides/work-project-authoring.md#inventory). Distinguish missing from unverified coverage. For `SECURITY.md` alone, use `normalize` with [Seed materials](#seed-materials) only.
 
 ### Select the batch
 
-For label batches, list active repositories once, exclude archived or disabled entries and deduplicate by full name. Confirm the selected set is within scope. Pass the fixed list to the label command. Stop the batch on a failed preflight, changed plan or incomplete write. Report verified, interrupted and remaining targets separately.
+For label batches, verify every owner has `mode: manage` and `issue_policy: canon` before applying any changes. List active repositories once, exclude archived or disabled entries and deduplicate by full name. Confirm the selected set is within scope. Pass the fixed list to the label command. Stop the batch on a failed preflight, changed plan or incomplete write. Report verified, interrupted and remaining targets separately.
 
 ### Execute the requested mode
 
 #### Inspect
 
-Report managed drift, pending branch actions, schema gaps and manual checks for the requested scope. Include only verified evidence. Use the guide's read-only commands. Never pass `--apply` or run a repository mutation.
+Use read-only commands. Report verified drift, pending branch actions, schema gaps and manual checks. Never pass `--apply` or run a repository mutation.
 
 #### Create
 
-Confirm the exact public target is missing, the owner supports the policy and the proposed About values match the brief. In preview, show creation settings, About, shared changes and expected labels. Mark repository checks that must wait. Otherwise follow the guide in order. Align authorized organization definitions first, create once, verify the repository identity and finish repository labels. Keep an existing repository intact.
+Confirm the public target is missing, its owner supports the policy and About matches the brief. Preview the settings, About, shared changes, expected labels and checks that must wait. When authorized, align shared definitions first, create once, verify the repository identity and finish label setup. Leave existing repositories intact.
 
 #### Normalize
 
-For full normalization, check and align shared definitions first, then managed settings and repository labels. Leave About alone unless requested. For a targeted change such as labels alone, follow only that procedure. Show the scope and diff, including any removed protections, changed visibility or topic removals. In preview stop here. Apply authorized corrections with the bundled commands. Report manual work separately.
+Show the diff, highlighting removed protections, visibility changes and topic removals. Stop for previews. Reserve `repository-policy.js apply` for the full repository policy. For a narrower request use a targeted GitHub operation. If it would affect anything else, show the wider diff and wait for approval. Leave About alone unless requested. Report manual steps separately.
 
 ### Pause and resume
 
-Resolve only outstanding decisions, including unexpected removals, initial commits or branch renames on existing repositories. Before resuming, compare fresh inspection with the agreed scope. Revisit changed effects and skip verified successes. Never treat a command flag as permission.
+Resolve only outstanding decisions, including unexpected removals, initial commits or branch renames on existing repositories. Immediately before applying or resuming, compare a fresh preview with the agreed targets and remaining changes. Separate CLI invocations don’t retain approval. Skip verified successes and stop for approval of new or changed effects. Never treat a command flag as permission.
 
 <!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
 
@@ -88,7 +89,7 @@ Resolve only outstanding decisions, including unexpected removals, initial commi
 
 <!-- /model-template-partial -->
 
-For `create` and `normalize`, the optional `write` step uses the [guide inventory](./guides/work-project-authoring.md#inventory) after the repository exists. Seed only in a verified checkout of the named Tanaab project. If setup is declined or you can’t confirm the policy is missing, leave files alone and continue independent work. Distinguish a local file from a published policy.
+For `create` and `normalize`, the optional `write` step uses the [guide inventory](./guides/work-project-authoring.md#inventory) after the repository exists. Seed only in a verified checkout of the named `tanaabased` project. If setup is declined or you can’t confirm the policy is missing, leave files alone and continue independent work. Distinguish a local file from a published policy.
 
 ## Verification
 

@@ -8,7 +8,7 @@ metadata:
   standard: work
   owner: work
   tags: [work, issues, planning]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🤖'
@@ -59,11 +59,21 @@ For `inspect` and `decompose`, read [Split an issue into sub-issues](./guides/wo
 
 ### Execute the requested mode
 
+When drafting, normalizing or splitting issues, apply these distinctions to each outcome within the selected form, including custom forms.
+
+- **Bug.** Existing behavior falls short of an established expectation. Prefer a minimal failing test or runnable example when safe and practical. Cite the command and observed failure if verified. Otherwise attribute the evidence and identify any gaps. Never require a test to file a bug.
+- **Feature.** A new or improved capability solves a problem. Describe the smallest useful result. Keep speculative extensions, polish and unrelated edge cases out of the requirements.
+- **Task.** A specific piece of work needs doing. Identify the deliverable or observable change, where to check it and where to stop. Distinguish preparing a result from approval to act on it.
+
+Add only criteria essential to the outcome. One example can be enough. For each criterion, identify how to verify it. Prefer an existing CI check, then a reproducible command or manual check. When judgment is essential, say what a person must assess. Preserve agreed requirements and essential constraints. Ask before dropping or changing them.
+
 For a draft, use the selected form's questions in order. For API writes, build the Markdown body from the question labels and answers. Include required answers, preserve valid choices and omit instructions, examples, placeholders and empty optional sections. Ask for missing facts that affect the result. Never invent a reproduction, deadline, approval or reporter estimate. Keep secrets and private details out of issues, comments and reports. Route vulnerability reports to the project's private channel.
 
 #### Assess metadata
 
-Check available types, labels, native fields and options. Keep Work size distinct from Effort. For borderline estimates consult the [estimation criteria](./references/work-task-estimation.md). Apply supported form defaults explicitly within the caller's authorization. Preserve established native values unless asked to reassess them. Use the reporter's suggestions, repository evidence and scope to estimate missing values. Keep unsupported estimates unset. Identify the source of each value (human, policy, existing or agent). Explain the basis for estimates and any disagreement. Never present a model estimate as a reporter's answer.
+**Assess Work size, Complexity and Impact for every issue you create or normalize**, including previews and each new child. Use the scope, repository evidence and any reporter suggestions. Explain each estimate and identify its source (human, policy, existing or agent). Flag disagreements. If evidence is insufficient, identify what’s missing and leave the value unset. Never attribute an agent estimate to the reporter. For borderline cases use the [estimation criteria](./references/work-task-estimation.md).
+
+Check the repository’s available types, labels, native field definitions, visibility and options. An empty or unpinned field still exists. Apply supported form defaults within scope. Preserve established values unless asked to reassess them. Work size measures effort. Leave the separate Effort field unmanaged.
 
 | Field      | Judgment                                                                                                                                                              |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -71,11 +81,19 @@ Check available types, labels, native fields and options. Keep Work size distinc
 | Complexity | Low for a familiar solution, Medium for interacting concerns or investigation, High for novel work or major uncertainty.                                              |
 | Impact     | Low for a narrow convenience, Medium for recurring friction, High for a major workflow, Very high for a critical capability or serious risk.                          |
 
-Preserve Priority and dates unless explicitly supplied by a person or established policy. Use only existing labels supported by the evidence. Use `needs triage` for unresolved scope, `needs reproduction` for a bug without useful investigation evidence, and `regression` only if the behavior previously worked. Reserve `blocked` for a documented external blocker with a clear condition for resuming. A dependency link alone does not qualify. Preserve unrelated labels.
+Check any linked or named milestone’s outcome and relevant dependencies. Consider the value of the work this issue unblocks when estimating Impact. Milestone membership alone raises neither Impact nor Priority.
 
-Use `documentation` for a primary deliverable and `breaking change` when consumers must coordinate or migrate. After triage, consider `good first issue` for actionable, unblocked work of low complexity and size 1–3. Use `help wanted` only when maintainers welcome outside contributions. Reassess only affected labels on narrow edits. Remove temporary labels only when evidence shows the condition has cleared.
+If waiting would materially affect committed work or a deadline, [recommend a Priority](./references/work-task-estimation.md#priority) in the private assessment and explain why. Keep suggestions out of writes, including fallback metadata. Set or change Priority and dates only on explicit human direction or established policy. Ask a focused question only when the answer could materially change the assessment or sequencing. Continue independent work without waiting for a Priority decision.
 
-Use native fields first. An estimate in the issue body is never proof that a native field was set. When a field is confirmed unavailable and the repository uses Canon's fallback, record only the missing values under `### Task metadata` in a YAML block. Preserve existing keys. Do not copy restricted values into public text or treat missing read access as absence.
+Use only existing labels supported by the evidence. Use `needs triage` for unresolved scope, `needs reproduction` for a bug without useful investigation evidence, and `regression` only if the behavior previously worked. Reserve `blocked` for a documented external blocker with a clear condition for resuming. A dependency link alone does not qualify. Preserve unrelated labels.
+
+Use `documentation` for a primary deliverable and `breaking change` when consumers must coordinate or migrate. After triage, consider `good first issue` for actionable, unblocked work of low complexity and size 1–3. Use `help wanted` only when maintainers welcome outside contributions. In `tanaabased/*`, either `truth` or `judgment` makes an issue eligible for TEMENOS pickup. Apply either only when requested. Reassess only affected labels on narrow edits. Remove temporary labels only when evidence shows the condition has cleared.
+
+Choose where to record each value independently.
+
+- **Native field available.** Fill an empty field with the supported estimate when its visibility is appropriate. Keep Impact restricted. Verify the saved value on the issue. A body entry alone does not confirm a native write.
+- **Field confirmed absent.** Append or update one `### Task metadata` YAML block for missing fields only, even on the first use. Preserve existing keys. Include only values safe for every reader of the issue. Keep Impact and other restricted information out of public text.
+- **Access or write problem.** Report an unreadable field, unsuitable visibility, missing option, denied write or unverified result as a gap. Never use the body to bypass a restriction or repair a failed write.
 
 ```yaml
 schema: tanaab/task-metadata/v2
@@ -85,7 +103,7 @@ fallback:
   complexity: low
 ```
 
-Put the block last. Omit unknown values and empty blocks. Order keys as `type`, `priority`, `work-size`, `complexity`, `impact`, `start-date`, `target-date`. Use lowercase hyphenated choices, integer sizes and `YYYY-MM-DD` dates. Keep assignments, labels, milestones, state and relationships native. Flag unknown schemas and preserve conflicting values for resolution.
+Put the block last. Omit unknown values and empty blocks. Order keys as `type`, `priority`, `work-size`, `complexity`, `impact`, `start-date`, `target-date`. Use lowercase hyphenated choices, integer sizes and `YYYY-MM-DD` dates. Keep assignments, labels, milestones, state and relationships native. Flag unknown schemas and preserve conflicting values for resolution. Changes to the meaning or representation of the fallback require a new schema version.
 
 For issue updates using `issue_field_values`, read all current fields first. Overlay authorized changes on the complete set, including unmanaged values. Skip the replacement if any value cannot be preserved safely.
 
@@ -95,11 +113,11 @@ Start with the [assessment](#assess-an-existing-issue). Check the issue against 
 
 #### Write
 
-Check for duplicates and earlier successful attempts. In preview, show the proposed issue and stop. Confirm the target, public text and intended effects. Resolve material surprises before acting. When authorized, create once, then apply only outstanding authorized metadata.
+Check for duplicates and earlier successful attempts. [Assess metadata](#assess-metadata) before drafting the final body. In preview, show the proposed issue and stop. Confirm the target, public text and intended effects. Resolve material surprises before acting. When authorized, create once, then apply only outstanding authorized metadata.
 
 #### Normalize
 
-Compare the existing issue with the selected form and current evidence. For a narrow edit, change only the requested detail. For a general cleanup, prefer filling gaps in type, fields and labels. Preserve useful wording, reporter suggestions, completed checklist items and discussion. Remove `needs triage` only when the kind, scope and completion conditions are clear. Skip cosmetic rewrites and already satisfied changes. Add a revision history comment only when authorized.
+Compare the existing issue with the selected form and current evidence. [Assess metadata](#assess-metadata) and fill supported gaps in type, fields and labels. For a narrow edit, report out-of-scope gaps without changing them. Preserve useful wording, reporter suggestions, completed checklist items and discussion. Remove `needs triage` only when the kind, scope and completion conditions are clear. Skip cosmetic rewrites and already satisfied changes. Add a revision history comment only when authorized.
 
 In preview, show the exact changes and stop. Re-read the issue before writing and reconcile concurrent edits. Preserve existing fallback values and flag conflicts with native fields.
 
@@ -162,6 +180,7 @@ Compare the YAML bodies, ignoring only management metadata. Preserve compatible 
 
 ## Verification
 
+- For every issue creation and normalization, account for all three estimates in the preview or result. State which are native, in the body or still unset and why. Report unresolved in-scope gaps as incomplete.
 - For a split, follow [the guide’s verification](./guides/work-task-decomposition.md#verification). Confirm the parent and each child by repository and number.
 - For previews, check the proposed text against the selected form, evidence and permissions. Confirm no writes occurred.
 - After an issue write, read back the exact issue and compare the title, body, type, fields, labels and any authorized comment. Verify unrelated values survived. Report unchecked or dropped fields separately. If a write is uncertain, reconcile the exact target before retrying. Never change schema or permissions to repair an issue write.

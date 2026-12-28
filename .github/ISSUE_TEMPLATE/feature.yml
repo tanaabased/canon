@@ -15,7 +15,7 @@ body:
         >
         > Name the capability in the title. For example, **Export selected rows as CSV**.
         >
-        > Describe one way you'd use it. Include design details only when they change what would work for you.
+        > Focus on the problem. Include design details only when they change what would work for you.
         > Leave out secrets and personal data.
   - type: textarea
     id: problem
@@ -29,7 +29,7 @@ body:
     id: outcome
     attributes:
       label: What outcome would help?
-      description: Describe the result you want and give an example someone could check.
+      description: Describe the smallest useful version of the feature. Give an example someone could use to verify it works.
       placeholder: If I select three of ten rows and export them, the CSV should contain just those three rows.
     validations:
       required: true
@@ -39,21 +39,5 @@ body:
       label: Additional context
       description: Include useful examples, mockups, links, dependencies, or compatibility requirements.
       placeholder: Our importer expects the same column names as the full export.
-    validations:
-      required: false
-  - type: dropdown
-    id: work-size
-    attributes:
-      label: Suggested work size
-      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
-      options: ['1', '2', '3', '5', '8', '13', '21']
-    validations:
-      required: false
-  - type: dropdown
-    id: complexity
-    attributes:
-      label: Suggested complexity
-      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
-      options: [Low, Medium, High]
     validations:
       required: false

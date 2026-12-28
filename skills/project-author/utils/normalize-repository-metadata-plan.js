@@ -1,3 +1,4 @@
+import { ownerSettings } from './repository-policy.js';
 import normalizeRepositorySlug from './normalize-repository-slug.js';
 
 function exactKeys(value, keys, label) {
@@ -11,19 +12,24 @@ function exactKeys(value, keys, label) {
   }
 }
 
-function metadata(value, label, desired = false) {
+function metadata(value, label, prefix = null) {
   exactKeys(value, ['description', 'topics'], label);
   if (value.description !== null && typeof value.description !== 'string') {
     throw new Error(`${label}.description must be a string or null.`);
   }
   if (
-    desired &&
+    prefix !== null &&
     (typeof value.description !== 'string' ||
-      !/^Tanaab-based \S/.test(value.description) ||
+      !value.description.startsWith(prefix) ||
+      !value.description.slice(prefix.length).trim() ||
       /[\r\n]/.test(value.description) ||
       value.description.trim() !== value.description)
   ) {
-    throw new Error('The desired description must be one line beginning with "Tanaab-based ".');
+    throw new Error(
+      prefix
+        ? `The desired description must be one line beginning with "${prefix}".`
+        : 'The desired description must be one nonempty line.',
+    );
   }
   if (
     !Array.isArray(value.topics) ||
@@ -48,6 +54,10 @@ export default function normalizeRepositoryMetadataPlan(value, slug) {
   return {
     target,
     current: value.current === null ? null : metadata(value.current, 'current'),
-    desired: metadata(value.desired, 'desired', true),
+    desired: metadata(
+      value.desired,
+      'desired',
+      ownerSettings(target.split('/')[0]).description_prefix ?? '',
+    ),
   };
 }

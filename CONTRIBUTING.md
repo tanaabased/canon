@@ -87,6 +87,8 @@ bun run check:templates
 
 When a partial changes, run `bun run sync:templates` before committing. Review the affected files, resolve conflicts and run `bun run check:templates` again. Include updated consumers with the partial.
 
+For changes to project setup or issue handling, try the relevant [project and issue pilots](./references/work-task-management-fixtures.md) with previews or fake GitHub clients.
+
 ### Plugin build
 
 Track new files and symlinks before building. The [PR release rehearsal](https://github.com/tanaabased/canon/actions/workflows/pr-release-tests.yml) builds the skills in a disposable Git checkout, packs the plugin, and verifies the extracted tarball. Release jobs and rehearsals pack with lifecycle scripts disabled and validate the extracted plugin with `bun run check:package` and `tanaabased/actions/validate-codex-plugin@v1`. Check the rehearsal results before merging.

@@ -57,6 +57,8 @@ Use `preview` with any mutating mode to see the proposed result without changing
 
 These are the bundled defaults. A matching repository form takes precedence. You can also request a custom form by name.
 
+Task Author assesses Work size, Complexity and Impact whenever it creates or normalizes an issue. It fills gaps in GitHub fields first. If a field is missing, it records estimates safe for the issue’s audience under **Task metadata**. For an issue filed by hand, ask the skill to normalize it.
+
 ## Formats
 
 | Format                                | Choose for                           |
@@ -91,8 +93,6 @@ Use $tanaab-task-author to preview decomposing example/reports#42. Show which ch
 # see the proposed form changes before approving setup
 Use $tanaab-task-author to preview seeding missing issue forms in example/reports. Show any replacement diffs.
 ```
-
-To do the work by hand, follow [Create a GitHub issue](./guides/work-task-authoring.md).
 
 ## Seeding
 

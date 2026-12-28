@@ -85,7 +85,7 @@ describe('skills/project-author/lib/schema-label-batch-synchronizer', () => {
     );
     assert.deepEqual(report.targets, ['acme/widgets', 'person/tools']);
     assert.deepEqual(report.excluded.map((r) => r.reason).sort(), ['archived', 'disabled']);
-    assert.equal(report.summary.creates, 15);
+    assert.equal(report.summary.creates, 2 * schema.labels.length - 1);
     assert.equal(report.summary.updates, 1);
     assert.deepEqual(writes(client), []);
   });

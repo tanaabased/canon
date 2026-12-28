@@ -101,7 +101,97 @@ describe('project-author main push restrictions', () => {
     );
   });
 
-  for (const ownerType of ['User', undefined]) {
+  it('should preview LANDO access without importing TANAAB accounts or changing exceptions', () => {
+    const target = 'Lando/widget';
+    const remote = createRemote({ target, protection: null, directCollaborators: [] });
+    const client = clientFor(remote);
+    const report = client.inspect(target);
+    assert.equal(report.policy_mode, 'preview');
+    assert.deepEqual(Object.keys(report.desired.collaborators), ['rtfm-47']);
+    const { protection } = report.desired.branches.main;
+    assert.equal(protection.enforce_admins, false);
+    assert.equal(protection.restrictions, null);
+    const reviews = protection.required_pull_request_reviews;
+    assert.equal(reviews.required_approving_review_count, 2);
+    assert.deepEqual(reviews.bypass_pull_request_allowances.users, ['rtfm-47']);
+    assert.equal(protection.required_linear_history, true);
+    assert.throws(() => client.apply(target), /Preview only/);
+    assert.deepEqual(mutatingCommands(remote), []);
+  });
+
+  for (const target of ['lando/widget', 'other/widget']) {
+    it(`should keep ${target} read-only for settings, metadata and creation`, () => {
+      const remote = createRemote({ target });
+      const client = clientFor(remote);
+      const report = client.inspect(target);
+      if (target.startsWith('other/')) {
+        assert.deepEqual(report.desired.collaborators, {});
+        assert.deepEqual(report.desired.branches.main, { exists: true });
+      }
+      const { current } = client.inspectMetadata(target);
+      const desired = { description: 'Widget tooling', topics: [] };
+      assert.throws(
+        () => client.applyMetadata(target, { target, current, desired }),
+        /Preview only/,
+      );
+      assert.throws(() => client.apply(target), /Preview only/);
+      remote.exists = false;
+      assert.throws(
+        () => client.create(target, { target, current: null, desired }),
+        /Preview only/,
+      );
+      assert.deepEqual(mutatingCommands(remote), []);
+    });
+  }
+
+  it('should stop before writes when the live owner differs from the selected policy', () => {
+    for (const owner of [
+      { login: 'lando', type: 'Organization' },
+      { login: 'tanaabased', type: 'User' },
+    ]) {
+      const remote = createRemote({ repository: canonicalRepository({ owner, has_wiki: true }) });
+      assert.throws(() => clientFor(remote).apply(TARGET), /owner/);
+      assert.deepEqual(mutatingCommands(remote), []);
+    }
+  });
+
+  for (const exists of [true, false]) {
+    it(`should ${exists ? 'normalize' : 'create'} a personal repository without changing access`, () => {
+      const target = 'pirog/widget';
+      const remote = createRemote({
+        target,
+        exists,
+        ownerType: 'User',
+        repository: canonicalRepository({
+          owner: { login: 'pirog', type: 'User' },
+          has_wiki: true,
+        }),
+      });
+      const client = clientFor(remote);
+      const preview = client.inspect(target);
+      assert.match(preview.warnings[0], /skipping collaborator grants and branch protection/);
+      assert.ok(
+        preview.changes.every(({ path }) => !/collaborators|protection|signatures/.test(path)),
+      );
+      assert.deepEqual(mutatingCommands(remote), []);
+      const result = exists
+        ? client.apply(target)
+        : client.create(target, {
+            ...CREATION_PLAN,
+            target,
+            desired: { description: 'Widget tooling', topics: [] },
+          });
+      assert.equal(result.status, 'aligned');
+      assert.equal(remote.repository.has_wiki, false);
+      assert.deepEqual(result.warnings, preview.warnings);
+      assert.deepEqual(client.apply(target).applied, []);
+      assert.ok(
+        !remote.commands.some(({ args }) => /collaborators|invitations|protection/.test(args[1])),
+      );
+    });
+  }
+
+  for (const ownerType of ['Bot', undefined]) {
     for (const exists of [true, false]) {
       it(`should block ${exists ? 'apply' : 'creation'} for owner type ${ownerType} before writes`, () => {
         const remote = createRemote({
@@ -109,14 +199,17 @@ describe('project-author main push restrictions', () => {
           ownerType,
           branches: [],
           protection: null,
-          repository: canonicalRepository({ owner: { type: ownerType }, has_wiki: true }),
+          repository: canonicalRepository({
+            owner: { login: 'tanaabased', type: ownerType },
+            has_wiki: true,
+          }),
         });
         const client = clientFor(remote);
         const report = client.inspect(TARGET);
         assert.equal(report.status, exists ? 'drifted' : 'missing');
         assert.equal(report.owner_type, ownerType ?? null);
         assert.ok(report.changes.length > 0);
-        assert.match(report.warnings[0], /organization owner/);
+        assert.match(report.warnings[0], /Unknown owner type/);
         assert.throws(
           () =>
             exists

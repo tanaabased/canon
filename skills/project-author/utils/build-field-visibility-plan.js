@@ -19,6 +19,17 @@ export function buildFieldVisibilityPlan(inspection, currentFields, policy) {
       continue;
     }
     if (current.visibility === desired.visibility) continue;
+    if (
+      desired.visibility === 'all' &&
+      (current.dataType !== desired.dataType ||
+        !isDeepStrictEqual(
+          (current.options ?? []).map(({ name }) => name),
+          desired.options ?? [],
+        ))
+    ) {
+      blockers.push(`Resolve the type or options for ${desired.name} before making it public.`);
+      continue;
+    }
     operations.push({
       kind: 'update_issue_field_visibility',
       method: 'PATCH',

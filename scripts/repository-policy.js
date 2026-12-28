@@ -17,6 +17,8 @@ COMMANDS:
   inspect-metadata OWNER/REPO read description/topics or preview a metadata plan
   apply-metadata OWNER/REPO   apply an approved description and complete topic set
 
+Only managed owners can apply changes. Lando and unlisted owners are preview only.
+
 OPTIONS:
   --json                      print machine-readable JSON
   --metadata <path>           JSON plan; required for create and apply-metadata

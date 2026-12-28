@@ -1,10 +1,10 @@
-import { flattenGitHubPages } from '../../../lib/run-github-cli.js';
-import canonicalPolicy from '../../../references/work-repository-settings.json' with { type: 'json' };
+import { isDeepStrictEqual } from 'node:util';
+import runGitHubCli, { flattenGitHubPages } from '../../../lib/run-github-cli.js';
+import repositoryPolicy, { ownerSettings } from '../utils/repository-policy.js';
 import diffManagedValues from '../utils/diff-managed-values.js';
 import normalizeBranchProtection from '../utils/normalize-branch-protection.js';
 import normalizeRepositoryMetadataPlan from '../utils/normalize-repository-metadata-plan.js';
 import normalizeRepositorySlug from '../utils/normalize-repository-slug.js';
-import runGh from '../utils/run-gh.js';
 
 const MAIN_BRANCH = 'main';
 const DEFAULT_MAIN_WAIT_ATTEMPTS = 5;
@@ -47,7 +47,11 @@ function responseJson(result, fallback) {
   }
 }
 
-function makeDesiredState(policy, defaultBranch = MAIN_BRANCH) {
+function makeDesiredState(policy, ownerType, defaultBranch = MAIN_BRANCH) {
+  const repository = { ...policy.repository, default_branch: defaultBranch };
+  if (ownerType !== 'Organization') {
+    return { branches: { [defaultBranch]: { exists: true } }, collaborators: {}, repository };
+  }
   const collaborators = Object.fromEntries(
     policy.collaborators.map((entry) => [
       entry.username,
@@ -69,11 +73,11 @@ function makeDesiredState(policy, defaultBranch = MAIN_BRANCH) {
       },
     },
     collaborators,
-    repository: { ...policy.repository, default_branch: defaultBranch },
+    repository,
   };
 }
 
-function normalizeRepositorySettings(repository, policy = canonicalPolicy) {
+function normalizeRepositorySettings(repository, policy) {
   return Object.fromEntries(
     Object.keys(policy.repository).map((key) => [key, repository?.[key] ?? null]),
   );
@@ -87,10 +91,10 @@ function normalizeCollaborator(role, directCollaborator, pendingInvitation) {
   };
 }
 
-function makeMissingReport(slug, policy = canonicalPolicy) {
+function makeMissingReport(slug, policy, ownerType) {
   const desired = {
     creation: cloneJson(policy.creation),
-    ...makeDesiredState(policy),
+    ...makeDesiredState(policy, ownerType),
   };
 
   return {
@@ -103,22 +107,57 @@ function makeMissingReport(slug, policy = canonicalPolicy) {
   };
 }
 
+function verifyOwner(slug, owner) {
+  const login = slug.split('/')[0].toLowerCase();
+  if (owner?.login?.toLowerCase() !== login) {
+    throw new RepositoryPolicyError('GitHub returned a different or unverified repository owner.');
+  }
+  const profile = ownerSettings(login);
+  if (
+    profile.type &&
+    ['Organization', 'User'].includes(owner.type) &&
+    profile.type !== owner.type
+  ) {
+    throw new RepositoryPolicyError('Repository owner type differs from its configured policy.');
+  }
+  return profile;
+}
+
+function verifyRepository(slug, repository) {
+  if (repository?.full_name?.toLowerCase() !== slug.toLowerCase()) {
+    throw new RepositoryPolicyError('GitHub returned a different or unverified repository name.');
+  }
+  return verifyOwner(slug, repository.owner);
+}
+
+function requiredChecks(report) {
+  const branch = report.desired.repository.default_branch;
+  return report.desired.branches[branch].protection?.required_status_checks.checks;
+}
+
 function withOwnerSupport(report, ownerType) {
-  return {
-    ...report,
-    owner_type: ownerType ?? null,
-    warnings:
-      ownerType === 'Organization'
-        ? []
-        : [
-            'Default branch push restrictions require an organization owner; creation and settings apply are blocked.',
-          ],
-  };
+  const owner = ownerSettings(report.target.split('/')[0]);
+  const warnings = report.warnings ?? [];
+  if (!['Organization', 'User'].includes(ownerType)) {
+    warnings.push('Unknown owner type. Creation and settings apply are blocked.');
+  } else if (owner.mode !== 'manage') {
+    warnings.push(
+      owner.type
+        ? 'Preview only. Preserve existing exceptions and check rulesets separately before adopting this policy.'
+        : 'Preview only. No owner policy is configured. Comparing shared repository settings only.',
+    );
+  } else if (ownerType === 'User') {
+    warnings.push(
+      'Personal repository: skipping collaborator grants and branch protection. Push restrictions require an organization owner. Review access manually.',
+    );
+  }
+  const mode = owner.type && owner.type === ownerType ? owner.mode : 'preview';
+  return { ...report, owner_type: ownerType ?? null, policy_mode: mode, warnings };
 }
 
 function requireSupportedOwner(report) {
-  if (report.owner_type !== 'Organization') {
-    throw new RepositoryPolicyError(report.warnings[0], {
+  if (report.policy_mode !== 'manage') {
+    throw new RepositoryPolicyError(report.warnings.at(-1), {
       report,
       step: 'check-owner-support',
     });
@@ -135,8 +174,7 @@ function defaultSleep(milliseconds) {
  */
 export class RepositoryPolicyClient {
   constructor(options = {}) {
-    this.policy = options.policy ?? canonicalPolicy;
-    this.runner = options.runner ?? runGh;
+    this.runner = options.runner ?? runGitHubCli;
     this.sleep = options.sleep ?? defaultSleep;
     this.waitAttempts = options.waitAttempts ?? DEFAULT_MAIN_WAIT_ATTEMPTS;
   }
@@ -194,6 +232,7 @@ export class RepositoryPolicyClient {
     const slug = normalizeRepositorySlug(slugValue);
     this.ensureReady();
 
+    const policy = repositoryPolicy(slug);
     const repositoryResponse = this.request('GET', `/repos/${slug}`, undefined, {
       allowNotFound: true,
       step: 'inspect-repository',
@@ -202,10 +241,12 @@ export class RepositoryPolicyClient {
       const owner = this.request('GET', `/users/${slug.split('/')[0]}`, undefined, {
         step: 'inspect-owner',
       }).data;
-      return withOwnerSupport(makeMissingReport(slug, this.policy), owner?.type);
+      const profile = verifyOwner(slug, owner);
+      return withOwnerSupport(makeMissingReport(slug, policy, profile.type), owner.type);
     }
 
     const repository = repositoryResponse.data;
+    const profile = verifyRepository(slug, repository);
     const defaultBranch = repository.default_branch;
     if (!defaultBranch) {
       throw new RepositoryPolicyError('GitHub did not report a default branch.');
@@ -223,83 +264,15 @@ export class RepositoryPolicyClient {
         throw new RepositoryPolicyError(`Cannot verify default branch ${defaultBranch}.`);
       }
     }
-    const invitations =
-      this.request('GET', `/repos/${slug}/invitations?per_page=100`, undefined, {
-        paginate: true,
-        step: 'inspect-invitations',
-      }).data ?? [];
-    const directCollaborators =
-      this.request(
-        'GET',
-        `/repos/${slug}/collaborators?affiliation=direct&per_page=100`,
-        undefined,
-        { paginate: true, step: 'inspect-direct-collaborators' },
-      ).data ?? [];
-    const collaborators = {};
-
-    for (const collaborator of this.policy.collaborators) {
-      const permissionResponse = this.request(
-        'GET',
-        `/repos/${slug}/collaborators/${collaborator.username}/permission`,
-        undefined,
-        {
-          allowNotFound: true,
-          step: `inspect-collaborator-${collaborator.username}`,
-        },
-      );
-      const pendingInvitation = invitations.some(
-        (invitation) =>
-          invitation?.invitee?.login?.toLowerCase() === collaborator.username.toLowerCase(),
-      );
-      const directCollaborator = directCollaborators.find(
-        (entry) => entry?.login?.toLowerCase() === collaborator.username.toLowerCase(),
-      );
-      const permission = permissionResponse.data;
-      const role = permission?.permission ?? permission?.role_name;
-      if (
-        !permissionResponse.missing &&
-        !['none', 'read', 'triage', 'write', 'maintain', 'admin'].includes(role)
-      ) {
-        throw new RepositoryPolicyError('Cannot verify collaborator access.');
-      }
-      collaborators[collaborator.username] = normalizeCollaborator(
-        role,
-        directCollaborator,
-        pendingInvitation,
-      );
-    }
-
-    const protectionResponse = !branch.missing
-      ? this.request('GET', `${branchPath}/protection`, undefined, {
-          allowNotFound: true,
-          step: 'inspect-default-protection',
-        })
-      : { data: null, missing: true };
+    const ownerType = profile.type;
+    const desired = makeDesiredState(policy, ownerType, defaultBranch);
     const current = {
-      branches: {
-        [defaultBranch]: {
-          exists: !branch.missing,
-          protection: normalizeBranchProtection(protectionResponse.data),
-          required_signatures: Boolean(
-            protectionResponse.data?.required_signatures?.enabled ??
-            protectionResponse.data?.required_signatures,
-          ),
-        },
-      },
-      collaborators,
-      repository: normalizeRepositorySettings(repository, this.policy),
+      branches: { [defaultBranch]: { exists: !branch.missing } },
+      collaborators: {},
+      repository: normalizeRepositorySettings(repository, policy),
     };
-    const desired = makeDesiredState(this.policy, defaultBranch);
-    // inherited write access and stronger roles already meet the minimum
-    for (const [login, target] of Object.entries(desired.collaborators)) {
-      const { effective_role: role } = collaborators[login];
-      if (target.effective_role === 'write' && ['maintain', 'admin'].includes(role)) {
-        target.effective_role = role;
-      }
-    }
-    const checks = current.branches[defaultBranch].protection?.required_status_checks?.checks;
-    if (checks) {
-      desired.branches[defaultBranch].protection.required_status_checks.checks = cloneJson(checks);
+    if (ownerType === 'Organization') {
+      this.inspectAccess(slug, branchPath, defaultBranch, current, desired);
     }
     const changes = diffManagedValues(current, desired);
     const action = branch.missing ? { type: 'initialize' } : null;
@@ -313,8 +286,74 @@ export class RepositoryPolicyClient {
         status: changes.length === 0 && !action ? 'aligned' : 'drifted',
         target: slug,
       },
-      repository.owner?.type,
+      repository.owner.type,
     );
+  }
+
+  inspectAccess(slug, branchPath, defaultBranch, current, desired) {
+    const invitations =
+      this.request('GET', `/repos/${slug}/invitations?per_page=100`, undefined, {
+        paginate: true,
+        step: 'inspect-invitations',
+      }).data ?? [];
+    const directCollaborators =
+      this.request(
+        'GET',
+        `/repos/${slug}/collaborators?affiliation=direct&per_page=100`,
+        undefined,
+        { paginate: true, step: 'inspect-direct-collaborators' },
+      ).data ?? [];
+    const { collaborators } = current;
+
+    for (const username of Object.keys(desired.collaborators)) {
+      const permissionResponse = this.request(
+        'GET',
+        `/repos/${slug}/collaborators/${username}/permission`,
+        undefined,
+        {
+          allowNotFound: true,
+          step: `inspect-collaborator-${username}`,
+        },
+      );
+      const pendingInvitation = invitations.some(
+        (invitation) => invitation?.invitee?.login?.toLowerCase() === username.toLowerCase(),
+      );
+      const directCollaborator = directCollaborators.find(
+        (entry) => entry?.login?.toLowerCase() === username.toLowerCase(),
+      );
+      const permission = permissionResponse.data;
+      const role = permission?.permission ?? permission?.role_name;
+      if (
+        !permissionResponse.missing &&
+        !['none', 'read', 'triage', 'write', 'maintain', 'admin'].includes(role)
+      ) {
+        throw new RepositoryPolicyError('Cannot verify collaborator access.');
+      }
+      collaborators[username] = normalizeCollaborator(role, directCollaborator, pendingInvitation);
+    }
+
+    const branch = current.branches[defaultBranch];
+    const protection = branch.exists
+      ? this.request('GET', `${branchPath}/protection`, undefined, {
+          allowNotFound: true,
+          step: 'inspect-default-protection',
+        }).data
+      : null;
+    branch.protection = normalizeBranchProtection(protection);
+    branch.required_signatures = Boolean(
+      protection?.required_signatures?.enabled ?? protection?.required_signatures,
+    );
+    // inherited write access and stronger roles already meet the minimum
+    for (const [login, target] of Object.entries(desired.collaborators)) {
+      const { effective_role: role } = collaborators[login];
+      if (target.effective_role === 'write' && ['maintain', 'admin'].includes(role)) {
+        target.effective_role = role;
+      }
+    }
+    const checks = branch.protection?.required_status_checks?.checks;
+    if (checks) {
+      desired.branches[defaultBranch].protection.required_status_checks.checks = cloneJson(checks);
+    }
   }
 
   inspectMetadata(slugValue, proposal = null) {
@@ -325,6 +364,7 @@ export class RepositoryPolicyClient {
       allowNotFound: true,
       step: 'inspect-metadata',
     });
+    if (!missing) verifyRepository(slug, repository);
     const topics = missing
       ? []
       : this.request('GET', `/repos/${slug}/topics`, undefined, { step: 'inspect-topics' }).data
@@ -342,7 +382,7 @@ export class RepositoryPolicyClient {
         };
     const desired = plan?.desired ?? null;
     const changes = desired ? diffManagedValues(current, desired) : [];
-    return {
+    const report = {
       changes,
       current,
       desired,
@@ -353,6 +393,7 @@ export class RepositoryPolicyClient {
         ? ['GitHub topic names are public, including topics on private repositories.']
         : [],
     };
+    return missing ? report : withOwnerSupport(report, repository.owner.type);
   }
 
   applyMetadata(slugValue, proposal) {
@@ -365,6 +406,7 @@ export class RepositoryPolicyClient {
         { report, step: 'apply-metadata' },
       );
     }
+    requireSupportedOwner(report);
     if (diffManagedValues(report.current, plan.current).length) {
       throw new RepositoryPolicyError(
         'Repository metadata changed since the preview; inspect and review a fresh plan.',
@@ -479,6 +521,17 @@ export class RepositoryPolicyClient {
     }
 
     const applied = [];
+    const checks = requiredChecks(report);
+    const recheck = () => {
+      const fresh = this.inspect(slug);
+      if (!isDeepStrictEqual(requiredChecks(fresh), checks)) {
+        throw new RepositoryPolicyError('Required checks changed during normalization.', {
+          report: { ...fresh, applied },
+          step: 'verify-required-checks',
+        });
+      }
+      return fresh;
+    };
     if (report.branch_action?.type === 'initialize') {
       const step = `initialize-${report.current.repository.default_branch}`;
       if (!options.initialize) {
@@ -499,7 +552,7 @@ export class RepositoryPolicyClient {
         { step },
       );
       applied.push(step);
-      report = this.inspect(slug);
+      report = recheck();
       if (report.branch_action) {
         throw new RepositoryPolicyError(
           'README initialization did not establish a usable default branch.',
@@ -510,7 +563,7 @@ export class RepositoryPolicyClient {
 
     if (options.renameDefault && report.current.repository.default_branch !== MAIN_BRANCH) {
       this.renameDefaultBranch(slug, report.current.repository.default_branch, applied);
-      report = this.inspect(slug);
+      report = recheck();
       if (report.current.repository.default_branch !== MAIN_BRANCH || report.branch_action) {
         throw new RepositoryPolicyError(
           'Unable to verify main as the default branch after rename.',
@@ -526,17 +579,19 @@ export class RepositoryPolicyClient {
       return { ...report, applied, operation: 'apply' };
     }
 
+    const policy = repositoryPolicy(slug);
     const defaultBranch = report.current.repository.default_branch;
     if (report.changes.some((change) => change.path.startsWith('repository.'))) {
-      const settings = { ...this.policy.repository };
+      const settings = { ...policy.repository };
       delete settings.default_branch;
       this.request('PATCH', `/repos/${slug}`, settings, {
         step: 'update-repository-settings',
       });
       applied.push('update-repository-settings');
+      report = recheck();
     }
 
-    for (const collaborator of this.policy.collaborators) {
+    for (const collaborator of policy.collaborators) {
       const pathPrefix = `collaborators.${collaborator.username}.`;
       if (!report.changes.some((change) => change.path.startsWith(pathPrefix))) {
         continue;
@@ -556,7 +611,7 @@ export class RepositoryPolicyClient {
       );
       applied.push(`grant-${collaborator.username}-${collaborator.expected_role}`);
 
-      const collaboratorReport = this.inspect(slug);
+      const collaboratorReport = recheck();
       const collaboratorDrift = collaboratorReport.changes.some((change) =>
         change.path.startsWith(pathPrefix),
       );
@@ -578,12 +633,11 @@ export class RepositoryPolicyClient {
       throw new RepositoryPolicyError('Default branch changed during normalization.', { report });
     }
     const branchPath = `/repos/${slug}/branches/${encodeURIComponent(defaultBranch)}`;
-    const policy = this.policy.branches[MAIN_BRANCH];
+    const branchPolicy = policy.branches[MAIN_BRANCH];
     const protectionPath = `branches.${defaultBranch}.protection`;
-    const checks = report.desired.branches[defaultBranch].protection.required_status_checks.checks;
     if (report.changes.some((change) => change.path.startsWith(protectionPath))) {
       const step = `update-${defaultBranch}-protection`;
-      const protection = cloneJson(policy.protection);
+      const protection = cloneJson(branchPolicy.protection);
       // GITHUB can bind an omitted app ID to a recent provider. -1 keeps any provider valid.
       protection.required_status_checks.checks = checks.map(({ context, app_id }) => ({
         context,
@@ -595,7 +649,7 @@ export class RepositoryPolicyClient {
 
     const signaturePath = `branches.${defaultBranch}.required_signatures`;
     if (report.changes.some((change) => change.path === signaturePath)) {
-      const method = policy.required_signatures ? 'POST' : 'DELETE';
+      const method = branchPolicy.required_signatures ? 'POST' : 'DELETE';
       const step = `update-${defaultBranch}-signatures`;
       this.request(method, `${branchPath}/protection/required_signatures`, undefined, { step });
       applied.push(step);
@@ -635,7 +689,7 @@ export class RepositoryPolicyClient {
       );
     }
 
-    const visibility = this.policy.creation.visibility;
+    const visibility = report.desired.creation.visibility;
     const args = [
       'repo',
       'create',
@@ -644,7 +698,7 @@ export class RepositoryPolicyClient {
       '--description',
       plan.desired.description,
     ];
-    if (this.policy.creation.initialize_with_readme) {
+    if (report.desired.creation.initialize_with_readme) {
       args.push('--add-readme');
     }
 

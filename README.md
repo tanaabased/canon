@@ -96,15 +96,15 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 
 ### Project and task management
 
-| Skill                                                                        | Owns                                                                | Guide                                                                                                      |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed `git` commit subjects.                                 | [Write an issue-backed commit subject](./guides/work-commit-subject.md)                                    |
-| [`tanaab-idea-advisor`](./skills/idea-advisor/README.md)                     | Proposals, impact and overlap before work begins.                   | [Write an idea](./guides/work-idea-authoring.md)                                                           |
-| [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md)                                 |
-| [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)                                   |
-| [`tanaab-project-review`](./skills/project-review/README.md)                 | Compare advisor findings and identify gaps in repository coverage.  | —                                                                                                          |
-| [`tanaab-standards-review`](./skills/standards-review/README.md)             | Check Canon content against domain and global standards.            | —                                                                                                          |
-| [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Create an issue](./guides/work-task-authoring.md) · [Split an issue](./guides/work-task-decomposition.md) |
+| Skill                                                                        | Owns                                                                | Guide                                                                      |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`tanaab-commit-message-advisor`](./skills/commit-message-advisor/README.md) | Issue-backed `git` commit subjects.                                 | [Write an issue-backed commit subject](./guides/work-commit-subject.md)    |
+| [`tanaab-idea-advisor`](./skills/idea-advisor/README.md)                     | Proposals, impact and overlap before work begins.                   | [Write an idea](./guides/work-idea-authoring.md)                           |
+| [`tanaab-milestone-author`](./skills/milestone-author/README.md)             | Milestone planning, issue assignments and dependencies.             | [Plan and create a GitHub milestone](./guides/work-milestone-authoring.md) |
+| [`tanaab-project-author`](./skills/project-author/README.md)                 | GitHub repositories, settings, About, issue definitions and labels. | [Set up a GitHub project repository](./guides/work-project-authoring.md)   |
+| [`tanaab-project-review`](./skills/project-review/README.md)                 | Compare advisor findings and identify gaps in repository coverage.  | —                                                                          |
+| [`tanaab-standards-review`](./skills/standards-review/README.md)             | Check Canon content against domain and global standards.            | —                                                                          |
+| [`tanaab-task-author`](./skills/task-author/README.md)                       | Issue creation, inspection, normalization, splits and form setup.   | [Split an issue](./guides/work-task-decomposition.md)                      |
 
 ### Code and interface authoring
 

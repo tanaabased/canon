@@ -1,15 +1,9 @@
+import normalizeSchemaVisibility from './normalize-schema-visibility.js';
+
 function normalizeType(value) {
   return String(value ?? '')
     .toLowerCase()
     .replaceAll('-', '_');
-}
-
-function normalizeVisibility(value) {
-  const normalized = String(value ?? '').toLowerCase();
-  if (['org_only', 'organization_only', 'organization_members_only'].includes(normalized)) {
-    return 'organization_members_only';
-  }
-  return normalized;
 }
 
 function optionShape(options = []) {
@@ -39,7 +33,7 @@ export function verifyAddedFields(plan, observedFields) {
       name: body.name,
       description: body.description,
       dataType: normalizeType(body.data_type),
-      visibility: normalizeVisibility(body.visibility),
+      visibility: normalizeSchemaVisibility(body.visibility),
       options: optionShape(body.options),
     };
     const actual = current
@@ -47,7 +41,7 @@ export function verifyAddedFields(plan, observedFields) {
           name: current.name,
           description: current.description ?? '',
           dataType: normalizeType(current.dataType),
-          visibility: normalizeVisibility(current.visibility),
+          visibility: normalizeSchemaVisibility(current.visibility),
           options: optionShape(current.options),
         }
       : null;

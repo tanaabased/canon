@@ -84,7 +84,7 @@ describe('task author issue forms', () => {
       );
     });
 
-    it(`should collect ${kind} evidence and leave both estimates optional`, () => {
+    it(`should collect ${kind} evidence without asking reporters for estimates`, () => {
       const template = new URL(`../templates/${kind}.yml.mtpl.txt`, import.meta.url);
       const bundled = new URL(
         `../skills/task-author/templates/${kind}.yml.mtpl.txt`,
@@ -108,16 +108,7 @@ describe('task author issue forms', () => {
         required,
       );
 
-      for (const [id, options] of [
-        ['work-size', ['1', '2', '3', '5', '8', '13', '21']],
-        ['complexity', ['Low', 'Medium', 'High']],
-      ]) {
-        const field = fields.find((field) => field.id === id);
-        assert.equal(field.type, 'dropdown');
-        assert.deepEqual(field.attributes.options, options);
-        assert.equal(field.attributes.default, undefined);
-        assert.equal(field.validations.required, false);
-      }
+      assert.equal(fields.length, responses.length);
     });
   }
 });

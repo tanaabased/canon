@@ -41,6 +41,12 @@ Impact estimates expected local value if the task is completed and deliberately 
 
 For Tasks, examine leverage, recurring time saved, maintenance removed, work unblocked, and risk reduced. For Bugs, examine frequency, blast radius, workflow blockage, data or security exposure, and affected users. For Features, examine reach, capability gaps, recurring value, and users or agents enabled.
 
+For a linked or named milestone, compare its outcome with the work this issue enables. Check which dependent tasks actually need it and whether a workaround exists. Milestone membership and link counts alone say little about the benefit.
+
 ## Priority
 
-Priority is an explicit human or policy override using Urgent, High, Medium, or Low. An unset Priority means no sequencing override has been supplied; it does not imply Low. Preserve its provenance and rationale in the Task Author assessment and exact publication preview.
+Priority sets the order of work. Only explicit human direction or established policy can set Urgent, High, Medium or Low. Record the source and reason in the assessment and preview. An unset Priority leaves the order open.
+
+What would slip if this waited? Check the milestone’s agreed deadline, outstanding blockers and available alternatives. Recommend a change privately when the evidence warrants one. For example, a small fix blocking tomorrow’s release may warrant Urgent even if its everyday benefit is modest. A high-impact improvement with no timing constraint can stay unprioritized.
+
+If a missing fact would materially change the decision, ask for that fact. For example, “Can Friday’s release ship without the import fix?” Skip routine priority prompts.

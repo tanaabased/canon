@@ -66,7 +66,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 >
 > - **Type** · task
 > - **Labels** · `finance`
-> - **Estimates** · Size 2 and Low complexity for a single comparison. Medium impact because it affects the monthly close.
+> - **Native estimates** · Size 2 and Low complexity for a single comparison. Medium impact because it affects the monthly close.
 > - **Unset** · Priority and dates
 >
 > No changes made.
@@ -82,7 +82,9 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > | Work size  | Unset   | 2        |
 > | Complexity | Unset   | Low      |
 >
-> The two reports use the same currency and need one comparison. Keep the body and labels unchanged. No comment proposed.
+> The two reports use the same currency and need one comparison. Fill the two native fields. Keep the existing Medium impact, body and labels. No comment proposed.
+>
+> **Suggested priority** · High. Finance needs this comparison before Friday’s close and has no workaround. Leave Priority unset unless approved.
 >
 > No changes made.
 
@@ -94,7 +96,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 >
 > - **Type** · task
 > - **Labels** · `finance`
-> - **Fields** · Size 2 · Low complexity · Medium impact
+> - **Verified native fields** · Size 2 · Low complexity · Medium impact
 > - **Unset** · Priority and dates
 
 ## Normalize an issue
@@ -108,13 +110,13 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > | Work size  | Unset  | 2     |
 > | Complexity | Unset  | Low   |
 >
-> The two reports use the same currency and need one comparison. Verified both fields. The body and labels are unchanged. No comment posted.
+> The two reports use the same currency and need one comparison. Verified both native fields. Medium impact, body and labels are unchanged. No comment posted.
 
 ## Check an issue that already matches
 
 > ## ✅ ISSUE NORMALIZED
 >
-> [example/reports#42](https://github.com/example/reports/issues/42) · Already up to date.
+> [example/reports#42](https://github.com/example/reports/issues/42) · Already up to date. Verified native size 2, Low complexity and Medium impact.
 
 ## Preview form setup
 

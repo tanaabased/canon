@@ -34,7 +34,10 @@ describe('skills/project-author/lib/schema-field-synchronizer additions', () => 
     );
 
     const workSize = report.plannedMutation.operations[0].body;
-    assert.equal(workSize.visibility, 'organization_members_only');
+    assert.deepEqual(
+      report.plannedMutation.operations.map(({ body }) => body.visibility),
+      ['all', 'all', 'restricted'],
+    );
     assert.deepEqual(
       workSize.options.map(({ name, color, priority }) => ({ name, color, priority })),
       [

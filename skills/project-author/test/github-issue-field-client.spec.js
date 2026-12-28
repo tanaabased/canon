@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import { GitHubIssueFieldClient } from '../lib/github-issue-field-client.js';
 
 describe('skills/project-author/lib/github-issue-field-client', () => {
+  it('should read legacy and current restricted fields identically', () => {
+    const client = new GitHubIssueFieldClient({
+      runner: () => ({
+        status: 0,
+        stdout: JSON.stringify([
+          { visibility: 'organization_members_only' },
+          { visibility: 'restricted' },
+        ]),
+      }),
+    });
+    assert.deepEqual(
+      client.listIssueFields('tanaabased').value.map((field) => field.visibility),
+      ['restricted', 'restricted'],
+    );
+  });
+
   it('should read and normalize organization options in priority order', () => {
     const calls = [];
     const runner = (args) => {

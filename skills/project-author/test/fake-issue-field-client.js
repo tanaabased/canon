@@ -3,7 +3,6 @@ import { desiredOptionColor } from '../utils/desired-option-color.js';
 
 const TYPE_NAMES = Object.freeze(['Task', 'Bug', 'Feature']);
 const COLOR_FIELD_NAMES = Object.freeze(['Work size', 'Complexity', 'Impact']);
-const PUBLIC_FIELD_NAMES = Object.freeze(['Work size', 'Complexity', 'Impact']);
 
 function unpinnedIssueTypes() {
   return TYPE_NAMES.map((name) => ({ id: `type-${name}`, name, enabled: true, pinnedFields: [] }));
@@ -208,13 +207,13 @@ export function fakeFieldColorClient({
   };
 }
 
-export function fakeFieldVisibilityClient({ failAt = null, canonical = false } = {}) {
+export function fakeFieldVisibilityClient({ failAt = null } = {}) {
   const calls = [];
   const state = {
     fields: allManagedFields().map((field, index) => ({
       ...structuredClone(field),
       id: 700 + index,
-      visibility: canonical || !PUBLIC_FIELD_NAMES.includes(field.name) ? field.visibility : 'all',
+      visibility: field.name === 'Impact' ? 'all' : 'restricted',
       options: (field.options ?? []).map((option, optionIndex) => ({
         ...option,
         id: 7000 + index * 100 + optionIndex,

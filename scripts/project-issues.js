@@ -1,3 +1,4 @@
+import { ownerSettings } from '../skills/project-author/utils/repository-policy.js';
 import { inspectGitHubIssueSchema } from '../skills/project-author/lib/schema-inspector.js';
 import {
   addMissingGitHubIssueFields,
@@ -23,7 +24,7 @@ const usage = `USAGE: bun project-issues.js <command> <target> [--apply]
   labels OWNER/REPO ...      synchronize only the listed repositories
 
 outputs JSON. changes require --apply. inspect, pins and organization label
-previews never write. organization and personal field changes affect the owner.`;
+previews never write. only managed owners using the CANON issue policy can apply changes.`;
 
 const fields = new Map([
   ['add-fields', addMissingGitHubIssueFields],
@@ -32,6 +33,13 @@ const fields = new Map([
   ['visibility', synchronizeGitHubIssueFieldVisibility],
   ['pins', planGitHubIssueFieldPinning],
 ]);
+
+function requireIssuePolicy(login) {
+  const owner = ownerSettings(login);
+  if (owner.mode !== 'manage' || owner.issue_policy !== 'canon') {
+    throw new Error(`${login} is preview only. Canon issue changes are disabled for this owner.`);
+  }
+}
 
 /** recheck the selected changes immediately before writing. never expand a label batch on apply. */
 export function runProjectIssues(argv, dependencies = {}) {
@@ -47,6 +55,8 @@ export function runProjectIssues(argv, dependencies = {}) {
     if (organization && (apply || targets.length !== 1)) {
       throw new Error('List each selected OWNER/REPO to apply labels.');
     }
+    // check the entire batch before any repository can be changed
+    if (apply) for (const value of targets) requireIssuePolicy(normalizeSchemaTarget(value).owner);
     const selection = organization ? { organization: target } : { repositories: targets };
     const preview = synchronizeGitHubLabelBatch(selection, dependencies);
     if (!apply || preview.status !== 'approval_required') return preview;
@@ -67,12 +77,13 @@ export function runProjectIssues(argv, dependencies = {}) {
   if (personal && organization) throw new Error('Personal fields require OWNER/REPO.');
   if (!personal && !organization)
     throw new Error('Specify the organization login for shared field changes.');
+  const owner = personal ? normalizeSchemaTarget(target).owner : target;
+  if (apply) requireIssuePolicy(owner);
   const preview = execute(target, dependencies);
   if (personal && !preview.account)
     throw new Error('Personal fields require a personal repository.');
   if (!apply || preview.status !== 'approval_required') return preview;
   const expected = preview.plannedMutation;
-  const owner = personal ? normalizeSchemaTarget(target).owner : target;
   const login = personal ? expected.account : expected.organization;
   if (login.toLowerCase() !== owner.toLowerCase()) throw new Error('The owner changed.');
   return execute(target, {

@@ -35,7 +35,7 @@ body:
     id: investigation
     attributes:
       label: How can we reproduce or investigate it?
-      description: Share safe steps or evidence you already have, such as logs, versions, or screenshots. Skip any step that could damage data or change a live system.
+      description: A small failing test or runnable example is especially helpful. You can also share steps, versions, logs or screenshots. Skip any step that could damage data or change a live system.
       placeholder: In version 2.1, select rows 1–3 and choose Export selected. The same selection worked in 2.0.
     validations:
       required: true
@@ -45,21 +45,5 @@ body:
       label: Additional context
       description: Include workarounds, related issues, constraints, or links that might help.
       placeholder: Exporting the entire table still works.
-    validations:
-      required: false
-  - type: dropdown
-    id: work-size
-    attributes:
-      label: Suggested work size
-      description: Estimate relative effort if you know the work. Think 1 for a tiny change, 3 for several steps, 5–8 for coordinated work, or 13–21 for work worth splitting. Leave blank if unsure.
-      options: ['1', '2', '3', '5', '8', '13', '21']
-    validations:
-      required: false
-  - type: dropdown
-    id: complexity
-    attributes:
-      label: Suggested complexity
-      description: How much uncertainty is involved? Choose Low for a familiar fix, Medium for several interacting parts, or High for unfamiliar or uncertain work. Leave blank if unsure.
-      options: [Low, Medium, High]
     validations:
       required: false

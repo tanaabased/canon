@@ -3,6 +3,7 @@ import runGitHubCli, {
   githubCliResultDetail,
   githubCliResultStatus,
 } from '../../../lib/run-github-cli.js';
+import normalizeSchemaVisibility from '../utils/normalize-schema-visibility.js';
 import { GitHubSchemaClient } from './github-schema-client.js';
 
 const PERSONAL_FIELDS_ENDPOINT = '/user/issue-fields';
@@ -22,7 +23,7 @@ function normalizeField(field) {
     name: field.name,
     description: field.description ?? '',
     dataType: String(field.data_type ?? '').toLowerCase(),
-    visibility: field.visibility,
+    visibility: normalizeSchemaVisibility(field.visibility),
     options: [...(field.options ?? [])]
       .sort((left, right) => left.priority - right.priority)
       .map((option) => ({

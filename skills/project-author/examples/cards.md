@@ -2,6 +2,8 @@
 
 Each example shows a separate request.
 
+These examples use `acme` as a fictional managed organization.
+
 ## Inspect
 
 > ## 🏗️ PROJECT STATUS

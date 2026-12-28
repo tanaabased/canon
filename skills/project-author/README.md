@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Give every GitHub project the same starting point. Catch missing issue fields, inconsistent labels and changes to branch protection before they get in the way.
+  Check a GitHub project against its owner’s settings. Catch missing issue fields, inconsistent labels and changes to branch protection before they get in the way.
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ Project Author sets up new GitHub repositories and checks existing ones against 
 | `create`    | Create a public repository with a README, settings, About and labels.    |
 | `normalize` | Align an existing project or just the requested settings or definitions. |
 
-Use `preview` with `create` or `normalize` to see proposed changes first. Full setup checks organization-wide definitions before repository changes.
+Use `preview` with `create` or `normalize` to see proposed changes first. Project Author supports changes for `tanaabased` and `pirog`. Review personal repository access and protection manually. Lando has its own [preview policy](./guides/work-project-authoring.md#steps). Unlisted owners can preview shared settings.
 
 ## Formats
 

@@ -59,12 +59,25 @@ describe('PROJECT AUTHOR issue commands', () => {
     }
   });
 
+  it('should reject excluded owners before writing any part of a batch', () => {
+    for (const args of [
+      ['labels', 'tanaabased/widgets', 'Lando/widgets'],
+      ['labels', 'https://github.com/other/widgets'],
+      ['personal', 'other/widgets'],
+      ['add-fields', 'lando'],
+      ['visibility', 'other'],
+      ['colors', 'lando'],
+    ]) {
+      assert.throws(() => runProjectIssues([...args, '--apply'], { client: {} }), /preview only/);
+    }
+  });
+
   for (const [command, target, makeClient] of [
-    ['add-fields', 'acme', fakeFieldAdditionClient],
-    ['colors', 'acme', fakeFieldColorClient],
-    ['visibility', 'acme', fakeFieldVisibilityClient],
-    ['personal', 'acme/widgets', () => fakeFieldAdditionClient({ ownerType: 'User' })],
-    ['labels', 'acme/widgets', fakeLabelClient],
+    ['add-fields', 'tanaabased', fakeFieldAdditionClient],
+    ['colors', 'tanaabased', fakeFieldColorClient],
+    ['visibility', 'tanaabased', fakeFieldVisibilityClient],
+    ['personal', 'pirog/widgets', () => fakeFieldAdditionClient({ ownerType: 'User' })],
+    ['labels', 'tanaabased/widgets', fakeLabelClient],
   ]) {
     it('should preview, verify and converge for ' + command, () => {
       const client = makeClient();
@@ -82,12 +95,12 @@ describe('PROJECT AUTHOR issue commands', () => {
   }
 
   it('should leave pins for Settings and never treat organization fields as personal', () => {
-    const report = runProjectIssues(['pins', 'acme'], { client: fakeFieldPinningClient() });
+    const report = runProjectIssues(['pins', 'tanaabased'], { client: fakeFieldPinningClient() });
     assert.equal(report.status, 'manual');
     assert.equal(report.mutatesGitHub, false);
     assert.throws(
       () =>
-        runProjectIssues(['personal', 'acme/widgets', '--apply'], {
+        runProjectIssues(['personal', 'pirog/widgets', '--apply'], {
           client: fakeFieldAdditionClient(),
         }),
       /personal repository/,
@@ -96,10 +109,10 @@ describe('PROJECT AUTHOR issue commands', () => {
 
   it('should stop at a denial and let a later inspection identify remaining changes', () => {
     const client = fakeFieldAdditionClient({ failAt: 2 });
-    const report = runProjectIssues(['add-fields', 'acme', '--apply'], { client });
+    const report = runProjectIssues(['add-fields', 'tanaabased', '--apply'], { client });
     assert.equal(report.status, 'partial');
     assert.equal(report.writes.length, 2);
-    const remaining = runProjectIssues(['add-fields', 'acme'], { client });
+    const remaining = runProjectIssues(['add-fields', 'tanaabased'], { client });
     assert.equal(remaining.plannedMutation.operations.length, 2);
   });
 
@@ -111,7 +124,7 @@ describe('PROJECT AUTHOR issue commands', () => {
       if (++reads === 2) client.state.fields.push({ name: 'Work size', options: [] });
       return read(target);
     };
-    const report = runProjectIssues(['add-fields', 'acme', '--apply'], { client });
+    const report = runProjectIssues(['add-fields', 'tanaabased', '--apply'], { client });
     assert.equal(report.authorization.approved, false);
     assert.deepEqual(report.writes, []);
   });

@@ -65,8 +65,9 @@ Follow the guide through the proposal. Start from the outcome even when there's 
 
 1. Compare the request with current values. Show any moves from other milestones and the direction of each dependency. Check public text for sensitive details. In preview, show the diff and stop, even if the milestone doesn't exist yet.
 2. A clear request authorizes its stated effects together. Skip satisfied changes. If a move, relationship change, closure or other effect goes beyond the request, [pause](#pause-and-resume) for that decision. Never delete milestones or edit issue content.
-3. Apply only requested changes to the title, description, due date or open/closed state. After creating a milestone, verify its number and URL before assigning issues. Use verified issue identities for membership and native dependency changes. When using the REST API to add a blocker, pass the prerequisite's issue ID in the body and the waiting issue's number in the path.
-4. Verify each effect before relying on it. Report any outstanding work.
+3. Leave gaps as proposals unless issue creation was explicitly requested. For authorized new issues, use `$tanaab-task-author` and verify the resulting issue numbers before assignment. If the handoff is unavailable, report the gap and continue independent work.
+4. Apply only requested changes to the title, description, due date or open/closed state. After creating a milestone, verify its number and URL before assigning issues. Use verified issue identities for membership and native dependency changes. When using the REST API to add a blocker, pass the prerequisite's issue ID in the body and the waiting issue's number in the path.
+5. Verify each effect before relying on it. Report any outstanding work.
 
 ### Pause and resume
 
@@ -109,7 +110,7 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting
 
 End with **Next up** when work remains. Identify the first actionable issue and what it unlocks.
 
-**Plans and writes.** Link each issue by number and short title. Show direct prerequisites without inventing a sequence. Distinguish proposed work, newly created issues and existing issues added to the milestone.
+**Plans and writes.** Link each issue by number and short title. Show direct prerequisites without inventing a sequence. Distinguish proposals, issues created by Task Author and existing issues added to the milestone.
 
 - For plans and creation, group issue bullets under H3s such as **Ready now**, **After #12 · in parallel** and **After #18 and #19**. End a plan with a coverage check. Start a creation report with verified assignment and dependency counts.
 - For previews, group changes by action, such as **Create**, **Assign** and **Add dependencies**. List each waiting issue and its prerequisites under the relevant action. Call out moves from other milestones and confirm nothing changed.

@@ -1,1 +1,0 @@
-../../../guides/work-task-authoring.md
