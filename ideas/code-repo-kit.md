@@ -1,7 +1,7 @@
 ---
 author: pirog
 created: 2026-12-10
-updated: 2026-12-25
+updated: 2026-12-28
 impact: medium
 standard: code
 tags: [tooling, kit]
@@ -15,17 +15,23 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 # Repo Kit
 
-**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-25
+**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-28
 
 ## Problem
 
-A contributor should be able to install Tanaab’s formatting and linting defaults, review a small diff, and run the same checks locally and in CI. Eleven sampled Tanaab checkouts have both Prettier and ESLint configs. Canon, Temenos, Theme, Codex Tools, and Actions have byte-identical Prettier configs. There are also deliberate differences, including EMORI’s quoting override for its agent manifest.
+Changing one formatting default means editing copies across projects. Of 19 local checkouts with Prettier and ESLint configs, six had byte-identical Prettier configs (Canon, Actions, Merge, Codex Tools, Temenos and Theme). Some differences matter, including EMORI’s quoting override for its agent manifest.
 
 ## Proposal
 
-### Package name and scope
+### Start with Canon
 
-The proposed name is `@tanaab/repo-kit`. A repo could import versioned presets and use the kit to adopt or refresh files that tools expect at the repository root. Earlier candidates included `@tanaab/repo-config` for shared settings and `@tanaab/lint-config` for the narrower ESLint and Prettier package.
+Try shipping presets as subpath exports of the existing `@tanaab/canon` npm package. Keep the executable defaults beside the policy and have Canon use the same presets it ships. A project's entire `prettier.config.js` could be one line.
+
+```js
+export { default } from '@tanaab/canon/prettier';
+```
+
+Start with Prettier. Then try `@tanaab/canon/eslint` with optional TypeScript and Vue layers. Keep imports independent of plugin startup and load only the dependencies each layer needs. Test the packed package in a clean consumer, preserve existing imports and check what a formatting-only install brings along. Revisit a [separate package](./review-shared-tooling.md#what-would-justify-extraction) such as `@tanaab/repo-kit` if install size, plugin dependencies or release cadence become a burden.
 
 | Surface          | What adoption could do                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,10 +47,14 @@ The proposed guide would show the dev dependency to install, which presets to se
 
 Try the adoption path on one fresh repo and one with local overrides. On request, show a diff that creates missing files or adds compatible pieces to existing ones. Preserve unrelated package scripts, editor sections, ignore patterns, and overrides. An existing JavaScript config can execute arbitrary logic, so offer a targeted edit for review when composition is ambiguous. For later refreshes, compare the previously adopted starter, the new starter, and the local file where that version is known. Ask about competing edits. Running adoption twice on an unchanged repo should produce an empty second diff.
 
+### Portable guides
+
+The contributor pilot found that all 21 portable guides needed formatting after Canon stamped their versions and expanded links. Four needed only quote changes. The other 17 also needed table alignment. Formatting the finished copies once with Canon’s existing Prettier config satisfied Canon, Merge and Actions. Use those guides as a compatibility check when changing the preset. Canon can fix [packaging](../lib/portable-guides.js) independently of preset adoption.
+
 ### Place in Canon
 
-If adopted, [Coding](../standards/coding.md) would own the choice to use the package. Its guide would cover installation and local exceptions. The package would own the executable options currently defined by the [configuration templates](../templates/). [CI](../standards/ci.md) would own which checks gate a change. The first comparison should establish whether upgrades actually remove duplicated maintenance while preserving existing repo behavior.
+If adopted, [Coding](../standards/coding.md) would own the choice of presets. Its guide would cover installation and local exceptions. The [configuration templates](../templates/) could import the presets so contributors only maintain project-specific options. [CI](../standards/ci.md) would own which checks gate a change.
 
 ## Deliverable
 
-A trial of one shared preset on a fresh repo and a repo with overrides. Show the configuration each can delete, any behavior changes and the diff after a second adoption.
+A trial of the packed Prettier export in Canon, a fresh repo and a repo with overrides. Show what each can delete, what changes locally and in CI, and whether a second adoption leaves an empty diff.

@@ -101,7 +101,7 @@ async function packageSkills(root, tracked, revision) {
   });
   await step('prepare externalized copies', async () => {
     const { version } = await bunFile(path.join(root, 'package.json')).json();
-    processResources(root, resources, revision, version, true);
+    await processResources(root, resources, revision, version, true);
   });
 }
 

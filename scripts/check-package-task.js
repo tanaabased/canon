@@ -61,7 +61,7 @@ for (const file of tracked.filter((file) => path.matchesGlob(file, 'skills/*/bui
   plans.push(...skillResources(source, directory, canon, true, tracked));
 }
 const revision = process.env.CANON_SOURCE_REVISION ?? guideRevision(source);
-processResources(root, plans, revision, packedInfo.package.version, false, source);
+await processResources(root, plans, revision, packedInfo.package.version, false, source);
 for (const file of ['hooks/hooks.json', 'hooks/model-template.js']) {
   assert.deepEqual(
     await readFile(path.join(root, file)),

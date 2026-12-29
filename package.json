@@ -53,6 +53,7 @@
     ".bun-version",
     ".node-version",
     "index.js",
+    "prettier.config.js",
     "hooks/",
     "openclaw.plugin.json",
     "*.md",
