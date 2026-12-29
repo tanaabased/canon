@@ -1,17 +1,11 @@
 {
-  "name": "{% fill the existing package name or @tanaab/<project> for a
-new Tanaab package. Use the confirmed slug and preserve other namespaces.
-Use the owning package and its whole manifest to select the blocks below.
-For updates, render a candidate and merge only requested keys. Preserve
-other fields, scripts, dependency ranges, publishing choices and order.
-Use JSON escaping and one entry per key. Never publish as part of setup. %}",
-{% if the package declares a version or is being prepared for publication %}
+{% if this is a release project root or the package declares a version or will be published %}
   "version": "{% fill the existing version or confirmed initial version. Leave release increments to the release process. %}",
 {% endif %}
-{% if the package is private or a new package has no publication decision %}
+{% if the package is private, the owner requests a publication guard or this is a new code package with no publication decision %}
   "private": true,
 {% endif %}
-{% if the package declares a module format or is new %}
+{% if the package declares a module format or is a new JavaScript or TypeScript package %}
   "type": "{% fill module by default. Keep the existing module format, including commonjs. %}",
 {% endif %}
 {% if the package has a description %}
@@ -43,12 +37,12 @@ alone doesn't set the consumer minimum. Omit development-only tools. %},
 {% if the package declares a license or is a new Tanaab project %}
   "license": "{% fill MIT by default for new Tanaab projects. Preserve the established license expression %}",
 {% endif %}
-{% if the package has a source repository %}
+{% if the package declares repository metadata or needs a source link %}
   "repository": {% fill the JSON string or object for the actual repository, including the package directory when applicable %},
 {% endif %}
 {% if there are additional package fields %}
   {% fill all other applicable JSON members separated by commas, without
-a trailing comma. Retain main, module, types, sideEffects, peer and
+a trailing comma. Include author, homepage and bugs when confirmed and useful. Retain main, module, types, sideEffects, peer and
 optional dependencies and other local fields exactly where applicable.
 Do not add packageManager or duplicate fields represented elsewhere. %},
 {% endif %}
@@ -66,13 +60,16 @@ version. Use typescript-eslint when linting those scripts.
 Match host declarations to the type-checking target. Add mocha and any required test declarations
 only for suites using them. Do not invent versions or install every option. %},
 {% endif %}
+{% if the package has scripts or needs commands, including standard Bun lint and format commands %}
   "scripts": {
+{% endif %}
 {% if the package uses the standard Bun lint and format commands %}
     "lint:eslint": "bun run --bun eslint .",
     "format:check": "bun run --bun prettier . --check --ignore-unknown",
     "format:write": "bun run --bun prettier . --write --ignore-unknown",
     "lint": "bun run lint:eslint && bun run format:check"
 {% endif %}
+{% if the package has scripts or needs commands, including standard Bun lint and format commands %}
     {% fill add the remaining script members as JSON. Start with a comma
     only when appending to the standard block. Leave empty when there
     are no more scripts. Preserve custom lint, format, lifecycle and
@@ -84,5 +81,13 @@ only for suites using them. Do not invent versions or install every option. %},
     "bun test" or "bun run test:unit". Add test:unit and test:component
     only for distinct suites. Escape quotes in globs. For local Leia
     use "leia": "bun ./node_modules/.bin/leia". %}
-  }
+  },
+{% endif %}
+  "name": "{% fill the existing package name or @<owner>/<project> for a new
+project. Confirm the package namespace independently of the GitHub login.
+For example, use @tanaab/canon for tanaabased/canon. Use a kebab-case slug.
+Preserve existing public names. Flag conflicts before renaming.
+For a release-only manifest, name and version suffice. For updates merge
+only requested keys. Preserve other fields, order and publishing choices.
+Use JSON escaping and one entry per key. Never publish as part of setup. %}"
 }

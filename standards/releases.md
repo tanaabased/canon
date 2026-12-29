@@ -64,6 +64,7 @@ For a compatible maintenance fix, a maintainer may explicitly advance a major-sp
 <!-- canon-section: rules -->
 
 - **One project, one version, one changelog.** Components share the project’s release version and root `CHANGELOG.md`.
+- **Record the project version.** Even for projects we don’t publish to `npm`, keep a root `package.json` with the owner’s [namespace](./naming.md#namespaces), project name and version, such as `@tanaab/canon` and `1.2.0`.
 - **Version by impact.** Use [Semantic Versioning](https://semver.org/) as a guide. Prefer patches for fixes, minors for features and majors for breaking changes.
 - **Keep versions consistent.** Prefix `git` tags and release titles with `v`, as in `v2.1.0`.
 - **Choose release status explicitly.** Prereleases generally carry a suffix like `-beta.1`. The [GitHub release status](#github-releases) determines distribution regardless of the version string.
@@ -82,5 +83,6 @@ For a compatible maintenance fix, a maintainer may explicitly advance a major-sp
 
 - **Release from the appropriate branch.** Generally release from the default branch, almost always `main`. For older versions, use a maintenance branch or an earlier revision.
 - **Publish consistently.** Build for every destination from the same reviewed commit using the same release version.
+- **Publish back to the repository.** Every release updates the release branch with the version, changelog and any tracked release artifacts.
 - **Deliver independently.** Give each destination its own [publishing job](../guides/ci-github-workflow.md#release-composition) so you can retry a failed deployment without disturbing successful ones.
 - **Tell users what changed.** Use the relevant [changelog entries](../guides/docs-changelog.md#select-the-changes) as GitHub release notes.

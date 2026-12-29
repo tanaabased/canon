@@ -3,7 +3,7 @@
 # model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 interface:
   display_name: 'Release Author'
-  short_description: 'Check release readiness and draft a GitHub Release.'
+  short_description: 'Set up, check, draft and publish GitHub releases.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#db2777'

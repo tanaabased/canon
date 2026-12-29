@@ -2,7 +2,7 @@
 standard: release
 owner: release
 tags: [release, publishing]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -21,67 +21,94 @@ Check the changes that will ship before choosing a tag. A draft gives the publis
 
 ## Before you start
 
-Identify the GitHub repository and the package you intend to release. You'll need read access to the target revision, tags, release records and checks. Drafting also requires permission to create releases and a clean checkout for any local preparation. The examples use `git` and require you to sign in with `gh`.
+These release requirements apply to projects we control. If the project is external or ownership is unclear, follow the maintainer’s release process and ask before adopting Canon defaults.
+
+Identify the repository, release line and destinations. You need read access to the target revision, tags, releases, drafts and checks. Creating or publishing a draft requires release access. The command examples use an authenticated `gh`.
 
 ## Steps
 
-1. [Check readiness](#check-readiness) on the repository’s default branch. For [maintenance releases](../standards/releases.md#delivery), check the requested maintenance branch or earlier revision instead. For a readiness or next-tag question, report what you found and stop here.
-2. For a draft, confirm the clean checkout points at the intended repository and fetch tags. For a branch, switch to it, pull with fast-forward only and confirm the commit matches the remote head. For a fixed revision, check out the reviewed commit. Repeat the checks against that revision.
-3. Correct missing entries using the [selected changelog guide](#select-the-changelog-guide). Deliver authorized corrections through the project's normal review or push process. Use the [commit convention](./work-commit-subject.md) for issue-backed changes. Wait until the correction reaches the target, then recheck the revision and its checks.
-4. [Prepare the draft](#prepare-the-draft). [Verify it](#verification) and give the publisher the draft URL, reviewed commit and intended status. Leave it unpublished unless publication was explicitly requested.
+1. [Check readiness](#check-readiness) on the default branch or the requested [maintenance branch or earlier revision](../standards/releases.md#delivery). For a readiness or next-tag question, stop after reporting the result.
+2. If setup is missing, use the [inventory](#inventory). Send changelog corrections through the project’s usual review process. Recheck the target and checks once the changes land.
+3. [Prepare the draft](#prepare-the-draft). [Verify it](#verification) and give the publisher the URL, reviewed commit and intended status.
+4. Only when authorized, [publish the reviewed draft](#publish-the-draft) and [verify each destination](#verification).
 
 ### Check readiness
 
-- Record the exact remote commit and target branch, if any. Record the working tree state separately. Inspect the target with read-only queries and existing refs. If a publisher writes back to a branch, verify that the intended branch points at the reviewed commit and that the publisher targets that branch.
-- Inspect `package.json`, workspace manifests and the release workflow. Check that the intended packages are covered and that publication triggers the expected jobs. Look for `release.published` in `.github/workflows/release.yml` or `release.yaml`, or verify the project's documented alternative.
-- Check that the package version is valid SemVer. Compare it with the latest applicable versioned tag reachable from the target. For workspaces, verify that the workflow stamps every selected package with the same project version. A private coordinator's version cannot establish the release version. Stop if the base is ambiguous or the workflow cannot stamp the selected packages.
-- [Select the changelog guide](#select-the-changelog-guide) and compare the changes since that tag with the unreleased section of `CHANGELOG.md`. For a first release, confirm the starting version and release history. Accept the selected guide’s initial entry without a feature list. Require release notes unless the caller explicitly supplies their own or requests an empty body.
-- Follow [Versioning](../standards/releases.md#versioning) and [Cadence](../standards/releases.md#cadence). Honor a valid explicit version or explain the proposed bump. Never invent a prerelease suffix. Check the exact remote tag and existing GitHub releases, including drafts. A failed lookup leaves availability unknown.
-- Honor the requested [GitHub release status](../standards/releases.md#github-releases). If unspecified, propose a regular non-Latest release for an older line under maintenance. For the current line, generally propose a prerelease for a version like `2.1.0-beta.1` and Latest for a version like `2.1.0`.
-- Compare the intended [channels and rolling tags](../standards/releases.md#channels) with what each publisher will actually update. Flag any unintended movement before publishing. Some publishers send every non-Latest release to `edge`, including maintenance releases.
-- Check the required validation results for the same commit. Report known blockers separately from missing or stale evidence.
+- Record the exact remote commit and target branch, if any. Local changes won’t ship. Confirm the branch receiving the release commit points at the reviewed revision. For a fixed SHA, verify the workflow explicitly targets the correct branch.
+- Check the root `package.json` for the owner’s scoped project name and a SemVer version. Compare it with the latest applicable versioned tag reachable from the target. For a first release, confirm the starting version against the project’s history. Resolve conflicts before choosing a tag.
+- Check the workflow at that revision. Publishing must update the repository and trigger each configured destination independently. Check that workspace packages, generated files and host manifests use the same project version.
+- [Select the changelog guide](#select-the-changelog-guide). Compare the unreleased entries with the changes since the base tag. Flag missing, duplicate, inaccurate or overstated claims. Accept the guide’s first-release entry without a feature list. Resolve material discrepancies before drafting, even if the release notes are supplied separately.
+- Follow [Versioning](../standards/releases.md#versioning) and [Cadence](../standards/releases.md#cadence). Honor a valid explicit version or explain the proposed bump. Never invent a prerelease suffix. Check the exact remote tag and existing releases, including drafts. A failed lookup leaves availability unknown.
+- Confirm the [GitHub release status](../standards/releases.md#github-releases). Generally propose Latest for `2.1.0`, prerelease for `2.1.0-beta.1` and regular non-Latest for an older line. Compare the intended [channels and rolling tags](../standards/releases.md#channels) with each publisher’s behavior. Resolve unintended movement before publishing.
+- Check required validation for the same commit. Separate known blockers from missing or stale evidence.
 
 ### Select the changelog guide
 
-At the release revision, use the repository’s root `CHANGELOG.md` for all components. Follow the rules and resource links in `contributors/changelog.md` at the repository root. Use [Write a changelog entry](./docs-changelog.md) only when that guide is absent.
+At the release revision, use the repository’s root `CHANGELOG.md` for all components. Follow `contributors/changelog.md` at the repository root. Use [Write a changelog entry](./docs-changelog.md) only when that guide is absent.
 
-If the project guide is empty or unreadable, or you can't confirm whether it exists, report the gap and pause work that depends on it. Keep checking unrelated release requirements.
+If the project guide is empty or unreadable, or you can’t confirm whether it exists, pause work that depends on it. Keep checking unrelated requirements.
 
 ### Prepare the draft
 
-Use the unreleased entries for the body unless the caller supplied an alternative. Preserve subheadings and links. Drop the unreleased heading, placeholders and previous releases.
+Use the unreleased entries for the body unless the publisher supplied an alternative or explicitly requested an empty body. Preserve subheadings and links. Drop the unreleased heading, placeholders and previous releases.
 
-Recheck the target commit, tag and drafts immediately before creation. If the target moved, reassess it first. If a draft already exists, inspect it and confirm whether to resume. When using [`gh release create`](https://cli.github.com/manual/gh_release_create), pass the reviewed branch or full commit SHA to `--target` and select the matching flags.
+Recheck the commit, tag and drafts immediately before creation. Reassess a moved target. If a draft already exists, inspect it and confirm whether to resume. With [`gh release create`](https://cli.github.com/manual/gh_release_create), pass the reviewed branch or full commit SHA to `--target`. Use the tag as the title.
 
-| Intended GitHub status | Draft flags                           |
-| ---------------------- | ------------------------------------- |
-| Regular Latest         | `--draft --latest`                    |
-| Regular non-Latest     | `--draft --latest=false`              |
-| Prerelease             | `--draft --prerelease --latest=false` |
+| Intended status    | Create draft                          | Publish existing draft                      |
+| ------------------ | ------------------------------------- | ------------------------------------------- |
+| Latest             | `--draft --latest`                    | `--draft=false --latest`                    |
+| Regular non-Latest | `--draft --latest=false`              | `--draft=false --latest=false`              |
+| Prerelease         | `--draft --prerelease --latest=false` | `--draft=false --prerelease --latest=false` |
+
+### Publish the draft
+
+Reopen the verified draft in GitHub Releases. Recheck the commit, body, tag, title, status and checks. Confirm the prerelease and Latest choices and select **Publish release**. With [`gh release edit`](https://cli.github.com/manual/gh_release_edit), use the existing tag, `--repo OWNER/REPO` and the matching publish flags above. Latest takes effect on publication.
+
+## Inventory
+
+Start with these files at the repository root. Reuse equivalent workflows, including `.yaml` files. Preserve existing destinations, gates and permissions.
+
+| Destination                              | Template                                                | When needed                                                                         | Ownership |
+| ---------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------- |
+| `.github/workflows/pr-release-tests.yml` | [Rehearsal](../templates/pr-release-tests.yml.mtpl.txt) | Rehearse each job on pull requests without publishing credentials.                  | `starter` |
+| `.github/workflows/release.yml`          | [Release](../templates/release.yml.mtpl.txt)            | Publish on `release.published`. Confirm the sync branch and authorized secret name. | `starter` |
+| `package.json`                           | [Project manifest](../templates/package.json.mtpl.txt)  | Every release project, including private workspace roots.                           | `starter` |
+
+The root manifest needs only a scoped `name` and `version`, for example `{"name": "@tanaab/reports", "version": "1.4.2"}`. Confirm the owner’s package namespace separately from the GitHub login. Preserve established package identities. Add `private: true` if the root must never publish to `npm`.
+
+Use [`publish-repo`](https://github.com/tanaabased/actions/tree/v1/publish-repo) once to stamp and synchronize the version, changelog and tracked artifacts. By default it writes to the branch named by the release target. For a SHA target, configure `sync-branch` explicitly. Rehearse it with `dry-run: true`. Keep the same preparation commands in both jobs. Use `PREPARE_RELEASE_VERSION` for extra files that need the version before automatic stamping.
+
+Add independent registry jobs only where the project ships. They use [`prepare-release`](https://github.com/tanaabased/actions/tree/v1/prepare-release) to prepare their own checkout without pushing. Check the rehearsal and actual release use the same inputs apart from synthetic release data and publication credentials.
 
 ## Rules
 
-- Keep readiness and previews read-only. Don't switch branches, fetch, pull, edit files or update refs.
-- Use the same tag and title, such as `v1.5.0`. Never reuse or move an existing tag for a new release.
-- Leave version stamping to the release workflow. Keep local changes limited to agreed changelog corrections.
-- Publish only the reviewed draft. If the reviewed commit is unknown or the branch moved, establish readiness for the current revision and get approval for the changed release first.
+- Keep readiness and previews read-only. Don’t switch branches, fetch, pull, edit files or update refs.
+- Never reuse an existing version tag for a new release. Leave version stamping and tag synchronization to the release workflow.
+- Publish only the reviewed draft. If the commit is unknown or the branch moved, establish readiness and get approval for the changed release first.
 
 ## Examples
 
-A project at `v1.4.2` adds CSV export. The team wants to publish the version without moving `stable` or `edge`. Propose `v1.5.0` and select regular non-Latest. For this example, `repo` is the verified `OWNER/REPO`, `target` is the reviewed branch and `notes` is the path to the reviewed body.
+The `1.x` line needs a fix while `2.x` remains Latest. For this example, `repo` is the verified `OWNER/REPO` and `notes` points to the reviewed body.
 
 ```sh
-# should create an unpublished draft for the reviewed branch
-gh release create v1.5.0 --repo "$repo" --target "$target" --title v1.5.0 --draft --latest=false --notes-file "$notes"
+# should create an unpublished draft for the maintenance branch
+gh release create v1.4.3 --repo "$repo" --target maintenance/1.x --title v1.4.3 --draft --latest=false --notes-file "$notes"
 
 # should show the saved draft for comparison
-gh release view v1.5.0 --repo "$repo" --json url,tagName,name,targetCommitish,isDraft,isPrerelease,body
+gh release view v1.4.3 --repo "$repo" --json url,tagName,name,targetCommitish,isDraft,isPrerelease,body
+```
+
+After approval and a final check, publish the draft.
+
+```sh
+# should publish the maintenance release without moving Latest
+gh release edit v1.4.3 --repo "$repo" --draft=false --latest=false
 ```
 
 ## Verification
 
 - **Readiness.** Report ready, blocked or uncertain. Include the revision, base tag, proposed version, status, checks and outstanding evidence. A successful rehearsal covers only the steps it ran.
-- **Draft.** Compare the saved tag, title, target, draft and prerelease flags and body with the proposal. Record Latest as intent. [Release view](https://cli.github.com/manual/gh_release_view) doesn't return `isLatest`.
-- **Publication.** Immediately before publishing, check that the draft, target commit, intended status and checks still match the reviewed result. After publication, verify the tag's commit and the release node's `isDraft`, `isPrerelease` and `isLatest` through GitHub GraphQL.
-- **Delivery.** Report each [destination’s result](../standards/releases.md#delivery) separately. Verify published versions, repository updates and channel tags against the intended release. Distinguish publication from installation and activation.
+- **Draft.** Compare the saved tag, title, target, draft and prerelease flags and body with the proposal. Record Latest as intent. [`gh release view`](https://cli.github.com/manual/gh_release_view) doesn't return `isLatest`.
+- **Publication.** Immediately before publishing, check that the draft, target commit, intended status and checks still match the reviewed result. After publication, compare the release workflow’s source SHA with the reviewed commit. Verify the release node’s `isDraft`, `isPrerelease` and `isLatest` through GitHub GraphQL.
+- **Delivery.** Report each [destination’s result](../standards/releases.md#delivery) separately. For `publish-repo`, verify the release branch and version tag received the prepared commit based on the reviewed SHA. Check the stamped files, published versions and channel tags. Distinguish publication from installation and activation.
 - **Recovery.** Check what already landed before recommending a retry. Use the original commit for missing work. If only a tag update failed, repair just that tag with approval. Never overwrite a newer promotion or republish an existing version.

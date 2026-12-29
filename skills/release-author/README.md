@@ -27,7 +27,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Release Author checks what would ship from one GitHub repository and prepares a draft for review.
+Set up a project’s first release, check what will ship and review a draft before publishing.
 
 - [Check readiness](./guides/release-preparation.md#check-readiness) against the actual target revision.
 - [Preview the release](./SKILL.md#modes) with the proposed version, notes and expected channels.
@@ -37,26 +37,22 @@ Release Author checks what would ship from one GitHub repository and prepares a 
 
 ## Modes
 
-| Mode      | What it does                                                    |
-| --------- | --------------------------------------------------------------- |
-| `review`  | Check readiness or the proposed tag without changing anything.  |
-| `draft`   | Prepare the changelog and create an unpublished GitHub Release. |
-| `publish` | Publish the reviewed release on explicit request.               |
+| Mode      | What it does                                                   |
+| --------- | -------------------------------------------------------------- |
+| `review`  | Check readiness or the proposed tag without changing anything. |
+| `write`   | Set up or update selected release files.                       |
+| `draft`   | Create an unpublished GitHub Release from reviewed notes.      |
+| `publish` | Publish the reviewed release on explicit request.              |
 
-Use `preview` with `draft` or `publish` to see the proposed changes without applying them.
+Use `preview` with `write`, `draft` or `publish` to see the proposed changes without applying them.
 
-## Formats
-
-| Format                                | Choose for                           |
-| ------------------------------------- | ------------------------------------ |
-| [Markdown cards](./examples/cards.md) | A summary in chat.                   |
-| [JSON](./SKILL.md#json)               | Structured results for another tool. |
+Results appear as [Markdown cards](./examples/cards.md). Release notes stay separate.
 
 ## Usage
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or use [direct invocation](#direct-invocation).
 
-Open the target repository. Checking readiness needs read access to the release evidence. Creating a draft needs release permissions. If the changelog needs correction, the update must reach the target branch first.
+Open the target repository. Checking readiness needs read access to the release evidence. Creating a draft needs release permissions. Release Author flags changelog problems. Use `$tanaab-changelog-advisor` to fix them before drafting.
 
 Try one prompt at a time. These examples leave the checkout and GitHub unchanged.
 
@@ -64,8 +60,11 @@ Try one prompt at a time. These examples leave the checkout and GitHub unchanged
 # assess readiness
 Use $tanaab-release-author to check release readiness for this repository and recommend the next tag without making changes.
 
+# preview first-time setup
+Use $tanaab-release-author to preview seeding the repository release workflows and contributors/releases.md without adding a registry.
+
 # preview release notes
-Use $tanaab-release-author to preview a v1.5.0 draft as regular non-Latest and show which npm channels would change.
+Use $tanaab-release-author to preview a v1.5.0-beta.1 prerelease draft and show which channels would change.
 
 # check the publication handoff
 Use $tanaab-release-author to preview publishing the existing v1.5.0 draft and flag any change to the reviewed commit.
@@ -73,9 +72,18 @@ Use $tanaab-release-author to preview publishing the existing v1.5.0 draft and f
 
 To prepare a release by hand, follow [Prepare a GitHub Release](./guides/release-preparation.md).
 
+## Seeding
+
+Ask for setup in `write` mode or accept the offer when a draft needs missing files. Approve changes before installation and each unmanaged replacement separately. Declining leaves existing files in use. Drafting waits for required setup to land. Ask explicitly to retry setup or refresh a guide.
+
+| File                                                                | Purpose                                                                                   | Management                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------- |
+| [Manifest and workflows](./guides/release-preparation.md#inventory) | Record the project version, rehearse and publish.                                         | Repository-owned starters |
+| `contributors/releases.md`                                          | Optional release instructions at the root, linked from `AGENTS.md` and `CONTRIBUTING.md`. | Canon-managed guide       |
+
 ## Direct invocation
 
-Replace only `$tanaab-release-author` in a [Usage](#usage) prompt with the text below. Keep `Use` and `to` in place.
+Use the installed skill for guide adoption and refresh. For a readiness check from source, replace only `$tanaab-release-author` in the first [Usage](#usage) prompt with the text below. Keep `Use` and `to` in place.
 
 ```text
 the skill at https://github.com/tanaabased/canon/blob/main/skills/release-author/SKILL.md (follow linked files and symlinks at the same revision and stop if required files are unavailable)

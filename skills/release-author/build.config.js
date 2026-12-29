@@ -4,6 +4,8 @@
 
 import render from '../../lib/skill-render.js';
 
-export const canon = { externalize: ['standards/*.md'] };
+export const canon = {
+  externalize: ['standards/*.md', { 'guides/release-preparation.md': 'portable/releases.md' }],
+};
 
 export default { copy: [], render };

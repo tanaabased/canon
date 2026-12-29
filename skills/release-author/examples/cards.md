@@ -9,7 +9,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > **Ready to draft** · `example/reports` · `main` at `a31c490`
 >
 > - **Version** · `v1.4.2` → `v1.5.0` for the new CSV export.
-> - **Status** · Regular non-Latest as requested. Neither `stable` nor `edge` should move.
+> - **Status** · Latest. Both `stable` and `edge` should advance.
 > - **Evidence** · The changelog covers the export, the tag is available and release tests passed at `a31c490`.
 >
 > No changes made.
@@ -25,14 +25,25 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 >
 > Check the existing release before choosing a new tag. No changes made.
 
+## Setup
+
+> ## ✅ RELEASE SETUP
+>
+> **Ready for a pull request** · `example/reports`
+>
+> - Verified `package.json` and the repository-only release and rehearsal workflows.
+> - Linked `contributors/releases.md` from `AGENTS.md` and `CONTRIBUTING.md`.
+>
+> The PR rehearsal is pending. No draft created.
+
 ## Preview
 
 > ## 📋 RELEASE PREVIEW
 >
 > **Proposed draft** · `example/reports` · `main` at `a31c490`
 >
-> - **Version** · `v1.4.2` → `v1.5.0` for CSV export. The tag is available and release tests passed.
-> - **Status** · Regular non-Latest. Both channels should stay put.
+> - **Version** · `v1.4.2` → `v1.5.0-beta.1` to try CSV export. The tag is available and release tests passed.
+> - **Status** · Prerelease. Only `edge` should move.
 >
 > ### Release notes
 >
@@ -47,7 +58,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > [v1.5.0](https://github.com/example/reports/releases/12345) · `example/reports` · `main` at `a31c490`
 >
 > - Verified the draft flag, title, tag, branch, prerelease setting and body.
-> - Intended status is regular non-Latest. Both channels should stay put.
+> - Intended status is Latest. Both channels should advance.
 >
 > Review the notes and confirm the target is still `a31c490` before publishing.
 
@@ -55,10 +66,10 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 
 > ## ✅ RELEASE PUBLISHED
 >
-> [v1.5.0](https://github.com/example/reports/releases/tag/v1.5.0) · `example/reports` · `main` at `a31c490`
+> [v1.4.3](https://github.com/example/reports/releases/tag/v1.4.3) · `example/reports` · `maintenance/1.x` at `a31c490`
 >
 > - Verified the tag commit and regular non-Latest status.
-> - The npm job is running. We haven’t verified that `latest` and `edge` stayed put.
+> - Repository sync succeeded. The `npm` job is running. We haven’t verified that `latest` and `edge` stayed put.
 
 ## Incomplete
 
@@ -66,7 +77,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 >
 > **Draft creation unconfirmed** · `example/reports` · `main` at `a31c490`
 >
-> - The changelog reached `main`. GitHub timed out while creating the `v1.5.0` prerelease draft.
+> - GitHub timed out while creating the `v1.5.0-beta.1` prerelease draft.
 > - Check the repository's drafts for that tag before trying again.
 
 ## Failed
@@ -75,5 +86,5 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 >
 > **Draft creation denied** · `example/reports` · `main` at `a31c490`
 >
-> - GitHub rejected creation of the `v1.5.0` prerelease draft. No release was published.
+> - GitHub rejected creation of the `v1.5.0-beta.1` prerelease draft. No release was published.
 > - A maintainer with release access can use the prepared notes.

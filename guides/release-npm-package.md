@@ -28,7 +28,7 @@ For a new name on npm, a maintainer can [stage the first candidate](https://docs
 ## Steps
 
 1. Select the publishable package and check its [manifest](#inventory). Confirm the [project version and destinations](../standards/releases.md) before automating a workspace release.
-2. Use the [release job](#release-job) for a published GitHub Release and the [rehearsal job](#pull-request-rehearsal) for pull requests. Both sections link to the full workflow templates. Follow the template instructions for the selected destinations.
+2. Use the [release job](#release-job) for a published GitHub Release and the [rehearsal job](#pull-request-rehearsal) for pull requests. Keep the repository job in each workflow. Add the `npm` job independently and follow the template instructions for any other destinations.
 3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve gates, other destinations and filenames required by callers or trusted publishers. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
 4. Rehearse on a pull request. Put the approved workflow in the GitHub repository before connecting it on npm. A release event isn't needed to save the connection.
 5. On npmjs.com, open the package’s **Settings → Trusted Publisher → GitHub Actions**. Apply the [trusted publisher settings](#trusted-publisher) for each package, then [verify the delivery path](#verification).

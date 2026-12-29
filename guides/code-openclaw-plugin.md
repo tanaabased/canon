@@ -109,7 +109,7 @@ If development loads `./index.ts` and users load `./dist/index.js`, put the path
 
 ### ClawHub release job
 
-Add this job beside the [`npm` release job](./release-npm-package.md#release-job) under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt) with both destinations selected.
+Add this job beside the [`npm` release job](./release-npm-package.md#release-job) under `jobs:` in `.github/workflows/release.yml` for `release.published`. For a new file, follow the [full release template](../templates/release.yml.mtpl.txt) with both registries selected alongside the repository job.
 
 Use the actual ClawHub handle and a GitHub Actions secret with publishing access to that owner. Pass the secret only to the live step. The example uses `tanaab` and `CLAWHUB_TOKEN`.
 
@@ -173,7 +173,7 @@ publish-clawhub:
 
 ### ClawHub rehearsal
 
-Add this job beside the [`npm` rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both destinations selected. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
+Add this job beside the [`npm` rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both registries selected alongside the repository job. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.
 
 ```yaml
 publish-clawhub:
