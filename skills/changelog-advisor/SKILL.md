@@ -1,6 +1,6 @@
 ---
 name: tanaab-changelog-advisor
-description: Write, review or normalize unreleased CHANGELOG.md entries against a change, pull request or release history.
+description: Write, review or normalize CHANGELOG.md entries. Default to unreleased changes or select a release, range or the whole changelog.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -61,7 +61,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find the unreleased section of the target project's `CHANGELOG.md`. Flag a missing file or unreleased heading. Check for a first release before flagging missing entries. Otherwise match entries to the requested change, pull request or release range. Check for omissions and duplicates, including changes already covered in previous releases. Leave unrelated entries alone. Include released entries as review targets only for an explicit correction to history.
+Default to the unreleased section. A pull request or commit range alone doesn’t expand that scope. Review or normalize published entries only when the request selects a release, a release range or the whole changelog. Preserve release headings, order, links and meaning. Report factual discrepancies and correct them only on explicit request with supporting evidence.
+
+Flag a missing file or expected unreleased heading. Check for a first release before flagging missing entries. For coverage, compare each selected release with its own changes. Check earlier sections for duplicates without expanding edit scope. Leave unrelated entries alone.
 
 ## Review
 

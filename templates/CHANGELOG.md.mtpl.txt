@@ -1,9 +1,3 @@
-<!--
-model-template: CHANGELOG.md.mtpl.txt
-model-template-partials: []
-model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
--->
-
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 {% if this is the project's confirmed first release, including a prerelease %}
 
@@ -11,7 +5,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% endif %}
 {% if this is a later release and the request includes changes to announce %}
 
-{% fill one dash bullet per verified, reader-visible change from the
-requested range. Use the project's changelog conventions. Keep the
-release placeholders above intact for the release job. %}
+{% fill one dash bullet per verified reader-visible outcome. Group
+entries under H3s when the changelog guide calls for them. Preserve
+the release placeholders above. %}
 {% endif %}

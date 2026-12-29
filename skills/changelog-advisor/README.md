@@ -27,11 +27,11 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Changelog Advisor compares your unreleased entries with the work that landed since the last release.
+Changelog Advisor checks unreleased entries by default. You can also review or normalize a release, a range of releases or the entire changelog.
 
 - [Find missing changes](./guides/changelog.md#select-the-changes) and catch duplicates from earlier releases.
 - [Write concise entries](./guides/changelog.md#write-the-entries) that name the affected command or feature.
-- [Preview corrections](#usage) while preserving the heading your release workflow fills in.
+- [Group longer lists](./guides/changelog.md#group-the-entries) by change type. Catalogs and monorepos group by component.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
@@ -49,19 +49,19 @@ Use `preview` with `write` or `normalize` to see proposed changes without applyi
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation) without installing it.
 
-Open the repository with its changelog and `git` history. Supply a pull request or release range to narrow the review.
+Open the repository with its changelog and `git` history. Supply a pull request to check one change. Normalizing published entries preserves what shipped in each release. Ask separately for any factual corrections.
 
 Try one prompt at a time. Review and preview leave files unchanged. Other requests can edit files.
 
 ```text
 # find missing or duplicate entries since the last release
-Use $tanaab-changelog-advisor to review unreleased changelog entries against the changes since the latest release.
+Use $tanaab-changelog-advisor to review unreleased entries against changes since the last release on this branch.
 
 # add a reader-facing entry for one fix
 Use $tanaab-changelog-advisor to write an unreleased entry for the attached CSV export fix. Link the pull request and preserve the release placeholders.
 
-# preview a shorter list without rewriting published history
-Use $tanaab-changelog-advisor to preview normalizing duplicate unreleased entries. Leave released sections untouched.
+# preview consistent grouping across releases
+Use $tanaab-changelog-advisor to preview normalizing the entire changelog.
 
 # request an update to the managed contributor guide
 Use $tanaab-changelog-advisor to refresh docs/contributing/changelog.md from the installed Canon version. Preserve local guidance and flag conflicts.
