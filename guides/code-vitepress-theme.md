@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, frontend, vitepress]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -32,6 +32,8 @@ Keep an established base unless a requirement calls for a change. Check the inst
 | [Tanaab Theme](https://github.com/tanaabased/theme)                            | The default for a new Tanaab subtheme. Inherit its components and branding.                    |
 | [Default Plus](https://github.com/lando/vitepress-theme-default-plus)          | Developing Tanaab Theme itself or a theme that needs the extensions with its own branding.     |
 | [VitePress default theme](https://vitepress.dev/guide/extending-default-theme) | A theme with a specific need to avoid the additional dependencies or behavior of either layer. |
+
+For a new Tanaab subtheme, try `@tanaab/theme` first. If the registry confirms it is still unpublished, use `@tanaabased/theme` instead. Match the dependency, imports and server rendering settings to the installed name.
 
 ### Prepare the package
 
@@ -88,7 +90,7 @@ Destinations are relative to the selected theme package unless marked as reposit
 In a theme package's `index.js`, add a component without replacing the base layout. Include `Notice.vue` and `theme.scss` in the package alongside this file.
 
 ```js
-import TanaabTheme from '@tanaabased/theme';
+import TanaabTheme from '@tanaab/theme';
 import Notice from './Notice.vue';
 import './theme.scss';
 
@@ -100,11 +102,11 @@ export default {
 };
 ```
 
-Declare `@tanaabased/theme` as a dependency. For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. The package ships Vue and SCSS source, so install `sass` in the consuming site and include the package in its `.vitepress/config.mjs` for server rendering.
+Declare the installed base theme as a dependency. For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. The package ships Vue and SCSS source, so install `sass` in the consuming site and include the package in its `.vitepress/config.mjs` for server rendering.
 
 ```js
 export default {
-  vite: { ssr: { noExternal: ['theme-probe', '@tanaabased/theme'] } },
+  vite: { ssr: { noExternal: ['theme-probe', '@tanaab/theme'] } },
 };
 ```
 
@@ -112,7 +114,7 @@ Use the inherited configuration helper when the site needs its Markdown extensio
 
 ### Consume Tanaab Theme
 
-Test the base theme independently if the subtheme fails. Tanaab Theme exposes its configuration separately from its layout and components. With the `0.5.0` package and VitePress `1.6.3`, use the following files in a separate test site.
+Test the base theme independently if the subtheme fails. Tanaab Theme exposes its configuration separately from its layout and components. This example uses the fallback package `@tanaabased/theme@0.5.0` with VitePress `1.6.3` in a separate test site.
 
 In `.vitepress/theme/index.js`, load the installed theme.
 

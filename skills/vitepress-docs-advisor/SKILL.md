@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs, vitepress]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -59,7 +59,7 @@ The bundled guide is [Write VitePress documentation](./guides/vitepress-docs.md)
 
 ### Select the work
 
-Keep page requests within the selected pages and their paths through the site. For a missing site, offer site setup separately. Suggest any new component, styling or plugin work at the owning scope before changing the implementation.
+Keep page requests within the selected pages and their paths through the site. For a missing site, offer site setup separately. When existing tools fall short, name the gap, recommend where a component, style or plugin belongs and ask before expanding the work.
 
 ### Execute the requested mode
 

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, vitepress]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -35,8 +35,8 @@ bun install --frozen-lockfile --ignore-scripts
 # should add VITEPRESS to a new site package
 bun add --dev vitepress@1 vue@3
 
-# should install TANAAB THEME for a new TANAAB site using that package
-bun add --dev @tanaabased/theme
+# should install TANAAB THEME for a new TANAAB site
+bun add --dev @tanaab/theme
 
 # should add MARKDOWN export when the site has no existing exporter
 bun add --dev vitepress-plugin-llms
@@ -44,6 +44,8 @@ bun add --dev vitepress-plugin-llms
 # should support SCSS when the theme uses it
 bun add --dev sass
 ```
+
+If the registry confirms `@tanaab/theme` is still unpublished, use `bun add --dev @tanaabased/theme` instead. Resolve network or authentication errors before switching packages. Use the installed name consistently in the theme entry, `/config` import and `ssr.noExternal`.
 
 ## Steps
 
@@ -88,11 +90,17 @@ Use the package that owns the site build unless a different directory is specifi
 - For new and migrated pages, use Markdown, supported containers and existing components. Keep raw HTML and custom styling out of rendered page content.
 - Preserve existing public URLs and intentional direct links. Keep preview-only pages and private sources out of public builds and exports.
 
+### Publication
+
+- Confirm the public URL, repository and social accounts. Ask for missing publication details. Use the public URL for feeds, canonical links, sitemap and Markdown exports. For a subpath, check that the built URLs contain it exactly once.
+- For documentation, lead with a useful task and its sidebar. For marketing, lead with one action and link to the documentation. Omit empty menus and unused collections.
+- On Tanaab sites that share reporting, use the existing Google Analytics stream only on production deployments. Keep analytics off locally and in previews. Preserve an existing integration and avoid loading a second tag.
+
 ### Markdown for agents
 
-Generate Markdown from the same source as the HTML for every public page on a documentation site. List those pages in `llms.txt`, including the home page, blog posts and team page when present. Reuse any exporter the theme or site already provides. Otherwise, import `llmstxt` from [`vitepress-plugin-llms`](https://github.com/okineadev/vitepress-plugin-llms#usage) and add `llmstxt({ excludeIndexPage: false, excludeBlog: false, excludeTeam: false })` to `vite.plugins` in the VitePress configuration.
+Generate Markdown from the same source as the HTML for every public page on a documentation site. List those pages in `llms.txt`, including the home page, blog posts and team page when present. Reuse any exporter the theme or site already provides. Otherwise, import `llmstxt` from [`vitepress-plugin-llms`](https://github.com/okineadev/vitepress-plugin-llms#usage) and add `llmstxt({ baseUrl, excludeIndexPage: false, excludeBlog: false, excludeTeam: false })` to `vite.plugins`. Set `baseUrl` to the full public site URL.
 
-Keep essential instructions and code samples readable without running Vue. For example, show the usage snippet alongside an interactive playground.
+Keep the default HTML stripping. Compare a component page with its export. If instructions or links disappear, restore them in the Markdown source. Leave the generated files alone.
 
 ## Examples
 
@@ -115,7 +123,7 @@ With `.vitepress/config.mjs` under `docs/` and `srcDir: 'src'`, the home page is
 To make `ReleaseNote` available on every page of one site, replace the theme re-export in `.vitepress/theme/index.js` with the following. For the stock theme, import the base from `vitepress/theme`. If the site already extends a theme, add only the registration to its existing hook.
 
 ```js
-import BaseTheme from '@tanaabased/theme';
+import BaseTheme from '@tanaab/theme';
 import ReleaseNote from './ReleaseNote.vue';
 
 export default {
@@ -166,13 +174,19 @@ bunx --no-install vitepress preview docs
 If a package has a separate documentation build, use its script, such as `bun run build:docs`. In pull requests, reuse the existing site check. On Linux, prefer [vitepress-build-check](https://github.com/tanaabased/actions/tree/main/vitepress-build-check) when its preparation and build inputs fit. Keep setup, lint and required check names in the calling workflow.
 
 - Start at the home page or relevant index. Follow the intended path to each changed destination. For deliberate direct links, start at the supplied URL. Reload the deep link and check links, fragments and assets under the configured base path.
-- For documentation sites, open `llms.txt` under the site’s base path. Follow links to the home page and a representative task. Check a blog post, the team page and an interactive example when present. Expect [readable Markdown](#markdown-for-agents) without Vue. Check all generated files for unpublished content.
+- For documentation sites, open `llms.txt` under the site’s base path. Check the resolved base URL and follow links to the home page and a representative task. Check a blog post, the team page and an interactive example when present. Expect [readable Markdown](#markdown-for-agents) without running Vue. Check all generated files for unpublished content.
+- Check the built canonical URL, social metadata and links. Confirm preview HTML loads no production analytics.
 - Check changed layouts on a narrow screen and navigate interactive examples by keyboard. Run the project's Vue tests for changed component behavior.
 - For migrations, follow links from the README and old entry points. Confirm examples still work, including relative paths and downloads. Check published destinations separately from local previews. Report any unavailable checks.
 
+### Build failures
+
+- If Default Plus fails in `tags.data.js`, build from the project’s `git` checkout with at least one commit. For a separate site, set `gitRoot` to the project checkout. A release tag is optional.
+- If server rendering fails because `js-yaml` has no default export, check the installed Default Plus version. For an affected release, add `'js-yaml'` to the existing `vite.ssr.noExternal` list and rebuild. Remove the workaround once the build passes without it.
+
 ## Related material
 
-- To write pages and organize navigation once the site builds, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md#navigation).
+- To write pages, organize navigation and preserve essential content in Markdown exports, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md#markdown-for-agents).
 - To share layouts and defaults across sites, see [Build a VitePress theme](https://github.com/tanaabased/canon/blob/main/guides/code-vitepress-theme.md).
 - To update the repository entry point after a migration, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).
 - To check the site build on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).

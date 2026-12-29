@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, vitepress]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -59,7 +59,7 @@ bun install --frozen-lockfile --ignore-scripts
 - Start with Markdown. Use language-tagged fences, a warning for a consequential mistake, code groups for equivalent commands and details for optional output.
 - Check the [Markdown and component reference](../references/docs-vitepress-markdown.md) against the active configuration, inherited themes and site registrations. Reuse a supported container or component when it communicates something better.
 - Keep raw HTML, inline styles, style blocks and custom CSS out of rendered page content. HTML in a fenced example is fine. Keep widget implementation in Vue components. Limit page scripts to necessary example imports and bindings.
-- If something is missing, propose a site-local component or style for a local need. Propose a shared theme change when other sites would benefit. Keep the page usable in Markdown while that decision is pending.
+- If the available components and styles fall short, explain what readers are missing and ask whether to add the smallest useful improvement. Propose a local change for one site or a shared theme change for reuse across sites. Keep the page usable in Markdown while that decision is pending.
 
 ### Navigation
 
@@ -71,7 +71,9 @@ bun install --frozen-lockfile --ignore-scripts
 
 ### Markdown for agents
 
-Keep essential steps and examples readable without executing Vue. Check the published Markdown for the changed content when available. A missing site exporter is a site setup concern.
+**Keep the page useful when every component disappears.** Put essential steps, warnings, examples and links in ordinary Markdown. A grid of cards can disappear with its labels and destinations. Link to the next task in the surrounding text.
+
+With `vitepress-plugin-llms`, the build strips HTML by default. It can remove an entire Vue block without generating alternate text. Prefer one explanation for both audiences. Use the [export controls](#adapt-an-interactive-example) only when the outputs need different information.
 
 ### Component pages
 
@@ -102,6 +104,15 @@ Press `Ctrl+C` in the terminal to stop the server.
 :::
 ````
 
+### Adapt an interactive example
+
+Keep shared instructions outside both blocks. For example, put the release command and its expected output in ordinary Markdown.
+
+- Wrap browser-only directions in `<llm-exclude>` when they make no sense without the widget. For example, “Click the underlined version to open the channel picker.”
+- Wrap a short text equivalent in `<llm-only>` when the widget alone conveys a result. For example, “The picker starts on `stable` and also accepts `edge`.”
+
+Use matching closing tags and leave a blank line around block content. Both outputs are public. Never use these blocks to hide sensitive content.
+
 ### Grow a sidebar
 
 When the command reference outgrows the guide sidebar, reuse the existing groups for related routes and give commands their own sidebar. In `themeConfig`, with both arrays already defined, use the following mapping.
@@ -131,7 +142,8 @@ bunx --no-install vitepress preview docs
 ```
 
 - Follow the intended entry point to the changed page. For a deliberate direct link, open it directly. Reload the deep link and check affected links, anchors, assets and examples under the configured base path.
-- Check changed layouts at narrow widths and interactions by keyboard. For a playground, try the controls and compare their defaults, the preview and the copied example with the actual component. Check the affected Markdown export when available.
+- Check changed layouts at narrow widths and interactions by keyboard. For a playground, try the controls and compare their defaults, the preview and the copied example with the actual component.
+- Compare the built page with its Markdown export. Check that both explain the task, preserve essential links and examples and show the intended text for each audience. Watch for empty sections and stray markup outside code examples. Report a missing exporter as a site setup concern.
 - For a navigation audit, trace routes in both directions across the selected area. Report missing destinations and unintended orphans. After requested repairs, repeat affected checks and identify anything you couldn't verify.
 
 ## Related material

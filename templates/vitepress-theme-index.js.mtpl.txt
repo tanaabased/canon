@@ -2,4 +2,4 @@
 // model-template-partials: []
 // model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
-export { default } from '{% fill the installed theme’s public default entrypoint, such as @tanaabased/theme or @lando/vitepress-theme-default-plus. Verify the default export before using this starter. %}';
+export { default } from '{% fill the installed theme’s public default entrypoint, such as @tanaab/theme or @lando/vitepress-theme-default-plus. Verify the package name and default export before using this starter. %}';

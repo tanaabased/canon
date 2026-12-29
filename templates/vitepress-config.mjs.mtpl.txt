@@ -2,31 +2,63 @@
 // model-template-partials: []
 // model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
-import { defineConfig } from '{% fill @tanaabased/theme/config for Tanaab Theme, @lando/vitepress-theme-default-plus/config for Default Plus or vitepress for the stock theme. For other themes use their verified named helper path or vitepress. %}';
+import { defineConfig } from '{% fill the installed helper path. Use the installed Tanaab Theme package name followed by /config, @lando/vitepress-theme-default-plus/config for Default Plus or vitepress for the stock theme. Verify other helpers before use. %}';
 {% if this documentation site needs vitepress-plugin-llms and has no exporter %}
 import llmstxt from 'vitepress-plugin-llms';
 {% endif %}
 
+const baseUrl = {% fill the confirmed public site URL including any base path and trailing slash as a JSON string. For a local pilot use its loopback URL. %};
+
 export default defineConfig({
   title: {% fill the site title as a JSON string %},
-{% if the selected helper requires an absolute publication URL, including Tanaab Theme with feeds %}
-  baseUrl: {% fill the full public site URL as a JSON string with a trailing slash %},
+  description: {% fill one sentence describing what visitors can do here as a JSON string %},
+{% if using Tanaab Theme, Default Plus or another helper that reads baseUrl %}
+  baseUrl,
 {% endif %}
+  sitemap: { hostname: baseUrl },
 {% if deployed under a subpath %}
-  base: {% fill the public path as a JSON string with leading and trailing slashes %},
+  base: new URL(baseUrl).pathname,
 {% endif %}
 {% if Markdown lives below the site root %}
   srcDir: {% fill the source path relative to the site root as a JSON string %},
 {% endif %}
-{% if this is a documentation site using Tanaab Theme %}
-  themeConfig: { navbar: true, siteTitle: {% fill the same title as a JSON string %} },
+  themeConfig: {
+{% if using Tanaab Theme or Default Plus %}
+    autometa: {
+      canonicalUrl: baseUrl,
+      {% fill confirmed social metadata fields with trailing commas. For Tanaab use twitter: '@tanaabased', x: '@tanaabased', and include image only for a verified absolute social image URL. Omit unknown fields. %}
+    },
 {% endif %}
+{% if using Tanaab Theme or Default Plus with a public repository %}
+    repository: {% fill the repository URL as a JSON string %},
+{% endif %}
+{% if using Tanaab Theme or Default Plus for a Tanaab site with shared reporting, a production deployment signal and no existing analytics integration %}
+    ga: {% fill the host's production-only condition, e.g. process.env.CONTEXT === 'production' on Netlify %} ? { id: 'G-5FX6Z0BWFR' } : false,
+{% endif %}
+{% if this is a documentation site %}
+    navbar: true,
+    siteTitle: {% fill the same title as a JSON string %},
+{% endif %}
+{% if this documentation site has several pages %}
+    sidebar: {% fill a reading-order array of groups and links to real pages %},
+{% endif %}
+{% if this is a marketing site with a header %}
+    navbar: true,
+    siteTitle: {% fill the header title as a JSON string or false for a logo-only header %},
+{% endif %}
+{% if the site has top-level destinations %}
+    nav: {% fill an array of verified links to enduring documentation sections or the primary marketing action %},
+{% endif %}
+{% if the site has public project or social links %}
+    socialLinks: {% fill an array of icon and link objects for confirmed destinations. Use github for the project and x for its account, e.g. https://x.com/tanaabased for Tanaab %},
+{% endif %}
+  },
   vite: {
 {% if the theme needs Vite processing %}
-    ssr: { noExternal: [{% fill the installed theme packages requiring processing as comma-separated JSON strings, e.g. "@tanaabased/theme" for its Vue and SCSS sources %}] },
+    ssr: { noExternal: [{% fill the installed source packages needing processing as comma-separated JSON strings. Match the theme entry's package name. %}] },
 {% endif %}
 {% if this documentation site needs vitepress-plugin-llms and has no exporter %}
-    plugins: [llmstxt({ excludeIndexPage: false, excludeBlog: false, excludeTeam: false })],
+    plugins: [llmstxt({ baseUrl, excludeIndexPage: false, excludeBlog: false, excludeTeam: false })],
 {% endif %}
   },
 });
