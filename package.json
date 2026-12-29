@@ -73,7 +73,9 @@
     "standards/",
     "templates/",
     "utils/",
-    "values/"
+    "values/",
+    "!**/*.spec.js",
+    "!skills/*/test/**"
   ],
   "openclaw": {
     "extensions": [
