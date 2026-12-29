@@ -18,7 +18,7 @@
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 {% endif %}
-{% fill one row per locally documented setting from the schema, defaults and loader. Use exact key paths. For settings owned elsewhere, use the direct contents link. Keep a row linking to that same source only if it adds a useful comparison. Include accepted values or link to their details. Distinguish environment overrides from arbitrary variable references in a value. %}
+{% fill one row per locally documented setting from the schema, defaults and loader. Use exact key paths. For settings owned elsewhere, link directly to the owning reference from the contents or relevant section. Keep a row linking to that same source only if it adds a useful comparison. Include accepted values or link to their details. Distinguish environment overrides from arbitrary variable references in a value. %}
 {% if settings need explanation beyond the table %}
 
 {% fill immediately below each relevant table, explain only consequential details such as interactions, precedence, constraints or reload behavior. Use a short paragraph for shared caveats. Give a complex field its own linked heading one level below the table's section, using the key in backticks. Show nested fields with the same column order when useful. %}

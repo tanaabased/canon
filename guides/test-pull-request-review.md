@@ -77,3 +77,9 @@ The same export PR can earn all three verdicts as it changes.
 ## Verification
 
 Before submitting, confirm the PR still targets the reviewed base and head. If you can’t inspect the current revision, withhold the verdict and tell the person who requested the review what you need to resume. Can the author tell which fixes are required, which suggestions are optional and what evidence would earn approval?
+
+## Related material
+
+- To revise the PR description or suggested metadata, see [Write a pull request](https://github.com/tanaabased/canon/blob/main/guides/work-pull-request.md).
+- To check how the repository groups tests and handles uncertain coverage, see [Adopt selective testing](https://github.com/tanaabased/canon/blob/main/guides/ci-selective-testing.md).
+- To preview which test labels cover the changed behavior, see [Select tests for a pull request](https://github.com/tanaabased/canon/blob/main/guides/ci-pull-request-labeling.md).

@@ -188,3 +188,10 @@ Inspect the packed manifest, name, version, dependencies, exports, binaries, req
 Check the [trusted publisher settings](#trusted-publisher) against the actual owner, repository and workflow filename. A local import proves the package loads. A successful rehearsal also proves the publisher accepted the candidate in dry-run mode. Neither proves registry authorization.
 
 Use evidence from an approved release to confirm the published version and distribution tags. Check the [GitHub release table](../standards/releases.md#github-releases) for Latest, regular non-Latest and prerelease cases. Report unavailable settings or missing live results as unverified. Never trigger publication solely to verify setup.
+
+## Related material
+
+- To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To adjust release triggers, job permissions or repository synchronization, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To verify the packed plugin installs and loads in Codex, see [Build a Codex plugin](https://github.com/tanaabased/canon/blob/main/guides/code-codex-plugin.md).
+- To verify the packed plugin installs and loads in OpenClaw, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).

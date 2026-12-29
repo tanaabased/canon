@@ -26,7 +26,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-VitePress Theme Advisor checks what another site can actually import and render.
+VitePress Theme Advisor helps you [choose a base](./guides/vitepress-theme.md#choose-a-base), build a reusable subtheme and check what another site can actually import and render.
 
 - [Extend a base theme](./guides/vitepress-theme.md#extend-a-base-theme) without losing its behavior.
 - [Try Tanaab Theme](./guides/vitepress-theme.md#consume-tanaab-theme) through its public configuration and component exports.

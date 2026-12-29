@@ -161,3 +161,8 @@ bun run typecheck
 ```
 
 Run only applicable checks. Report skipped checks and their effect on confidence. For a regression, reproduce the failure on the original behavior when practical, then verify the correction. A review can explain which assertion would fail without editing the implementation.
+
+## Related material
+
+- To change the decision under test, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
+- To exercise real collaborators together, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).

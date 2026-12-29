@@ -37,3 +37,7 @@ A project runs `2.3.1`. In this example, `2.3.2` fixes a failure on Windows and 
 ## Verification
 
 Check that the cited release addresses the observed problem and supports the project's runtime. If the installed version is unknown, say what evidence would resolve it.
+
+## Related material
+
+- To record an approved change to the tool inventory, see [Write a Canon standard](https://github.com/tanaabased/canon/blob/main/guides/docs-standard-authoring.md).

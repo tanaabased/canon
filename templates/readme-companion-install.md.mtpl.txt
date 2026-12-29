@@ -9,7 +9,7 @@
 {% fill the supported installation command with the published package name and required options. For a graphical installer replace this fence with numbered steps. %}
 ```
 
-{% fill any activation or reload step and how to confirm success. Link to the README quickstart when appropriate. %}
+{% fill any activation or reload step and how to confirm success. Link to the project’s quickstart when appropriate. %}
 
 {% if other installation targets are supported %}
 {% fill one H2 per remaining target in the same order and format. Keep mutually exclusive alternatives separate. %}

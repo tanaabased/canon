@@ -82,3 +82,9 @@ Pass `steps.components.outputs.files` to the runner as a JSON list. Check that r
 2. Check the exact paths each runner receives, including exclusions and unintended matches. With Node.js 24.8+ and `@tanaab/actions` available, you can use [`buildTestCatalog` and `discoverTests`](https://github.com/tanaabased/actions/blob/main/test-discovery/API.md) against the checkout. Inspect unresolved inputs, indirect calls, job conditions and runner defaults separately.
 3. In an authorized trial, compare a narrow PR with a second push that broadens it. Check that group labels alone don’t start a selected run, the done label does and the new revision gets all affected tests. Verify that a confirmed skip leaves required checks running and that unresolved coverage gets a full run. Match actual jobs and results to each revision. Local file matches alone can’t prove this.
 4. Compare coverage and timing with full runs, including a known regression. If a selected check fails, is canceled or never runs, keep the gate closed. If coverage is missing or savings don’t hold up, restore full runs and revisit only the affected groups.
+
+## Related material
+
+- To adjust workflow permissions, triggers or required checks, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To suggest test groups in a PR description, see [Write a pull request](https://github.com/tanaabased/canon/blob/main/guides/work-pull-request.md).
+- To preview test selection or apply labels to one PR when authorized, see [Select tests for a pull request](https://github.com/tanaabased/canon/blob/main/guides/ci-pull-request-labeling.md).

@@ -166,6 +166,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-release-author` for readiness, version selection and GitHub Release drafts.
-- `$tanaab-github-workflow-advisor` for workflow structure, permissions and repository synchronization jobs.
-- `$tanaab-codex-plugin-advisor` and `$tanaab-openclaw-plugin-advisor` for host-specific package and installation checks.
+- To check readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
+- To adjust release triggers, job permissions or repository synchronization, use `$tanaab-github-workflow-advisor`.
+- To verify the packed plugin installs and loads in Codex, use `$tanaab-codex-plugin-advisor`.
+- To verify the packed plugin installs and loads in OpenClaw, use `$tanaab-openclaw-plugin-advisor`.

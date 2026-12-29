@@ -216,7 +216,8 @@ Correct the source and retry a failed case on a fresh copy. For a changed condit
 
 ## Related material
 
-- [File formats tested in Codex Cloud](../references/skill-reader-formats.md) lists the extensions the skill reader can open.
+- To update the procedure that uses the template, see [Write a Canon guide](https://github.com/tanaabased/canon/blob/main/guides/docs-guide-authoring.md).
+- To choose an extension the Codex Cloud reader can open, see [File formats tested in Codex Cloud](../references/skill-reader-formats.md).
 
 ## Notes
 

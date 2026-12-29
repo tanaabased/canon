@@ -168,3 +168,7 @@ For a new CSV export tool, save this proposed `about.json`. Use `null` for `curr
 ## Verification
 
 Repeat the relevant inspections. Compare settings, About and labels with the proposal. Verify organization definitions and effective repository fields separately. Flag incomplete lists, manual checks and remaining work. Confirm any new `SECURITY.md` at the root. Resume a batch only for outstanding targets.
+
+## Related material
+
+- To group related issues under a shared objective, see [Plan and create a GitHub milestone](https://github.com/tanaabased/canon/blob/main/guides/work-milestone-authoring.md).

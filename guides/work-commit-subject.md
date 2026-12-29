@@ -56,3 +56,7 @@ Check the exact initial subject or the issue number, spacing, verb and casing. R
 ## Exceptions
 
 Generated release, dependency and merge commits follow their generating workflows. Ordinary issue-backed commits about these topics still follow the rules above. Merge and squash settings only select message sources.
+
+## Related material
+
+- To summarize the commits and link the issues in a pull request, see [Write a pull request](https://github.com/tanaabased/canon/blob/main/guides/work-pull-request.md).

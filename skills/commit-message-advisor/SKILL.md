@@ -155,3 +155,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 6. Verify links and agent instructions. Check coverage against intended targets, nested exclusions and neighboring components. Fix misses or overreach and recheck. Leave matches unchanged.
 
 <!-- /model-template-partial -->
+
+## Related skills
+
+- To summarize the commits and link the issues in a pull request, use `$tanaab-pull-request-advisor`.

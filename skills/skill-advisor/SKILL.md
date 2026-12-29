@@ -55,7 +55,7 @@ Select one row in [Types](#types) for each target based on the job it does, inde
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Inspect the target and its callers. Flag any mismatch between the job and `metadata.type` before changing it. For an advisor, flag any instructions a human needs to complete or verify the task that appear only in `SKILL.md`. Preserve the project's publisher, namespace, layout, host settings and branding. Stop for that target if required material is unavailable.
+Inspect the target and its callers. Flag any mismatch between the job and `metadata.type` before changing it. For an advisor, flag any instructions a human needs to complete or verify the task that appear only in `SKILL.md`. Preserve the project's publisher, namespace, layout, host settings and branding. If an advisor lacks its primary guide in `write` mode, offer to have `$tanaab-guide-advisor` write it and wait for the guide before continuing. Stop for that target if required material is unavailable.
 
 ### Set up supporting files
 
@@ -78,6 +78,8 @@ When running a guide’s command from the target project, resolve the script pat
 ## Search criteria
 
 Start with the requested skill directory or find `SKILL.md` files under the requested roots. Include each skill's README, `agents/openai.yaml`, linked resources and any callers affected by a rename. Check for missing companion files. Skip generated copies and review shared sources once.
+
+Check that **Related skills** leads with distinct tasks and names the public skill that owns each one. Flag misleading referrals or a concrete next task with no clear route.
 
 For a collection, compare neighboring names, descriptions and handoffs across types. For each overlap or gap, show a request that competing skills claim or an expected job that none covers. Recommend consolidation only when one skill can preserve the distinct triggers, permissions and results.
 
@@ -143,4 +145,4 @@ Use existing files without prompting. Update only on explicit request within set
 
 ## Related skills
 
-- `$tanaab-guide-advisor` to write a missing primary guide. In `write` mode, offer the handoff and wait for the guide before continuing with the advisor.
+- To design a reusable starter for files the skill produces, use `$tanaab-template-advisor`.

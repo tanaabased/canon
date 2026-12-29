@@ -144,11 +144,13 @@ for comparable cases. Keep alternative procedures in Steps. %}
 checks and recovery in Verification. %}
 {% endif %}
 
-{% if further reading is useful %}
+{% if readers have a useful follow-up %}
 ## Related material
 
-{% fill a short bulleted list of linked titles and what readers can learn
-from each. Link required inputs where readers need them. %}
+{% fill one bullet per follow-up. Lead with the task, then link the guide,
+reference, example or project by title. Use a direct GitHub URL for an
+optional Canon guide outside the bundle. Skip duplicate links and keep
+required inputs with the steps that use them. %}
 {% endif %}
 
 {% if a decision has a useful explanation the reader can skip %}

@@ -1,0 +1,1 @@
+../../../templates/readme-companion-config.md.mtpl.txt

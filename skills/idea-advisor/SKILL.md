@@ -92,4 +92,5 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-task-author` when someone separately requests a task for a selected proposal.
+- To file an issue for a selected proposal when explicitly requested, use `$tanaab-task-author`.
+- To plan a milestone when a proposal spans several issues, use `$tanaab-milestone-author`.

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -55,9 +55,11 @@ If setup depends on an inventory file, link the table before the command. For ex
 
 ### Links
 
-- Use relative links for Canon files, including the standard credit and images. Use anchors for sections on the same page and full URLs for external material.
-- Link required files directly. The skill author supplies them at the same relative paths inside the skill. For optional browsing, link a directory such as `./`. A bundled guide shows only the files available in that skill. Only the standalone contributor copy links to the directory on GitHub.
-- Write a guide intended for adoption so it works on its own. The build pins links in the portable copy to the source revision. Keep essential rules and examples inline.
+- Use relative links for required Canon files, the standard credit and images. Use anchors for sections on the same page and full URLs for external material.
+- Link required files where readers use them. The skill author supplies them at the same relative paths inside the skill. For optional browsing, link a directory such as `./`. A bundled guide shows only the files available in that skill. Only the standalone contributor copy links to the directory on GitHub.
+- Use **Related material** only for useful follow-ups. Start each bullet with the task, then link the guide, reference, example or project that helps. Skip links already clear in the steps.
+- For an optional Canon guide outside the skill, use a direct link to its page on GitHub under `tanaabased/canon/blob/main/guides/` in **Related material**. Link the relevant heading when it helps.
+- Keep essential rules and examples inline so adopted guides work independently. The build pins relative links in portable copies to the source revision. Full URLs stay unchanged.
 
 ### Editorial status
 
@@ -142,8 +144,10 @@ To check several guides, pass their paths or set `target="$PWD/guides"` at the p
 
 ## Caveats
 
-- The checker verifies that linked files exist. A link to a renamed heading can still pass and leave readers at the top of the page.
+- The checker verifies that local files exist. Check external URLs separately. A link to a renamed heading can still pass and leave readers at the top of the page.
 
 ## Related material
 
-- In Canon’s [guide directory](./), compare `work-idea-authoring.md` for a single output with `code-typescript-module.md` for optional setup, inherited settings and verification.
+- To create or revise a template the guide uses, see [Write a model template](https://github.com/tanaabased/canon/blob/main/guides/docs-template-authoring.md).
+- To turn a finished guide into an advisor, see [Write an advisor skill](https://github.com/tanaabased/canon/blob/main/guides/skill-advisor-authoring.md).
+- To compare a guide for one file with a guide that handles inherited settings, see [Write an idea](https://github.com/tanaabased/canon/blob/main/guides/work-idea-authoring.md) and [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).

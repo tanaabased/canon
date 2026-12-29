@@ -154,4 +154,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-release-author` for checking release readiness and preparing a release draft.
+- To check readiness and draft a release from the reviewed entries, use `$tanaab-release-author`.

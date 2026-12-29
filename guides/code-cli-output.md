@@ -130,3 +130,8 @@ EXAMPLES:
 ## Verification
 
 Run the command with and without color. Compare help with actual option and environment precedence. Capture output, diagnostics and exit status separately for a success and a failure. Parse any promised JSON or JSONL, including when debug logging is enabled.
+
+## Related material
+
+- To implement the output in a CLI that runs on Bun, see [Build a JavaScript or TypeScript CLI](https://github.com/tanaabased/canon/blob/main/guides/code-javascript-cli.md).
+- To preserve output and exit status in a shell wrapper, see [Build a shell CLI](https://github.com/tanaabased/canon/blob/main/guides/code-shell-cli.md).

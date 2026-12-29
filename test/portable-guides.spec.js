@@ -422,6 +422,24 @@ describe('CANON guide distribution', () => {
     }
   });
 
+  it('should allow optional CANON guides without bundling their dependencies', () => {
+    const url = 'https://github.com/tanaabased/canon/blob/main/guides/more.md#example';
+    const followup = '\n\n## Related material\n\n- To try it, see [More](' + url + ').';
+    const source = path.join(root, 'guides/docs-demo.md');
+    const standalone = guide.replace('[the example](./more.md#example)', 'the result');
+    unlinkSync(path.join(local, 'guides/more.md'));
+    writeFileSync(source, standalone + followup);
+    assert.doesNotThrow(() => skillResources(root, directory, canon));
+    for (const invalid of [
+      followup.replace('[More]', '![More]'),
+      followup.replace('guides/more.md', 'templates/example.mtpl.txt'),
+      followup + '\n\n## Notes\n\n[More](' + url + ')',
+    ]) {
+      writeFileSync(source, standalone + invalid);
+      assert.throws(() => checkSourceGuide(root, 'guides/docs-demo.md'), /relative Canon/);
+    }
+  });
+
   it('should reject malformed guides, stale CANON links and missing files before building', () => {
     for (const [from, to, pattern] of [
       ['## Examples', '## Wrong', /template order/],

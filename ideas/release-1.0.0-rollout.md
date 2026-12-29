@@ -1,7 +1,7 @@
 ---
 author: pirog
 created: 2026-12-14
-updated: 2026-12-25
+updated: 2026-12-29
 impact: high
 standard: release
 tags: [adoption, skill, packaging, discovery]
@@ -13,9 +13,9 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Canon 0.20 rollout
+# Canon 1.0.0 rollout
 
-**🔥 High impact** · By `pirog` · Created 2026-12-14 · Updated 2026-12-25
+**🔥 High impact** · By `pirog` · Created 2026-12-14 · Updated 2026-12-29
 
 ## Problem
 
@@ -23,9 +23,9 @@ A successful plugin build tells us little about whether a contributor and an age
 
 ## Proposal
 
-Canon 0.20 moves existing guidance into a form that a person can use from a repository clone and an agent can use through a skill. This proposal scopes the betas for [Canon #144](https://github.com/tanaabased/canon/issues/144).
+Canon 1.0.0 moves existing guidance into a form that a person can use from a repository clone and an agent can use through a skill. This proposal scopes the betas for [Canon #144](https://github.com/tanaabased/canon/issues/144).
 
-### 0.20.0-beta.1 — Ready to pilot
+### 1.0.0-beta.1 — Ready to pilot
 
 The [standards](../standards/) are marked complete. Check how the guides and skills apply them during the pilots, including the global brand, naming, project and security decisions. For each domain, a reader should be able to identify the choices Tanaab makes, where they apply and which guides carry them out.
 
@@ -47,11 +47,11 @@ Beta 1 is ready when the standards are accepted and the proposed pilot changes c
 - **Discovery.** In fresh Codex and OpenClaw chats, [check which installed skills are visible](../guides/skill-authoring.md#verification). Compare an ordinary request with a near miss. Invoke [Cloud Reader Format Probe](../skills/cloud-reader-format-probe/SKILL.md) by name and verify that Project Review can still call the intended advisor. Record visibility, selection and delegation separately.
 - **Adoption.** Open the packaged guide in both hosts. Adopt it in a nested project, then make another edit using the local copy. After an advisor rename or split, check [both contributor links](../templates/skill-guide-links.md.mtpl.txt). Declining a move should preserve the original. Accepting it and repeating the refresh should leave one guide with the local decisions intact.
 
-### 0.20.0-beta.2 — Use it on real changes
+### 1.0.0-beta.2 — Use it on real changes
 
 Use the beta on ordinary work in the selected repositories. Record where someone had to supply missing guidance, correct an agent, or recover a missing convention from project history. Fix those gaps first. Include a repository with its own contributor guidance so that adoption and a requested refresh both exercise local decisions.
 
-### 0.20.0 — Release
+### 1.0.0 — Release
 
 Use another beta if a pilot uncovers a material gap. Ship stable when contributors can complete the agreed work across the selected repositories and the changelog accounts for retired or changed behavior.
 
@@ -62,8 +62,9 @@ For each gap, record the request, what someone had to do by hand and the smalles
 - **Guidance.** Try clearer definitions for disputed terms, better descriptions for missed skills and existing template checks for missed partials. Save a failing example before adding an extraction tool or discovery skill.
 - **Coding.** The [Coding standard](../standards/coding.md#languages) settled the language choices. Try the [earlier examples](#coding-pilot) against the guides and keep only examples that expose a gap.
 - **Shared packages.** Compare the [Agent Kit](./agents-agent-kit.md), [CLI Kit](./code-cli-kit.md) and [Repo Kit](./code-repo-kit.md) against the [shared tooling criteria](./review-shared-tooling.md). Check which consumers need shared behavior and which just need an example. Revisit [Marketplace distribution](./release-independent-components.md#github-marketplace-pilot) when an action needs its own listing.
+- **Component documentation.** During the Theme rollout, try the [component page guidance](../guides/docs-vitepress.md#component-pages) with the installed [Component Playground](https://github.com/tanaabased/component-playground) and a plain code example. Consider a separate advisor only if multiple projects still need the same authoring or review decisions beyond the package documentation.
 - **Project work.** Look for repeated gaps in project creation, bug assessment, PR preparation, changelog evidence, [selective testing](../guides/ci-selective-testing.md) and [reviewer handoffs](./review-pull-request.md). Compare responsibilities across Canon, Agent System and reviewers before adding an advisor. Save any missing check from Project Review and try extending an existing guide first.
-- **VitePress.** Pilot a README and companion migration on a real site. Compare routes, landing pages and references before extracting navigation templates. Evaluate [plugin candidates](./code-vitepress-plugin.md) separately.
+- **VitePress.** Pilot a [README and companion migration](../guides/docs-vitepress-site.md#move-repository-documentation) on a real site. Compare routes, landing pages and references before extracting navigation templates. Evaluate [plugin candidates](./code-vitepress-plugin.md) separately.
 
 ### Coding pilot
 

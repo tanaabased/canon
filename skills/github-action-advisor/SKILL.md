@@ -164,9 +164,9 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-github-workflow-advisor` for triggers, job structure, permissions and gates.
-- `$tanaab-release-author` for release readiness, tag selection and release drafts.
-- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
-- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
-- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-readme-advisor` to write, review or normalize action READMEs, artwork, catalog pages and companion documents.
+- To choose triggers, permissions and jobs for a workflow that calls the action, use `$tanaab-github-workflow-advisor`.
+- To check readiness and select a release tag for the action, use `$tanaab-release-author`.
+- To extract a helper from a JavaScript action, use `$tanaab-typescript-function-advisor`.
+- To test the helper in isolation, use `$tanaab-typescript-unit-test-advisor`.
+- To separate the action entrypoint from reusable modules, use `$tanaab-typescript-module-advisor`.
+- To document an action’s inputs and outputs or organize an action catalog, use `$tanaab-readme-advisor`.

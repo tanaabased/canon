@@ -166,7 +166,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
-- `$tanaab-typescript-unit-test-advisor` for an isolated decision.
-- `$tanaab-typescript-module-advisor` for the implementation that connects the collaborators.
-- `$tanaab-vue-advisor` for Vue rendering and interaction tests.
+- To exercise behavior that requires the installed product, use `$tanaab-leia-advisor`.
+- To isolate a single decision from its collaborators, use `$tanaab-typescript-unit-test-advisor`.
+- To change how the modules under test work together, use `$tanaab-typescript-module-advisor`.
+- To test Vue rendering and user interactions, use `$tanaab-vue-advisor`.

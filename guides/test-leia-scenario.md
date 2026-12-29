@@ -253,4 +253,7 @@ Check that the scenario stands alone, leaves checked-in inputs unchanged and cle
 
 ## Related material
 
-- [Leia scenario reference](https://github.com/lando/leia/blob/main/ADVANCED.md) covers the Markdown syntax, shell behavior and harness.
+- To test collaborating modules without installing the product, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).
+- To run scenarios in a CI matrix, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To link a working example from the product README, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).
+- To check Markdown syntax, shell behavior or harness options, see the [Leia scenario reference](https://github.com/lando/leia/blob/main/ADVANCED.md).

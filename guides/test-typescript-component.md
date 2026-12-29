@@ -165,3 +165,10 @@ bun run typecheck
 ```
 
 For a combined suite, run its normal test command. Confirm the expected cases actually ran, rerun to check repeatability and inspect cleanup. Report unavailable checks and any untested boundary.
+
+## Related material
+
+- To exercise behavior that requires the installed product, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
+- To isolate a single decision from its collaborators, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
+- To change how the modules under test work together, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).
+- To test Vue rendering and user interactions, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).

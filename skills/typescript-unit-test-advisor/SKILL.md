@@ -166,5 +166,5 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-typescript-function-advisor` to change the underlying decision.
-- `$tanaab-typescript-component-test-advisor` for tests of real collaboration across the subsystem.
+- To change the decision under test, use `$tanaab-typescript-function-advisor`.
+- To exercise real collaborators together, use `$tanaab-typescript-component-test-advisor`.

@@ -1,6 +1,6 @@
 ---
 name: tanaab-vitepress-docs-advisor
-description: Write, review or normalize VitePress pages, navigation, site config and local theme setup. Plan or migrate README sections and companion docs to a site.
+description: Write, review or normalize Markdown pages and navigation on existing VitePress sites. Use available theme components, containers and collections.
 license: MIT
 metadata:
   type: advisor
@@ -53,19 +53,13 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 
 If the selected `contributing/vitepress-docs.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Build a VitePress site](./guides/vitepress-docs.md).
+The bundled guide is [Write VitePress documentation](./guides/vitepress-docs.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-### Set up supporting files
-
-Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
-
-Use the setup scope declared by the guide. Keep site source and package directories distinct. Reuse inherited settings and report missing prerequisites while continuing independent checks.
-
 ### Select the work
 
-For an explicit migration request, follow the selected guide's migration instructions. For a plan or preview, return the source-to-destination map, affected links and unresolved choices without editing. Apply agreed moves in `write`. Do not turn a review or normalization into a migration.
+Keep page requests within the selected pages and their paths through the site. For a missing site, offer site setup separately. Suggest any new component, styling or plugin work at the owning scope before changing the implementation.
 
 ### Execute the requested mode
 
@@ -73,11 +67,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find the requested sites from `.vitepress/config.*`, local themes, VitePress commands and their root arguments. Include sites at the repository root and nested sites. A Markdown directory or a transitive dependency alone does not establish a site.
+Identify the existing VitePress site from its build command, config and root. Resolve the Markdown source, exclusions, locales, dynamic routes, base path and rewrites. Find marked and unmarked pages, including `vitepress-page.md.mtpl.txt` markers. Check the selected content, examples, assets and links into and out of it. Inspect theme registrations and configuration as evidence. Edit only requested content and its navigation, including the relevant entries in imported navigation data or site config.
 
-For each site, resolve its source directory, exclusions, locales, dynamic pages and rewrites. Compare the resulting pages with links from landing pages, indexes, navigation and sidebars in both directions. Follow imported navigation data. Check missing targets, stale fragments and pages with no reachable entry point. Respect intentional exclusions and direct-link-only pages.
-
-Check that published contributor guides are reachable and render correctly. Leave managed guide content to its owning skill. Include site-owned Markdown, assets, config, local theme wiring and explicitly selected migration sources. For a site that also publishes a theme, follow the demo imports as evidence and leave the exported theme itself to Theme Advisor. Inspect package scripts, inherited setup, CI and generated output as evidence. Skip dependencies, caches, generated copies and unrelated Markdown as edit targets. Change setup only within the requested scope. Leave reusable plugin and component implementations to their owners.
+For a navigation or site-wide content review, compare routes with links from home, landing pages, indexes, collections, sidebars and the navbar in both directions. Check for missing pages, stale fragments and unreachable entries. Respect intentional exclusions and direct links. Check that published contributor guides are reachable and render correctly. Leave managed content to its owning skill. Skip dependencies, caches, generated copies and unrelated Markdown as edit targets.
 
 ## Review
 
@@ -168,7 +160,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-vitepress-theme-advisor` for creating a theme or changing what it exposes to other sites.
-- `$tanaab-readme-advisor` for README layout, companion documents and the handoff to a published site.
-- `$tanaab-vue-advisor` for reusable components, playground behavior and interaction tests.
-- `$tanaab-github-workflow-advisor` for workflow triggers, permissions and required checks.
+- To move repository docs into a new site, use `$tanaab-vitepress-site-advisor`.
+- To build and test a component for an example, use `$tanaab-vue-advisor`.
+- To share a new component or container across sites, use `$tanaab-vitepress-theme-advisor`.
+- To keep a short reference alongside the README, use `$tanaab-readme-advisor`.

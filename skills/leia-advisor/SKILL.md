@@ -166,6 +166,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-typescript-component-test-advisor` for behavior that can be tested through internal collaborators.
-- `$tanaab-github-workflow-advisor` for CI triggers, jobs and matrix selection.
-- `$tanaab-readme-advisor` for product READMEs and companion documentation.
+- To test collaborating modules without installing the product, use `$tanaab-typescript-component-test-advisor`.
+- To run scenarios in a CI matrix, use `$tanaab-github-workflow-advisor`.
+- To link a working example from the product README, use `$tanaab-readme-advisor`.

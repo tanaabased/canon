@@ -142,5 +142,10 @@ Checking out a release tag in a publication job can pick up a later commit if re
 
 ## Related material
 
-- [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) describes events, job dependencies and reusable workflow inputs.
-- [GitHub’s secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) covers untrusted inputs and privileged workflows.
+- To group expensive tests and check which groups PR labels select, see [Adopt selective testing](https://github.com/tanaabased/canon/blob/main/guides/ci-selective-testing.md).
+- To exercise the installed product with an executable Markdown example, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
+- To change an action’s inputs, implementation or caller tests, see [Build a GitHub Action](https://github.com/tanaabased/canon/blob/main/guides/code-github-action.md).
+- To configure trusted publishing and verify the `npm` tarball, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To check release readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To check event syntax, job dependencies or reusable inputs, see [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+- To handle untrusted inputs in privileged workflows, see [GitHub’s secure use reference](https://docs.github.com/en/actions/reference/security/secure-use).

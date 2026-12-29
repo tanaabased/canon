@@ -1,0 +1,41 @@
+{% if the site or collection needs page metadata %}
+---
+{% fill only the verified front matter fields the layout or collection needs, including a useful description when applicable. Use valid YAML and avoid repeating the title unless required. %}
+---
+{% endif %}
+
+<!--
+model-template: vitepress-page.md.mtpl.txt
+model-template-partials: {% fill the one selected companion filename as a YAML list or [] for a regular page %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+{% if the layout does not already render the title %}
+# {% fill a specific title naming the task or subject %}
+{% endif %}
+
+{% fill what the reader can do here and the first prerequisite if essential. Omit copy already shown by the layout. Use the site's Markdown conventions throughout. %}
+{% if the selected page type is cli %}
+
+{% include readme-companion-cli.md.mtpl.txt %}
+{% endif %}
+{% if the selected page type is config %}
+
+{% include readme-companion-config.md.mtpl.txt %}
+{% endif %}
+{% if the selected page type is api %}
+
+{% include readme-companion-api.md.mtpl.txt %}
+{% endif %}
+{% if the selected page type is install %}
+
+{% include readme-companion-install.md.mtpl.txt %}
+{% endif %}
+{% if the selected page type is regular %}
+
+{% fill the shortest useful explanation or procedure. Show the first working example and expected result where applicable. Use task headings for distinct steps and preserve stable anchors. For a component page, start with Usage and a copyable example, then cover applicable extension points. %}
+{% endif %}
+{% if the reader has a clear next task not already linked %}
+
+{% fill a descriptive Markdown link to that task in context %}
+{% endif %}

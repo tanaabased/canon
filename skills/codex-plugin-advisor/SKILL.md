@@ -168,7 +168,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-skill-advisor` for authoring and validating individual skills.
-- `$tanaab-npm-release-advisor` for npm releases, trusted publishing and channels.
-- `$tanaab-github-workflow-advisor` for workflow triggers, permissions and jobs.
-- `$tanaab-readme-advisor` for the plugin README layout and companion documents.
+- To write or validate a skill the plugin ships, use `$tanaab-skill-advisor`.
+- To configure trusted publishing and `npm` release channels, use `$tanaab-npm-release-advisor`.
+- To run plugin checks on pull requests, use `$tanaab-github-workflow-advisor`.
+- To explain how to install and use the plugin, use `$tanaab-readme-advisor`.

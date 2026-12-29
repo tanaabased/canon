@@ -167,3 +167,8 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 6. Verify links and agent instructions. Check coverage against intended targets, nested exclusions and neighboring components. Fix misses or overreach and recheck. Leave matches unchanged.
 
 <!-- /model-template-partial -->
+
+## Related skills
+
+- To preview test labels or apply them separately when authorized, use `$tanaab-pull-request-labeler`.
+- To review the change and recommend a verdict, use `$tanaab-pull-request-review`.

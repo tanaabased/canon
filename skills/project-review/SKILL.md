@@ -85,7 +85,7 @@ Retain the files inspected, evidence, exclusions, gaps and optional inventory up
 
 ### Collective review
 
-1. **Find relationships.** Connect shared decisions, dependencies and handoffs across advisors, including passing checks. Look for work each side expects the other to do. If nothing connects, say so and stop this pass.
+1. **Find relationships.** Connect shared decisions, dependencies and handoffs across advisors, including passing checks. Follow a suggested next task from a skill and its guide when available. Check that both routes reach the right owner and that neither side assumes the other did the work. If nothing connects, say so and stop this pass.
 2. **Trace a real use.** Prioritize the caller's question, consequential failures and widely shared dependencies. Follow the implementation and its tests through to the user-visible result. Where relevant, trace a retry or recovery and a change that requires coordinated updates. Distinguish observations from predictions.
 3. **Check both sides.** Apply the relevant questions below to the evidence, even when the reports agree. Record missing evidence as a gap and continue independent comparisons.
 4. **Challenge the conclusion.** Look for counterexamples and deliberate differences in versions, environments or permissions. Distinguish caller permissions from delegated access. Check dynamic and generated consumers before recommending removal. Explain the tradeoff and how to verify the change.
@@ -129,3 +129,8 @@ Give each finding a unique short ID. Use ❌ **Critical** for broken behavior or
 When gaps remain, lead with **🔎 PROJECT REVIEW INCOMPLETE** and follow it with the coverage card. Keep supported findings. Never mark an incomplete or skipped review as passed. If gaps prevented every advisor from running, stop after the coverage card. If the selected advisors have no applicable targets and no gaps remain, explain why in the summary alone. If the target itself is inaccessible, return only **❌ PROJECT REVIEW FAILED** with the cause and recovery step.
 
 <!-- /model-template-partial -->
+
+## Related skills
+
+- To check how Canon’s standards apply across its own materials, use `$tanaab-standards-review`.
+- To review one pull request against its scope and current checks, use `$tanaab-pull-request-review`.

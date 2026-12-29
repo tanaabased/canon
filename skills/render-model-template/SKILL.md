@@ -47,3 +47,7 @@ Check the result in its native format. Compare fixed text, selected sections, ma
 ## Failure handling
 
 Leave the destination untouched if a target is ambiguous, a directive is invalid, a local edit conflicts or validation fails. Identify the specific decision or correction needed.
+
+## Related skills
+
+- To change the template itself or one of its partials, use `$tanaab-template-advisor`.

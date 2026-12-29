@@ -11,145 +11,132 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Build a VitePress site
+# Write VitePress documentation
 
 **STANDARD:** [Documentation](../standards/documentation.md)
 
 ## Why
 
-A page can build successfully and still be impossible to find. Give readers a path from a familiar starting point to a working example, then check that path on the built site.
+A working example helps only if readers can find it. Give them a clear path from a familiar starting point to something they can try.
 
 ## Before you start
 
-Identify the reader's task, the site root passed to VitePress and the package that runs the build. Check the site's source directory, base path, rewrites, languages and navigation. Find a comparable page and inspect the active theme, local overrides, global components, Markdown containers and style tokens.
-
-Reuse the project's package manager and installed tools. For Bun projects, select missing [setup files](#inventory) first. Run only the applicable commands.
+Find the site's build command, VitePress root and Markdown source (`srcDir` if set). Check nearby pages, the active theme and how the site builds navigation. Use the project's package manager and locked dependencies. For a Bun project with a lockfile, run this from the lockfile root if dependencies are missing.
 
 ```sh
-# should install missing system tools from the repository root
-brew bundle install --file=./Brewfile --no-upgrade
-
-# should restore the committed dependencies from the lockfile root
+# should restore the site's dependencies
 bun install --frozen-lockfile --ignore-scripts
-
-# should add VITEPRESS to a new site package
-bun add --dev vitepress@1
-
-# should add MARKDOWN export when the site has no existing exporter
-bun add --dev vitepress-plugin-llms
-
-# should support SCSS when the theme uses it
-bun add --dev sass
 ```
 
 ## Steps
 
-1. Decide what the reader needs to do. Update an existing page when it already owns the task. For a move from repository documentation, [map the existing material](#move-repository-documentation) first.
-2. Choose the route and its entry point together. For a new site, start with an `index.md` in the selected site root and link to the first task from there. Follow the nearest page's front matter, heading structure and examples. Put prerequisites next to the steps that need them.
-3. Use the site's Markdown and [theme components](#page-and-theme) to show the result. For a component reference, [start with a working example](#component-pages).
-4. Add the page to the appropriate sidebar, navigation, collection or index. If no navigation exists, link from the nearest landing page. Update incoming links, assets and anchors affected by the move.
-5. [Build the site and follow the reader's path](#verification). Check both the new page and the pages that lead to it.
+1. Name the reader's task or decision. Check the product, command help and existing pages for the answer. Fix the owning section first. Give a distinct task its own page when readers need to reach it independently.
+2. Choose the route and [entry point](#navigation) together. Resolve paths from the Markdown source. Check the site's locales, base path, excluded files and rewrites.
+3. For a new page, use the [page template](../templates/vitepress-page.md.mtpl.txt) at the selected `.md` path. Choose one [page type](#page-types). Keep working layouts and stable heading links on edits. Update generated pages through their source or generator.
+4. Show the reader what to do and how to tell it worked. Put requirements and warnings before the steps that need them. Apply [presentation](#presentation) where it improves the explanation.
+5. Connect the page to its entry point. Update affected links, fragments and assets, then [follow the route](#verification) in the built site.
 
-### Move repository documentation
+### Page types
 
-Start with a map of existing files and headings, proposed destinations, incoming links and what stays in the repository. Include generated sources and public URLs. Keep a short companion when it already answers the question in one place. A collection of tasks with different entry points or a reference shared across several guides can justify a site.
-
-- Keep the product pitch, first useful task and links to the published documentation in the README. Preserve the README's existing layout unless its main purpose changes.
-- Publish contributor guides from `contributing/` under the site’s Markdown source directory. For a move, update the links in `CONTRIBUTING.md` and `AGENTS.md` at the owning scope. Check guide links on GitHub and in the site build.
-- Move each selected procedure or reference to one maintained source. For generated API pages, change the generator or its inputs. Link to runnable examples where they already live.
-- Keep essential warnings on the page. Link to a [worked example](../standards/documentation.md#examples) for a narrow case with separate setup or more than one short bullet. Check that readers can reach the example from the published site.
-- Reuse existing routes where possible. For renamed paths, update local links and preserve public entry points through supported redirects or short pointers. Check old heading links separately.
-- Keep working repository instructions available until the replacement is reachable for the same readers. Switch public links and retire superseded text only within the agreed migration. A preview should identify unresolved destinations and show the proposed moves.
-
-## Inventory
-
-Use the package that owns the site build unless a different directory is specified. For example, a root package that builds `docs/` owns the setup at the root. Reuse inherited settings. A page edit alone needs no new setup files.
-
-| Destination          | Template                                                       | When needed                                                                 | Ownership |
-| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For site-owned linting. Select Vue only for actual Vue lint targets.        | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required in the package that declares site dependencies and commands.       | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the site owns its Prettier settings.                                   | `starter` |
+| Type      | Choose for                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------- |
+| `regular` | A walkthrough, concept, collection entry or [component page](#component-pages).               |
+| `install` | Supported installation paths, activation and a first successful run.                          |
+| `cli`     | Commands, arguments and examples beyond what installed help already explains.                 |
+| `config`  | Settings, defaults, precedence and working examples.                                          |
+| `api`     | Handwritten API references. Use the structure only to check coverage of generated references. |
 
 ## Rules
 
-### Page and theme
+### Writing
 
-- Prefer VitePress 1 and SCSS for new sites. Extend the existing theme locally. For a new Tanaab site, start with [Tanaab Theme](https://github.com/tanaabased/theme). For other sites, consider [Default Plus](https://github.com/lando/vitepress-theme-default-plus). Preserve an established project theme.
-- Use language tags on fenced code blocks so VitePress can highlight them with Shiki. Reuse the site’s syntax theme in interactive examples.
-- Check generated API descriptions against the [site’s writing style](../standards/documentation.md#style). Use sentence case in published prose and preserve the exact spelling of signatures, identifiers and code.
-- Check the active theme, base theme, local registrations and existing pages for reusable components before adding page-specific code. Keep a one-off demo local only when removing the page would also remove the need for it.
-- Use styled Markdown, semantic HTML and existing accessible components before adding wrappers or CSS. Keep one-off content with the page. Put repeated layouts, branded treatments and shared styles in the theme. Use existing tokens and keep overrides local.
-- Configure plugins and register site-specific components in the site or local theme. When a change affects the defaults or public imports of a theme used by other sites, make it in the theme package and verify it from a consumer. Keep reusable interaction, keyboard behavior and accessibility in the component. Avoid defining widgets in Markdown or forking a theme to change one page.
+- Lead with the result and the first useful example. Match the project's voice and use sentence case in published prose, including generated descriptions. Preserve exact identifiers, signatures and command spelling.
+- Keep one maintained answer. Link to the relevant section when another page owns a detail. Move a narrow example with independent setup into a separate walkthrough.
+- Give headings useful names in the page outline. Skip manual contents lists that repeat it. Keep front matter to the fields the layout, collection or reader needs.
+
+### Presentation
+
+- Start with Markdown. Use language-tagged fences, a warning for a consequential mistake, code groups for equivalent commands and details for optional output.
+- Check the [Markdown and component reference](../references/docs-vitepress-markdown.md) against the active configuration, inherited themes and site registrations. Reuse a supported container or component when it communicates something better.
+- Keep raw HTML, inline styles, style blocks and custom CSS out of rendered page content. HTML in a fenced example is fine. Keep widget implementation in Vue components. Limit page scripts to necessary example imports and bindings.
+- If something is missing, propose a site-local component or style for a local need. Propose a shared theme change when other sites would benefit. Keep the page usable in Markdown while that decision is pending.
+
+### Navigation
+
+- Use a heading for part of the same task, a sidebar item for a separate page and a group when readers need to distinguish related tasks. A small site can start with links from its landing page.
+- Start with one sidebar in reading order. Split it by route when readers working in one area repeatedly have to scan unrelated material. Several related routes can share a sidebar.
+- Reserve the navbar for enduring destinations. Consider Getting Started, Guides, Reference and Contributing when they have content. Promote Installation, CLI or API when they justify a separate entry point. Leave marketing navigation to the site's audience and intended next action.
+- Use the existing collection's metadata and index for growing sets of guides or posts. Link to the collection once. Preserve intentional direct links and avoid adding a page to every menu.
+- Keep contributor guides under `contributing/` in the Markdown source. Link readers to the appropriate index or guide. Leave managed text to its owner.
 
 ### Markdown for agents
 
-Publish `llms.txt` and a Markdown copy of each public documentation page from the same source as the HTML. Reuse any exporter the theme or site already provides. Otherwise, import `llmstxt` from [`vitepress-plugin-llms`](https://github.com/okineadev/vitepress-plugin-llms#usage) and add `llmstxt({ excludeIndexPage: false })` to `vite.plugins` in the VitePress configuration. The plugin skips the home page by default.
-
-Keep essential instructions and code samples readable without running Vue. For example, show the usage snippet alongside an interactive playground.
+Keep essential steps and examples readable without executing Vue. Check the published Markdown for the changed content when available. A missing site exporter is a site setup concern.
 
 ### Component pages
 
-After the title and introduction, put one representative playground under **Usage**. Use the site's existing playground and schema to show both a working interaction and the code that produces it. Link to the source when stable. Without a playground, show a working usage snippet and identify any reusable component the site needs.
+Start **Usage** with a copyable example and expected result. Reuse an existing playground when interaction helps. If the site has none, offer [Component Playground](https://github.com/tanaabased/component-playground) as an optional enhancement. Check the installed version's exports and matching documentation before using an adapter or schema. Keep the working snippet if setup is unavailable or declined.
 
-Follow with props, slots, variables and other supported extension points as applicable. Use `html` for template fragments and `vue` for complete single-file components. Keep API details out of the introduction.
+Document applicable props, slots, events and styling hooks after usage. Match names, defaults and supported values to the actual component. Use `html` for template fragments and `vue` for complete single-file examples.
 
 ## Examples
 
-### Add an installation page
+### Give readers a first result
 
-For a site rooted at `docs/`, put the steps in `docs/guide/install.md`. With the default theme and no route rewrites, add the item to the existing Guide group in `docs/.vitepress/config.mjs`. Preserve the other entries.
+For a site built from `docs/`, link to `./guide/preview.md` from `docs/index.md`. The new page might start like this.
 
-```js
-export default {
-  themeConfig: {
-    sidebar: [{ text: 'Guide', items: [{ text: 'Install', link: '/guide/install' }] }],
-  },
-};
+````md
+# Preview your site
+
+Run this from the package that builds the site.
+
+```sh
+# should serve the local site and print its URL
+bunx --no-install vitepress dev docs
 ```
 
-### Move a CLI reference
+Open the printed URL. Edit a heading in `docs/index.md` and watch the page refresh.
 
-For a site rooted at `docs/`, link to `docs/cli.md#options` from the repository README and to `./cli.md#options` from `docs/index.md`. VitePress builds the latter link for the site. Check the result against the actual base path and clean URL settings.
+::: tip
+Press `Ctrl+C` in the terminal to stop the server.
+:::
+````
 
-| Source                      | Destination                                                         | What stays                                                                       |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `README.md#quickstart`      | Keep in the README                                                  | A working command and a link to the command reference.                           |
-| `docs/cli.md#options`       | Keep the file as a VitePress page at `/cli.html#options` by default | The existing heading and repository links. Add the page to the sidebar.          |
-| `docs/advanced.md#profiles` | `docs/guide/profiles.md`                                            | A pointer for old links once the new page is published. Keep unrelated sections. |
+### Grow a sidebar
+
+When the command reference outgrows the guide sidebar, reuse the existing groups for related routes and give commands their own sidebar. In `themeConfig`, with both arrays already defined, use the following mapping.
+
+```js
+sidebar: {
+  '/guide/': guideGroups,
+  '/install/': guideGroups,
+  '/cli/': commandGroups,
+}
+```
 
 ## Verification
 
-Run the project's lint and production build. Build any package imported by the site first. For a standalone Bun site with these scripts, run the following from its package directory.
+Run the site's lint and production build from the owning package. Build imported packages first when required. For a Bun project with a docs build, use its script.
 
 ```sh
-# should check the site's sources
-bun run lint
-
-# should produce the deployable site
-bun run build
-
-# should serve the production output for navigation checks
-bun run preview
+# should build the documentation and report broken links
+bun run build:docs
 ```
 
-For a new site in `docs/` without project scripts, use the installed VitePress CLI from the package root. Substitute `.` for a root site.
+Serve the production output with the project's preview command. For a site rooted at `docs/` without a preview script, run this from the package root.
 
 ```sh
-# should build the documentation
-bunx --no-install vitepress build docs
-
-# should serve the built site
+# should serve the built documentation
 bunx --no-install vitepress preview docs
 ```
 
-If a package has a separate documentation build, use its script, such as `bun run build:docs`. In pull requests, reuse the existing site check. On Linux, prefer [vitepress-build-check](https://github.com/tanaabased/actions/tree/main/vitepress-build-check) when its preparation and build inputs fit. Keep setup, lint and required check names in the calling workflow.
+- Follow the intended entry point to the changed page. For a deliberate direct link, open it directly. Reload the deep link and check affected links, anchors, assets and examples under the configured base path.
+- Check changed layouts at narrow widths and interactions by keyboard. For a playground, try the controls and compare their defaults, the preview and the copied example with the actual component. Check the affected Markdown export when available.
+- For a navigation audit, trace routes in both directions across the selected area. Report missing destinations and unintended orphans. After requested repairs, repeat affected checks and identify anything you couldn't verify.
 
-- Start at the home page or relevant index. Reach the changed page without typing its URL. Reload the deep link and check links, fragments and assets under the configured base path.
-- Open `llms.txt` under the site’s base path. Follow links to the home page and a page with an interactive example. Check that both return [readable Markdown](#markdown-for-agents) and the example makes sense without Vue. Check all generated files for unpublished content.
-- Check changed layouts on a narrow screen and navigate interactive examples by keyboard. Run the project's Vue tests for changed component behavior.
-- For migrations, follow links from the README and old entry points. Confirm examples still work, including relative paths and downloads. Check published destinations separately from local previews. Report any unavailable checks.
+## Related material
+
+- To move repository docs into a new site, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md#move-repository-documentation).
+- To build and test a component for an example, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
+- To share a new component or container across sites, see [Build a VitePress theme](https://github.com/tanaabased/canon/blob/main/guides/code-vitepress-theme.md).
+- To keep a short reference alongside the README, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md#choose-a-companion-type).

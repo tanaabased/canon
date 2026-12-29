@@ -1,0 +1,32 @@
+// model-template: vitepress-config.mjs.mtpl.txt
+// model-template-partials: []
+// model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+import { defineConfig } from '{% fill @tanaabased/theme/config for Tanaab Theme, @lando/vitepress-theme-default-plus/config for Default Plus or vitepress for the stock theme. For other themes use their verified named helper path or vitepress. %}';
+{% if this documentation site needs vitepress-plugin-llms and has no exporter %}
+import llmstxt from 'vitepress-plugin-llms';
+{% endif %}
+
+export default defineConfig({
+  title: {% fill the site title as a JSON string %},
+{% if the selected helper requires an absolute publication URL, including Tanaab Theme with feeds %}
+  baseUrl: {% fill the full public site URL as a JSON string with a trailing slash %},
+{% endif %}
+{% if deployed under a subpath %}
+  base: {% fill the public path as a JSON string with leading and trailing slashes %},
+{% endif %}
+{% if Markdown lives below the site root %}
+  srcDir: {% fill the source path relative to the site root as a JSON string %},
+{% endif %}
+{% if this is a documentation site using Tanaab Theme %}
+  themeConfig: { navbar: true, siteTitle: {% fill the same title as a JSON string %} },
+{% endif %}
+  vite: {
+{% if the theme needs Vite processing %}
+    ssr: { noExternal: [{% fill the installed theme packages requiring processing as comma-separated JSON strings, e.g. "@tanaabased/theme" for its Vue and SCSS sources %}] },
+{% endif %}
+{% if this documentation site needs vitepress-plugin-llms and has no exporter %}
+    plugins: [llmstxt({ excludeIndexPage: false, excludeBlog: false, excludeTeam: false })],
+{% endif %}
+  },
+});

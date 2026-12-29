@@ -94,5 +94,5 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-render-model-template` to try the source on a copy or produce a destination file.
-- `$tanaab-guide-advisor` when a change to a template also requires updating the guide that uses it.
+- To try the template on a copy or produce a destination file, use `$tanaab-render-model-template`.
+- To update the procedure that uses the template, use `$tanaab-guide-advisor`.

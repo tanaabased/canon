@@ -102,5 +102,5 @@ Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting
 
 ## Related skills
 
-- Use `$tanaab-selective-testing-advisor` to design or migrate a workflow.
-- Use `$tanaab-pull-request-review` to evaluate the resulting coverage and recommend a verdict.
+- To change how the repository discovers test groups, use `$tanaab-selective-testing-advisor`.
+- To evaluate coverage and recommend a verdict after checks settle, use `$tanaab-pull-request-review`.

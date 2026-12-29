@@ -1,0 +1,1 @@
+../../../templates/vitepress-theme-index.js.mtpl.txt

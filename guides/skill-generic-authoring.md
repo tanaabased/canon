@@ -106,4 +106,4 @@ bun ../scripts/validate-skill.js --skill-dir "$target"
 
 ## Related material
 
-- [Skill reader formats](../references/skill-reader-formats.md) lists the file types tested in Codex Cloud.
+- To check which resource formats the Codex Cloud reader can open, see [Skill reader formats](../references/skill-reader-formats.md).

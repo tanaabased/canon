@@ -101,3 +101,9 @@ test -f "$candidate/skills/setup/SKILL.md" && test -f "$candidate/skills/setup/g
 - When discovery changes, use a disposable Codex home and marketplace. Use a fresh app-server `skills/list` and check the expected names with the [native discovery example](https://github.com/tanaabased/codex-tools/tree/main/examples/native). For upgrades, start with a supported older cache. Remove an owned file and add unrelated content. Verify sync restores missing resources, retires obsolete owned paths and preserves unrelated files. Retain cleanup selectors while supported caches need them.
 - Exercise changed bindings with isolated adapters. Use sanitized, independently reviewed captures for real response shapes when needed. Replay them through production parsing without live fallback. Reject spoofed identity and stale targets, preserve concurrent inputs and reconcile uncertain effects without duplicate writes. For hooks, check handler output directly. Prove native delivery separately in a fresh, trusted test session when needed.
 - For `npm` delivery, verify that the dry run uses the tested archive. Report payload checks, discovery, upgrades and live results separately. Leave live caches, trust settings and publication untouched during routine verification.
+
+## Related material
+
+- To write or validate a skill the plugin ships, see [Choose a skill type](https://github.com/tanaabased/canon/blob/main/guides/skill-authoring.md).
+- To run plugin checks on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To explain how to install and use the plugin, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).

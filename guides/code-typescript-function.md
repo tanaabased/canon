@@ -160,3 +160,8 @@ bun run typecheck
 ```
 
 Report any unverified behavior or unavailable check. Keep project-wide tooling changes separate from a function edit.
+
+## Related material
+
+- To test the function’s decisions in isolation, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
+- To change imports, exports or responsibilities across modules, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).

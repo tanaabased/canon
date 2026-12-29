@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, discovery, adoption]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -45,6 +45,8 @@ For an explicit-only skill, set the flag for each supported host. For automatic 
 
 Try a real request for each job the collection promises. Can you tell which skill owns it from the names alone? Check descriptions and handoffs for gaps or competing claims. Shared steps alone are a poor reason to merge skills. Keep separate jobs discoverable and preserve their permissions and results.
 
+Include **Related skills** only when another skill owns a useful follow-up. Lead each bullet with the task and name the public skill that handles it. For example, “To document a Vue component, use `$tanaab-vitepress-docs-advisor`.” Keep required guidance in the workflow. Skip duplicate pointers and skills that simply share a topic.
+
 ### Implementation
 
 Start with instructions and existing tools. Add a script only for a computation or sequence of effects that must be exact.
@@ -68,3 +70,7 @@ For every skill type, use the selected guide's **Rules** and templates to check 
 - For Canon plugin builds, [verify the packaged resources](./skill-packaging.md#verification), including the renderer and entrypoints.
 
 For other publishers or layouts, pass explicit options to the selected guide’s validator command, for example `--org pirog --namespace piro --container codex-plugin`. Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the manual checks and report the skipped command.
+
+## Related material
+
+- To design a reusable starter for files the skill produces, see [Write a model template](https://github.com/tanaabased/canon/blob/main/guides/docs-template-authoring.md).

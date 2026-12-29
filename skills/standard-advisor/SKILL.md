@@ -94,6 +94,6 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-guide-advisor` when a decision needs a separate how-to guide.
-- `$tanaab-standards-review` to check consumer compliance across the applicable standards.
-- `$tanaab-template-advisor` when an adopted decision requires a change to a model template.
+- To explain how to apply a decision in a repeatable procedure, use `$tanaab-guide-advisor`.
+- To check whether Canon’s materials follow the decision, use `$tanaab-standards-review`.
+- To update a starter affected by the decision, use `$tanaab-template-advisor`.

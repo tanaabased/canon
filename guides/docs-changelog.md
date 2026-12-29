@@ -98,3 +98,7 @@ Here are more examples of individual entries.
 Check grouping, order, formatting and links in the selected sections. Confirm that release headings, placeholders and out-of-scope entries are unchanged.
 
 When preparing a first release, check for the initial entry above. For a coverage review, compare each selected release with its own diff, issues or pull requests. Check names and behavior, omissions, duplicates and unsupported claims. A formatting pass alone can’t establish coverage.
+
+## Related material
+
+- To check readiness and draft a release from the reviewed entries, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).

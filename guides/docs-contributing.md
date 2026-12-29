@@ -88,3 +88,8 @@ An example might replace the contributor's active plugin.
 - Follow the shortest documented path from checkout to one observable change. Check command names, paths and expected results against the project. Verify unsafe steps from the owning workflow. Report any step you couldn't try.
 - Follow each link and check the table against the actual guide files. Try a matching path and a neighboring path outside the intended scope. Check that a project without guides has a useful fallback and no empty table.
 - Compare the result with both templates and the original instructions. Check existing anchors, local exceptions and setup warnings. Resolve discrepancies before removing old material. A second pass should leave the document unchanged.
+
+## Related material
+
+- To link to the source setup instructions from the README, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).
+- To direct agents to the same contributor guides, see [Write agent instructions](https://github.com/tanaabased/canon/blob/main/guides/docs-agents-md.md).

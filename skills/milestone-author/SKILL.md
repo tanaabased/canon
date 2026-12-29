@@ -135,4 +135,4 @@ Return one object with all fields required. Use `mode` (`inspect`, `plan` or `wr
 
 ## Related skills
 
-- `$tanaab-task-author` for creating, revising or splitting issues into sub-issues.
+- To revise an existing issue or split it into sub-issues, use `$tanaab-task-author`.

@@ -73,4 +73,5 @@ Confirm the fixture installs the candidate tarball and owns its app and build de
 
 ## Related material
 
-See [Component Playground's consumer examples](https://github.com/tanaabased/component-playground/tree/main/examples) for Vue and VitePress implementations.
+- To set up automated publication of the tested tarball, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To try a library in Vue and VitePress, see [Component Playground's consumer examples](https://github.com/tanaabased/component-playground/tree/main/examples).

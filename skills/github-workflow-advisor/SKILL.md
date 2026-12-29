@@ -158,8 +158,8 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-selective-testing-advisor` for grouping expensive tests and verifying coverage when PR labels select what runs.
-- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
-- `$tanaab-github-action-advisor` for action metadata, implementation and caller test steps.
-- `$tanaab-npm-release-advisor` for tarball contents, registry channels and trusted publishing setup.
-- `$tanaab-release-author` for release readiness, tag selection and draft preparation.
+- To group expensive tests and check which groups PR labels select, use `$tanaab-selective-testing-advisor`.
+- To exercise the installed product with an executable Markdown example, use `$tanaab-leia-advisor`.
+- To change an action’s inputs, implementation or caller tests, use `$tanaab-github-action-advisor`.
+- To configure trusted publishing and verify the `npm` tarball, use `$tanaab-npm-release-advisor`.
+- To check release readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.

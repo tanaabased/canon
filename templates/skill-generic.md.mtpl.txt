@@ -93,5 +93,5 @@ stop and how to recover. Leave presentation to Output when present. %}
 {% if another skill owns a concrete follow-up %}
 ## Related skills
 
-{% fill a list of public catalog names and the specific condition for each handoff %}
+{% fill one bullet per distinct follow-up in the form “To do the task, use `$public-skill-name`.” Name the specific action and its owner. Skip duplicate pointers. Keep required instructions at the point of use. %}
 {% endif %}

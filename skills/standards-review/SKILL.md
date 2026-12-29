@@ -115,7 +115,7 @@ If a standard is missing, unreadable or has a duplicate ID, identify affected ta
 
 ### Collective review
 
-Compare consumers of the same decision and standards governing the same result, including passing checks. Trace a real handoff. Can someone follow both instructions, reach the intended result and change the decision in one authoritative place? Check who owns each responsibility, who assumes another party handles it and where a change could fail to propagate. Test apparent conflicts against exceptions and counterexamples. Cite both sides when standards disagree and leave the policy choice open.
+Compare consumers of the same decision and standards governing the same result, including passing checks. Trace a real handoff. Where a standard delegates a task, check that the reference explains when to follow it and reaches the owner. Can someone follow both instructions, reach the intended result and change the decision in one authoritative place? Check who owns each responsibility, who assumes another party handles it and where a change could fail to propagate. Test apparent conflicts against exceptions and counterexamples. Cite both sides when standards disagree and leave the policy choice open.
 
 ### Reconcile findings
 
@@ -143,5 +143,5 @@ For a clean review, use a brief summary with the checks passed. When no consumer
 
 ## Related skills
 
-- Use `tanaab-standard-advisor` to write, review or normalize the standard itself.
-- Use `$tanaab-project-review` to review project artifacts through available advisors.
+- To review a single standard or make an explicitly approved revision, use `$tanaab-standard-advisor`.
+- To inspect project files with the relevant advisors, use `$tanaab-project-review`.

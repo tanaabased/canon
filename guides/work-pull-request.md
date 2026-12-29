@@ -83,3 +83,8 @@ Preview the Markdown. Leave the starter’s source comment in the template and r
 Trace each claim to the diff or a result that still applies. Correct stale claims and identify missing evidence before sharing.
 
 If you added the optional starter, compare it with the source. Once it’s on the default branch, open the PR form and check the prompts without submitting it.
+
+## Related material
+
+- To preview test labels or apply them separately when authorized, see [Select tests for a pull request](https://github.com/tanaabased/canon/blob/main/guides/ci-pull-request-labeling.md).
+- To review the change and recommend a verdict, see [Review a pull request](https://github.com/tanaabased/canon/blob/main/guides/test-pull-request-review.md).

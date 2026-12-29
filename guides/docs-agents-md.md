@@ -109,3 +109,7 @@ That buries the relevant instructions and sends agents into unrelated components
 - Follow the links from their actual locations. Try a matching task, an excluded or neighboring path and a change with no guide. Check inherited instructions and confirm a second update leaves the same links.
 - Try an internal refactor, a new command and a rare setup. The first should leave accurate docs alone. The second should lead to help and a first example. The third should keep an essential warning inline and point to a walkthrough in the owning component’s `examples/`.
 - Compare the result with the original. Check local commands and boundaries without running unsafe steps. Account for every unique rule, confirm the effective policy and flag unresolved conflicts.
+
+## Related material
+
+- To update the instructions for human contributors, see [Write a contributor document](https://github.com/tanaabased/canon/blob/main/guides/docs-contributing.md).

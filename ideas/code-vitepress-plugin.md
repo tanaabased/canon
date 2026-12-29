@@ -31,7 +31,7 @@ Start with the layout and URL plugins registered by [Default Plus](https://githu
 
 - Record which inputs the extension consumes, what it changes and how it interacts with other extensions. Preserve unrelated pages and consumer options.
 - Try the packaged extension in a separate site with the feature enabled and disabled. Compare development behavior and production output. Check malformed options and repeated registration.
-- Keep [site configuration](../guides/docs-vitepress.md) and [theme exports](../guides/code-vitepress-theme.md) with their existing guides.
+- Keep [site configuration](../guides/docs-vitepress-site.md) and [theme exports](../guides/code-vitepress-theme.md) with their existing guides.
 
 ## Deliverable
 

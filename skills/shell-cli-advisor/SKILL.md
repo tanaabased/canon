@@ -166,6 +166,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
-- `$tanaab-javascript-cli-advisor` for building JavaScript and TypeScript CLI entrypoints, parsers, help, and package artifacts with Bun.
-- `$tanaab-github-workflow-advisor` for designing GitHub Actions triggers, permissions, jobs, validation gates, and reusable workflows.
+- To test the installed wrapper in an executable example, use `$tanaab-leia-advisor`.
+- To build a CLI the wrapper runs with Bun, use `$tanaab-javascript-cli-advisor`.
+- To run the wrapper in a GitHub Actions job, use `$tanaab-github-workflow-advisor`.

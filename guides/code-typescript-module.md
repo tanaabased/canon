@@ -181,3 +181,8 @@ bun run typecheck
 ```
 
 If the change affects what ships, build the artifact and check the supported import from an isolated consumer under the promised runtime. Verify declarations for typed consumers. Report any unverified formats or unavailable checks. A source test alone cannot establish that a package ships the right exports.
+
+## Related material
+
+- To change the behavior of a single function, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
+- To test collaboration across the module boundary, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).

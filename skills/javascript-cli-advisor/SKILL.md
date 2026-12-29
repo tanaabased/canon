@@ -166,10 +166,10 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-leia-advisor` for executable Markdown scenarios that exercise the installed product.
-- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
-- `$tanaab-typescript-unit-test-advisor` for isolated helper tests.
-- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-shell-cli-advisor` for shell commands, wrappers, argument handling, streams and shell safety.
-- `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
-- `$tanaab-github-workflow-advisor` for workflow structure and repository synchronization.
+- To test the installed command in an executable example, use `$tanaab-leia-advisor`.
+- To extract a standalone parser or handler, use `$tanaab-typescript-function-advisor`.
+- To test an option or argument parser in isolation, use `$tanaab-typescript-unit-test-advisor`.
+- To separate command registration from shared logic, use `$tanaab-typescript-module-advisor`.
+- To write a shell wrapper that forwards arguments and exit status, use `$tanaab-shell-cli-advisor`.
+- To check the packaged executable and configure `npm` publishing, use `$tanaab-npm-release-advisor`.
+- To run CLI checks or synchronize the repository on release, use `$tanaab-github-workflow-advisor`.

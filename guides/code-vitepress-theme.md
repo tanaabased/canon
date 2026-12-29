@@ -21,7 +21,19 @@ A theme lets several sites share a layout, components and visual defaults. Its o
 
 ## Before you start
 
-Identify the sites that will use the theme, their VitePress and Vue versions, and which defaults each site can override. For a change that belongs to one site, start in its local `.vitepress/theme/` directory. Extract a package when other sites need the same behavior or the theme has its own release cycle.
+Identify the sites that will use the theme, their VitePress and Vue versions, and which defaults each site can override. Keep a single site's navigation, plugin setup and local overrides in the site. Extract a theme package when other sites need the same behavior or the theme has its own release cycle.
+
+### Choose a base
+
+Keep an established base unless a requirement calls for a change. Check the installed version's public exports, inherited layout, configuration helper, registrations and styles before adding your own.
+
+| Starting point                                                                 | When to use it                                                                                 |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| [Tanaab Theme](https://github.com/tanaabased/theme)                            | The default for a new Tanaab subtheme. Inherit its components and branding.                    |
+| [Default Plus](https://github.com/lando/vitepress-theme-default-plus)          | Developing Tanaab Theme itself or a theme that needs the extensions with its own branding.     |
+| [VitePress default theme](https://vitepress.dev/guide/extending-default-theme) | A theme with a specific need to avoid the additional dependencies or behavior of either layer. |
+
+### Prepare the package
 
 Reuse the project's tools and lockfile. For Bun projects, select missing [setup files](#inventory) and run only the applicable commands.
 
@@ -65,6 +77,7 @@ Destinations are relative to the selected theme package unless marked as reposit
 
 - Preserve the base theme's initialization exactly once. Use `extends` or explicitly call the base hook before local registration. Await asynchronous work. Keep browser-only operations out of server rendering.
 - Keep the configuration import usable without loading browser styles or Vue files. Preserve explicit overrides, including `false` and empty lists. Test the intended order for merged settings such as `head`.
+- Give authors a Markdown example for each new container or global component. Describe when it helps, what the site must enable and which defaults it inherits. Check the name against inherited registrations. Keep presentation in the theme so pages can use the feature without raw HTML or CSS.
 - Scope shared styles and expose documented tokens. Keep the base theme usable without optional branded styles when a separate base entrypoint promises that behavior.
 - Declare runtime dependencies where consumers resolve them. Document compatible host versions and any required style processor. Check that every exported path and its transitive assets ship with the package.
 
@@ -75,31 +88,31 @@ Destinations are relative to the selected theme package unless marked as reposit
 In a theme package's `index.js`, add a component without replacing the base layout. Include `Notice.vue` and `theme.scss` in the package alongside this file.
 
 ```js
-import DefaultTheme from 'vitepress/theme';
+import TanaabTheme from '@tanaabased/theme';
 import Notice from './Notice.vue';
 import './theme.scss';
 
 export default {
-  extends: DefaultTheme,
+  extends: TanaabTheme,
   enhanceApp({ app }) {
     app.component('TeamNotice', Notice);
   },
 };
 ```
 
-For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. The package ships Vue and SCSS source, so install `sass` in the consuming site and include the package in its `.vitepress/config.mjs` for server rendering.
+Declare `@tanaabased/theme` as a dependency. For a package named `theme-probe`, re-export its default from the consumer's `.vitepress/theme/index.js`. Use `<TeamNotice>Pack test</TeamNotice>` in Markdown. The package ships Vue and SCSS source, so install `sass` in the consuming site and include the package in its `.vitepress/config.mjs` for server rendering.
 
 ```js
 export default {
-  vite: { ssr: { noExternal: ['theme-probe'] } },
+  vite: { ssr: { noExternal: ['theme-probe', '@tanaabased/theme'] } },
 };
 ```
 
-Check that the default navigation still works and the component renders with the theme's styles. If every site needs the same setting, include it in the theme's configuration helper.
+Use the inherited configuration helper when the site needs its Markdown extensions. Check an inherited `TMSBox`, the new `TeamNotice` and an enabled navigation link in the built site. If every site needs the same setting, include it in the theme's configuration helper.
 
 ### Consume Tanaab Theme
 
-[Tanaab Theme](https://github.com/tanaabased/theme) exposes its configuration separately from its layout and components. With the `0.5.0` package and VitePress `1.6.3`, use the following files in a separate test site.
+Test the base theme independently if the subtheme fails. Tanaab Theme exposes its configuration separately from its layout and components. With the `0.5.0` package and VitePress `1.6.3`, use the following files in a separate test site.
 
 In `.vitepress/theme/index.js`, load the installed theme.
 
@@ -146,3 +159,10 @@ npm install --prefix "${SITE:?set the consumer directory}" --ignore-scripts --no
 - Confirm the consumer resolves the installed package without aliases into the checkout. Exercise each promised public import. Check the final build status, including feed and other post-build tasks.
 - Inspect the generated HTML and CSS. For the Tanaab example, expect a `.tms-box` containing “Theme probe”, the site's title and feed URLs under the configured origin. An unresolved component tag or missing styles is a failure even if the build succeeds.
 - Preview the built site. Check navigation, layout slots, keyboard interaction and browser console errors after a reload and a client-side route change. Verify inherited behavior and one consumer override. Record any checks you could not run.
+
+## Related material
+
+- To build and test a Vue component for the theme, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
+- To use the theme in a site or override it locally, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md#themes).
+- To write pages that use the theme’s components and containers, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md#presentation).
+- To publish the theme package through a release workflow, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).

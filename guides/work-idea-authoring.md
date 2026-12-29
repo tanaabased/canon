@@ -118,3 +118,7 @@ git log -F --grep='ideas/example.md'
 ```
 
 If the reason is missing, record it in the associated PR and include it in the final commit message when squashing.
+
+## Related material
+
+- To plan a milestone when a proposal spans several issues, see [Plan and create a GitHub milestone](https://github.com/tanaabased/canon/blob/main/guides/work-milestone-authoring.md).

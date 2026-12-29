@@ -59,3 +59,8 @@ Open the PR, its full diff, checks and workflows. Note the base and head commits
 Read back the labels. Match the PR, revision, workflow and actual jobs to the expected groups and platforms. Check existing runs for an unchanged selection. A marker can survive a push, and a green discovery job can select zero tests. Neither establishes coverage.
 
 For a verified skip, report the revision and rationale alongside the checks that still apply. Don’t wait for a marker or run that shouldn’t exist. For a missing or unexpected run, investigate the trigger and coverage before relying on it. Don’t toggle the marker to retry.
+
+## Related material
+
+- To change how the repository discovers test groups, see [Adopt selective testing](https://github.com/tanaabased/canon/blob/main/guides/ci-selective-testing.md).
+- To evaluate coverage and recommend a verdict after checks settle, see [Review a pull request](https://github.com/tanaabased/canon/blob/main/guides/test-pull-request-review.md).

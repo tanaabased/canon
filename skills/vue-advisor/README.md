@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Give people a Vue component they can try before they copy it. Keep the live preview, usage code and behavior tests in sync.
+  Build accessible Vue components and test the interactions people rely on.
 </p>
 
 <p align="center">
@@ -26,10 +26,9 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Follow one disclosure panel from its first click to the code a reader copies.
+Build a disclosure panel that works with a mouse or keyboard.
 
 - [Build the component](./guides/vue.md#component) with an accessible button and a toggle event.
-- [Document it with Component Playground](./guides/vue.md#component-playground) so readers can edit the label and slot content.
 - [Test the interaction](./guides/vue.md#behavior-test) through its public interface.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
@@ -38,7 +37,7 @@ Follow one disclosure panel from its first click to the code a reader copies.
 
 | Mode        | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `write`     | Create or update a Vue component, its example or its tests.        |
+| `write`     | Create or update a Vue component or its tests.                     |
 | `review`    | Report defects and gaps without editing the repository.            |
 | `normalize` | Correct confirmed problems in the selected files and recheck them. |
 
@@ -50,13 +49,13 @@ Use `preview` with `write` or `normalize` to see proposed changes. Review leaves
 
 ```text
 # build a component
-Use $tanaab-vue-advisor to build a disclosure panel with a keyboard-accessible button, a Component Playground example and a behavior test.
+Use $tanaab-vue-advisor to build a disclosure panel with a keyboard-accessible button and a behavior test.
 
-# review an existing playground
-Use $tanaab-vue-advisor to compare the Notice component with its playground controls, copied markup and tests.
+# review a component
+Use $tanaab-vue-advisor to check that the Notice component emits the close event its callers expect.
 
 # preview a repair
-Use $tanaab-vue-advisor to preview normalizing the disclosure panel example after the label prop changed.
+Use $tanaab-vue-advisor to preview fixing duplicate panel IDs when two disclosure panels appear together.
 
 # refresh the contributor guide
 Use $tanaab-vue-advisor to refresh docs/contributing/vue.md and flag conflicts.
@@ -70,10 +69,10 @@ When you ask the installed advisor to write a file, it can offer to add the guid
 
 The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
 
-| File                                         | Purpose                              | Management                |
-| -------------------------------------------- | ------------------------------------ | ------------------------- |
-| `docs/contributing/vue.md`                   | Build a Vue component.               | Canon-managed             |
-| [Setup inventory](./guides/vue.md#inventory) | Set up the component, tests or docs. | Repository-owned starters |
+| File                                         | Purpose                         | Management                |
+| -------------------------------------------- | ------------------------------- | ------------------------- |
+| `docs/contributing/vue.md`                   | Build a Vue component.          | Canon-managed             |
+| [Setup inventory](./guides/vue.md#inventory) | Set up the component and tests. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.
 
@@ -93,7 +92,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 ### Limitations
 
-Source access supports inspection and drafts. Trying the example requires a running docs site or Vue app. Adding or refreshing a contributor guide requires an installed copy.
+Source access supports inspection and drafts. Trying the example requires a Vue app. Adding or refreshing a contributor guide requires an installed copy.
 
 <!-- /model-template-partial -->
 

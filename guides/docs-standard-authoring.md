@@ -78,3 +78,9 @@ Try the standard on two independent consumers and one exception or unrelated tar
 Check the ID against the catalog. Try each extra tag as a filter. Count a guide and its advisor once. Drop unused topics, combine synonyms and look for a broader term when only one or two tasks match. Keep a small group when it answers a distinct question. Update dependent tags and filter examples together.
 
 Verify links and local definitions in affected skill bundles. Run `$tanaab-standards-review` to check consumers against their governing standards and all applicable global standards.
+
+## Related material
+
+- To explain how to apply a decision in a repeatable procedure, see [Write a Canon guide](https://github.com/tanaabased/canon/blob/main/guides/docs-guide-authoring.md).
+- To update a starter affected by the decision, see [Write a model template](https://github.com/tanaabased/canon/blob/main/guides/docs-template-authoring.md).
+- To check whether a proposed tool change justifies switching, see [Recommend a tool change](https://github.com/tanaabased/canon/blob/main/guides/code-tool-updates.md).

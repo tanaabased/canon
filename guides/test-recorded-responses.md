@@ -52,3 +52,8 @@ For a paginated review CLI, an observed fixture could retain sanitized JSON text
 ## Verification
 
 Run the affected test offline with the accepted fixture. Confirm it exercises the production boundary and checks an independently expected result. In a disposable copy, remove the fixture or change the expected request. Replay must fail without contacting the provider or updating the approved files. Verify that the saved data and provenance contain no secrets or private values.
+
+## Related material
+
+- To exercise the fixture through collaborating modules, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).
+- To use a fixture in a model-backed scenario, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md#model-backed-scenarios).

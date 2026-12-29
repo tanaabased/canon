@@ -61,3 +61,7 @@ For **Reliable offline sync**, include the two bugs that lose queued changes on 
 - For a plan, check for gaps in scope and confirm each blocker points from the waiting issue to its prerequisite.
 - Before closing, recheck the milestone and its issues. If membership or issue states changed since approval, review the changes first. Confirm the milestone shows **Closed** afterward.
 - After saving, reopen the milestone and check the changed fields. For membership or dependency changes, check the affected issues and both sides of each changed relationship. Record anything you couldn't verify separately from what's still missing.
+
+## Related material
+
+- To break a large milestone issue into smaller deliverables, see [Split an issue into sub-issues](https://github.com/tanaabased/canon/blob/main/guides/work-task-decomposition.md).

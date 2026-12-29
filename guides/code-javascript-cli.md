@@ -149,3 +149,12 @@ For a project with a `leia` script, substitute the changed scenario’s path and
 # should check the selected scenario against the prepared executable
 bun run leia examples/command/README.md
 ```
+
+## Related material
+
+- To extract a standalone parser or handler, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
+- To test an option or argument parser in isolation, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
+- To separate command registration from shared logic, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).
+- To write a shell wrapper that forwards arguments and exit status, see [Build a shell CLI](https://github.com/tanaabased/canon/blob/main/guides/code-shell-cli.md).
+- To check the packaged executable and configure `npm` publishing, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To run CLI checks or synchronize the repository on release, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).

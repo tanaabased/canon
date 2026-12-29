@@ -112,3 +112,10 @@ gh release edit v1.4.3 --repo "$repo" --draft=false --latest=false
 - **Publication.** Immediately before publishing, check that the draft, target commit, intended status and checks still match the reviewed result. After publication, compare the release workflow’s source SHA with the reviewed commit. Verify the release node’s `isDraft`, `isPrerelease` and `isLatest` through GitHub GraphQL.
 - **Delivery.** Report each [destination’s result](../standards/releases.md#delivery) separately. For `publish-repo`, verify the release branch and version tag received the prepared commit based on the reviewed SHA. Check the stamped files, published versions and channel tags. Distinguish publication from installation and activation.
 - **Recovery.** Check what already landed before recommending a retry. Use the original commit for missing work. If only a tag update failed, repair just that tag with approval. Never overwrite a newer promotion or republish an existing version.
+
+## Related material
+
+- To change release triggers, jobs or permissions, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To configure `npm` packaging, trusted publishing and channels, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To prepare a plugin for ClawHub distribution, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).
+- To configure rolling tags for a published action, see [Build a GitHub Action](https://github.com/tanaabased/canon/blob/main/guides/code-github-action.md).

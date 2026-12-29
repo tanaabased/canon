@@ -41,3 +41,8 @@ If #12 already waits for #9 and #9 waits for #18, adding that same link would le
 ## Verification
 
 Reopen both issues. The waiting issue must list the prerequisite under **Blocked by** and the prerequisite must list the waiting issue under **Blocking**. After an interrupted change, read both sides again before resuming. Report any unverified link separately.
+
+## Related material
+
+- To divide an issue whose parts can proceed independently, see [Split an issue into sub-issues](https://github.com/tanaabased/canon/blob/main/guides/work-task-decomposition.md).
+- To plan a shared delivery across dependent issues, see [Plan and create a GitHub milestone](https://github.com/tanaabased/canon/blob/main/guides/work-milestone-authoring.md).

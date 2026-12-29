@@ -289,12 +289,18 @@ Expect the package name, version and number of skills.
 
 ## Related material
 
-These examples illustrate individual decisions. Some use earlier layouts and filenames.
+- To move development setup and test instructions into `CONTRIBUTING.md`, see [Write a contributor document](https://github.com/tanaabased/canon/blob/main/guides/docs-contributing.md).
+- To migrate a growing set of companion documents to a site, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md).
+- To write pages and organize navigation on an existing site, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md).
+- To change the action behind a documented input, see [Build a GitHub Action](https://github.com/tanaabased/canon/blob/main/guides/code-github-action.md).
+- To record a user-visible change in the changelog, see [Write a changelog entry](https://github.com/tanaabased/canon/blob/main/guides/docs-changelog.md).
 
-- [Merge](https://github.com/tanaabased/merge/blob/main/README.md) shows a small library example and links to its [API reference](https://github.com/tanaabased/merge/blob/main/API.md).
-- [Actions](https://github.com/tanaabased/actions/blob/main/README.md) helps readers select an action. [Publish Repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md) shows the workflow and contract for one entry.
-- [OpenClaw DevGuard](https://github.com/tanaabased/openclaw-devguard/blob/main/README.md) explains the plugin’s host requirements and installation.
-- [TEMENOS](https://github.com/tanaabased/temenos/blob/main/README.md) introduces an agent and its responsibilities.
-- [Agent System Git](https://github.com/tanaabased/openclaw-agent-system/blob/main/tools/git/README.md) covers one tool’s requirements, settings and invocation.
-- [Component Playground](https://github.com/tanaabased/component-playground/blob/main/README.md) links readers to a live example.
-- [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/README.md) separates its [CLI](https://github.com/tanaabased/codex-tools/blob/main/CLI.md), [configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md) and [advanced usage](https://github.com/tanaabased/codex-tools/blob/main/ADVANCED.md) from first use.
+The project examples below illustrate individual decisions. Some use earlier layouts and filenames.
+
+- To link a small library example to a separate API reference, compare [Merge](https://github.com/tanaabased/merge/blob/main/README.md) with its [API reference](https://github.com/tanaabased/merge/blob/main/API.md).
+- To connect a catalog to an individual action’s contract, compare [Actions](https://github.com/tanaabased/actions/blob/main/README.md) with [Publish Repo](https://github.com/tanaabased/actions/blob/main/publish-repo/README.md).
+- To explain plugin host requirements and installation, see [OpenClaw DevGuard](https://github.com/tanaabased/openclaw-devguard/blob/main/README.md).
+- To introduce an agent and its responsibilities, see [TEMENOS](https://github.com/tanaabased/temenos/blob/main/README.md).
+- To show how to configure and invoke one tool, see [Agent System Git](https://github.com/tanaabased/openclaw-agent-system/blob/main/tools/git/README.md).
+- To lead readers to a live example, see [Component Playground](https://github.com/tanaabased/component-playground/blob/main/README.md).
+- To separate first use from detailed instructions, compare [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/README.md) with its [CLI](https://github.com/tanaabased/codex-tools/blob/main/CLI.md), [configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md) and [advanced usage](https://github.com/tanaabased/codex-tools/blob/main/ADVANCED.md) guides.

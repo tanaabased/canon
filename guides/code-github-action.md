@@ -259,3 +259,12 @@ git status --short -- measure-title/dist/
 ```
 
 - Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. For public actions, verify the intended `stable` and `edge` tags and check that other majors stayed put. Report any mismatch to the release owner.
+
+## Related material
+
+- To choose triggers, permissions and jobs for a workflow that calls the action, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To check readiness and select a release tag for the action, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To extract a helper from a JavaScript action, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
+- To test the helper in isolation, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
+- To separate the action entrypoint from reusable modules, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).
+- To document an action’s inputs and outputs or organize an action catalog, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).

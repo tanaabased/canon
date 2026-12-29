@@ -42,3 +42,8 @@ A difficult bug needs investigation and a regression test for one fix. Keep it i
 ## Verification
 
 Reopen the parent and each child. Confirm membership in both directions, one level of work, coverage of every completion condition, preserved constraints and the [dependency checks](./work-issue-dependencies.md#verification). If a write was interrupted, reconcile saved issues and links before resuming. Leave verified work in place.
+
+## Related material
+
+- To plan a milestone across independently useful issues, see [Plan and create a GitHub milestone](https://github.com/tanaabased/canon/blob/main/guides/work-milestone-authoring.md).
+- To inspect issue definitions or align supported fields and labels, see [Set up a GitHub project repository](https://github.com/tanaabased/canon/blob/main/guides/work-project-authoring.md).

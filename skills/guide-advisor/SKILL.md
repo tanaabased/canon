@@ -62,6 +62,8 @@ When running a guide’s command from the target project, resolve the script pat
 
 Start with the requested source guides or scan `guides/*.md` in the target project. Follow skill symlinks back to the source and review each guide once. Flag missing guides named in the request or referenced by an advisor. Skip generated copies, adopted contributor guides and archived material.
 
+Check that **Related material** explains what each link helps readers do. Follow the links and flag missing destinations, repeated pointers or required steps hidden in optional reading.
+
 ## Review
 
 <!-- model-template-partial: skill-review-procedure.md.mtpl.txt -->
@@ -96,4 +98,5 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-template-advisor` when the guide needs a new or revised model template.
+- To create or revise a template the guide uses, use `$tanaab-template-advisor`.
+- To turn a finished guide into an advisor, use `$tanaab-skill-advisor`.

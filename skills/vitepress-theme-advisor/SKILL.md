@@ -71,7 +71,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Find theme packages from `package.json` exports, public imports in consuming sites and documented theme entrypoints. Follow re-exports, base themes, `Layout`, `extends`, `enhanceApp`, config helpers and style imports. Include missing or unexported paths promised to callers. A site importing a theme from `.vitepress/theme/index.*` alone is a consumer.
 
-Review the package's layouts, registration, shared styles, configuration, public assets and checks. Compare demo imports with consumer imports. Check the package file list, existing archives, build results and rendered pages as evidence. Distinguish a source demo from a verified installed package. If only source evidence exists, report the consumer check as unverified.
+Review the package's layouts, registration, shared styles, configuration, public assets and checks. Check for collisions with inherited registrations, missing usage examples and extensions that require undocumented site changes. Compare demo imports with consumer imports. Check the package file list, existing archives, build results and rendered pages as evidence. Distinguish a source demo from a verified installed package. If only source evidence exists, report the consumer check as unverified.
 
 Skip dependencies and generated copies as edit targets. Keep site content, local overrides, component internals and independent plugins outside theme repairs. Use disposable consumer fixtures for authorized checks. Never publish, change live installations or edit downstream sites as a side effect.
 
@@ -164,6 +164,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-vitepress-docs-advisor` for site setup, page content, navigation and local theme wiring.
-- `$tanaab-vue-advisor` for component APIs, interactions and behavior tests.
-- `$tanaab-npm-release-advisor` for release workflows, trusted publishing and distribution tags.
+- To build and test a Vue component for the theme, use `$tanaab-vue-advisor`.
+- To use the theme in a site or override it locally, use `$tanaab-vitepress-site-advisor`.
+- To write pages that use the theme’s components and containers, use `$tanaab-vitepress-docs-advisor`.
+- To publish the theme package through a release workflow, use `$tanaab-npm-release-advisor`.

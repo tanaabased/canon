@@ -92,4 +92,4 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-contributing-advisor` for separately requested changes to the human-facing `CONTRIBUTING.md`.
+- To update the instructions for human contributors, use `$tanaab-contributing-advisor`.

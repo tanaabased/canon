@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, portability]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -42,6 +42,8 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 - When [a script is necessary](../standards/skills.md#design), keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests.
 
 ### Link externalization
+
+For optional follow-ups in **Related material**, link to the guide on GitHub instead of bundling it and its dependencies. Keep every required resource local.
 
 Use `canon.externalize` to pin relative Markdown links to the Canon release tag or commit. Paths start at the skill root and match tracked inputs. Leave undeclared files local.
 
@@ -99,4 +101,4 @@ version: '0.20.0'
 
 ## Related material
 
-- [Codex Tools build configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs) covers copy patterns, entrypoints and rendering.
+- To configure copy patterns, entrypoints or rendering, see [Codex Tools build configuration](https://github.com/tanaabased/codex-tools/blob/main/CONFIG.md#buildconfigjs).

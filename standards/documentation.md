@@ -66,11 +66,11 @@ Write for people by default. Use these common cases as a starting point and adap
 <!-- canon-section: rules -->
 
 - **Start with the README.** Make the root `README.md` the entry point. Keep the first useful example there and link to more detailed instructions.
-- **Grow as needed.** Move a standalone procedure or reference into a [companion document](../guides/docs-readme.md#choose-a-companion-type) in `docs/`. Use a [VitePress site](../guides/docs-vitepress.md#move-repository-documentation) when readers need several starting points or shared navigation. Preserve links when moving content.
+- **Grow as needed.** Move a standalone procedure or reference into a [companion document](../guides/docs-readme.md#choose-a-companion-type) in `docs/`. Use a [VitePress site](../guides/docs-vitepress-site.md#move-repository-documentation) when readers need several starting points or shared navigation. Preserve links when moving content.
 - **Keep instructions close.** Independently usable components can follow the same progression in their own directories. Keep their docs [reachable from the root README](./projects.md#organize-by-capability). Use `AGENTS.md` to point agents to the applicable guides, references and examples.
 - **Keep contributor guides together.** Use `contributing/` under the project or component’s documentation source directory. Default to `docs/contributing/`. For VitePress, follow the site’s Markdown source directory. Link the same guides from `CONTRIBUTING.md` and `AGENTS.md`.
 - **Prefer Markdown.** Use [GitHub Flavored Markdown](https://github.github.com/gfm/) for repository docs and [Markdown with Vue](https://vitepress.dev/guide/using-vue) for interactive documentation pages.
-- **Publish from one source.** Generate readable Markdown for agents from the same pages people read on a documentation site. Link to those pages from [`llms.txt`](../guides/docs-vitepress.md#markdown-for-agents).
+- **Publish from one source.** Generate readable Markdown for agents from the same pages people read on a documentation site. Link to those pages from [`llms.txt`](../guides/docs-vitepress-site.md#markdown-for-agents).
 
 ## Examples
 

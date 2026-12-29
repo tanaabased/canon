@@ -125,5 +125,5 @@ Return an object with required keys `mode` (one of the mode names), `preview` (b
 
 ## Related skills
 
-- `$tanaab-task-author` to create issues, set issue values or set up issue forms.
-- `$tanaab-milestone-author` to plan, assign or track issues in a milestone.
+- To set up issue forms or create and assess an issue, use `$tanaab-task-author`.
+- To group related issues under a shared objective, use `$tanaab-milestone-author`.

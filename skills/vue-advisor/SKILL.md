@@ -1,6 +1,6 @@
 ---
 name: tanaab-vue-advisor
-description: Write, review or normalize Vue 3 components, accessible interactions, tests with Vitest and Vue Test Utils, and docs with @tanaab/component-playground.
+description: Write, review or normalize Vue 3 components, accessible interactions and behavior tests with Vitest and Vue Test Utils.
 license: MIT
 metadata:
   type: advisor
@@ -61,7 +61,7 @@ The bundled guide is [Build a Vue component](./guides/vue.md).
 
 Check the selected guide’s prerequisites and the **Inventory** rows that apply to the requested target. Follow [Seed materials](#seed-materials) for setup and [Update materials](#update-materials) for requested changes. Keep preview and review read-only.
 
-Use the owning package for setup. Keep playground dependencies in the docs project. Report missing prerequisites and continue independent checks.
+Use the owning package for setup. Report missing prerequisites and continue independent checks.
 
 ### Execute the requested mode
 
@@ -69,11 +69,11 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find Vue components in `*.vue` files and components implemented with render functions or JSX in the selected scope. Trace imports and registrations to identify the public component and its callers. Include its rendering and interaction tests, component documentation, playground examples and schemas. Follow aliases and shared schemas even when filenames differ.
+Find Vue components in `*.vue` files and components implemented with render functions or JSX in the selected scope. Trace imports and registrations to identify the public component and its callers. Include rendering and interaction tests even when filenames differ.
 
-Compare the component's public interface and defaults with its callers, tests, editable controls, preview and generated usage. Look for missing examples or tests when consumers need them. Distinguish a source comparison from an interaction you actually ran.
+Compare the public interface and defaults with callers and tests. Check for missing coverage of visible behavior and emitted events. Distinguish a source comparison from an interaction you actually ran.
 
-Use callers, package exports, theme registration and navigation as context. Keep site layout, library publishing, unrelated helpers, dependencies and generated output outside component repairs.
+Use package exports and theme registration as context. Keep documentation pages, site layout, library publishing, unrelated helpers, dependencies and generated output outside component repairs.
 
 ## Review
 
@@ -164,10 +164,8 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-typescript-function-advisor` for standalone JavaScript or TypeScript helpers.
-- `$tanaab-typescript-unit-test-advisor` for isolated helper tests. Keep rendered interactions in the Vue suite.
-- `$tanaab-typescript-module-advisor` for shared module interfaces and dependency direction.
-- `$tanaab-vitepress-docs-advisor` for VitePress pages, navigation and local site wiring.
-- `$tanaab-vitepress-theme-advisor` for theme layouts, component registration and public style exports.
-- `$tanaab-npm-release-advisor` for npm tarballs, distribution tags and trusted publishing.
-- `$tanaab-github-workflow-advisor` for workflow structure and repository synchronization.
+- To document a component on a VitePress site, use `$tanaab-vitepress-docs-advisor`.
+- To register a component for one site, use `$tanaab-vitepress-site-advisor`.
+- To share a component across sites through a theme, use `$tanaab-vitepress-theme-advisor`.
+- To extract a standalone helper from a component, use `$tanaab-typescript-function-advisor`.
+- To test an extracted helper in isolation, use `$tanaab-typescript-unit-test-advisor`.

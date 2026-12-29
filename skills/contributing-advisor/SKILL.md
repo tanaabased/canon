@@ -90,4 +90,5 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 
 ## Related skills
 
-- `$tanaab-readme-advisor` for a separate request to update the README’s source installation link.
+- To link to the source setup instructions from the README, use `$tanaab-readme-advisor`.
+- To direct agents to the same contributor guides, use `$tanaab-agents-md-advisor`.

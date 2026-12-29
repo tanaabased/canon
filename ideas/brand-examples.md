@@ -43,7 +43,7 @@ Compare two interfaces that share a theme. Try [WCAG 2.2](https://www.w3.org/TR/
 
 - Check contrast, semantic colors, text and target sizes, focus styles and reduced motion against the [theme guide](../guides/code-vitepress-theme.md). Keep constraints on specific tokens with the theme.
 - Check names, labels, keyboard behavior, focus order and ARIA state in [Vue components](../guides/code-vue-component.md). Use [ARIA in HTML](https://www.w3.org/TR/aria-in-html/) and the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) for examples.
-- Check that [VitePress pages](../guides/docs-vitepress.md) use semantic HTML and reuse accessible components.
+- Check that [VitePress pages](../guides/docs-vitepress.md) use native Markdown and accessible theme components.
 
 Consider a dedicated advisor only if reviews repeatedly miss the same issue across these boundaries or several projects duplicate the same accessibility checks in `AGENTS.md`.
 

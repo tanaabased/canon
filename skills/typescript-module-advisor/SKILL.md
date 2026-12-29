@@ -166,5 +166,5 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-typescript-function-advisor` for behavior inside one function.
-- `$tanaab-typescript-component-test-advisor` for tests that exercise the handoff between collaborators.
+- To change the behavior of a single function, use `$tanaab-typescript-function-advisor`.
+- To test collaboration across the module boundary, use `$tanaab-typescript-component-test-advisor`.

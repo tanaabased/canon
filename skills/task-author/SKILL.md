@@ -222,5 +222,5 @@ Return one JSON object without a fence or surrounding prose. Include every field
 
 ## Related skills
 
-- `$tanaab-milestone-author` to plan a milestone across related issues.
-- `$tanaab-project-author` to inspect issue definitions or align supported fields and labels.
+- To plan a milestone across independently useful issues, use `$tanaab-milestone-author`.
+- To inspect issue definitions or align supported fields and labels, use `$tanaab-project-author`.

@@ -143,3 +143,8 @@ For a project with a `leia` script, substitute the changed scenario’s path and
 # should check the selected scenario against the prepared executable
 bun run leia examples/command/README.md
 ```
+
+## Related material
+
+- To build a CLI the wrapper runs with Bun, see [Build a JavaScript or TypeScript CLI](https://github.com/tanaabased/canon/blob/main/guides/code-javascript-cli.md).
+- To run the wrapper in a GitHub Actions job, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).

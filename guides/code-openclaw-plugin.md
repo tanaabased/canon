@@ -240,3 +240,10 @@ test -f ./dist/index.js
 - Check each extracted candidate outside the checkout. Resolve installed entries and imports with consumer dependencies. Compare registered capabilities with the manifest. Confirm the package excludes credentials and private state.
 - For release changes, check both registry jobs and their dry runs. Each must test its own archive. Flag any missing destination unless the project documents an exception.
 - When only the host can prove the behavior, use a separately authorized, isolated [OpenClaw setup](https://github.com/tanaabased/actions/tree/main/setup-openclaw) and [Leia scenario](https://github.com/tanaabased/actions/tree/main/run-leia). Test the installed package and assert the user-visible result. Keep Gateway startup, model calls, live recording, permission changes and publication out of routine checks. Report linked-source, package, registry and installed results separately.
+
+## Related material
+
+- To write or validate a skill the plugin ships, see [Choose a skill type](https://github.com/tanaabased/canon/blob/main/guides/skill-authoring.md).
+- To run plugin checks on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To explain how to install and configure the plugin, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).
+- To separate plugin registration from shared modules, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).

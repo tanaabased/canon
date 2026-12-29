@@ -164,6 +164,8 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-github-action-advisor` when the action implementation or metadata needs a change.
-- `$tanaab-vitepress-docs-advisor` for site pages, navigation and configuration.
-- `$tanaab-changelog-advisor` for changes to release history.
+- To move development setup and test instructions into `CONTRIBUTING.md`, use `$tanaab-contributing-advisor`.
+- To change the action implementation or metadata behind a documented input, use `$tanaab-github-action-advisor`.
+- To migrate a growing set of companion documents to a site, use `$tanaab-vitepress-site-advisor`.
+- To write pages and organize navigation on an existing site, use `$tanaab-vitepress-docs-advisor`.
+- To record a user-visible change in the changelog, use `$tanaab-changelog-advisor`.

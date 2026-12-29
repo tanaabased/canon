@@ -164,5 +164,5 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- `$tanaab-typescript-unit-test-advisor` to write or review focused tests for the function.
-- `$tanaab-typescript-module-advisor` for imports, exports and responsibilities across modules.
+- To test the function’s decisions in isolation, use `$tanaab-typescript-unit-test-advisor`.
+- To change imports, exports or responsibilities across modules, use `$tanaab-typescript-module-advisor`.

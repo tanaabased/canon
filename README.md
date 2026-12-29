@@ -123,7 +123,7 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-typescript-module-advisor`](./skills/typescript-module-advisor/README.md)                 | Module placement, imports, exports and dependency direction.              | [Design a TypeScript or JavaScript module](./guides/code-typescript-module.md)           |
 | [`tanaab-typescript-unit-test-advisor`](./skills/typescript-unit-test-advisor/README.md)           | Isolated behavior, assertions, fixtures and unit test discovery.          | [Write a TypeScript or JavaScript unit test](./guides/test-typescript-unit.md)           |
 | [`tanaab-vitepress-theme-advisor`](./skills/vitepress-theme-advisor/README.md)                     | Reusable VitePress layouts, components, styles and config exports.        | [Build a VitePress theme](./guides/code-vitepress-theme.md)                              |
-| [`tanaab-vue-advisor`](./skills/vue-advisor/README.md)                                             | Vue 3 components, interaction tests and Component Playground examples.    | [Build a Vue component](./guides/code-vue-component.md)                                  |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/README.md)                                             | Vue 3 components, accessible interactions and behavior tests.             | [Build a Vue component](./guides/code-vue-component.md)                                  |
 
 For project setup, see [module setup](./guides/code-typescript-module.md#before-you-start) and the [configuration inventory](./guides/code-typescript-module.md#inventory).
 
@@ -153,7 +153,8 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)            |
 | [`tanaab-standard-advisor`](./skills/standard-advisor/README.md)                   | Writing and checking shared Canon standards.                  | [Write a Canon standard](./guides/docs-standard-authoring.md) |
 | [`tanaab-template-advisor`](./skills/template-advisor/README.md)                   | Model templates, conditions, fills and partials.              | [Write a model template](./guides/docs-template-authoring.md) |
-| [`tanaab-vitepress-docs-advisor`](./skills/vitepress-docs-advisor/README.md)       | Site pages, navigation, local setup and docs migration.       | [Build a VitePress site](./guides/docs-vitepress.md)          |
+| [`tanaab-vitepress-docs-advisor`](./skills/vitepress-docs-advisor/README.md)       | Markdown pages, theme components and navigation.              | [Write VitePress documentation](./guides/docs-vitepress.md)   |
+| [`tanaab-vitepress-site-advisor`](./skills/vitepress-site-advisor/README.md)       | Site setup, local themes and documentation migration.         | [Build a VitePress site](./guides/docs-vitepress-site.md)     |
 
 <!-- /model-template-partial -->
 

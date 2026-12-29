@@ -17,9 +17,12 @@ export function guideLinks(text, { source = false } = {}) {
   const start = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/)?.[0].length ?? 0;
   const links = [];
   const images = new Set();
+  let related = false;
   markdown.parse(text.slice(start)).iterate({
     enter({ name, node, from, to }) {
       const slice = (part) => text.slice(start + part.from, start + part.to);
+      if (name === 'ATXHeading2' && node.parent.name === 'Document')
+        related = slice(node).trim() === '## Related material';
       if (name === 'Image' && !node.getChild('URL')) {
         const id = node.getChild('LinkLabel');
         const end = node.getChildren('LinkMark')[1];
@@ -32,8 +35,21 @@ export function guideLinks(text, { source = false } = {}) {
       const first = start + from + Number(wrapped);
       const last = start + to - Number(wrapped);
       const href = text.slice(first, last);
-      if (source && /^https?:\/\/github\.com\/tanaabased\/canon\/(?:blob|tree)\/main\//i.test(href))
+      if (
+        source &&
+        /^https?:\/\/github\.com\/tanaabased\/canon\/(?:blob|tree)\/main\//i.test(href)
+      ) {
+        // optional follow-ups can point outside the bundle. keep required inputs local.
+        if (
+          related &&
+          parent.name === 'Link' &&
+          /^https:\/\/github\.com\/tanaabased\/canon\/blob\/main\/guides\/[a-z0-9-]+\.md(?:#.*)?$/.test(
+            href,
+          )
+        )
+          return;
         throw new Error('Use a relative Canon link instead of ' + href);
+      }
       if (!href || /^(?:#|\/\/|[a-z][a-z0-9+.-]*:)/i.test(href)) return;
       const [, namePart, suffix] = /^([^?#]*)(.*)$/.exec(href);
       const file = decodeURIComponent(namePart.replace(/\\([\\()])/g, '$1'));

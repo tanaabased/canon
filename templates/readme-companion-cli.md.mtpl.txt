@@ -35,7 +35,7 @@
 {% fill one or more runnable, commented shell examples and the expected result. Prefer a safe preview when supported. Show a meaningful combination of options when it helps the reader. %}
 {% if the CLI documents more commands locally %}
 
-{% fill repeat the H3 command layout for every remaining local command in contents order. Leave separately documented subcommands at their linked destinations. Decide whether to include Options, environment mappings and further details separately for each command. Document aliases with their canonical command. %}
+{% fill repeat the H3 command layout for every remaining local command in the order used by the contents or page outline. Leave separately documented subcommands at their linked destinations. Decide whether to include Options, environment mappings and further details separately for each command. Document aliases with their canonical command. %}
 {% endif %}
 
 {% if the CLI has global options %}

@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Make your docs easy to find. Catch orphaned pages, broken links and missing steps before readers do.
+  Write a useful page and put it where readers will look for it.
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-VitePress Docs Advisor connects each page to the routes, navigation and theme that readers actually use.
+VitePress Docs Advisor helps you write Markdown for an existing site.
 
-- [Move companion docs](./guides/vitepress-docs.md#move-repository-documentation) without losing existing links.
-- [Show a working component](./guides/vitepress-docs.md#component-pages) with the site's playground.
-- [Verify the reader's path](./guides/vitepress-docs.md#verification) on the built site.
+- [Choose a presentation](./guides/vitepress-docs.md#presentation) using the site's containers and components.
+- [Place a page](./guides/vitepress-docs.md#navigation) in a sidebar, collection or index.
+- [Verify the reader’s path](./guides/vitepress-docs.md#verification) on the built site.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
@@ -38,25 +38,22 @@ VitePress Docs Advisor connects each page to the routes, navigation and theme th
 
 | Mode        | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `write`     | Add pages, wire navigation or migrate selected docs.               |
+| `write`     | Write or update a page and connect it to navigation.               |
 | `review`    | Report defects and gaps without editing the repository.            |
 | `normalize` | Correct confirmed problems in the selected files and recheck them. |
 
-Use `preview` with `write` or `normalize` to see proposed changes. Moving repository documentation requires an explicit request.
+Use `preview` with `write` or `normalize` to see proposed changes. For setup or migration, use VitePress Site Advisor.
 
 ## Usage
 
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw, or try [direct invocation](#direct-invocation). Open the project and name the site if it has more than one. Site verification requires the project's build tools. Write requests can change the selected files. Try one request at a time.
 
 ```text
-# review navigation
-Use $tanaab-vitepress-docs-advisor to review this VitePress site for pages that build but cannot be reached from navigation.
-
-# plan a migration without changing files
-Use $tanaab-vitepress-docs-advisor to preview moving the README reference sections and docs/cli.md into the site. Show which links would change.
-
 # add a page
 Use $tanaab-vitepress-docs-advisor to write an installation page from the existing setup instructions and add it to the guide sidebar.
+
+# review navigation
+Use $tanaab-vitepress-docs-advisor to review this VitePress site for pages that build but cannot be reached from navigation.
 
 # preview repairs
 Use $tanaab-vitepress-docs-advisor to preview normalizing the broken links in the guide sidebar.
@@ -65,7 +62,7 @@ Use $tanaab-vitepress-docs-advisor to preview normalizing the broken links in th
 Use $tanaab-vitepress-docs-advisor to refresh docs/contributing/vitepress-docs.md and flag conflicts.
 ```
 
-To do the work by hand, follow [Build a VitePress site](./guides/vitepress-docs.md).
+To do the work by hand, follow [Write VitePress documentation](./guides/vitepress-docs.md).
 
 ## Seeding
 
@@ -73,12 +70,9 @@ When you ask the installed advisor to write a file, it can offer to add the guid
 
 The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
 
-| File                                                   | Purpose                                  | Management                |
-| ------------------------------------------------------ | ---------------------------------------- | ------------------------- |
-| `docs/contributing/vitepress-docs.md`                  | Build a VitePress site.                  | Canon-managed             |
-| [Site inventory](./guides/vitepress-docs.md#inventory) | Set up the package that builds the site. | Repository-owned starters |
-
-Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.
+| File                                  | Purpose                        | Management    |
+| ------------------------------------- | ------------------------------ | ------------- |
+| `docs/contributing/vitepress-docs.md` | Write VitePress documentation. | Canon-managed |
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 
@@ -96,7 +90,7 @@ The agent needs read access to the source. If you’re using a branch or release
 
 ### Limitations
 
-Source access supports inspection and drafts. A local build cannot confirm deployed redirects. Adding or refreshing a contributor guide requires an installed copy.
+Source access supports inspection and drafts. The site must already exist. Adding or refreshing a contributor guide requires an installed copy.
 
 <!-- /model-template-partial -->
 

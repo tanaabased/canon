@@ -71,5 +71,5 @@ Give the event, a short summary covering current CI and cross-cutting findings, 
 
 ## Related skills
 
-- Use `$tanaab-pull-request-advisor` to write or check a PR description and suggested metadata.
-- Use `$tanaab-selective-testing-advisor` to assess or design the repository’s selection workflow.
+- To revise the PR description or suggested metadata, use `$tanaab-pull-request-advisor`.
+- To check how the repository groups tests and handles uncertain coverage, use `$tanaab-selective-testing-advisor`.
