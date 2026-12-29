@@ -1,52 +1,62 @@
 # CANON NOTES
 
-- FORMALIZE IDESA
+- REVIEW
+  - docs
+    - contributing advisor
+      - source installation
+      - normalize current contributing guide
+      - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
 
-- SKILL
-  - bundled guide check
+    - agents.md advisor
+      - nested agents.md?
+      - prefer bun for local experimentation etc?
+      - differente agents flavors
+        - agent
+        - repo
+        - catalog?
 
-  - consolidate cli to just bun/ts based?
-    - shell for simple single OS commands?
-    - show full color CLI stuff?
-
-  - audit skill contents
+    - project org ownership?
+      - project standard and metadata, ambient hook guidance, agents.md advisor
+      - levesl
+        - owned orgs/projectsa apply tanaab/pirog
+        - partner orgs/projects ask lando
+        - external skip
 
     - changelog, add sections guidance defualt to unreleased scope but allow for full changelog style review if requested?
+    - vitepress docs resuse components and styles do not add that into each markdown doc
+    - changelog template marker. prepare-release-action prepends the new unreleased heading above our template metadata, pushing that metadata into the body of the changelog. harmless, but inconsistent with our template conventions. i'd revisit this during Changelog Advisor review.
 
-    - schema
-      - truth judgment labels
-      - review custom fields?
-        - which are public
-        - do we need them all?
+  - testing
+    - leia stuff
+      - britttleness
+      - make more CLI stuff if needed
+    - code that is documented in readmes should have example as well?
+    - unit and component tests next to their code for easier labeling?
+    - conditional guidelines on tests
+      - if agent is conditionalizing tests steps then they should be separate workflows?
+      - CONDITIONAL STEPS = SEPARTE WORKFLOWS INSTEAD eg install OPENCLAW
+
+  - coding
+    - split vue testing
+    - placement of tests and alignment with capabolty org
+    - lockfile sucks?
+    - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
+
+  - cli
+    - consolidate cli to just bun/ts based?
+      - shell for simple single OS commands?
+      - show full color CLI stuff?
+
+  - releases
+    - repo release skill or merge into release author?
+
+  - all
+    - bundled guide check
     - cards
       - need markdown card guidance and skill, need github admonitions caveat?
-
-    - coding
-      - lockfile sucks?
-      - TEST TIMEOUTS AND TIMEOUTS IN GENERAL ARE THE WORST
-
-    - testing
-      - code that is documented in readmes should have example as well?
-      - unit and component tests next to their code for easier labeling?
-      - conditional guidelines on tests
-        - if agent is conditionalizing tests steps then they should be separate workflows?
-        - CONDITIONAL STEPS = SEPARTE WORKFLOWS INSTEAD eg install OPENCLAW
-
-    - skills
-      - skills should separate out testing?
-      - should use upstream tags and owners|standard to fill their metadata?
-      - current owner becomes scope or namespace or org?
-      - gives us a good way to trace ownership and size?
-      - in catalog or explicitly invoked?
-
-    - task author
-      - examples?
-      - review and confirm templates
-        - labels ?
-        - template version?
-
     - do a pass on setup deps for all skills?
       - codex tools, clawhub etc?
+    - bundle documentation voice?
 
 - IDEAS
   - model template handling in plugin?
@@ -60,9 +70,6 @@
       - new skills etc?
     - ideas audit skill?
     - clikit?
-    - decisions model stuff?
-      - risk assessement - set test score threshold
-      - score - score each test?
     - distribute to marketplace from monorepo?
     - give agents $$$ to explore other things?
     - formatting package?
@@ -70,28 +77,10 @@
     - canon kits (ckits)
     - decision model stuff?
 
-  - define, populate and formalize ideas
-  - create idea advisor skill?
-
 - NEW SKILLS
   - definition/def extraction skill?
-  - repo release skill or merge into release author?
   - clawhub release skill
   - read canon and put into memory?
-
-  - create PR skill?
-    - changelog entry as acceptance criteria?
-    - acceptance criteria should suggest to reviewer eg temenos what labels to apply?
-    - PR post/acceptance criteria for reviews?
-    - better issue and pr create skills?
-
-  - contributing advisor
-    - source installation
-    - normalize current contributing guide
-    - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
-
-  - agents.md advisor
-    - nested agents.md?
 
   - advisor skills for leia tests and reorg
     - HUMAN READABLE CLI STUFF
@@ -100,7 +89,6 @@
   - error/warning handling and diagnostics
   - bug review skill?
   - new project skill?
-  - temenos skills moved in
   - find tool or how do? eg a "how do i do this" skill
 
 - VALUES/DEFINITIONS
