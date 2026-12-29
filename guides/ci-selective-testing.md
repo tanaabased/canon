@@ -51,9 +51,11 @@ A legacy `test/` directory gives you one group, `ci:test`. Move specs beside the
 - **Reassess every push.** With the done label present, a push reruns the previous selection. Check it against the entire current PR diff, including renames, deletions and shared dependencies. A new push can invalidate a perfectly good selection.
 - **Select nothing when nothing applies.** If the complete diff and inventory rule out every group in a suite, record why for that revision and leave its marker off. Check executable examples, generated inputs, builds and packaging before treating an edit as prose-only. Required checks still run.
 - **Keep a full run available.** An empty result alone can mean selection hasn’t happened. Reassess missing or stale selections. If coverage remains uncertain, run the full suite independently of discovery. If that’s unavailable, block completion.
-- **Limit setup to what runs.** Start services only in jobs that need them. Use a matrix when parallelism justifies repeating setup. Separate workflows when triggers, permissions or credentials differ. A label never grants access to secrets.
+- **Keep setup simple.** Share harmless preparation across a matrix, including a scoped test credential on the test step when every scenario is trusted to use it. Split jobs for different privileges and workflows for different triggers. A label never grants access to secrets.
 
 ## Examples
+
+For a label-driven PR check, render [selective Leia tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml` or [selective component tests](../templates/pr-selective-component-tests.yml.mtpl.txt) into `.github/workflows/pr-component-tests.yml`. Leia runs a matrix of paths. A component runner can consume the whole file list in one job. Preserve required check names and a way to run the full suite without labels on the same revision.
 
 An eight-minute component suite runs on three operating systems. Two export components share a module and fixtures. Keep them in one group. A change to a shared format parser needs both import and export coverage. If setup consumes seven of those eight minutes on every runner, keep the suite together unless measurements show a worthwhile saving.
 
@@ -74,7 +76,7 @@ For the component job, check out the revision under test, then select the specs.
     patterns: modules/**/*.component.spec.js
 ```
 
-Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Keep the full-run fallback in the calling workflow.
+Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Verify the independent full run before switching to selection.
 
 ## Verification
 

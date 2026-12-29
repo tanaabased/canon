@@ -1,0 +1,1 @@
+../../../templates/workflow-openclaw-setup.yml.mtpl.txt

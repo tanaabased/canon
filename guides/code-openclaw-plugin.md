@@ -171,6 +171,8 @@ publish-clawhub:
 
 ## Verification
 
+If the test harness doesn’t install OpenClaw and the scenario needs it, include the [OpenClaw setup step](../templates/workflow-openclaw-setup.yml.mtpl.txt) before Leia in `.github/workflows/pr-examples-tests.yml`.
+
 ### ClawHub rehearsal
 
 Add this job beside the [`npm` rehearsal](./release-npm-package.md#pull-request-rehearsal) under `jobs:` in `.github/workflows/pr-release-tests.yml` for `pull_request`. For a new file, follow the [full rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) with both registries selected alongside the repository job. The dry run checks the archive without a token. Verify registry access and the installed version separately from an approved release.

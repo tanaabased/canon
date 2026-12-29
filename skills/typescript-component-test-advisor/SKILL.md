@@ -172,3 +172,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To isolate a single decision from its collaborators, use `$tanaab-typescript-unit-test-advisor`.
 - To change how the modules under test work together, use `$tanaab-typescript-module-advisor`.
 - To test Vue rendering and user interactions, use `$tanaab-vue-component-test-advisor`.
+- To run the component suite on pull requests, use `$tanaab-github-workflow-advisor`.

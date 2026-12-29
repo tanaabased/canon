@@ -8,7 +8,7 @@ metadata:
   standard: ci
   owner: ci
   tags: [ci]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -66,6 +66,8 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 Find `.github/workflows/*.yml` and `.github/workflows/*.yaml` at each requested repository root. Include new files and reusable workflows. Check missing targets against named requests, local workflow calls, documented gates and available required check settings. Flag misplaced workflow files when a caller expects them to run. Skip examples, fixtures and vendored copies.
 
 Trace job dependencies and calls across workflows. Review a shared callee once and check each caller’s contract. Use action metadata, package scripts, project tests, release settings and run results as evidence. Keep edits within the requested workflows. For a generated workflow, identify the source before proposing a repair.
+
+Look for repeated branching, conditional credentials, static data encoded as JSON, redundant checks and setup copied across workflows. Identify the simpler path and what each retained check proves. Preserve coverage, access boundaries, failure diagnostics and required check names. Flag changes to external gates before renaming or splitting jobs.
 
 A request limited to action inputs, implementation or caller test steps belongs to GitHub Action Advisor. Report missing evidence for hosted checks. Do not dispatch workflows, change repository settings or secrets, or publish releases as part of a review or repair.
 

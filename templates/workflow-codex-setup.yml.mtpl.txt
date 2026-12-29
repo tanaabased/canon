@@ -1,0 +1,8 @@
+# model-template-partial: workflow-codex-setup.yml.mtpl.txt
+      - name: Set up Codex
+        uses: tanaabased/actions/setup-codex@v1
+{% if the Codex setup needs explicit project inputs %}
+        with:
+          {% fill verified Codex setup inputs as YAML entries indented ten spaces. Prefer the project's package-field when declared. Use an isolated test profile or state directory when needed. %}
+{% endif %}
+# /model-template-partial

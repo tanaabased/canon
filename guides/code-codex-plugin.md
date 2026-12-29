@@ -87,6 +87,8 @@ A compatibility plugin declares `"skills": "./skills/"` and `"mcpServers": "./.m
 
 ## Verification
 
+If the test harness doesn’t install Codex and the scenario needs it, include the [Codex setup step](../templates/workflow-codex-setup.yml.mtpl.txt) before Leia in `.github/workflows/pr-examples-tests.yml`.
+
 For the example above, set `TARBALL` to the archive the job prepared with lifecycle scripts disabled. Inspect it outside the checkout.
 
 ```sh

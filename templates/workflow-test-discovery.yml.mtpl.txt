@@ -1,0 +1,16 @@
+# model-template-partial: workflow-test-discovery.yml.mtpl.txt
+  discover:
+    runs-on: {% fill the repository's pinned Ubuntu runner label %}
+    outputs:
+      files: ${{ steps.select.outputs.files }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: select
+        uses: tanaabased/actions/test-discovery@v1
+        with:
+          patterns: |
+            {% fill literal repository-relative globs for this suite, one per line indented twelve spaces. Use examples/*/README.md for standard Leia scenarios. Match only colocated component specs for a component suite. %}
+{% if the workflow uses a custom discovery prefix %}
+          prefix: '{% fill the distinct label prefix including the colon, escaping single quotes by doubling them %}'
+{% endif %}
+# /model-template-partial

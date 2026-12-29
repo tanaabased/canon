@@ -167,3 +167,4 @@ Run only applicable checks. Report skipped checks and their effect on confidence
 - To test rendered Vue interactions, see [Test a Vue component](https://github.com/tanaabased/canon/blob/main/guides/test-vue-component.md).
 - To change the decision under test, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
 - To exercise real collaborators together, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).
+- To run the unit suite on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).

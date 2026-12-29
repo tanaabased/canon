@@ -1,0 +1,48 @@
+# model-template: pr-examples-tests.yml.mtpl.txt
+# model-template-partials: {% fill a YAML list of selected partial filenames in include order, or [] if none %}
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: Example Tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    name: ${{ matrix.example }}
+    runs-on: {% fill the pinned runner label matching the product's requirements %}
+    strategy:
+      fail-fast: false
+      matrix:
+        example: {% fill a literal YAML list of scenario directory names under examples/ using the project's actual PR coverage %}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+{% if the scenario runs a Node consumer %}
+      - name: Install Node.js
+        uses: tanaabased/actions/setup-node@v1
+{% endif %}
+{% include workflow-bun-setup.yml.mtpl.txt %}
+{% if the scenario requires a separately installed Codex host %}
+{% include workflow-codex-setup.yml.mtpl.txt %}
+{% endif %}
+{% if the scenario requires an OpenClaw host %}
+{% include workflow-openclaw-setup.yml.mtpl.txt %}
+{% endif %}
+{% if the candidate needs preparation before Leia starts %}
+      {% fill release-shaped build, pack or installation steps required by this scenario as YAML list items indented six spaces. Use the candidate from this checkout. %}
+{% endif %}
+      - name: Run example
+        uses: tanaabased/actions/run-leia@v1
+{% if the test step requires environment values %}
+        env:
+          {% fill only the scenario inputs as YAML entries indented ten spaces. Use output references for artifacts and direct secret references for shared test credentials within a trusted matrix. %}
+{% endif %}
+        with:
+          scenarios: examples/${{ matrix.example }}/README.md
+          shell: {% fill bash or pwsh to match the scenario %}
+          retry: 0
+          stdin: {% fill true if the scenario needs stdin, otherwise false %}

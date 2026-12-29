@@ -2,7 +2,7 @@
 standard: ci
 owner: ci
 tags: [ci]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -32,6 +32,14 @@ Identify the event, the revision to check out and the result someone relies on. 
 
 ## Rules
 
+### Workflow design
+
+- **Keep steps linear.** Chain actions and project commands. Share harmless setup across a matrix. Keep scenario behavior in its test and use the action’s diagnostics before adding shell code.
+- **Split distinct paths.** One platform fix or a failure diagnostic can justify an `if`. When several steps branch on the same choice, group them in a job. Give work with its own trigger or purpose a separate workflow.
+- **Describe the matrix in YAML.** List known values or objects directly. Use contexts such as `matrix.os` for inputs and `runs-on`. Reserve `fromJSON` for data supplied as JSON, such as a discovery job’s output.
+- **Trust successful steps.** Let failures stop the job. Add a check only for a distinct outcome the preceding step doesn’t guarantee. Test an action’s promises in its own caller tests.
+- **Extract repeated behavior.** Prefer existing Tanaab actions. When several repositories repeat the same setup or logic, propose a shared action in [the catalog](https://github.com/tanaabased/actions). Keep project choices in the caller.
+
 ### Workflow files
 
 Put workflows in `.github/workflows/`. Name PR checks `pr-*.yml` and test suites `pr-<concern>-tests.yml`. Give each required check a stable name. Coordinate renames with the repository rules that require those checks.
@@ -50,15 +58,25 @@ Combine checks that run and fail together under one owner and status. Give indep
 
 Choose files for the results the project needs. Name other automation after its task, e.g. `gha-fixture-cleanup.yml`. Keep existing filenames that callers or trusted publishers depend on.
 
+### Workflow starters
+
+- For lint, unit tests or a full component suite, render [one PR check](../templates/pr-check.yml.mtpl.txt) per gate. Choose a single runner or an OS matrix.
+- For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt). Include Codex or OpenClaw setup only when the scenarios need a separately installed host.
+- For selective [example tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) or [component tests](../templates/pr-selective-component-tests.yml.mtpl.txt), confirm the project has an independent way to run the full suite on the same revision. Otherwise keep the full check.
+
+Render each starter into the corresponding [workflow file](#workflow-files). Preserve required check names, trigger filters and project-specific setup. Verify the action refs and inputs before use.
+
 ### Events and permissions
 
 - Trigger PR checks automatically. Cancel superseded runs when safe. Queue runs that must finish in order.
 - Run every required check on each PR revision. A check can keep the same name while running different tests for different changes.
-- A reviewer or agent can select test groups with PR labels and [`tanaabased/actions/test-discovery`](https://github.com/tanaabased/actions/tree/main/test-discovery). Reassess coverage after every push. Run the full suite if the selection is missing, empty, stale or doesn’t reliably cover the change and its dependencies.
+- Reassess selective tests on every revision. A reviewer can skip a selective suite when the complete diff and inventory rule out every group. Record why and leave the discovery marker off. Recheck missing or stale selections. An empty result alone proves nothing. Run the full suite if coverage remains uncertain.
 - Prefer the normal event or a rerun. Reserve `workflow_dispatch` for a named operator task such as recovery. Validate its inputs and trusted ref.
 - Give each job only the permissions it needs. Verify the revision before privileged work and expose credentials only to the steps that need them. Keep untrusted pull request code and artifacts out of privileged execution paths.
 - For a reusable workflow, resolve the caller’s job-level `uses` to a file at the selected revision. Confirm it accepts `workflow_call`. Match the inputs, secrets and expected outputs to that contract. Check permissions at both ends.
 - Check what happens when filters, an empty selection or a failed dependency prevent execution. A required gate needs a result that accurately reflects what ran. Never count a skipped test as passing.
+
+A trusted matrix can pass the same narrowly scoped test credential directly to the consuming step across scenarios. Avoid conditional secret expressions and duplicate workflows just to omit an unused variable. Group scenarios with matching access when practical. Separate jobs when trust or privileges differ. Keep production credentials and publishing tokens out of test matrices. If automatic authentication changes a test, clear or replace the variable on the command in that scenario.
 
 ### Runners and tools
 
@@ -68,7 +86,7 @@ Choose files for the results the project needs. Name other automation after its 
 - Compare the selected action and runtime versions with stable releases supported by the project. Verify the release notes and inputs before recommending a change. Respect deliberate pins and prerelease channels. Explain the benefit, compatibility cost and verification needed. Report unavailable evidence.
 - For JavaScript and TypeScript, prefer `setup-bun` for development and `setup-node` for Node consumers. Let those actions read `.bun-version` and `.node-version` from the repository root. A Bun harness launching an installed Node CLI needs both runtimes.
 - Run the owning package’s scripts. For compatibility jobs, use its `package.json` engine ranges to choose versions to test, such as the minimum supported Node.js version. Set an explicit runtime input only for a compatibility target or host requirement. Check what earlier steps provide first.
-- Keep dependency installation, caching and project checks in the caller. For Bun projects use `bun install --frozen-lockfile --ignore-scripts`. Run the project’s type check for TypeScript. Share common setup across [Leia scenarios](../examples/ci-good-leia-pr-workflow.yml.md) and isolate each scenario’s credentials.
+- Keep dependency installation, caching and project checks in the caller. For Bun projects use `bun install --frozen-lockfile --ignore-scripts`. Run the project’s type check for TypeScript.
 - When a job rewrites tracked files, format and validate the final result before committing, syncing or pushing it.
 
 ### Release composition
@@ -113,6 +131,48 @@ steps:
 ```
 
 ## Violations
+
+### Switching scenarios inside the matrix
+
+```yaml
+example: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["backup"]' || '["workspace","setup"]') }}
+```
+
+**Corrected:** Give the manual backup its own `workflow_dispatch` workflow. Keep the PR list literal.
+
+```yaml
+matrix:
+  example: [workspace, setup]
+```
+
+For a genuine discovery result, `scenario: ${{ fromJSON(needs.discover.outputs.files) }}` belongs in the matrix.
+
+### Switching test credentials
+
+```yaml
+env:
+  TEST_TOKEN: ${{ matrix.example == 'setup' && secrets.TEST_TOKEN || '' }}
+```
+
+**Corrected:** For scenarios authorized to use the same test account, put this on the test step. Keep any unauthenticated case in the scenario.
+
+```yaml
+env:
+  TEST_TOKEN: ${{ secrets.TEST_TOKEN }}
+```
+
+### Checking the installer twice
+
+Running `command -v bun` and comparing versions after `setup-bun` retests the installer. Let the next command use the runtime.
+
+```yaml
+- uses: tanaabased/actions/setup-bun@v1
+- run: bun install --frozen-lockfile --ignore-scripts
+```
+
+Likewise, trust `publish-repo` with `dry-run: true` to skip synchronization. Inspecting an archive’s public exports can still catch a packaging error even when packing succeeds.
+
+### Checking out a moving tag
 
 Checking out a release tag in a publication job can pick up a later commit if repository synchronization moves the tag. Fetching full history alone leaves that race in place.
 

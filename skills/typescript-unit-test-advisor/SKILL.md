@@ -171,3 +171,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To test rendered Vue interactions, use `$tanaab-vue-component-test-advisor`.
 - To change the decision under test, use `$tanaab-typescript-function-advisor`.
 - To exercise real collaborators together, use `$tanaab-typescript-component-test-advisor`.
+- To run the unit suite on pull requests, use `$tanaab-github-workflow-advisor`.

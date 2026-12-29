@@ -123,3 +123,4 @@ Confirm the test runs once in the intended suite. Check that a broken payload fa
 
 - To implement the panel, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md#component).
 - To test an isolated helper, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
+- To run rendered component tests on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).

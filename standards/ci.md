@@ -61,7 +61,7 @@ Connect deployment services to GitHub so reviewers can see results on the pull r
 <!-- canon-section: rules -->
 
 - **Keep the default branch releasable.** Before merging into the default branch, almost always `main`, verify that all applicable checks passed for the current revision. Include a release rehearsal for [projects](../definitions/project.md) that publish releases.
-- **Keep workflows focused.** Prefer separate workflow files when combining tasks would require extensive conditional steps or passing secrets through jobs that don’t need them.
+- **Keep workflows simple.** Use workflows to coordinate jobs, actions for reusable logic and tests for scenario behavior. Prefer a straight sequence of steps. Split jobs or workflows when their responsibilities diverge. Avoid redundant checks.
 - **Use what the project uses.** Run the project’s scripts and read its configuration and runtime version files instead of maintaining separate copies in CI.
 - **Test what changed.** Run the smallest set of tests that reliably covers the change and its dependencies. If you can’t determine that set, run the full suite. Always run required checks.
 - **Test what ships.** Test the [production build or distribution package](./testing.md#design) when behavior depends on packaging, installation or the user’s runtime.

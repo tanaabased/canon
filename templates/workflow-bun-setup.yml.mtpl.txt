@@ -1,0 +1,6 @@
+# model-template-partial: workflow-bun-setup.yml.mtpl.txt
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+# /model-template-partial

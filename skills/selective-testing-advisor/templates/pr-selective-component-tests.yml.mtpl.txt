@@ -1,0 +1,1 @@
+../../../templates/pr-selective-component-tests.yml.mtpl.txt

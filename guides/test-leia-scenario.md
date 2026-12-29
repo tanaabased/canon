@@ -38,7 +38,7 @@ Expose `"leia": "bun ./node_modules/.bin/leia"` in `package.json`. Use an exact 
 2. Adapt the [scenario README](../templates/leia-markdown-example-readme.md) at `examples/<scenario>/README.md`. Replace `{{ example_name }}` and the sample installation flow. Remove the starter comment. Explain the initial state, action, expected result and limits before the first command.
 3. Prepare the [actual candidate](#real-product-execution). Keep constant inputs beside the example and isolate mutable state. Follow the [process](#runtime-state-and-process-lifecycles) or [model](#model-backed-scenarios) rules only when that behavior matters.
 4. Show the public command and [check its effect](#assertions-and-output). Add cleanup where necessary. Read the page as a user before [running it](#verification).
-5. For CI, adapt the [example workflow](../examples/ci-good-leia-pr-workflow.yml.md) to the supported platforms and build. Check that a failure identifies the affected scenario.
+5. For CI, render the [Leia starter](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`. Adapt the [worked example](../examples/ci-good-leia-pr-workflow.yml.md) to the supported platforms and build. Check that a failure identifies the affected scenario.
 
 ## Inventory
 
@@ -186,7 +186,7 @@ Use a strict mock such as [`@copilotkit/aimock`](https://github.com/CopilotKit/a
 - Use a larger, specialized, or exact model only when the scenario explicitly tests that model or a capability the lower-cost default cannot provide. State that reason in the scenario.
 - Keep model selection configurable through one repository-level CI environment variable with one declared default. Do not repeat model identifiers across workflows, README files, and helpers.
 - Minimize model invocations, input and output tokens, and retries while preserving the contract. Do not retry nondeterministic output merely to obtain a preferred response.
-- Scope model credentials and model-specific environment to the model-backed scenario or matrix entry. Other scenarios must not receive them.
+- Keep live model credentials out of offline replay. Use a separate job when a live call needs different access.
 - Review the repository default when model availability or pricing changes. Do not encode a current provider model identifier in shared Canon guidance.
 
 ### Run Leia
@@ -209,7 +209,7 @@ Prefer [run-leia v1](https://github.com/tanaabased/actions/blob/main/run-leia/RE
 - Map one matrix entry to one example so failures identify the broken user flow directly.
 - Keep matrix names aligned with scenario directory names.
 - Prepare dependencies and the release-shaped product once per job, then invoke one scenario README.
-- A shared workflow may expose non-secret common environment to every matrix entry, but secrets and model-specific values must be scoped to the scenarios that own them.
+- A trusted matrix can pass a shared test credential directly to the Leia step. Separate jobs for different privileges. To exercise a command without automatic authentication, use `env -u TEST_TOKEN my-command` or supply a fixture with `TEST_TOKEN=fixture my-command`. Leia starts a fresh shell for each test, so an `unset` in **Setup** won’t carry over. This controls command behavior only. The runner still receives the credential.
 - Prefer a repo-local `TMPDIR` when runner temp behavior or sandboxing is unreliable. Ignore its generated contents and commit any required package boundary rather than generating repository contract files in CI.
 - Do not add cleanup solely to erase runner-owned state on an ephemeral job.
 - Do not run machine-mutating scenarios locally unless the user explicitly requests operational validation.

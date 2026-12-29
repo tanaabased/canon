@@ -165,3 +165,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To implement a Vue component, use `$tanaab-vue-advisor`.
 - To test an isolated helper, use `$tanaab-typescript-unit-test-advisor`.
 - To test a subsystem without rendering Vue, use `$tanaab-typescript-component-test-advisor`.
+- To run rendered component tests on pull requests, use `$tanaab-github-workflow-advisor`.
