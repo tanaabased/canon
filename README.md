@@ -141,6 +141,7 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 
 | Skill                                                                              | Owns                                                          | Guide                                                         |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| [`tanaab-agents-md-advisor`](./skills/agents-md-advisor/README.md)                 | Agent instructions, scope and local guide links.              | [Write agent instructions](./guides/docs-agents-md.md)        |
 | [`tanaab-changelog-advisor`](./skills/changelog-advisor/README.md)                 | `CHANGELOG.md` authoring and maintenance.                     | [Write a changelog entry](./guides/docs-changelog.md)         |
 | [`tanaab-cloud-reader-format-probe`](./skills/cloud-reader-format-probe/README.md) | Direct file-format checks in the Codex Cloud skill reader.    | —                                                             |
 | [`tanaab-contributing-advisor`](./skills/contributing-advisor/README.md)           | Contributor setup, development, testing and guide links.      | [Write a contributor document](./guides/docs-contributing.md) |

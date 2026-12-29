@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import plugin from '../index.js';
+import owners from '../references/project-canon.json' with { type: 'json' };
 import config from '../hooks/hooks.json' with { type: 'json' };
 import manifest from '../openclaw.plugin.json' with { type: 'json' };
 
@@ -24,7 +25,7 @@ describe('index', () => {
     assert.deepEqual(hooks.get('before_prompt_build')({ prompt: 'Another request.' }, {}), result);
   });
 
-  it('should deliver the same template hint on each prompt in both hosts', () => {
+  it('should deliver the same project and template guidance on each prompt in both hosts', () => {
     assert.equal(manifest.activation.onStartup, true);
     const root = fileURLToPath(new URL('..', import.meta.url));
     const [group] = config.hooks.UserPromptSubmit;
@@ -45,7 +46,13 @@ describe('index', () => {
       assert.equal(hookEventName, 'UserPromptSubmit');
       assert.match(additionalContext, /[.]mtpl[.]txt/);
       assert.match(additionalContext, /tanaab-render-model-template/);
-      assert.equal(handler({ prompt }).appendSystemContext.split(additionalContext).length, 2);
+      assert.match(additionalContext, /root AGENTS[.]md.*Upstream forks skip/);
+      for (const [policy, names] of Object.entries(owners)) {
+        assert.ok(additionalContext.includes(`${policy} for ${names.join(' and ')}`));
+      }
+      assert.match(additionalContext, /skip elsewhere/);
+      assert.match(additionalContext, /contributing\/.*docs\/.*Making changes/);
+      assert.equal(handler({ prompt }).appendSystemContext, additionalContext);
     }
   });
 

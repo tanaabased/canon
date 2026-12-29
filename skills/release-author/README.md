@@ -61,7 +61,7 @@ Try one prompt at a time. These examples leave the checkout and GitHub unchanged
 Use $tanaab-release-author to check release readiness for this repository and recommend the next tag without making changes.
 
 # preview first-time setup
-Use $tanaab-release-author to preview seeding the repository release workflows and contributors/releases.md without adding a registry.
+Use $tanaab-release-author to preview seeding the repository release workflows and docs/contributing/releases.md without adding a registry.
 
 # preview release notes
 Use $tanaab-release-author to preview a v1.5.0-beta.1 prerelease draft and show which channels would change.
@@ -76,10 +76,12 @@ To prepare a release by hand, follow [Prepare a GitHub Release](./guides/release
 
 Ask for setup in `write` mode or accept the offer when a draft needs missing files. Approve changes before installation and each unmanaged replacement separately. Declining leaves existing files in use. Drafting waits for required setup to land. Ask explicitly to retry setup or refresh a guide.
 
-| File                                                                | Purpose                                                                                   | Management                |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------- |
-| [Manifest and workflows](./guides/release-preparation.md#inventory) | Record the project version, rehearse and publish.                                         | Repository-owned starters |
-| `contributors/releases.md`                                          | Optional release instructions at the root, linked from `AGENTS.md` and `CONTRIBUTING.md`. | Canon-managed guide       |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                                                                | Purpose                                                                              | Management                |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------- |
+| [Manifest and workflows](./guides/release-preparation.md#inventory) | Record the project version, rehearse and publish.                                    | Repository-owned starters |
+| `docs/contributing/releases.md`                                     | Optional project release instructions linked from `AGENTS.md` and `CONTRIBUTING.md`. | Canon-managed guide       |
 
 ## Direct invocation
 

@@ -27,7 +27,7 @@ npx --yes --package=@tanaab/codex-tools@1 -- codex-tools install npm:@tanaab/can
 
 `npx` fetches Codex Tools as needed without a global install. Codex Tools registers the marketplace and installs the plugin while preserving existing entries. Start a fresh Codex task and [check the installation](../README.md#quickstart).
 
-To get a reminder when working with `.mtpl.txt` files, [review and trust the Canon hook](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) in **Settings → Hooks** or `/hooks` in the CLI. Review it again if Codex prompts after an update. You can also invoke `$tanaab-render-model-template` directly.
+For reminders about [when to use Canon](../standards/projects.md#using-canon), local guides and `.mtpl.txt` files, [review and trust the Canon hook](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) in **Settings → Hooks** or `/hooks` in the CLI. Review it again if Codex prompts after an update. You can also invoke `$tanaab-render-model-template` directly.
 
 For manual marketplace setup, see the [Codex marketplace contract](https://developers.openai.com/plugins/build/plugins#marketplace-metadata).
 
@@ -46,7 +46,7 @@ To install from ClawHub instead, use `clawhub:@tanaab/canon`.
 
 ### Optional guidance
 
-Canon enables its reminder by default. Grant the plugin conversation access so OpenClaw can include the reminder to use relevant skills and render `.mtpl.txt` files.
+Canon enables its reminder by default. Grant the plugin conversation access so OpenClaw can include the same project, guide and model template guidance as Codex.
 
 ```sh
 # allow the optional reminder to run

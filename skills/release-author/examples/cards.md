@@ -32,7 +32,7 @@ These examples use fictional data from `example/reports`. Each shows a separate 
 > **Ready for a pull request** · `example/reports`
 >
 > - Verified `package.json` and the repository-only release and rehearsal workflows.
-> - Linked `contributors/releases.md` from `AGENTS.md` and `CONTRIBUTING.md`.
+> - Linked `docs/contributing/releases.md` from `AGENTS.md` and `CONTRIBUTING.md`.
 >
 > The PR rehearsal is pending. No draft created.
 

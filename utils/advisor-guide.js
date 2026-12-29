@@ -54,7 +54,7 @@ export default function advisorGuide(content, skillId) {
   const sections = extractHeadings(content);
   const adoption = sections.includes('## Adopt the guide');
   const update = sections.includes('## Update the guide');
-  const local = workflow.match(/`contributors\/([a-z0-9-]+\.md)`/)?.[1];
+  const local = workflow.match(/`contributing\/([a-z0-9-]+\.md)`/)?.[1];
   if (sections.includes('## Types')) {
     if (files.length || adoption || update || local)
       throw new Error('Use Types without a single Workflow guide or contributor guide adoption.');
@@ -71,7 +71,7 @@ export default function advisorGuide(content, skillId) {
     (local && local !== path.basename(file))
   ) {
     throw new Error(
-      'Keep Adopt the guide and Update the guide together with a matching contributors/<subject>.md path, or omit all three.',
+      'Keep Adopt the guide and Update the guide together with a matching contributing/<subject>.md path, or omit all three.',
     );
   }
   if (adoption) {
@@ -82,7 +82,7 @@ export default function advisorGuide(content, skillId) {
       throw new Error('Adopt the guide must use ' + artifact + '.');
     // a single-guide advisor must load the same guide it offers to seed and refresh.
     for (const text of [workflow, instructions, section(content, 'Update the guide')]) {
-      for (const [, folder, name] of text.matchAll(/`(contributors|portable)\/([^`\n]+\.md)`/g)) {
+      for (const [, folder, name] of text.matchAll(/`(contributing|portable)\/([^`\n]+\.md)`/g)) {
         if (name !== filename)
           throw new Error(
             'Expected ' + folder + '/' + filename + ', found ' + folder + '/' + name + '.',

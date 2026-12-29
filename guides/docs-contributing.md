@@ -43,7 +43,8 @@ Installing a release won't tell you how to try a change from a checkout. Give a 
 ### Contributor guides
 
 - **Keep project details here.** Explain how to run this project's tests. Leave how to write tests to the relevant guide. Keep essential commands and warnings usable even without portable guides.
-- **List what's available.** Check local and adopted guides in `contributors/`, including component directories served by this document. A closer contributor document owns its scope. Keep one row per resolved guide, relative to this document. Preserve local entries, useful exceptions and verified source comments.
+- **List what's available.** Check local and adopted guides in `docs/contributing/`, including components served by this document. For VitePress, use `contributing/` under the site root or its configured `srcDir`. A closer contributor document owns its scope. Keep one row per guide. Preserve local entries, useful exceptions and verified source comments.
+- **Keep links usable on the site.** Use the guide’s relative path as both text and destination. If VitePress publishes this document and the guide is outside the site’s Markdown source, keep the same text and link to the verified file in the repository.
 - **Describe the actual reach.** Use the guide's purpose, declared targets and project layout. Name the component, include exclusions and use plain language for tasks like commit messages. Flag uncertain scope, broken links and unreadable directories. Don't guess at missing files or delete unresolved rows.
 - **Keep one fallback.** The first guide replaces the empty section's sentence with the table and its fallback. Refresh an existing row in place. For Canon guides, use the source path and verified release tag or full commit for the source comment. Omit an unverified pin and flag the gap.
 

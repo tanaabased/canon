@@ -35,7 +35,7 @@ bun run codex:install
 
 After rebuilding, run `bun run codex:install` again if the version changed. Use `bun run codex:sync` and `bun run codex:check` to update and verify the installed cache. Pass `--marketplace <name>` to select a specific marketplace.
 
-In **Settings → Hooks**, review **CANON: Loading model template guidance** after the install.
+In **Settings → Hooks**, review **CANON: Loading project and model template guidance** after the install.
 
 When switching from another source, keep the existing marketplace identity and replace its source to avoid installing a second copy. See [Codex Tools installation options](https://github.com/tanaabased/codex-tools/blob/main/CLI.md).
 

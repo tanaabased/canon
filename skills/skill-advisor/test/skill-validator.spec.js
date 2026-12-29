@@ -511,7 +511,7 @@ describe('skill advisor validation', () => {
       for (const advisor of advisors)
         assert.equal(section(advisor, heading), section(template, heading));
     }
-    assert.ok(!skill.includes('contributors/'));
+    assert.ok(!skill.includes('contributing/'));
   });
 
   it('should let review skills define their own procedures without embedding advisor checks', async () => {
@@ -618,7 +618,7 @@ describe('skill advisor validation', () => {
     assert.deepEqual(await check(), []);
     const local = skill.replace(
       'Read [the guide]',
-      'Prefer `contributors/skill.md`. Read [the guide]',
+      'Prefer `contributing/skill.md`. Read [the guide]',
     );
     const adopted =
       local +
@@ -626,7 +626,7 @@ describe('skill advisor validation', () => {
     for (const invalid of [
       local,
       adopted.split('## Update the guide')[0],
-      adopted.replace('contributors/skill.md', 'contributors/other.md'),
+      adopted.replace('contributing/skill.md', 'contributing/other.md'),
     ]) {
       await writeSkill(invalid, host);
       assert.match((await check()).join(), /Keep Adopt the guide/);

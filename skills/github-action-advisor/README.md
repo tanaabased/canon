@@ -64,7 +64,7 @@ Use $tanaab-github-action-advisor to preview steps that call this checkout’s a
 Use $tanaab-github-action-advisor to preview a fix for the missing input mapping in this composite action. Keep its public input names.
 
 # request an update to the managed contributor guide
-Use $tanaab-github-action-advisor to refresh contributors/github-action.md from the installed Canon version. Preserve local guidance and flag conflicts.
+Use $tanaab-github-action-advisor to refresh docs/contributing/github-action.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a GitHub Action](./guides/github-action.md). For README writing, layout or artwork, use `$tanaab-readme-advisor`.
@@ -73,9 +73,11 @@ To do the work by hand, follow [Build a GitHub Action](./guides/github-action.md
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                     | Purpose                                                                 | Management                |
 | -------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------- |
-| `contributors/github-action.md`                          | How to build, test and distribute a GitHub Action.                      | Canon-managed             |
+| `docs/contributing/github-action.md`                     | How to build, test and distribute a GitHub Action.                      | Canon-managed             |
 | [Package inventory](./guides/github-action.md#inventory) | Set up missing tools and checks for an independently configured action. | Repository-owned starters |
 
 You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.

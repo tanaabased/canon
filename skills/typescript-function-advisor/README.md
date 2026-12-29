@@ -62,7 +62,7 @@ Use $tanaab-typescript-function-advisor to write requestLimit in utils/limits.js
 Use $tanaab-typescript-function-advisor to preview normalizing orderedNames so it keeps the original input order.
 
 # refresh the contributor guide
-Use $tanaab-typescript-function-advisor to refresh contributors/typescript-function.md and flag conflicts.
+Use $tanaab-typescript-function-advisor to refresh docs/contributing/typescript-function.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a TypeScript or JavaScript function](./guides/typescript-function.md).
@@ -71,9 +71,11 @@ To do the work by hand, follow [Write a TypeScript or JavaScript function](./gui
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                           | Purpose                                                 | Management                |
 | -------------------------------------------------------------- | ------------------------------------------------------- | ------------------------- |
-| `contributors/typescript-function.md`                          | Write a TypeScript or JavaScript function.              | Canon-managed             |
+| `docs/contributing/typescript-function.md`                     | Write a TypeScript or JavaScript function.              | Canon-managed             |
 | [Package inventory](./guides/typescript-function.md#inventory) | Set up missing tools and checks for the owning package. | Repository-owned starters |
 
 You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.

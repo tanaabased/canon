@@ -49,9 +49,9 @@ Resolve one repository and release, including the package selection where applic
 
 ### Resolve the release
 
-1. Resolve the requested revision. For `write`, use the selected checkout. For release decisions, use the remote target, its workflows and current GitHub records. Read the root `contributors/releases.md` at that revision in full. Only if absent, read [Prepare a GitHub Release](./guides/release-preparation.md) in full. Follow the selected guide’s rules and resources. If empty, unreadable or uncertain, pause dependent work.
+1. Resolve the requested revision. For `write`, use the selected checkout. For release decisions, use the remote target, its workflows and current GitHub records. At that revision, resolve both release and changelog guides from the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Check existing links before adding a copy. Read `contributing/releases.md` in full. Only if absent, read [Prepare a GitHub Release](./guides/release-preparation.md) in full. Follow the selected guide’s rules and resources. If empty, unreadable or uncertain, pause dependent work.
 2. Read [Releases](./standards/releases.md). For projects we control, require a scoped root `package.json` name and version, a shared changelog and repository sync even when there are no registry jobs. For an external or uncertain owner, follow the project’s existing process and ask before adopting Canon defaults. A namespace or write access alone never establishes authority.
-3. For release decisions, check readiness using the selected guide. Read the target’s `contributors/changelog.md` in full or, only if absent, [Write a changelog entry](./guides/docs-changelog.md). Pause dependent work if that guidance is empty or unreadable. Repeat guide selection if the revision changes. Report omissions, inaccuracies, duplicates and other discrepancies. Offer `$tanaab-changelog-advisor` for changes. Never edit, commit or push the changelog here.
+3. For release decisions, check readiness using the selected guide. Read the target’s `contributing/changelog.md` in full or, only if absent, [Write a changelog entry](./guides/docs-changelog.md). Pause dependent work if that guidance is empty or unreadable. Repeat guide selection if the revision changes. Report omissions, inaccuracies, duplicates and other discrepancies. Offer `$tanaab-changelog-advisor` for changes. Never edit, commit or push the changelog here.
 4. In preview, show proposed files or the tag, status, notes and expected deployments, then stop. Block dependent writes on failed checks, conflicting inputs or missing evidence. Report missing setup with an offer to configure it. Continue independent read-only checks.
 
 ### Execute the requested mode
@@ -90,9 +90,9 @@ Record the repository, branch (if any), reviewed commit, tag, status, verified e
 
 <!-- /model-template-partial -->
 
-Follow the local guide’s inventory at the repository root, or the [bundled inventory](./guides/release-preparation.md#inventory) when absent. Preserve equivalent workflows and existing destinations. Offer `publish-repo` and its read-only rehearsal together. Confirm the namespace, version, sync branch and secret name. Add registry jobs only for explicitly selected destinations.
+Resolve setup files from the repository root using the local guide’s inventory or, if absent, the [bundled inventory](./guides/release-preparation.md#inventory). Preserve equivalent workflows and existing destinations. Offer `publish-repo` and its read-only rehearsal together. Confirm the namespace, version, sync branch and secret name. Add registry jobs only for explicitly selected destinations.
 
-When the project lacks a release guide, separately offer the installed `portable/releases.md` as managed `contributors/releases.md` with [both inventory updates](#link-contributor-guides). Skip adoption and refresh from unbuilt source. When installation is unavailable or declined, keep using the selected guide.
+When the project lacks a release guide, separately offer the installed `portable/releases.md` as managed `contributing/releases.md` under the repository’s documentation source with [both inventory updates](#link-contributor-guides). Skip adoption and refresh from unbuilt source. When installation is unavailable or declined, keep using the selected guide.
 
 ## Update materials
 
@@ -110,7 +110,7 @@ Use existing files without prompting. Update only on explicit request within set
 
 <!-- /model-template-partial -->
 
-For `contributors/releases.md` use the original portable copy from the recorded Canon release or verified build and the installed `portable/releases.md`. [Check the guide links](#link-contributor-guides) after adoption, refresh or confirming a requested refresh is current.
+For `contributing/releases.md` under the selected documentation root, use the original portable copy from the recorded Canon release or verified build and the installed `portable/releases.md`. [Check the guide links](#link-contributor-guides) after adoption, refresh or confirming a requested refresh is current.
 
 ## Link contributor guides
 
@@ -118,7 +118,7 @@ For `contributors/releases.md` use the original portable copy from the recorded 
 
 Include proposed edits in the adoption offer. After adoption or an explicit refresh succeeds, check both documents even if the guide was current. Skip ordinary use, previews, declines and failed refreshes.
 
-1. Search upward from the guide directory through the repository root for the nearest `AGENTS.md` and `CONTRIBUTING.md` independently. Never bypass unreadable files. Create missing documents beside `contributors/`. Start new or empty ones with `# Agent instructions` and `# Contributing`, respectively.
+1. From the owning project or component, search up to the repository root for the nearest `AGENTS.md` and contributor document independently. At each scope, check for `CONTRIBUTING.md` at its root, in `.github/` and in `docs/`. Check README links for an existing equivalent. If a target is ambiguous or unreadable, report it and pause that update. Create missing files at the owning root as `AGENTS.md` or `CONTRIBUTING.md`. Start new or empty files with `# Agent instructions` or `# Contributing`, respectively.
 2. Read both. Follow the [agent](./templates/agents-guides.md.mtpl.txt) and [contributor](./templates/contributing-guides.md.mtpl.txt) templates. Describe the local guide’s task, name the component in shared documents and resolve links from each document.
 3. For **Applies to**, use the guide’s full scope from **Search criteria** or, if absent, its declared targets. Exclude context-only resources. Resolve patterns and exclusions relative to `CONTRIBUTING.md`. Use exact paths if globs overreach and plain language for non-file targets such as commit messages.
 4. Pin the contributor source comment using the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build. If uncertain, keep the local link and report missing provenance. Never infer it from a development version.

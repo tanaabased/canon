@@ -90,7 +90,7 @@ Use $tanaab-readme-advisor to extract the detailed CLI reference into docs/cli.m
 Use $tanaab-readme-advisor to preview normalizing docs/cli.md against the help text and parser. Leave README.md alone.
 
 # request an update to the managed contributor guide
-Use $tanaab-readme-advisor to refresh contributors/readme.md from the installed Canon version. Preserve local guidance and flag conflicts.
+Use $tanaab-readme-advisor to refresh docs/contributing/readme.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a README](./guides/readme.md).
@@ -101,10 +101,12 @@ To do the work by hand, follow [Write a README](./guides/readme.md).
 
 When writing a root README, the advisor links to the existing security policy or offers to add a missing one for a Tanaab project. You can decline and ask for it later. The installed advisor can also offer to add a contributor guide. Review the diff before approving a guide replacement. Managed copies refresh only on request.
 
-| File                     | Purpose                                             | Management               |
-| ------------------------ | --------------------------------------------------- | ------------------------ |
-| `contributors/readme.md` | How to write and check READMEs and companion pages. | Canon-managed            |
-| `SECURITY.md`            | How to report a vulnerability privately.            | Repository-owned starter |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                          | Purpose                                             | Management               |
+| ----------------------------- | --------------------------------------------------- | ------------------------ |
+| `docs/contributing/readme.md` | How to write and check READMEs and companion pages. | Canon-managed            |
+| `SECURITY.md`                 | How to report a vulnerability privately.            | Repository-owned starter |
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 

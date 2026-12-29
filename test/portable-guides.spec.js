@@ -56,7 +56,7 @@ describe('CANON guide distribution', () => {
     '---',
     '# Demo',
     '## Workflow',
-    'Read [the guide](./guides/demo.md) or `contributors/demo.md`.',
+    'Read [the guide](./guides/demo.md) or `contributing/demo.md`.',
     '## Search criteria',
     'Check demos in examples/*.md.',
     '## Adopt the guide',
@@ -413,8 +413,8 @@ describe('CANON guide distribution', () => {
     for (const [before, after, error] of [
       [
         '## Search criteria',
-        'Load `contributors/other.md`.\n## Search criteria',
-        /Expected contributors\/demo.md/,
+        'Load `contributing/other.md`.\n## Search criteria',
+        /Expected contributing\/demo.md/,
       ],
       ['Compare.', 'Compare with `portable/other.md`.', /Expected portable\/demo.md/],
     ]) {

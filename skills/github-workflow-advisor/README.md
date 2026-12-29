@@ -62,7 +62,7 @@ Use $tanaab-github-workflow-advisor to write a pull request workflow for bun run
 Use $tanaab-github-workflow-advisor to preview normalizing release.yml so every publication job checks out the original release commit.
 
 # keep local guidance when refreshing the project copy
-Use $tanaab-github-workflow-advisor to refresh contributors/github-workflow.md and flag conflicts.
+Use $tanaab-github-workflow-advisor to refresh docs/contributing/github-workflow.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a GitHub Actions workflow](./guides/github-workflow.md). For the implementation of an action called by a step, use `$tanaab-github-action-advisor`.
@@ -71,9 +71,11 @@ To do the work by hand, follow [Write a GitHub Actions workflow](./guides/github
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
-| File                              | Purpose                                            | Management    |
-| --------------------------------- | -------------------------------------------------- | ------------- |
-| `contributors/github-workflow.md` | How to design and verify GitHub Actions workflows. | Canon-managed |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                                   | Purpose                                            | Management    |
+| -------------------------------------- | -------------------------------------------------- | ------------- |
+| `docs/contributing/github-workflow.md` | How to design and verify GitHub Actions workflows. | Canon-managed |
 
 For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 

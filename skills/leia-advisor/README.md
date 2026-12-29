@@ -62,7 +62,7 @@ Use $tanaab-leia-advisor to write an example that installs the local tarball int
 Use $tanaab-leia-advisor to preview normalizing examples/install/README.md to catch a missing executable.
 
 # refresh the contributor guide
-Use $tanaab-leia-advisor to refresh contributors/leia.md and flag conflicts.
+Use $tanaab-leia-advisor to refresh docs/contributing/leia.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a Leia scenario](./guides/leia.md).
@@ -71,9 +71,11 @@ To do the work by hand, follow [Write a Leia scenario](./guides/leia.md).
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                            | Purpose                                                | Management                |
 | ----------------------------------------------- | ------------------------------------------------------ | ------------------------- |
-| `contributors/leia.md`                          | Write a Leia scenario.                                 | Canon-managed             |
+| `docs/contributing/leia.md`                     | Write a Leia scenario.                                 | Canon-managed             |
 | [Package inventory](./guides/leia.md#inventory) | Set up the Leia runner and local example instructions. | Repository-owned starters |
 
 You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.

@@ -1,0 +1,7 @@
+<!-- model-template-partial: agents-identity.md.mtpl.txt -->
+
+## Identity
+
+{% fill give the resident agent's role, specialty and core voice in a few sentences. Scope them to that agent. Link to fuller voice or memory guidance when available. Do not assign its identity, accounts or authority to visiting agents. %}
+
+<!-- /model-template-partial -->

@@ -59,7 +59,7 @@ Use $tanaab-vue-advisor to compare the Notice component with its playground cont
 Use $tanaab-vue-advisor to preview normalizing the disclosure panel example after the label prop changed.
 
 # refresh the contributor guide
-Use $tanaab-vue-advisor to refresh contributors/vue.md and flag conflicts.
+Use $tanaab-vue-advisor to refresh docs/contributing/vue.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a Vue component](./guides/vue.md).
@@ -68,9 +68,11 @@ To do the work by hand, follow [Build a Vue component](./guides/vue.md).
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                         | Purpose                              | Management                |
 | -------------------------------------------- | ------------------------------------ | ------------------------- |
-| `contributors/vue.md`                        | Build a Vue component.               | Canon-managed             |
+| `docs/contributing/vue.md`                   | Build a Vue component.               | Canon-managed             |
 | [Setup inventory](./guides/vue.md#inventory) | Set up the component, tests or docs. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

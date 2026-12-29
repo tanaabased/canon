@@ -59,7 +59,7 @@ Use $tanaab-openclaw-plugin-advisor to write a status command under the existing
 Use $tanaab-openclaw-plugin-advisor to preview normalizing mismatched source and runtime entries.
 
 # refresh the contributor guide
-Use $tanaab-openclaw-plugin-advisor to refresh contributors/openclaw-plugin.md and flag conflicts.
+Use $tanaab-openclaw-plugin-advisor to refresh docs/contributing/openclaw-plugin.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build an OpenClaw plugin](./guides/openclaw-plugin.md).
@@ -68,9 +68,11 @@ To do the work by hand, follow [Build an OpenClaw plugin](./guides/openclaw-plug
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                      | Purpose                                     | Management                |
 | --------------------------------------------------------- | ------------------------------------------- | ------------------------- |
-| `contributors/openclaw-plugin.md`                         | Build an OpenClaw plugin.                   | Canon-managed             |
+| `docs/contributing/openclaw-plugin.md`                    | Build an OpenClaw plugin.                   | Canon-managed             |
 | [Plugin inventory](./guides/openclaw-plugin.md#inventory) | Set up applicable files at the plugin root. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

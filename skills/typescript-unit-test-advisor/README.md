@@ -62,7 +62,7 @@ Use $tanaab-typescript-unit-test-advisor to write a test that fails if requestLi
 Use $tanaab-typescript-unit-test-advisor to preview normalizing the tests that depend on the system clock.
 
 # refresh the contributor guide
-Use $tanaab-typescript-unit-test-advisor to refresh contributors/typescript-unit-test.md and flag conflicts.
+Use $tanaab-typescript-unit-test-advisor to refresh docs/contributing/typescript-unit-test.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a TypeScript or JavaScript unit test](./guides/typescript-unit-test.md).
@@ -71,9 +71,11 @@ To do the work by hand, follow [Write a TypeScript or JavaScript unit test](./gu
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                            | Purpose                                                 | Management                |
 | --------------------------------------------------------------- | ------------------------------------------------------- | ------------------------- |
-| `contributors/typescript-unit-test.md`                          | Write a TypeScript or JavaScript unit test.             | Canon-managed             |
+| `docs/contributing/typescript-unit-test.md`                     | Write a TypeScript or JavaScript unit test.             | Canon-managed             |
 | [Package inventory](./guides/typescript-unit-test.md#inventory) | Set up missing tools and checks for the owning package. | Repository-owned starters |
 
 You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.

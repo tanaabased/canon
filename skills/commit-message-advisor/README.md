@@ -65,7 +65,7 @@ Use $tanaab-commit-message-advisor to review the last commit on PR #73 for issue
 Use $tanaab-commit-message-advisor to preview normalizing "#73: Fix retry handling" for a follow-up on issue #42.
 
 # refresh the project’s commit guidance and keep local decisions
-Use $tanaab-commit-message-advisor to refresh contributors/commit-message.md and flag conflicting changes.
+Use $tanaab-commit-message-advisor to refresh docs/contributing/commit-message.md and flag conflicting changes.
 ```
 
 To do the work by hand, follow [Write a commit subject](./guides/commit-message.md).
@@ -74,9 +74,11 @@ To do the work by hand, follow [Write a commit subject](./guides/commit-message.
 
 When you ask the installed advisor to draft a subject in a project, it can offer to add this guide. Review the diff before approving setup or replacement of an unmanaged copy. Decline to keep the current guidance. You can request setup later. Managed copies refresh only on request.
 
-| File                             | Purpose                                               | Management    |
-| -------------------------------- | ----------------------------------------------------- | ------------- |
-| `contributors/commit-message.md` | How to write and verify issue-backed commit subjects. | Canon-managed |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                                  | Purpose                                               | Management    |
+| ------------------------------------- | ----------------------------------------------------- | ------------- |
+| `docs/contributing/commit-message.md` | How to write and verify issue-backed commit subjects. | Canon-managed |
 
 The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md`. Name a component to scope the guide to that part of the project.
 

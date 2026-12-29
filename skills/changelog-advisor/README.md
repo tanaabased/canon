@@ -64,7 +64,7 @@ Use $tanaab-changelog-advisor to write an unreleased entry for the attached CSV 
 Use $tanaab-changelog-advisor to preview normalizing duplicate unreleased entries. Leave released sections untouched.
 
 # request an update to the managed contributor guide
-Use $tanaab-changelog-advisor to refresh contributors/changelog.md from the installed Canon version. Preserve local guidance and flag conflicts.
+Use $tanaab-changelog-advisor to refresh docs/contributing/changelog.md from the installed Canon version. Preserve local guidance and flag conflicts.
 ```
 
 To do the work by hand, follow [Write a changelog entry](./guides/changelog.md).
@@ -73,11 +73,13 @@ To do the work by hand, follow [Write a changelog entry](./guides/changelog.md).
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
-| File                        | Purpose                                            | Management    |
-| --------------------------- | -------------------------------------------------- | ------------- |
-| `contributors/changelog.md` | Which changes to include and how to describe them. | Canon-managed |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
 
-For a component-specific guide, name the component in your request. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
+| File                             | Purpose                                            | Management    |
+| -------------------------------- | -------------------------------------------------- | ------------- |
+| `docs/contributing/changelog.md` | Which changes to include and how to describe them. | Canon-managed |
+
+The changelog covers the whole project. The advisor links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md` so contributors can find it without installing Canon.
 
 <a id="from-github"></a>
 

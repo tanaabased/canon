@@ -62,7 +62,9 @@ guide at ./guides/<filename>.md. Use at least two types. %}
 {% if the advisor offers contributor guide adoption %}
 ### Locate the guide
 
-{% fill where to start looking for the guide. For files, write “For each target, start at its directory”. For other targets, start at the explicitly selected component or the repository root. If the advisor can work without a repository, precede this with a sentence to use the bundled guide and skip adoption in that case. %} and look for `contributors/{% fill the bundled guide filename from Workflow, including .md %}` at each level up to and including the repository root. Use the nearest match. For an explicit adoption or refresh, honor the requested scope. For a new guide, use the repository root unless the request or local conventions identify a component as its home.
+{% fill where to start looking for the guide. For files, write “For each target, start at its directory”. For other targets, start at the explicitly selected component or the repository root. If the advisor can work without a repository, precede this with a sentence to use the bundled guide and skip adoption in that case. %} and look for `contributing/{% fill the bundled guide filename from Workflow, including .md %}` under each documentation source, from the nearest component up to the repository. Use the nearest match.
+
+Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Honor the requested scope. Seed at project scope unless the guide belongs to a component. Check existing links and resolve conflicting locations before adding a copy.
 
 During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 {% endif %}
@@ -70,7 +72,7 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 ### Load primary guidance
 
 {% if the advisor offers contributor guide adoption %}
-If the selected `contributors/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+If the selected `contributing/{% fill the bundled guide filename from Workflow, including .md %}` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
 {% endif %}
 {% if the advisor uses one bundled primary guide %}
@@ -132,13 +134,13 @@ review shared symlink targets once. %}
 {% if the advisor offers contributor guide adoption %}
 ## Adopt the guide
 
-Follow [Seed materials](#seed-materials) using this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}` as the managed source for the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}`. Include the [guide links](#link-contributor-guides) in the offer.
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}` as the managed source for `contributing/{% fill the bundled guide filename from Workflow, including .md %}` under the selected documentation root. Include the [guide links](#link-contributor-guides) in the offer.
 
 After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Follow [Update materials](#update-materials) using the selected project's `contributors/{% fill the bundled guide filename from Workflow, including .md %}` and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Retrieve the original portable guide from the recorded Canon release or verified build.
+Follow [Update materials](#update-materials) using `contributing/{% fill the bundled guide filename from Workflow, including .md %}` under the selected documentation root and this installed skill's `portable/{% fill the bundled guide filename from Workflow, including .md %}`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 

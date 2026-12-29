@@ -62,7 +62,7 @@ Use $tanaab-pull-request-advisor to review the description of PR #73 and suggest
 Use $tanaab-pull-request-advisor to preview normalizing my draft for issue #42. Only the first of two fixes is in this branch.
 
 # preview setup separately from writing a PR
-Use $tanaab-pull-request-advisor to preview adding the repository PR template and adopting contributors/pull-request.md.
+Use $tanaab-pull-request-advisor to preview adding the repository PR template and adopting docs/contributing/pull-request.md.
 ```
 
 To prepare a PR by hand, follow [Write a pull request](./guides/pull-request.md).
@@ -71,10 +71,12 @@ To prepare a PR by hand, follow [Write a pull request](./guides/pull-request.md)
 
 The installed advisor can offer these files independently when you ask it to write. Decline either and keep drafting with the existing setup. You can request setup or a guide refresh later. Review the diff and explicitly approve any replacement of an unmanaged guide.
 
-| File                               | Purpose                                       | Management               |
-| ---------------------------------- | --------------------------------------------- | ------------------------ |
-| `.github/PULL_REQUEST_TEMPLATE.md` | Prompts for people opening PRs on GitHub.     | Repository-owned starter |
-| `contributors/pull-request.md`     | Instructions for preparing and checking a PR. | Canon-managed            |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                                | Purpose                                       | Management               |
+| ----------------------------------- | --------------------------------------------- | ------------------------ |
+| `.github/PULL_REQUEST_TEMPLATE.md`  | Prompts for people opening PRs on GitHub.     | Repository-owned starter |
+| `docs/contributing/pull-request.md` | Instructions for preparing and checking a PR. | Canon-managed            |
 
 Name a component to scope the guide to it. Adoption links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md`. The template applies to the whole repository.
 

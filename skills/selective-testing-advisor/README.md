@@ -62,7 +62,7 @@ Use $tanaab-selective-testing-advisor to preview a migration of our slow Leia ex
 Use $tanaab-selective-testing-advisor to normalize our component workflow so it waits while reviewers choose labels and runs the full suite if they finalize an empty selection.
 
 # adopt the guide independently
-Use $tanaab-selective-testing-advisor to preview adding contributors/selective-testing.md.
+Use $tanaab-selective-testing-advisor to preview adding docs/contributing/selective-testing.md.
 ```
 
 To plan or check a migration by hand, follow [Adopt selective testing](./guides/selective-testing.md).
@@ -71,9 +71,11 @@ To plan or check a migration by hand, follow [Adopt selective testing](./guides/
 
 The installed advisor can offer the guide when writing a migration. Decline to keep the current setup. You can request adoption or refresh later. Review the diff and explicitly approve any replacement of an unmanaged guide.
 
-| File                                | Purpose                                   | Management    |
-| ----------------------------------- | ----------------------------------------- | ------------- |
-| `contributors/selective-testing.md` | How to group tests and check PR coverage. | Canon-managed |
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
+| File                                     | Purpose                                   | Management    |
+| ---------------------------------------- | ----------------------------------------- | ------------- |
+| `docs/contributing/selective-testing.md` | How to group tests and check PR coverage. | Canon-managed |
 
 Name a component to adopt the guide there. Adoption links the guide from the nearest `AGENTS.md` and `CONTRIBUTING.md`.
 

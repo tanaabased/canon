@@ -125,7 +125,7 @@ offers the operation must make even when setup can be declined. Under
 Ownership, use `managed` or `starter`. For example, check each managed
 issue form and offer a missing chooser as a repository-owned starter.
 For guides, require the installed portable/<subject>.md, name the
-contributors/ destination and follow [Link contributor guides](#link-contributor-guides).
+contributing/ destination relative to the documentation source (docs/ by default or the VitePress source directory, accounting for srcDir) and follow [Link contributor guides](#link-contributor-guides).
 Skip guide setup from GitHub or unbuilt source. Explain how to continue
 when setup is declined or a distribution copy is unavailable. %}
 {% endif %}

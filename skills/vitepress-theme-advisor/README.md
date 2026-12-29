@@ -59,7 +59,7 @@ Use $tanaab-vitepress-theme-advisor to register the existing Notice.vue as TeamN
 Use $tanaab-vitepress-theme-advisor to preview normalizing the theme's public stylesheet exports against its documentation.
 
 # refresh the contributor guide
-Use $tanaab-vitepress-theme-advisor to refresh contributors/vitepress-theme.md and flag conflicts.
+Use $tanaab-vitepress-theme-advisor to refresh docs/contributing/vitepress-theme.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a VitePress theme](./guides/vitepress-theme.md).
@@ -68,9 +68,11 @@ To do the work by hand, follow [Build a VitePress theme](./guides/vitepress-them
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                     | Purpose                            | Management                |
 | -------------------------------------------------------- | ---------------------------------- | ------------------------- |
-| `contributors/vitepress-theme.md`                        | Build a VitePress theme.           | Canon-managed             |
+| `docs/contributing/vitepress-theme.md`                   | Build a VitePress theme.           | Canon-managed             |
 | [Theme inventory](./guides/vitepress-theme.md#inventory) | Set up the reusable theme package. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

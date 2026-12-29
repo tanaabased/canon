@@ -61,7 +61,7 @@ Use $tanaab-npm-release-advisor to write npm release steps for this public libra
 Use $tanaab-npm-release-advisor to preview normalizing the npm job so it publishes the tarball it tested.
 
 # refresh the contributor guide
-Use $tanaab-npm-release-advisor to refresh contributors/npm-release.md and flag conflicts.
+Use $tanaab-npm-release-advisor to refresh docs/contributing/npm-release.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Configure npm releases](./guides/npm-release.md).
@@ -70,9 +70,11 @@ To do the work by hand, follow [Configure npm releases](./guides/npm-release.md)
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                   | Purpose                    | Management               |
 | -------------------------------------- | -------------------------- | ------------------------ |
-| `contributors/npm-release.md`          | Configure npm releases.    | Canon-managed            |
+| `docs/contributing/npm-release.md`     | Configure npm releases.    | Canon-managed            |
 | `package.json` in the selected package | Set up a missing manifest. | Repository-owned starter |
 
 You can approve manifest setup separately, skip it or ask for setup later. Existing configurations are reused and edited only on request.

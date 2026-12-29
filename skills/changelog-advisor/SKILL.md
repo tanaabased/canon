@@ -43,13 +43,13 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Locate the guide
 
-Use the repository’s root `CHANGELOG.md` as the target even when the request concerns one component. Look for `contributors/changelog.md` at the repository root. For an explicit guide adoption or refresh, honor the requested scope.
+Use the repository’s root `CHANGELOG.md` as the target even when the request concerns one component. Look for `contributing/changelog.md` in the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Check existing links before adding a copy. Honor the requested scope for explicit guide adoption or refresh.
 
 During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 
 ### Load primary guidance
 
-If the selected `contributors/changelog.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+If the selected `contributing/changelog.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
 The bundled guide is [Write a changelog entry](./guides/changelog.md).
 
@@ -125,13 +125,13 @@ Use existing files without prompting. Update only on explicit request within set
 
 ## Adopt the guide
 
-Follow [Seed materials](#seed-materials) using this installed skill's `portable/changelog.md` as the managed source for the selected project's `contributors/changelog.md`. Include the [guide links](#link-contributor-guides) in the offer.
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/changelog.md` as the managed source for `contributing/changelog.md` under the selected documentation root. Include the [guide links](#link-contributor-guides) in the offer.
 
 After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Follow [Update materials](#update-materials) using the selected project's `contributors/changelog.md` and this installed skill's `portable/changelog.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
+Follow [Update materials](#update-materials) using `contributing/changelog.md` under the selected documentation root and this installed skill's `portable/changelog.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 
@@ -141,7 +141,7 @@ Follow [Update materials](#update-materials) using the selected project's `contr
 
 Include proposed edits in the adoption offer. After adoption or an explicit refresh succeeds, check both documents even if the guide was current. Skip ordinary use, previews, declines and failed refreshes.
 
-1. Search upward from the guide directory through the repository root for the nearest `AGENTS.md` and `CONTRIBUTING.md` independently. Never bypass unreadable files. Create missing documents beside `contributors/`. Start new or empty ones with `# Agent instructions` and `# Contributing`, respectively.
+1. From the owning project or component, search up to the repository root for the nearest `AGENTS.md` and contributor document independently. At each scope, check for `CONTRIBUTING.md` at its root, in `.github/` and in `docs/`. Check README links for an existing equivalent. If a target is ambiguous or unreadable, report it and pause that update. Create missing files at the owning root as `AGENTS.md` or `CONTRIBUTING.md`. Start new or empty files with `# Agent instructions` or `# Contributing`, respectively.
 2. Read both. Follow the [agent](./templates/agents-guides.md.mtpl.txt) and [contributor](./templates/contributing-guides.md.mtpl.txt) templates. Describe the local guide’s task, name the component in shared documents and resolve links from each document.
 3. For **Applies to**, use the guide’s full scope from **Search criteria** or, if absent, its declared targets. Exclude context-only resources. Resolve patterns and exclusions relative to `CONTRIBUTING.md`. Use exact paths if globs overreach and plain language for non-file targets such as commit messages.
 4. Pin the contributor source comment using the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build. If uncertain, keep the local link and report missing provenance. Never infer it from a development version.

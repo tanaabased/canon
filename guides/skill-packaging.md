@@ -80,7 +80,7 @@ For [managed copies](../standards/skills.md#repository-materials) only, set `man
 
 Add these fields to existing Markdown front matter. Otherwise use an HTML comment for Markdown or `#` comments for YAML. Place comments after any template marker and preserve the marker.
 
-For example, a guide installed as `contributors/changelog.md` from Canon `0.20.0` carries these fields.
+For example, a guide installed as `docs/contributing/changelog.md` from Canon `0.20.0` carries these fields.
 
 ```yaml
 managed-by: tanaab/canon
@@ -95,7 +95,7 @@ version: '0.20.0'
 - Run shared commands against the same target from the guide directory in Canon and in the installed skill.
 - Compare the generated files with the expanded destinations. For guides in `portable/`, check each copy's [management metadata](#management-metadata) against the original Canon source path and prepared package version. Confirm the template comment still matches the bundled guide.
 - Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
-- For guide adoption, try missing files, existing sections and a component whose nearest `AGENTS.md` and `CONTRIBUTING.md` live at different levels. Check each relative path and file pattern from its own document. Follow both entries to the installed guide. Repeat with a second guide and check that refreshing one leaves the other intact. Repeating the same request should produce no diff.
+- For guide adoption, check `docs/contributing/`, a root VitePress site and a custom `srcDir`. Try missing files, existing sections and a component whose nearest `AGENTS.md` and `CONTRIBUTING.md` live at different levels. Check each relative path and file pattern from its own document. Follow both entries to the installed guide. Repeat with a second guide and check that refreshing one leaves the other intact. Repeating the same request should produce no diff.
 
 ## Related material
 

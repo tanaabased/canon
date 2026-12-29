@@ -21,7 +21,7 @@ This is how we establish, organize and maintain [projects](../definitions/projec
 - **Boundaries.** Decide [when to start a project](#boundaries) and when to extend an existing one.
 - **Organization.** [Group work by capability](#organize-by-capability) and decide what to share.
 
-These decisions and [exceptions](#exceptions) apply to code, tests, documentation, designs and other materials across all Tanaab projects.
+These decisions and [exceptions](#exceptions) apply to code, tests, documentation, designs and other materials across Tanaab projects. Check [when to use Canon](#using-canon) before adopting these conventions elsewhere.
 
 ## GitHub
 
@@ -39,6 +39,15 @@ We use two Canon skills to set up and review projects.
 
 - **Set up or normalize a project.** [`$tanaab-project-author`](../skills/project-author/README.md) applies our [standard settings](../guides/work-project-authoring.md#repository-settings) for repository features, merges, branch protection and collaborator access. It can create a project, inspect an existing one or update selected settings, descriptions, topics, labels and issue definitions. For instructions, see [Set up a GitHub project repository](../guides/work-project-authoring.md).
 - **Review project contents.** [`$tanaab-project-review`](../skills/project-review/README.md) runs Canon advisors on the whole checkout or selected paths. It reports findings, conflicts across capabilities and gaps in coverage.
+
+## Using Canon
+
+<!-- canon-section: rules -->
+
+- **Start with the task.** Follow explicit direction for this task first. Otherwise check the **Canon** policy in the root [`AGENTS.md`](../guides/docs-agents-md.md#canon). A task decision doesn’t change the repository or organization default.
+- **Respect upstream.** For a fork contributing upstream, default to `skip` even under an owner that uses Canon. An independently maintained fork can choose its own policy.
+- **Check the owner.** Without a repository choice, use the [GitHub owner defaults](../references/project-canon.json) for other projects. Use `skip` for unknown owners. If the root file is unavailable, use these defaults and respect any known local constraints.
+- **Stay in scope.** With `apply`, use relevant Canon guidance directly. With `ask`, offer it once at the relevant scope and follow local conventions unless accepted. With `skip`, follow the project’s conventions. Always honor local instructions and existing permissions. Approval for a repository doesn’t extend to its organization.
 
 ## Repository defaults
 

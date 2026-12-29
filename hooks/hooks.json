@@ -6,7 +6,7 @@
           {
             "type": "command",
             "command": "node \"${PLUGIN_ROOT}/hooks/model-template.js\"",
-            "statusMessage": "CANON: Loading model template guidance"
+            "statusMessage": "CANON: Loading project and model template guidance"
           }
         ]
       }

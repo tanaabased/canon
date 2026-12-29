@@ -44,7 +44,7 @@ Identify the repository, release line and destinations. You need read access to 
 
 ### Select the changelog guide
 
-At the release revision, use the repository’s root `CHANGELOG.md` for all components. Follow `contributors/changelog.md` at the repository root. Use [Write a changelog entry](./docs-changelog.md) only when that guide is absent.
+At the release revision, use the repository’s root `CHANGELOG.md` for all components. Follow the repository’s `contributing/changelog.md` under its documentation source directory (`docs/` by default or the VitePress site root plus any configured `srcDir`). Use [Write a changelog entry](./docs-changelog.md) only when that guide is absent.
 
 If the project guide is empty or unreadable, or you can’t confirm whether it exists, pause work that depends on it. Keep checking unrelated requirements.
 

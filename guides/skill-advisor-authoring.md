@@ -110,7 +110,7 @@ skills/changelog-advisor/guides/changelog.md -> ../../../guides/docs-changelog.m
 skills/changelog-advisor/templates/CHANGELOG.md.mtpl.txt -> ../../../templates/CHANGELOG.md.mtpl.txt
 ```
 
-The build also makes `portable/changelog.md` for adoption as `contributors/changelog.md`.
+The build also makes `portable/changelog.md` for adoption as `docs/contributing/changelog.md`.
 
 ## Violations
 

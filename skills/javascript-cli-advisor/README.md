@@ -59,7 +59,7 @@ Use $tanaab-javascript-cli-advisor to add a repeatable --item flag that replaces
 Use $tanaab-javascript-cli-advisor to preview normalizing the CLI help and displayed defaults against its parser.
 
 # refresh the contributor guide
-Use $tanaab-javascript-cli-advisor to refresh contributors/javascript-cli.md and flag conflicts.
+Use $tanaab-javascript-cli-advisor to refresh docs/contributing/javascript-cli.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a JavaScript or TypeScript CLI](./guides/javascript-cli.md).
@@ -68,9 +68,11 @@ To do the work by hand, follow [Build a JavaScript or TypeScript CLI](./guides/j
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                    | Purpose                               | Management                |
 | ------------------------------------------------------- | ------------------------------------- | ------------------------- |
-| `contributors/javascript-cli.md`                        | Build a JavaScript or TypeScript CLI. | Canon-managed             |
+| `docs/contributing/javascript-cli.md`                   | Build a JavaScript or TypeScript CLI. | Canon-managed             |
 | [Setup inventory](./guides/javascript-cli.md#inventory) | Set up the command and its tests.     | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

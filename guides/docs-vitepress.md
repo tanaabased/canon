@@ -55,6 +55,7 @@ bun add --dev sass
 Start with a map of existing files and headings, proposed destinations, incoming links and what stays in the repository. Include generated sources and public URLs. Keep a short companion when it already answers the question in one place. A collection of tasks with different entry points or a reference shared across several guides can justify a site.
 
 - Keep the product pitch, first useful task and links to the published documentation in the README. Preserve the README's existing layout unless its main purpose changes.
+- Publish contributor guides from `contributing/` under the site’s Markdown source directory. For a move, update the links in `CONTRIBUTING.md` and `AGENTS.md` at the owning scope. Check guide links on GitHub and in the site build.
 - Move each selected procedure or reference to one maintained source. For generated API pages, change the generator or its inputs. Link to runnable examples where they already live.
 - Keep essential warnings on the page. Link to a [worked example](../standards/documentation.md#examples) for a narrow case with separate setup or more than one short bullet. Check that readers can reach the example from the published site.
 - Reuse existing routes where possible. For renamed paths, update local links and preserve public entry points through supported redirects or short pointers. Check old heading links separately.

@@ -62,7 +62,7 @@ Use $tanaab-typescript-module-advisor to extract the parser from report.ts while
 Use $tanaab-typescript-module-advisor to preview normalizing imports that reach into the reports package’s private files.
 
 # refresh the contributor guide
-Use $tanaab-typescript-module-advisor to refresh contributors/typescript-module.md and flag conflicts.
+Use $tanaab-typescript-module-advisor to refresh docs/contributing/typescript-module.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Design a TypeScript or JavaScript module](./guides/typescript-module.md).
@@ -71,9 +71,11 @@ To do the work by hand, follow [Design a TypeScript or JavaScript module](./guid
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                         | Purpose                                                 | Management                |
 | ------------------------------------------------------------ | ------------------------------------------------------- | ------------------------- |
-| `contributors/typescript-module.md`                          | Design a TypeScript or JavaScript module.               | Canon-managed             |
+| `docs/contributing/typescript-module.md`                     | Design a TypeScript or JavaScript module.               | Canon-managed             |
 | [Package inventory](./guides/typescript-module.md#inventory) | Set up missing tools and checks for the owning package. | Repository-owned starters |
 
 You can approve package files separately, skip them or ask for setup later. Existing configurations are reused and edited only on request.

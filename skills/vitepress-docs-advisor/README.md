@@ -62,7 +62,7 @@ Use $tanaab-vitepress-docs-advisor to write an installation page from the existi
 Use $tanaab-vitepress-docs-advisor to preview normalizing the broken links in the guide sidebar.
 
 # refresh the contributor guide
-Use $tanaab-vitepress-docs-advisor to refresh contributors/vitepress-docs.md and flag conflicts.
+Use $tanaab-vitepress-docs-advisor to refresh docs/contributing/vitepress-docs.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a VitePress site](./guides/vitepress-docs.md).
@@ -71,9 +71,11 @@ To do the work by hand, follow [Build a VitePress site](./guides/vitepress-docs.
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                   | Purpose                                  | Management                |
 | ------------------------------------------------------ | ---------------------------------------- | ------------------------- |
-| `contributors/vitepress-docs.md`                       | Build a VitePress site.                  | Canon-managed             |
+| `docs/contributing/vitepress-docs.md`                  | Build a VitePress site.                  | Canon-managed             |
 | [Site inventory](./guides/vitepress-docs.md#inventory) | Set up the package that builds the site. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.

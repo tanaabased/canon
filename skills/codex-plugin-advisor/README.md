@@ -59,7 +59,7 @@ Use $tanaab-codex-plugin-advisor to write a plugin manifest for the existing ski
 Use $tanaab-codex-plugin-advisor to preview normalizing the plugin’s packaged resource paths.
 
 # refresh the contributor guide
-Use $tanaab-codex-plugin-advisor to refresh contributors/codex-plugin.md and flag conflicts.
+Use $tanaab-codex-plugin-advisor to refresh docs/contributing/codex-plugin.md and flag conflicts.
 ```
 
 To do the work by hand, follow [Build a Codex plugin](./guides/codex-plugin.md).
@@ -68,9 +68,11 @@ To do the work by hand, follow [Build a Codex plugin](./guides/codex-plugin.md).
 
 When you ask the installed advisor to write a file, it can offer to add the guide below. If a guide exists without management metadata, review the diff before approving a replacement. Decline to keep the existing guide. You can ask to add it later. Managed copies refresh only on request.
 
+The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
+
 | File                                                   | Purpose                                     | Management                |
 | ------------------------------------------------------ | ------------------------------------------- | ------------------------- |
-| `contributors/codex-plugin.md`                         | Build a Codex plugin.                       | Canon-managed             |
+| `docs/contributing/codex-plugin.md`                    | Build a Codex plugin.                       | Canon-managed             |
 | [Plugin inventory](./guides/codex-plugin.md#inventory) | Set up applicable files at the plugin root. | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.
