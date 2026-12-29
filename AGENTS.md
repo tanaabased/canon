@@ -17,9 +17,9 @@ Canon is Tanaab’s handbook for people and agents. Keep repository-wide constra
 | `examples/`                  | Worked examples and [Leia scenarios](./guides/test-leia-scenario.md). Reserve `examples/<scenario>/README.md` for Leia. |
 | `ideas/`                     | [Proposals](./guides/work-idea-authoring.md) for future work.                                                           |
 | `bin/` and `scripts/`        | Maintainer commands and automation entrypoints, respectively.                                                           |
-| `lib/`, `utils/` and `test/` | Orchestration, independent units and tests at the owning scope.                                                         |
+| `test/`                      | Shared test support and checks without a single owner.                                                                  |
 
-Keep collections and each scope’s tests flat by default. Follow [Projects](./standards/projects.md#organize-by-capability) for shared resources. Keep skill-specific material local. Place tests with their owner and reserve root `test/` for shared or repository-level behavior. Share a file when independent consumers need it or it has a clear repository-wide purpose.
+Start flat and organize growing code by capability. Follow [Projects](./standards/projects.md#organize-by-capability) for shared resources. Keep skill-specific material local. Put specs beside their source or entry point. Recommend migrating detached specs during layout reviews. Treat existing root `lib/` and `utils/` as migration targets. Keep new code with its closest owner.
 
 Use kebab-case. Prefix guides, references and ideas with the governing standard ID when one clearly applies. Preserve required filenames and compound suffixes. Name supplemental examples `<standard-id>-<good|bad>-<subject>.<extension>`.
 

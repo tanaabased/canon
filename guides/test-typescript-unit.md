@@ -2,7 +2,7 @@
 standard: test
 owner: test
 tags: [test, typescript, javascript]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -51,7 +51,7 @@ bun add -d @types/mocha
 
 1. Name a plausible mistake and what it would cost the caller. Check existing coverage, including higher-level tests. Add a case when it provides useful protection beyond those checks.
 2. Choose the smallest public input that exposes the mistake. Derive the expected result from the contract, an independently calculated example or an authoritative source such as package metadata.
-3. Put the spec beside the owning code or in its established test directory. Match the local suite's language, runner, imports and discovery pattern. Keep JavaScript suites in JavaScript unless migration was requested.
+3. Put `<stem>.spec.ts` or `<stem>.spec.js` beside the source, matching its casing. Recommend moving detached specs there. Check imports and runner discovery after a move. Exclude `*.component.spec.*` from separate unit runs. Keep JavaScript suites in JavaScript unless migration was requested.
 4. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 5. Exercise the real decision. Assert the result or consequential effect, including an error or a prohibited write when relevant. Verify that a plausible wrong implementation would fail.
 
@@ -93,7 +93,7 @@ Keep distinct failures covered. Combine equivalent permutations and shrink expen
 
 ### Runner and discovery
 
-Keep an effective local suite. For a new standalone suite, prefer Mocha with `node:assert/strict`. Use the module path relative to the repository or source root without its extension for `describe`. Start each case with lowercase `should` and describe the observable outcome. Check discovery for the actual extension, especially when adding the first TypeScript spec in a mixed project.
+Keep an effective local suite. For a new standalone suite, prefer Mocha with `node:assert/strict`. Use the module path relative to the repository or source root without its extension for `describe`. Start each case with lowercase `should` and describe the observable outcome. Check discovery for the actual extension. A broad `**/*.spec.js` can pick up tests from dependencies or generated output. Compare the files selected, even when every test passes.
 
 ## Examples
 
@@ -102,9 +102,9 @@ This TypeScript package uses a Mocha runner that resolves TypeScript imports. It
 ```ts
 import assert from 'node:assert/strict';
 
-import { requestLimit } from '../utils/request-limit.ts';
+import { requestLimit } from './request-limit.ts';
 
-describe('utils/request-limit', () => {
+describe('request-limit', () => {
   it('should use the default when the limit is absent', () => {
     assert.equal(requestLimit(), 20);
   });
@@ -148,7 +148,7 @@ Run the focused spec and confirm the owning suite discovers those cases. Check t
 
 ```sh
 # should run the selected cases in isolation
-bun run --bun mocha test/request-limit.spec.ts
+bun run --bun mocha request-limit.spec.ts
 
 # should include the same cases in the normal test selection
 bun run test
@@ -164,5 +164,6 @@ Run only applicable checks. Report skipped checks and their effect on confidence
 
 ## Related material
 
+- To test rendered Vue interactions, see [Test a Vue component](https://github.com/tanaabased/canon/blob/main/guides/test-vue-component.md).
 - To change the decision under test, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
 - To exercise real collaborators together, see [Write a TypeScript or JavaScript component test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-component.md).

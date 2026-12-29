@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Build accessible Vue components and test the interactions people rely on.
+  Build accessible Vue components with predictable inputs and events.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 Build a disclosure panel that works with a mouse or keyboard.
 
 - [Build the component](./guides/vue.md#component) with an accessible button and a toggle event.
-- [Test the interaction](./guides/vue.md#behavior-test) through its public interface.
+- [Verify the interaction](./guides/vue.md#verification) through its public interface.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
@@ -37,7 +37,7 @@ Build a disclosure panel that works with a mouse or keyboard.
 
 | Mode        | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `write`     | Create or update a Vue component or its tests.                     |
+| `write`     | Create or update a Vue component.                                  |
 | `review`    | Report defects and gaps without editing the repository.            |
 | `normalize` | Correct confirmed problems in the selected files and recheck them. |
 
@@ -49,7 +49,7 @@ Use `preview` with `write` or `normalize` to see proposed changes. Review leaves
 
 ```text
 # build a component
-Use $tanaab-vue-advisor to build a disclosure panel with a keyboard-accessible button and a behavior test.
+Use $tanaab-vue-advisor to build a disclosure panel with a keyboard-accessible button.
 
 # review a component
 Use $tanaab-vue-advisor to check that the Notice component emits the close event its callers expect.
@@ -69,10 +69,10 @@ When you ask the installed advisor to write a file, it can offer to add the guid
 
 The guide path assumes `docs/`. For VitePress, use `contributing/` under the site’s Markdown source directory.
 
-| File                                         | Purpose                         | Management                |
-| -------------------------------------------- | ------------------------------- | ------------------------- |
-| `docs/contributing/vue.md`                   | Build a Vue component.          | Canon-managed             |
-| [Setup inventory](./guides/vue.md#inventory) | Set up the component and tests. | Repository-owned starters |
+| File                                         | Purpose                | Management                |
+| -------------------------------------------- | ---------------------- | ------------------------- |
+| `docs/contributing/vue.md`                   | Build a Vue component. | Canon-managed             |
+| [Setup inventory](./guides/vue.md#inventory) | Set up the component.  | Repository-owned starters |
 
 Approve setup separately, skip it or ask for it later. Existing settings are reused. Ask explicitly to update a starter.
 

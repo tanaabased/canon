@@ -73,9 +73,9 @@ We use two Canon skills to set up and review projects.
 <!-- canon-section: rules -->
 
 - **Start flat.** For a small, single-purpose project, keep implementation files and tests directly at the root. Add directories when grouping files makes a change easier to find and verify.
-- **Keep related work together.** Group files by the capability they implement, test or document.
+- **Keep related work together.** Group files by the capability they implement, test or document. Prefer a named capability to a top-level `lib/` or `utils/`. Use role folders within a capability only when they help people find related work.
 - **Apply the same rules inside a component.** Treat an independently usable component’s directory as its own root. For example, `setup-bun/README.md` can have its own [companion guides](../guides/docs-readme.md#choose-a-companion-type) in `setup-bun/docs/`.
-- **Hoist with purpose.** Move a shared resource to the nearest common owner when independent consumers need to stay in sync and sharing simplifies maintenance. Reconsider its location when only one consumer remains.
+- **Hoist with purpose.** Share a resource when independent consumers need to stay in sync and sharing simplifies maintenance. Keep it with their nearest common owner. Prefer a specific name such as `paths/`. Use `shared/` or `common/` for genuinely cross-cutting code that lacks a clearer home. Revisit ownership when callers change.
 - **Make local instructions easy to find.** Link from the [root README](../guides/docs-readme.md#choose-a-type) to the maintained instructions for each component, directly or through an index.
 
 ## Exceptions

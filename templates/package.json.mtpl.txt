@@ -79,7 +79,9 @@ only for suites using them. Do not invent versions or install every option. %},
     use "typecheck": "bun run --bun tsc --noEmit". Preserve compatible
     checkers and multi-config scripts. Set "test" to the owning suite, such as
     "bun test" or "bun run test:unit". Add test:unit and test:component
-    only for distinct suites. Escape quotes in globs. For local Leia
+    only for distinct suites. Discover specs beside their owners exactly once.
+    Exclude dependencies and generated directories from discovery, component
+    specs from separate unit runs and all specs from published files. Escape quotes in globs. For local Leia
     use "leia": "bun ./node_modules/.bin/leia". %}
   },
 {% endif %}

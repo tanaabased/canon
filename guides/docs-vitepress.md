@@ -149,6 +149,6 @@ bunx --no-install vitepress preview docs
 ## Related material
 
 - To move repository docs into a new site, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md#move-repository-documentation).
-- To build and test a component for an example, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
+- To build a component for an example, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
 - To share a new component or container across sites, see [Build a VitePress theme](https://github.com/tanaabased/canon/blob/main/guides/code-vitepress-theme.md).
 - To keep a short reference alongside the README, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md#choose-a-companion-type).

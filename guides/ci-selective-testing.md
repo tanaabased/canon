@@ -2,7 +2,7 @@
 standard: ci
 owner: ci
 tags: [ci, test]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -42,7 +42,7 @@ Choose a repository and revision. Gather the PR workflows, test commands, requir
 
 Keep required checks and a small set of essential smoke tests on every revision. If a suite finishes while a longer required job runs, splitting it may save runner minutes without getting anyone an answer sooner. Count the cost of maintaining the groups too.
 
-If all the specs live directly in `test/`, discovery gives you one group, `ci:test`. Keep running them together until you have a useful module or capability boundary. Specs beside their code in `import/` and `export/` naturally form two groups. Several components can share one group.
+A legacy `test/` directory gives you one group, `ci:test`. Move specs beside their owners before splitting the suite. Specs beside their code in `import/` and `export/` naturally form two groups. Several components can share one group.
 
 ### Label flow
 
@@ -57,11 +57,11 @@ If all the specs live directly in `test/`, discovery gives you one group, `ci:te
 
 An eight-minute component suite runs on three operating systems. Two export components share a module and fixtures. Keep them in one group. A change to a shared format parser needs both import and export coverage. If setup consumes seven of those eight minutes on every runner, keep the suite together unless measurements show a worthwhile saving.
 
-| Pattern                        | Example match                           | Group label     |
-| ------------------------------ | --------------------------------------- | --------------- |
-| `test/components/**/*.spec.js` | `test/components/export/flags.spec.js`  | `ci:export`     |
-| `test/components/**/*.spec.js` | `test/components/import/format.spec.js` | `ci:import`     |
-| `examples/*/README.md`         | `examples/round-trip/README.md`         | `ci:round-trip` |
+| Pattern                          | Example match                             | Group label     |
+| -------------------------------- | ----------------------------------------- | --------------- |
+| `modules/**/*.component.spec.js` | `modules/export/flags.component.spec.js`  | `ci:export`     |
+| `modules/**/*.component.spec.js` | `modules/import/format.component.spec.js` | `ci:import`     |
+| `examples/*/README.md`           | `examples/round-trip/README.md`           | `ci:round-trip` |
 
 Keep the round trip together if exporting and reimporting the same file is the behavior under test. Include it for changes to that contract.
 
@@ -71,7 +71,7 @@ For the component job, check out the revision under test, then select the specs.
 - id: components
   uses: tanaabased/actions/test-discovery@v1
   with:
-    patterns: test/components/**/*.spec.js
+    patterns: modules/**/*.component.spec.js
 ```
 
 Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Keep the full-run fallback in the calling workflow.

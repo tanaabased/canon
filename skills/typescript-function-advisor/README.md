@@ -56,7 +56,7 @@ Name the function and its expected behavior. Include the relevant source and tes
 Use $tanaab-typescript-function-advisor to review requestLimit for incorrect defaults and unexpected input changes.
 
 # implement the requested change
-Use $tanaab-typescript-function-advisor to write requestLimit in utils/limits.js. Default to 20 and preserve zero.
+Use $tanaab-typescript-function-advisor to write requestLimit in request-limit.js. Default to 20 and preserve zero.
 
 # preview a correction
 Use $tanaab-typescript-function-advisor to preview normalizing orderedNames so it keeps the original input order.

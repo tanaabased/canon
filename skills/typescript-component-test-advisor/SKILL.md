@@ -1,6 +1,6 @@
 ---
 name: tanaab-typescript-component-test-advisor
-description: Write, review or normalize TypeScript and JavaScript component tests for subsystem wiring, fixtures and recovery. Leave rendered Vue tests to Vue Advisor.
+description: Write, review or normalize TypeScript and JavaScript component tests for subsystem wiring, fixtures and recovery. Exclude rendered Vue tests.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: test
   owner: test
   tags: [test, typescript, javascript, fixtures]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -70,6 +70,8 @@ Use the package that owns the component suite. Honor an explicit setup target. I
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
 ## Search criteria
+
+Find detached specs too. Recommend moving them beside their owner. For an authorized migration, repair relative references and compare discovery before and after the move. Coordinate changes to shared runner or package settings with the module migration. Flag changes outside scope.
 
 Start with the requested spec, subsystem or changed interaction. Read the local test scripts, runner configuration, exclusions and fixture setup. Look for colocated and grouped JavaScript and TypeScript tests, including `*.component.*`, `*.component.spec.*`, ordinary specs and custom suites. Inspect what each case exercises. Include mixed files only for the relevant cases.
 
@@ -169,4 +171,4 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To exercise behavior that requires the installed product, use `$tanaab-leia-advisor`.
 - To isolate a single decision from its collaborators, use `$tanaab-typescript-unit-test-advisor`.
 - To change how the modules under test work together, use `$tanaab-typescript-module-advisor`.
-- To test Vue rendering and user interactions, use `$tanaab-vue-advisor`.
+- To test Vue rendering and user interactions, use `$tanaab-vue-component-test-advisor`.

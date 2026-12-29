@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, portability]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -39,7 +39,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 - Use `copy: []` for skill-local files and symlinks.
 - Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve model template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
-- When [a script is necessary](../standards/skills.md#design), keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Use `lib/` for orchestration, `utils/` for helpers and `test/` for tests.
+- When [a script is necessary](../standards/skills.md#design), keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Keep helpers with their capability and specs beside their source. Exclude specs from the shipped skill.
 
 ### Link externalization
 

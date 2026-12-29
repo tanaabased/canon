@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, typescript, javascript]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -53,7 +53,7 @@ bun add -d @types/bun
 1. Read the closest caller, tests and public contract. Identify a normal result, a consequential edge case and any promised effects or failures. Resolve conflicting expectations before changing behavior.
 2. Keep the language and conventions of the owning file or package. A new helper in a JavaScript module stays JavaScript. For a new independent implementation, prefer TypeScript unless plain JavaScript better fits the host or avoids an unnecessary build. Convert existing code only on an explicit migration request.
 3. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
-4. Normalize inputs once, handle exceptional cases early and give intermediate decisions meaningful names. Keep the normal path easy to follow. Keep related helpers together until a separate owner would make a change easier.
+4. Normalize inputs once, handle exceptional cases early and give intermediate decisions meaningful names. Keep the normal path easy to follow. Give an independent decision its own testable function. Keep details that only make sense together private.
 5. Check the result through a real caller or a focused test. Check the original input too when callers depend on mutation or identity.
 
 ## Inventory
@@ -113,15 +113,23 @@ export function orderedNames(names) {
 
 An async adapter can read a file once and pass the text to a separate transformation. The parser accepts ordinary strings in a unit test. Exercise the actual file read only when testing the adapter's filesystem behavior.
 
-```js
-import { readFile } from 'node:fs/promises';
+`parse-names.js`
 
+```js
 export function parseNames(text) {
   return text
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
 }
+```
+
+`report.js`
+
+```js
+import { readFile } from 'node:fs/promises';
+
+import { parseNames } from './parse-names.js';
 
 export async function loadNames(path) {
   return parseNames(await readFile(path, 'utf8'));
@@ -150,7 +158,7 @@ Run the owning project's focused tests and applicable lint and formatting checks
 
 ```sh
 # should exercise the function through its focused spec
-bun run --bun mocha test/request-limit.spec.ts
+bun run --bun mocha request-limit.spec.ts
 
 # should pass the package's lint and formatting checks
 bun run lint

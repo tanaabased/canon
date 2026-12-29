@@ -123,7 +123,8 @@ The [Codex](./.codex-plugin/plugin.json) and [OpenClaw](./openclaw.plugin.json) 
 | [`tanaab-typescript-module-advisor`](./skills/typescript-module-advisor/README.md)                 | Module placement, imports, exports and dependency direction.              | [Design a TypeScript or JavaScript module](./guides/code-typescript-module.md)           |
 | [`tanaab-typescript-unit-test-advisor`](./skills/typescript-unit-test-advisor/README.md)           | Isolated behavior, assertions, fixtures and unit test discovery.          | [Write a TypeScript or JavaScript unit test](./guides/test-typescript-unit.md)           |
 | [`tanaab-vitepress-theme-advisor`](./skills/vitepress-theme-advisor/README.md)                     | Reusable VitePress layouts, components, styles and config exports.        | [Build a VitePress theme](./guides/code-vitepress-theme.md)                              |
-| [`tanaab-vue-advisor`](./skills/vue-advisor/README.md)                                             | Vue 3 components, accessible interactions and behavior tests.             | [Build a Vue component](./guides/code-vue-component.md)                                  |
+| [`tanaab-vue-advisor`](./skills/vue-advisor/README.md)                                             | Vue 3 components and accessible interactions.                             | [Build a Vue component](./guides/code-vue-component.md)                                  |
+| [`tanaab-vue-component-test-advisor`](./skills/vue-component-test-advisor/README.md)               | Rendered Vue interactions, visible state and emitted events.              | [Test a Vue component](./guides/test-vue-component.md)                                   |
 
 For project setup, see [module setup](./guides/code-typescript-module.md#before-you-start) and the [configuration inventory](./guides/code-typescript-module.md#inventory).
 

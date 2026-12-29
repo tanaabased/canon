@@ -34,13 +34,13 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 
 > ## 🔎 01 · GITHUB ACTION
 >
-> **Reviewed** · `action.yml`, `src/export.js`, `test/export.test.js`, `README.md`
+> **Reviewed** · `action.yml`, `export.js`, `export.spec.js`, `README.md`
 >
 > ### ⚠️ A1 · The ordering test cannot detect incorrect sorting
 >
 > The test supplies rows in alphabetical order and expects alphabetical output. An implementation that sorts every export would still pass.
 >
-> - **Evidence** · `test/export.test.js:18` supplies `A, B` and expects `A, B`.
+> - **Evidence** · `export.spec.js:18` supplies `A, B` and expects `A, B`.
 > - **Impact** · A regression in row ordering can reach production undetected.
 > - **Recommendation** · Supply `B, A` and assert that the original sequence survives.
 > - **Verification** · Confirm the revised test fails against the current implementation and passes after C1.
@@ -88,7 +88,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > The README promises selection order. The implementation sorts the rows alphabetically before writing the CSV.
 >
-> - **Evidence** · `README.md:12` and `src/export.js:7`
+> - **Evidence** · `README.md:12` and `export.js:7`
 > - **Reproduction** · A local export of `B, A` produced `A, B`.
 > - **Impact** · Users matching exported rows to their original selection can associate the wrong records.
 > - **Owner** · GitHub Action
@@ -202,14 +202,14 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > **acme/export** · No advisor reviewed the requested tests.
 >
-> - **Selection** · Test coverage for lost rows in `test/export.spec.js`
+> - **Selection** · Test coverage for lost rows in `export.spec.js`
 > - **Coverage** · 0 advisors selected · 0 files assessed · no collective review
 
 > ## ⚠️ COVERAGE GAPS
 >
-> | Concern    | Unchecked                                       | Reason                                               | Next step                     |
-> | ---------- | ----------------------------------------------- | ---------------------------------------------------- | ----------------------------- |
-> | Unit tests | Whether `test/export.spec.js` catches lost rows | No advisor covers unit test quality in this catalog. | Consider a unit test advisor. |
+> | Concern    | Unchecked                                  | Reason                                               | Next step                     |
+> | ---------- | ------------------------------------------ | ---------------------------------------------------- | ----------------------------- |
+> | Unit tests | Whether `export.spec.js` catches lost rows | No advisor covers unit test quality in this catalog. | Consider a unit test advisor. |
 
 ## Partial coverage
 

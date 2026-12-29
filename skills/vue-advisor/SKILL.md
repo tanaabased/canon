@@ -1,6 +1,6 @@
 ---
 name: tanaab-vue-advisor
-description: Write, review or normalize Vue 3 components, accessible interactions and behavior tests with Vitest and Vue Test Utils.
+description: Write, review or normalize Vue 3 components, props, slots, emitted events and accessible interactions.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, frontend]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -69,7 +69,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find Vue components in `*.vue` files and components implemented with render functions or JSX in the selected scope. Trace imports and registrations to identify the public component and its callers. Include rendering and interaction tests even when filenames differ.
+Find Vue components in `*.vue` files and components implemented with render functions or JSX in the selected scope. Trace imports and registrations to identify the public component and its callers. Use existing interaction tests as evidence. Leave test authoring and repairs to the Vue Component Test Advisor.
 
 Compare the public interface and defaults with callers and tests. Check for missing coverage of visible behavior and emitted events. Distinguish a source comparison from an interaction you actually ran.
 
@@ -164,6 +164,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
+- To test rendered interactions and events, use `$tanaab-vue-component-test-advisor`.
 - To document a component on a VitePress site, use `$tanaab-vitepress-docs-advisor`.
 - To register a component for one site, use `$tanaab-vitepress-site-advisor`.
 - To share a component across sites through a theme, use `$tanaab-vitepress-theme-advisor`.

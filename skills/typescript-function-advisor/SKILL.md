@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, typescript, javascript]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'

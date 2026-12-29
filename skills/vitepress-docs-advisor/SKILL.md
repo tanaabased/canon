@@ -161,6 +161,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 ## Related skills
 
 - To move repository docs into a new site, use `$tanaab-vitepress-site-advisor`.
-- To build and test a component for an example, use `$tanaab-vue-advisor`.
+- To build a component for an example, use `$tanaab-vue-advisor`.
 - To share a new component or container across sites, use `$tanaab-vitepress-theme-advisor`.
 - To keep a short reference alongside the README, use `$tanaab-readme-advisor`.

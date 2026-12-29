@@ -59,6 +59,7 @@ Use these defaults for new names and messages. For unlisted names, follow the la
 | CLI option description                    | `lower w EMPHACASE`                                        | `--version  shows the CLI version`            |
 | Code comment                              | `lower w EMPHACASE`                                        | `// retry ONLY on timeout`                    |
 | Commit message                            | `lower w EMPHACASE`                                        | `#42: fix OPENCLAW retry handling`            |
+| Component test (subsystem)                | Entry point stem + `.component.spec`                       | `report.component.spec.js`                    |
 | Configuration key (e.g. YAML, JSON, TOML) | kebab-case                                                 | `cache-path`, `working-directory`             |
 | Database column                           | snake_case                                                 | `issue_number`                                |
 | Database index                            | snake_case                                                 | `idx_reply_drafts_input`                      |
@@ -76,6 +77,11 @@ Use these defaults for new names and messages. For unlisted names, follow the la
 | Skill ID                                  | kebab-case                                                 | `tanaab-readme-advisor`                       |
 | Status message                            | `lower w EMPHACASE`                                        | `installed CODEX tools`                       |
 | Test description                          | `lower w EMPHACASE`                                        | `should preserve the GITHUB issue number`     |
+| Unit test                                 | Source stem + `.spec`                                      | `merge.spec.ts`                               |
+| Vue component                             | PascalCase                                                 | `DisclosurePanel.vue`                         |
+| Vue interaction test                      | Component stem + `.test`                                   | `DisclosurePanel.test.ts`                     |
+
+Keep the source stem’s casing. Use the suite’s language extension and retain meaningful runner qualifiers, as in `permissions.os.component.spec.ts`.
 
 In `lower w EMPHACASE`, CLI headings receive emphasis. Keep the command and its arguments intact, as in `USAGE: my-cli [options]`. Preserve commit trailers, structured output and quoted messages.
 

@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, typescript, javascript]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -51,9 +51,9 @@ bun add -d @types/bun
 ## Steps
 
 1. Pick a real caller. Trace its import through any re-exports to the implementation. Identify the names, types, defaults, effects and errors the caller relies on. For a new module, sketch the smallest useful call first.
-2. Find the nearest owner. Check existing implementations, tests, package entrypoints and local conventions. Keep the owner's language, including for a new file in a JavaScript package. Prefer TypeScript and ES modules for an independent implementation unless the host or distribution favors plain JavaScript. Convert existing code only on explicit request.
+2. Find the nearest owner. For layout changes, [map the migration](#migrate-an-existing-layout). Check existing implementations, tests, package entrypoints and local conventions. Keep the owner's language, including for a new file in a JavaScript package. Prefer TypeScript and ES modules for an independent implementation unless the host or distribution favors plain JavaScript. Convert existing code only on explicit request.
 3. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
-4. Decide what stays private and what callers need. Trace how collaborators pass values and options, including failure paths. Keep a cohesive implementation together. Extract a collaborator when it isolates an effect, removes conflicting implementations or gives independent consumers a shared owner.
+4. As a capability grows, move decisions and transformations out of long methods and into small functions you can test with plain inputs and outputs. Keep classes, components and entrypoints thin by composing those functions and handling effects at the boundary.
 5. Update affected imports, re-exports and type references together. Preserve supported names and paths unless a breaking change was authorized. Check callers through their normal entrypoints.
 
 ## Inventory
@@ -86,14 +86,24 @@ Use the root `.bun-version` and `.node-version` files for development and CI. Re
 
 ### Placement
 
-- Keep small capabilities flat. A single-purpose package can own its implementation and tests at the root. Preserve paths required by frameworks, package exports and established callers. TypeScript alone doesn't require a new `src/` directory.
-- Add role directories only when useful. Use `bin/` for user commands, `scripts/` for automation, `lib/` for orchestration, `utils/` for independent helpers and a local `test/` for grouped suites. A focused spec can live next to the source. Move tests with the implementation. Keep grouped tests flat unless a distinct suite or fixture needs its own scope.
-- Keep import-only modules out of command directories. Directly executable scripts need a shebang and executable mode. Where root scripts distinguish internal commands from automation, use `-cli` and `-task` respectively before the source extension. Preserve established paths and tool conventions.
-- Move shared code only as far as its nearest common owner. Look for independent consumers or a shared contract that benefits from one implementation. Similar-looking code with different reasons to change can stay separate.
+- Start at the repository root. A small merge package needs only `index.ts`, `merge.ts`, `merge.spec.ts`, `merge-arrays.ts` and `merge-arrays.spec.ts` for its runtime and unit tests. Skip the extra `merge/` or `src/` layer.
+- Group by capability as the code grows. In a catalog, treat each independently usable component as a root. Split larger capabilities again, as in `delivery/review/` and `delivery/publish/`. Add `lib/` or `utils/` inside a capability only when the distinction helps.
+- Put commands in `bin/` and automation in `scripts/` at the owning root. Keep import-only modules out of both. Give executables a shebang and executable mode. Where root scripts distinguish internal commands from automation, use `-cli` and `-task` respectively before the extension.
+- Trace callers before sharing. Two GitHub commands that parse SSH keys can keep the parser in `tools/github/`. A path check used across capabilities might belong in `paths/`. Prefer `shared/` or `common/` over root `lib/` or `utils/` only when there’s no clearer common owner.
+- Keep unit specs beside the implementation and component specs beside the entry point. For example, `delivery/review/submit.ts` can have both `submit.spec.ts` and `submit.component.spec.ts`. Reserve `test/` for shared fixtures, harnesses or checks without one owner.
+
+### Migrate an existing layout
+
+1. Map each file to the behavior it owns. Trace imports, callers and tests. Recommend moving detached tests and regrouping role-first directories. Show old and proposed paths. Flag ambiguous owners before moving anything. For a layout-only migration, recommend function extractions separately.
+2. Check what the destination inherits. A nested `package.json` can change module loading. For example, an ES module test moving into a CommonJS package may need `.spec.mts`. Check compiler settings and scoped agent instructions too.
+3. Move an approved capability together with its tests. Preserve public imports and required host paths. Update imports, re-exports, file URLs, fixtures, suite names, local instructions and scripts together. Check that script globs still select only executable commands.
+4. Compare the files each runner and CI job selects before and after. Account for every spec once per intended suite, including platform variants. Exclude dependencies and generated output. Check for collisions when CI groups by parent directory.
+5. Check that type checking still covers the tests, production scans inspect only runtime code and builds keep specs out of published files. Verify public imports and rerun the affected suites.
 
 ### Dependencies
 
-- Keep entrypoints thin. Let the outer layer choose host services and pass them into reusable code. Importing a parser should not start a command, read credentials or require a plugin host.
+- Prefer one independently testable function per module when a decision stands on its own, even with a single caller. Export it for direct use inside the package. Keep tightly coupled details private and avoid splitting trivial expressions into files.
+- Let the outer layer choose host services and pass them into reusable code. Importing a parser should not start a command, read credentials or require a plugin host.
 - Use declared dependencies and public exports across package boundaries. Within a package, use direct local imports when routing them back through the public entrypoint would create a cycle. Investigate cycles for actual initialization failures or coupling before proposing a split.
 - Use existing lint rules for consequential import boundaries. Allow narrow exceptions where an entrypoint wires independent modules together. Use `node:` for supported Node built-ins.
 - Prefer static imports for dependencies the build must include. Follow the package's resolution conventions. Unless tooling specifies otherwise, group built-ins, third-party and local imports in that order, separating groups with a blank line and sorting each by binding name.
@@ -132,7 +142,7 @@ export async function loadNames(path: string, read: ReadText): Promise<string[]>
 }
 ```
 
-Only the reader needs to know about the parser. Another package can import `loadNames` through the supported entrypoint. Expose `parseNames` separately only if callers need it.
+A unit test in `parse-names.spec.ts` can cover blank lines with a string. A component test in `report.component.spec.ts` can check that the reader receives the requested path and its result reaches the parser. Only `loadNames` needs to appear in the package’s public exports.
 
 ## Violations
 

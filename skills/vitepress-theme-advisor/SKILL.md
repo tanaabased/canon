@@ -164,7 +164,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
-- To build and test a Vue component for the theme, use `$tanaab-vue-advisor`.
+- To build a Vue component for the theme, use `$tanaab-vue-advisor`.
 - To use the theme in a site or override it locally, use `$tanaab-vitepress-site-advisor`.
 - To write pages that use the theme’s components and containers, use `$tanaab-vitepress-docs-advisor`.
 - To publish the theme package through a release workflow, use `$tanaab-npm-release-advisor`.

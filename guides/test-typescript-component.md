@@ -2,7 +2,7 @@
 standard: test
 owner: test
 tags: [test, typescript, javascript, fixtures]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -96,7 +96,7 @@ Use the boundary each assertion exercises, even in a mixed file. A component can
 
 ### Placement and discovery
 
-Keep the test with the subsystem, using the existing suite's language and conventions. Reserve root-level coverage for root-owned behavior or intentional cross-package tests. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
+Put `<stem>.component.spec.ts` or `<stem>.component.spec.js` beside the entry point under test, matching its casing. Recommend migrating detached specs there. Reserve `test/` for shared support and checks without one owner. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
 
 If separate selection is useful, choose patterns that avoid double execution. A broad `**/*.spec.ts` pattern also matches `**/*.component.spec.ts`. Check the exclusions as well as the includes. Check any platform-specific suite separately. A test that asserts file permissions may belong in a native OS suite even when the rest of the subsystem is portable. For expensive suites, allow focused selection through the existing runner. Preserve build and fixture preparation for subsets and full coverage at the designated gate.
 
@@ -171,4 +171,4 @@ For a combined suite, run its normal test command. Confirm the expected cases ac
 - To exercise behavior that requires the installed product, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
 - To isolate a single decision from its collaborators, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).
 - To change how the modules under test work together, see [Design a TypeScript or JavaScript module](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-module.md).
-- To test Vue rendering and user interactions, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
+- To test Vue rendering and user interactions, see [Test a Vue component](https://github.com/tanaabased/canon/blob/main/guides/test-vue-component.md).

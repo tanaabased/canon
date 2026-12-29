@@ -86,7 +86,7 @@ In an actions catalog, the same release can cover several actions. Only the acti
 Here are more examples of individual entries.
 
 ```md
-- Added component testing guidance to `$tanaab-vue-advisor`.
+- Added `$tanaab-vue-component-test-advisor` for rendered Vue tests.
 - Added `PREPARE_RELEASE_VERSION` and the `resolved-version` action output so later steps can reuse the resolved release version.
 - Fixed `version=dev` to fall back to `package.json.version` or `v0.0.0-unreleased.<sha>` when no matching tags exist.
 - Updated `example-tool` to `1.2.3` and published it on the `edge` channel.

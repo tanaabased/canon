@@ -8,7 +8,7 @@ metadata:
   standard: test
   owner: test
   tags: [test, typescript, javascript]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -70,6 +70,8 @@ Use the package that owns the unit suite. Honor an explicit setup target. If the
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
 ## Search criteria
+
+Find detached specs too. Recommend moving them beside their owner. For an authorized migration, repair relative references and compare discovery before and after the move. Coordinate changes to shared runner or package settings with the module migration. Flag changes outside scope.
 
 Start with the requested behavior or spec. Inspect the owning package's test scripts, runner configuration and nearby tests. Find JavaScript and TypeScript cases in colocated specs, test directories and configured patterns such as `**/*.spec.ts` or `**/*.test.js`. Include other extensions the runner supports. Check matching cases for actual discovery, including skipped or filtered tests.
 
@@ -166,5 +168,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
+- To test rendered Vue interactions, use `$tanaab-vue-component-test-advisor`.
 - To change the decision under test, use `$tanaab-typescript-function-advisor`.
 - To exercise real collaborators together, use `$tanaab-typescript-component-test-advisor`.

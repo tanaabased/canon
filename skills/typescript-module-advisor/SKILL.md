@@ -1,6 +1,6 @@
 ---
 name: tanaab-typescript-module-advisor
-description: Design, review or normalize TypeScript and JavaScript modules, library entrypoints, imports, exports, dependency direction and ownership across callers.
+description: Organize TypeScript and JavaScript modules by capability. Write, review or migrate file layouts, imports, exports and colocated tests.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, typescript, javascript]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -73,7 +73,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Start with the requested module, public import or capability. For a broader review, find project-owned JavaScript and TypeScript modules and entrypoints, including `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.cts`, `.jsx` and `.tsx`. Read package exports, aliases, type declarations and direct consumers to locate missing exports, unreachable implementations and imports into private files. For a new module, start guide lookup at the intended source directory.
 
-Trace runtime and type dependencies separately. Inspect a shared module once and check each affected caller's contract. Limit changes to the requested module boundary, its source exports and affected imports within scope. Report required changes outside that scope. Use manifests, tests, build outputs and host settings as evidence.
+As capabilities grow, look for decisions inside methods, orchestration or rendering that can move into small, independently testable functions, even with a single caller. Prefer one primary function per module. Keep classes, components and entrypoints thin by composing those functions. Distinguish internal exports from the public package API.
+
+Trace runtime and type dependencies separately. Check the nearest common owner of shared code against its actual callers. For layout reviews, map ownership and recommend migrating detached specs and role-first folders. During an authorized migration move source and specs together, including necessary changes to consumers, discovery, build inputs and local instructions. Verify suite membership and public entry points. For layout-only work, suggest internal refactors separately and preserve behavior. Report required changes outside scope. Use manifests, tests, build outputs and host settings as evidence.
 
 Skip vendored and generated code, fixture modules, templates and test-only helpers. Leave isolated function logic, test authoring, framework behavior, tooling setup and publication to their respective owners.
 

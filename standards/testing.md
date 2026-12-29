@@ -1,6 +1,6 @@
 ---
 id: test
-tags: [test, javascript, typescript, fixtures, review]
+tags: [test, javascript, typescript, frontend, fixtures, review]
 status: complete
 ---
 
@@ -16,7 +16,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 This is how we test software at Tanaab, decide when we’ve tested enough and interpret the results. Our goal is to catch the failures that matter with as little test code as possible.
 
-- **Levels.** Choose [what to exercise and which tools to use](#levels).
+- **Levels.** Choose [what to exercise and which tools to use](#levels) and [where to put tests](#placement).
 - **Coverage.** Decide [how much to test](#how-much-to-test) and [how to design reliable tests](#design).
 - **Evidence.** Decide [which conclusions the results support](#evidence).
 
@@ -28,16 +28,23 @@ These decisions govern our software tests. The evidence rules also apply to revi
 
 Classify each assertion by what it exercises. A single file can cover several levels. Keep an effective existing suite and prefer these tools for new coverage where they fit.
 
-| Level      | What we test                                       | Tools                                                                                                                                                                                                        | Skills                                                                                                                                                                                  | Guides                                                                                                                                                                       |
-| ---------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit       | A single decision or transformation.               | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li></ul>                                                                                             | <ul><li>[`$tanaab-typescript-unit-test-advisor`](../skills/typescript-unit-test-advisor/README.md)</li></ul>                                                                            | <ul><li>[Write a TypeScript or JavaScript unit test](../guides/test-typescript-unit.md)</li></ul>                                                                            |
-| Component  | How parts work together, including Vue components. | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li><li>[`vitest`](https://vitest.dev/) and [Vue Test Utils](https://test-utils.vuejs.org/)</li></ul> | <ul><li>[`$tanaab-typescript-component-test-advisor`](../skills/typescript-component-test-advisor/README.md)</li><li>[`$tanaab-vue-advisor`](../skills/vue-advisor/README.md)</li></ul> | <ul><li>[Write a TypeScript or JavaScript component test](../guides/test-typescript-component.md)</li><li>[Build a Vue component](../guides/code-vue-component.md)</li></ul> |
-| End-to-end | A user task through the delivered product.         | <ul><li>[`leia`](https://github.com/lando/leia)</li></ul>                                                                                                                                                    | <ul><li>[`$tanaab-leia-advisor`](../skills/leia-advisor/README.md)</li></ul>                                                                                                            | <ul><li>[Write a Leia scenario](../guides/test-leia-scenario.md)</li></ul>                                                                                                   |
+| Level      | What we test                                       | Tools                                                                                                                                                                                                        | Skills                                                                                                                                                                                                                | Guides                                                                                                                                                                      |
+| ---------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit       | A single decision or transformation.               | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li></ul>                                                                                             | <ul><li>[`$tanaab-typescript-unit-test-advisor`](../skills/typescript-unit-test-advisor/README.md)</li></ul>                                                                                                          | <ul><li>[Write a TypeScript or JavaScript unit test](../guides/test-typescript-unit.md)</li></ul>                                                                           |
+| Component  | How parts work together, including Vue components. | <ul><li>[`mocha`](https://mochajs.org/) and [`node:assert/strict`](https://nodejs.org/api/assert.html)</li><li>[`vitest`](https://vitest.dev/) and [Vue Test Utils](https://test-utils.vuejs.org/)</li></ul> | <ul><li>[`$tanaab-typescript-component-test-advisor`](../skills/typescript-component-test-advisor/README.md)</li><li>[`$tanaab-vue-component-test-advisor`](../skills/vue-component-test-advisor/README.md)</li></ul> | <ul><li>[Write a TypeScript or JavaScript component test](../guides/test-typescript-component.md)</li><li>[Test a Vue component](../guides/test-vue-component.md)</li></ul> |
+| End-to-end | A user task through the delivered product.         | <ul><li>[`leia`](https://github.com/lando/leia)</li></ul>                                                                                                                                                    | <ul><li>[`$tanaab-leia-advisor`](../skills/leia-advisor/README.md)</li></ul>                                                                                                                                          | <ul><li>[Write a Leia scenario](../guides/test-leia-scenario.md)</li></ul>                                                                                                  |
 
 Use these supporting tools across levels as needed.
 
 - [`c8`](https://github.com/bcoe/c8) measures code coverage.
 - [`@copilotkit/aimock`](https://github.com/CopilotKit/aimock) supplies predictable responses for [agent scenarios](../guides/test-leia-scenario.md#model-backed-scenarios) when the model’s judgment is incidental.
+
+## Placement
+
+<!-- canon-section: rules -->
+
+- **Keep tests beside their owner.** Place a unit test beside its source and a component test beside the entry point whose behavior it exercises. Match the [filename and casing](./naming.md). Recommend moving detached suites when reviewing existing projects.
+- **Reserve `test/` for shared needs.** Keep shared fixtures, harnesses and tests with no single owner there. Preserve paths a runner requires. Keep Leia scenarios in `examples/`.
 
 ## How much to test
 

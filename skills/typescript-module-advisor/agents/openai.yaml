@@ -3,7 +3,7 @@
 # model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 interface:
   display_name: 'TypeScript Module Advisor'
-  short_description: 'Check imports, exports and ownership across JS and TS modules.'
+  short_description: 'Organize JS and TS modules by capability and check imports.'
   icon_small: './assets/icon-small.svg'
   icon_large: './assets/icon-large.png'
   brand_color: '#00c88a'

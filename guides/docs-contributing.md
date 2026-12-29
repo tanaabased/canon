@@ -55,11 +55,11 @@ For a package that reads TypeScript directly, a contributor can see a change wit
 ````md
 ## Development
 
-Edit the merge strategy in `utils/`. From the repository root, run the array tests against the checkout.
+Edit `merge-arrays.ts`. From the repository root, run the array tests against the checkout.
 
 ```sh
 # should run only the array cases
-bun run test --grep utils/merge-arrays
+bun run test --grep merge-arrays
 ```
 ````
 

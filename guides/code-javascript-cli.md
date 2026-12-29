@@ -81,7 +81,7 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Implementation
 
-- Put package CLI entrypoints in `bin/`, automation entrypoints in `scripts/`, orchestration in `lib/`, helpers in `utils/`, and flat tests in `test/` within the owning scope.
+- Put user commands in `bin/` and automation entrypoints in `scripts/` at the owning package root. Keep implementation with its capability and each spec beside its source or entry point.
 - Retain Bun source shebangs and let the build emit the consumer runtime shebang and target.
 - Prefer static imports and avoid source-layout assumptions when the CLI is meant to ship as a `bun build` artifact.
 - Prefer TypeScript for new CLIs that span operating systems, expose multiple commands or need complex logic. Preserve the existing language unless a conversion is requested.

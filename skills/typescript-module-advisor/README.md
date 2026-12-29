@@ -29,6 +29,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 Trace an import from the caller to the code that owns the behavior.
 
+- [Migrate a layout](./guides/typescript-module.md#migrate-an-existing-layout) by capability and verify test discovery.
 - [Choose a home](./guides/typescript-module.md#placement) for shared code without adding unnecessary layers.
 - [Check dependencies](./guides/typescript-module.md#dependencies) for private imports and unwanted startup work.
 - [Preserve public exports](./guides/typescript-module.md#public-interface) for runtime and type consumers.

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -52,28 +52,24 @@ export function repositorySlug(owner: string, name: string): string {
 }
 ```
 
-Summary-only is enough for a tiny wrapper:
+A tiny wrapper with a clear signature can skip the comment.
 
 ```js
-/**
- * writes one line to the target stream.
- */
 export function writeLine(stream, message = '') {
   stream.write(`${message}\n`);
 }
 ```
 
-Use tags when the exported contract has defaults, accepted values, returned reports, or caller-facing failures:
+Document defaults and surprising behavior when callers need to know them.
 
 ```js
 /**
- * parses one optional boolean value from an environment-like object.
+ * reads an own property from the environment. unknown nonempty values count as enabled.
  *
  * @param {object | null | undefined} env environment-like object to read from.
  * @param {string} key own-property key to inspect.
  * @param {boolean} [fallback=false] value used when the key is absent or present but blank.
  * @returns {boolean} parsed enablement state.
- * @throws {Error} when the caller supplies an unsupported option value.
  */
 export function booleanFromEnv(env, key, fallback = false) {
   // ...
