@@ -1,7 +1,7 @@
 ---
 standard: work
 owner: work
-tags: [work]
+tags: [work, pull-requests]
 status: complete
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: work
-tags: [work, issues, planning]
+tags: [work, issues, planning, pull-requests]
 status: complete
 ---
 
@@ -35,7 +35,7 @@ We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/gith
 | [Project](../definitions/project.md)                      | Repository    | Keep each project in one repository.                                          | <ul><li>[`$tanaab-project-author`](../skills/project-author/README.md)</li></ul>                 | <ul><li>[Set up a GitHub project repository](../guides/work-project-authoring.md)</li></ul>   |
 | [Project task](../definitions/task.md)                    | Issue         | Track one outcome and how to verify it.                                       | <ul><li>[`$tanaab-task-author`](../skills/task-author/README.md)</li></ul>                       | <ul><li>[Split an issue into sub-issues](../guides/work-task-decomposition.md)</li></ul>      |
 | [Project milestone](../definitions/project-milestone.md)  | Milestone     | Group tasks around a shared outcome or timebox.                               | <ul><li>[`$tanaab-milestone-author`](../skills/milestone-author/README.md)</li></ul>             | <ul><li>[Plan and create a GitHub milestone](../guides/work-milestone-authoring.md)</li></ul> |
-| [Change](../definitions/change.md)                        | Pull request  | Review and deliver repository work for one or more tasks.                     |                                                                                                  |                                                                                               |
+| [Change](../definitions/change.md)                        | Pull request  | Review and deliver repository work for one or more tasks.                     | <ul><li>[`$tanaab-pull-request-advisor`](../skills/pull-request-advisor/README.md)</li></ul>     | <ul><li>[Write a pull request](../guides/work-pull-request.md)</li></ul>                      |
 | [Commit](https://git-scm.com/docs/gitglossary#def_commit) | `git` commit  | After the initial commit, prefix issue-backed subjects with the issue number. | <ul><li>[`$tanaab-commit-message-advisor`](../skills/commit-message-advisor/README.md)</li></ul> | <ul><li>[Write a commit subject](../guides/work-commit-subject.md)</li></ul>                  |
 
 ## Google Workspace

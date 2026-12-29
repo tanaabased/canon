@@ -24,7 +24,7 @@
             PREPARE_RELEASE_VERSION, e.g. version-injector openclaw.plugin.json
             --style json --version "$PREPARE_RELEASE_VERSION" on one line.
             Use the same preparation and artifact checks for each destination.
-            Keep Git synchronization out. Indent each command by twelve spaces. %}
+            Keep `git` synchronization out. Indent each command by twelve spaces. %}
 {% if the package ships generated output %}
       - name: Build prepared package
         run: |

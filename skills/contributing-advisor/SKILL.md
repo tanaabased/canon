@@ -8,7 +8,7 @@ metadata:
   standard: docs
   owner: docs
   tags: [docs]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'

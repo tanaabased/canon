@@ -7,7 +7,7 @@ metadata:
   org: tanaab
   standard: work
   owner: work
-  tags: [work]
+  tags: [work, pull-requests]
   status: complete
   version: '{{ canon_version }}'
   openclaw:

@@ -33,8 +33,8 @@ For a preview or review, construct the expected result without writing. Keep the
 
 ## Workflow
 
-1. Use the requested destination or remove only the final `.mtpl.txt` from the filename. Work on a copy. Preserve local edits on updates. Use a partial through its parent.
-2. Start with the entire file. Keep fixed text, indentation and placeholders belonging to other tools. Directives use `{%` and `%}`. If there are no directives, go to [Verification](#verification).
+1. Use the requested destination or remove only the final `.mtpl.txt` from the filename. Work on a copy. Preserve local edits on updates. Use a partial through its parent unless the caller explicitly selects a section and its destination. Render that section alone only if it needs no parent instructions or unresolved parent decisions. Preserve the file marker and surrounding content.
+2. Read the entire selected template or section. Keep fixed text, indentation and placeholders belonging to other tools. Directives use `{%` and `%}`. If there are no directives, go to [Verification](#verification).
 3. Resolve the conditions around `include path` first. Read only selected partials. Use literal `.mtpl.txt` paths in the parent's directory or its subdirectories at the same revision. Reject URLs, absolute paths, `..` and computed paths. Stop on missing, invalid, nested or conflicting selections.
 4. Apply each leading `parent [name] instruction` to its unique named fill or condition, even above the include. Replace the whole include line with the remaining body, keeping the partial's indentation.
 5. Resolve matching `if condition` and `endif` pairs consistently. Skip unselected blocks and omit missing optional inputs as directed. Replace each remaining `fill instruction` using the caller's evidence or the stated default. Ask only when a required choice is unresolved. In review, report the gap instead.

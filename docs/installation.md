@@ -61,6 +61,6 @@ For either `npm` installation, append `@edge` to `npm:@tanaab/canon` to follow t
 
 ## Install from source
 
-To work from a checkout, follow [Install from source in the contributor guide](../CONTRIBUTING.md#install-from-source).
+To work from a checkout, follow [Install in the contributor guide](../CONTRIBUTING.md#install).
 
 <!-- /model-template-partial -->

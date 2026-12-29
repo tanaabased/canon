@@ -2,11 +2,6 @@
 
 - REVIEW
   - docs
-    - contributing advisor
-      - source installation
-      - normalize current contributing guide
-      - seeded file guidance in contrib and agentsmd alread in skills standard but needs to be moved?
-
     - agents.md advisor
       - nested agents.md?
       - prefer bun for local experimentation etc?

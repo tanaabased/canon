@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -23,7 +23,7 @@ Installing a release won't tell you how to try a change from a checkout. Give a 
 
 1. Find the project's contributor instructions. Check the README, `DEV.md`, `DEVELOPMENT.md` and linked development docs. Compare their claims with the checkout, package scripts, tests and workflows. Keep useful local instructions, especially warnings.
 2. Use the [contributor template](../templates/CONTRIBUTING.md.mtpl.txt) for the root `CONTRIBUTING.md`. Use an existing project-specific location when applicable. For a component, check whether the root document already covers it before adding another. Treat the result as a repository-owned starter.
-3. Walk through one ordinary change. Show the [development loop](#development-and-testing) and how to submit the result. When migrating, flag duplicate instructions and links that need updating before retiring any old page.
+3. Walk through one ordinary change. Show the [development loop](#development-and-testing) and [how to submit the result](#submitting-changes). When migrating, flag duplicate instructions and links that need updating before retiring any old page.
 4. Fill the [Guides section](../templates/contributing-guides.md.mtpl.txt) from [local contributor guides](#contributor-guides). Keep the section even when there are none.
 5. [Verify the result](#verification) from a clean checkout or identify which steps still need a trial.
 
@@ -31,10 +31,14 @@ Installing a release won't tell you how to try a change from a checkout. Give a 
 
 ### Development and testing
 
-- **Start from zero.** Keep prerequisites short. Use the project's actual dependency files, version selectors and scripts. Keep `#install-from-source` available for incoming links when source setup applies.
+- **Start from zero.** Under **Install**, show how to work from a source checkout. Keep prerequisites short. Use the project's actual dependency files, version selectors and scripts. Point new links to `#install` and preserve existing anchors when renaming a section.
 - **Show the edit loop.** Explain how to tell the checkout from an installed release. Name the source of generated files and show when to rebuild or reload. Keep substantial independent procedures in their own documents.
 - **Test the change.** Explain how to run a focused check and when to run broader checks. Leave Leia to CI unless the project explicitly identifies a safe local scenario. Never suggest using a live account or profile as routine validation.
-- **Make review easy.** Point to the project’s pull request guide when available. Otherwise, show how to reference the issue, choose the target branch and give evidence for the agreed outcome. Use a draft when work remains. Keep sensitive reports on the project's private reporting path.
+
+### Submitting changes
+
+- **Keep issue filing short.** Link to the project's issue tracker. Ask contributors to search first, add evidence to an existing issue or choose the closest form when available. Link to the project's private reporting instructions for vulnerabilities. If you can't verify a private route, warn against public disclosure and flag the gap for maintainers.
+- **Use the project's guides.** Point to existing commit and pull request guidance in **Guides**. Cover only missing steps inline, as in the [example](#examples). List an available release guide there too. Keep release procedures out of the submission path.
 
 ### Contributor guides
 
@@ -57,6 +61,16 @@ Edit the merge strategy in `utils/`. From the repository root, run the array tes
 bun run test --grep utils/merge-arrays
 ```
 ````
+
+For a project without a pull request guide, keep the submission path short.
+
+```md
+## Submitting changes
+
+[Report vulnerabilities privately](./SECURITY.md). Otherwise, search [existing issues](https://github.com/tanaabased/canon/issues) and add evidence to a match. For a new issue, [choose the closest form](https://github.com/tanaabased/canon/issues/new/choose).
+
+Open a pull request against `main` unless the issue targets another branch. Link the issue and show how you verified the change. Use a draft while work remains.
+```
 
 ## Violations
 

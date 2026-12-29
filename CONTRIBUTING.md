@@ -2,7 +2,10 @@
 
 To use a published version, see [Installation](./docs/installation.md). To work on Canon itself, set up a checkout and run the local checks.
 
-## Setup
+<a id="setup"></a>
+<a id="install-from-source"></a>
+
+## Install
 
 For local setup, put [Homebrew](https://brew.sh/) on `PATH`. The [Brewfile](./Brewfile) selects the Node major in [`.node-version`](./.node-version) and installs the current Bun release. For an exact Bun match, use the version in [`.bun-version`](./.bun-version).
 
@@ -18,9 +21,7 @@ brew bundle install --file=./Brewfile --no-upgrade
 bun install --frozen-lockfile --ignore-scripts
 ```
 
-## Install from source
-
-After [setup](#setup), use the commands for your host only if you want to run the checkout as a plugin. Use a separate test profile. For Me-managed installations, follow the [cache and installation guidance](#codex-cache).
+You can now [run the checks](#validation). To try the checkout as a plugin, use a separate test profile and follow the instructions for your host below. For Me-managed installations, follow the [cache and installation guidance](#codex-cache).
 
 ### Codex
 
