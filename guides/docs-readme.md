@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -65,7 +65,7 @@ For an existing page, use `model-template` and `model-template-partials` to iden
 
 ### Introduce the product
 
-Center the title, artwork, pitch and two badge rows. Keep the rest left-aligned. Reserve the critical notice for something readers must know before proceeding.
+Center the title, pitch and any artwork or badges. Reuse the component’s artwork or the project’s shared design. If neither is available, omit the image unless creating artwork is part of the request. Keep the rest left-aligned. Reserve the critical notice for something readers must know before proceeding.
 
 Give the reader a reason to keep reading in one or two sentences. Lead with the main problem they can solve. For a product with several capabilities, connect them through one outcome. For example, “Keep your agent’s identity, tools and workflows in one repository. Set up a new machine from the same configuration.”
 
@@ -77,7 +77,9 @@ When you include **Documentation**, put **Installation** first if applicable. In
 
 ### Choose truthful badges
 
-Use uppercase labels, the default Shields label background and descriptive alt text. Keep status and interfaces on separate rows. A component with its own releases uses those channels. Otherwise, when it ships with a plugin or repository, inherit that parent’s release badges. Identify whose versions they show. Check which workflows actually exercise the component before adding a test badge.
+Use uppercase labels, the default Shields label background and descriptive alt text. Keep status and interfaces on separate rows. Omit either row when it has no verified badges.
+
+Components share the project’s version. Reuse the project’s release badges and name the project in the alt text. For an external project that releases components independently, use the component’s verified channels. Check which workflows actually exercise the component before adding a test badge.
 
 | Status            | What the reader should see                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -97,7 +99,9 @@ An action can show a working workflow. A skill can show prompts with comments de
 
 ### Choose where installation belongs
 
-When the selected layout includes **Installation**, keep it in the README when one short code block and a sentence or two cover the entire procedure. Give installation its own guide when readers choose between targets or need several steps, such as installing a plugin and configuring its host. Link to the same destination from **Documentation**, relevant badges and the first example. Keep checkout setup, source installation and local linking in `CONTRIBUTING.md` or the existing contributor documentation.
+When the selected layout includes **Installation**, keep it in the README when one short code block and a sentence or two cover the entire procedure. Give installation its own guide when readers choose between targets or need several steps, such as installing a plugin and configuring its host. Link to the same destination from **Documentation**, relevant badges and the first example.
+
+Keep checkout setup, source installation and local linking in the contributor documentation. From the page that explains installation, link directly to `CONTRIBUTING.md#install` or the existing source setup section when available. Resolve the link from that page.
 
 ### Decide when to move a section
 

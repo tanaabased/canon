@@ -12,7 +12,7 @@ Choose colors by the action's primary job from [Tanaab's palette](https://github
 | Publishing  | Release delivery                  | `#5ab0ff` | `#ddeffa` | `#0069b8` |
 
 Use the circle and glyph colors from the same row. %}
-{% parent [status-badges] Pair the action's release badge or the catalog's stable release badge with the action's own PR test badge when available. Link the test badge to its PR runs. %}
+{% parent [status-badges] Use the project's verified release badges and name the project in the alt text. For an independently released action in an external catalog, use its own release badges. Include the action's own PR test badge when available and link it to its PR runs. %}
 {% parent [interface-badges] Show OS badges for tested runner versions. Verify each against the runner matrix and link to that workflow. Omit unverified badges. %}
 {% parent [overview] Omit. %}
 {% parent [documentation] Omit. %}
