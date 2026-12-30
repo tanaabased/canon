@@ -149,7 +149,12 @@ matrix:
   example: [workspace, setup]
 ```
 
-For a genuine discovery result, `scenario: ${{ fromJSON(needs.discover.outputs.files) }}` belongs in the matrix.
+When a discovery job supplies the files, read its output in the matrix.
+
+```yaml
+matrix:
+  scenario: ${{ fromJSON(needs.discover.outputs.files) }}
+```
 
 ### Switching test credentials
 

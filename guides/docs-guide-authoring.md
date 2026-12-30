@@ -42,6 +42,7 @@ bun install --frozen-lockfile --ignore-scripts
 - Keep variants together when only inputs or a few steps differ. Split them when readers must repeatedly choose a path across setup, steps, examples and verification.
 - Give people enough to choose, complete and verify the task without a skill. Keep reusable structure in the template, variant decisions in partials and skill invocation in the skill README.
 - Use kebab-case filenames. Leave `managed-by`, `source` and `version` to the build that produces portable copies.
+- In portable guides, put examples with double braces in fenced code blocks. VitePress can evaluate expressions like GitHub Actions placeholders even inside inline code.
 
 ### Inventory
 
