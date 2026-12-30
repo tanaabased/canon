@@ -53,7 +53,7 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 
 If the selected `contributing/npm-release.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Configure npm releases](./guides/npm-release.md).
+The bundled guide is [Configure `npm` releases](./guides/npm-release.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
@@ -69,13 +69,13 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Start at the selected package. For a repository review, inspect root and workspace `package.json` files for npm delivery intent in manifests, documented installs and publishing jobs. Include a missing manifest or job when the project promises npm delivery. Skip private coordinators, fixtures, vendored packages and generated copies as targets. A dependency on npm packages alone does not imply publication.
+Start at the selected package. For a repository review, inspect root and workspace `package.json` files for `npm` delivery intent in manifests, documented installs and publishing jobs. Include a missing manifest or job when the project promises `npm` delivery. Skip private coordinators, fixtures, vendored packages and generated copies as targets. A dependency on `npm` packages alone does not imply publication.
 
-Trace packaging scripts, `.npmignore`, archive checks and npm steps in `.github/workflows/*.yml` and `.github/workflows/*.yaml`, including reusable calls. Match rehearsal and publication jobs to the guide’s workflow templates by trigger and effect. Check `model-template` markers and unmarked workflows. Compare their package preparation and checks while preserving equivalent implementations and unrelated jobs.
+Trace packaging scripts, `.npmignore`, archive checks and `npm` steps in `.github/workflows/*.yml` and `.github/workflows/*.yaml`, including reusable calls. Match rehearsal and publication jobs to the guide’s workflow templates by trigger and effect. Check `model-template` markers and unmarked workflows. Compare their package preparation and checks while preserving equivalent implementations and unrelated jobs.
 
 Use generated manifests and actual tarballs as evidence when available. Report inaccessible registry settings and missing run evidence separately from defects.
 
-Limit repairs to the requested package's publication settings, packing and validation scripts and npm workflow steps. Leave unrelated workflow changes to GitHub Workflow Advisor. Never publish, stage, dispatch jobs, change tags, edit credentials or change hosted settings. Describe any maintainer actions needed.
+Limit repairs to the requested package's publication settings, packing and validation scripts and `npm` workflow steps. Leave unrelated workflow changes to GitHub Workflow Advisor. Never publish, stage, dispatch jobs, change tags, edit credentials or change hosted settings. Describe any maintainer actions needed.
 
 ## Review
 

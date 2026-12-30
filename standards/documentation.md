@@ -46,8 +46,6 @@ These decisions apply to documentation for people and agents who use, build and 
 - **Give each answer one home.** Fix the existing explanation first. Keep short answers inline. When readers need to look up commands or settings independently, link to the reference that covers them.
 - **Start with command help.** Show readers how to open help for the installed version. Keep a separate reference for questions the help leaves open.
 
-We’re working toward self-documenting CLIs. The [CLI Kit proposal](../ideas/code-cli-kit.md#self-documenting-commands) describes how a command could supply both terminal help and a published Markdown reference from one source.
-
 ## Types
 
 <!-- canon-section: inventory -->

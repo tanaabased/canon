@@ -38,8 +38,8 @@ dist/
 {% endif %}
 {% if the project builds a VitePress site %}
 
-.vitepress/cache/
-.vitepress/dist/
+**/.vitepress/cache/
+**/.vitepress/dist/
 {% endif %}
 {% if the project has additional exclusions or exceptions %}
 

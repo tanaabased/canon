@@ -9,8 +9,9 @@ coverage
 bun.lock
 {% endif %}
 {% if the project builds a VitePress site %}
-.vitepress/cache
-.vitepress/dist
+**/.vitepress/.temp/
+**/.vitepress/cache/
+**/.vitepress/dist/
 {% endif %}
 {% if the project has additional generated files, caches or formatting exceptions %}
 {% fill one project-relative pattern per line. Inspect generators, fixtures

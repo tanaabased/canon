@@ -88,7 +88,7 @@ For a personal repository, the script applies general settings and leaves collab
 
 For organization repositories, review three permissions separately in [repository settings](../references/work-repository-settings.json).
 
-- **Write.** Use teams for contributors. Accounts in the owner’s `collaborators` need at least Write, including inherited access. Preserve other contributors’ access and wait for pending invitations to take effect before applying protection.
+- **Write.** Prefer individual grants. Use a team to manage shared access. Each account in the owner’s `collaborators` needs at least Write. If it already has that access through a team, skip the direct grant. Preserve other contributors’ access and wait for pending invitations to take effect before applying protection.
 - **Default-branch pushes.** Check the owner’s `restricted-pushes` and `enforce_admins`. A null list leaves pushes unrestricted by actor. Review [GitHub’s special access for administrators and admin apps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#restrict-who-can-push-to-matching-branches).
 - **PR bypass.** Check the owner’s `pr-bypass` separately from push access.
 

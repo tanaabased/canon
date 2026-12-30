@@ -38,9 +38,7 @@ export default defineConfig([
     '**/node_modules/**',
     '**/dist/**',
     '**/coverage/**',
-    '**/temp/**',
     '**/.temp/**',
-    '**/cache/**',
 {% if the project builds a static site %}
     '**/_site/**',
 {% endif %}

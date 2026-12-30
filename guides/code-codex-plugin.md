@@ -119,7 +119,7 @@ candidate="$(mktemp -d)" && tar -xzf "$TARBALL" -C "$candidate" --strip-componen
 test -f "$candidate/skills/setup/SKILL.md" && test -f "$candidate/skills/setup/guides/setup.md"
 ```
 
-- **Package.** Run [validate-codex-plugin](https://github.com/tanaabased/actions/tree/main/validate-codex-plugin) on the extracted candidate. Confirm it selected the intended manifest. Check its name, version and declared paths. Run a shipped command against a temporary fixture outside the checkout. Help alone can skip runtime imports.
+- **Package.** Run [validate-codex-plugin](https://github.com/tanaabased/actions/tree/main/validate-codex-plugin) on the extracted candidate. Confirm it selected the intended manifest. Check its name, version and declared paths. Check the target client’s startup warnings for ignored manifest fields. Run a shipped command against a temporary fixture outside the checkout. Help alone can skip runtime imports.
 - **Discovery.** Install the candidate in a disposable Codex home and marketplace. Check expected skills with a fresh app-server’s `skills/list` using the [native discovery example](https://github.com/tanaabased/codex-tools/tree/main/examples/native).
 - **Hooks.** Run the packaged handler outside the checkout. To verify delivery, trigger the event in a fresh test session after the operator reviews hook trust. Report handler execution and host delivery separately.
 - **Upgrades.** Start with a supported older cache. Remove an owned file and add unrelated content. Verify sync restores missing resources, retires obsolete owned paths and preserves unrelated files. Retain cleanup selectors while supported caches need them.

@@ -1,5 +1,6 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Added a guided tour to `$tanaab-plugin-info` with example prompts based on the installed skills. It's the default prompt for Canon in Codex. [#144](https://github.com/tanaabased/canon/issues/144)
 - Combined `$tanaab-architecture-review` and `$tanaab-testing-review` into `$tanaab-project-review`, which now compares advisor findings and reports coverage gaps. [#144](https://github.com/tanaabased/canon/issues/144)
 
 ## v0.16.0 - [November 21, 2026](https://github.com/tanaabased/canon/releases/tag/v0.16.0)

@@ -38,7 +38,7 @@ npm Release Advisor helps maintainers set up and review the path from a GitHub R
 
 | Mode        | What it does                                                       |
 | ----------- | ------------------------------------------------------------------ |
-| `write`     | Set up or change npm packaging and publication steps.              |
+| `write`     | Set up or change `npm` packaging and publication steps.            |
 | `review`    | Report defects and gaps without editing the repository.            |
 | `normalize` | Correct confirmed problems in the selected files and recheck them. |
 
@@ -64,7 +64,7 @@ Use $tanaab-npm-release-advisor to preview normalizing the npm job so it publish
 Use $tanaab-npm-release-advisor to refresh docs/contributing/npm-release.md and flag conflicts.
 ```
 
-To do the work by hand, follow [Configure npm releases](./guides/npm-release.md).
+To do the work by hand, follow [Configure `npm` releases](./guides/npm-release.md).
 
 ## Seeding
 
@@ -74,7 +74,7 @@ The guide path assumes `docs/`. For VitePress, use `contributing/` under the sit
 
 | File                                   | Purpose                    | Management               |
 | -------------------------------------- | -------------------------- | ------------------------ |
-| `docs/contributing/npm-release.md`     | Configure npm releases.    | Canon-managed            |
+| `docs/contributing/npm-release.md`     | Configure `npm` releases.  | Canon-managed            |
 | `package.json` in the selected package | Set up a missing manifest. | Repository-owned starter |
 
 You can approve manifest setup separately, skip it or ask for setup later. Existing configurations are reused and edited only on request.

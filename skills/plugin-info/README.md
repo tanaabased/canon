@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Check which version of Canon your agent is using and whether it ships the skill you need.
+  Find the right Canon skill for your task or check which version your agent is using.
 </p>
 
 <p align="center">
@@ -35,6 +35,13 @@ Plugin Info reads the inventory from the copy of Canon that supplied the skill.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
+## Modes
+
+| Mode        | What it does                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| `inspect`   | Check the loaded version, author or list of bundled skills.                              |
+| `summarize` | See how guides, templates and skills work together, or find a skill for a specific task. |
+
 ## Formats
 
 | Format   | When to use it                                                          |
@@ -49,6 +56,9 @@ Plugin Info reads the inventory from the copy of Canon that supplied the skill.
 Try one prompt at a time.
 
 ```text
+# find a starting point
+Use $tanaab-plugin-info in summarize mode to give me a tour of Canon and three prompts to try.
+
 # check the version and inventory size
 Use $tanaab-plugin-info to show the loaded Canon version and skill count.
 

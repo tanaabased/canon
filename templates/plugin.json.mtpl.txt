@@ -8,7 +8,7 @@
   "mcpServers": "{% fill the plugin-relative MCP configuration path, normally ./.mcp.json %}",
 {% endif %}
 {% if the plugin has listing metadata %}
-  "interface": {% fill a JSON object with the project's actual display name, descriptions, icon paths and other supplied listing fields. Preserve existing settings. Check every suggested skill against the shipped catalog %},
+  "interface": {% fill a JSON object with the project's actual display name, descriptions, icon paths and other supplied listing fields. Preserve existing settings. For defaultPrompt use one string or an array of up to three strings. Check every suggested skill against the shipped catalog %},
 {% endif %}
   "description": "{% fill a short description of what people can do with the plugin. Preserve other existing manifest fields when updating %}"
 }

@@ -11,7 +11,7 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Configure npm releases
+# Configure `npm` releases
 
 **STANDARD:** [Releases](../standards/releases.md)
 
@@ -21,9 +21,9 @@ A package can pass its tests and still ship without its executable or land on th
 
 ## Before you start
 
-Identify the package, registry, intended access and directory to pack. Have Node.js, npm and the project’s build tools available. A package maintainer needs access to npm settings for [trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+Identify the package, registry, intended access and directory to pack. Have Node.js, `npm` and the project’s build tools available. A package maintainer needs access to npm settings for [trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 
-For a new name on npm, a maintainer can [stage the first candidate](https://docs.npmjs.com/staged-publishing/) or publish an initial pilot with explicit approval. Staging creates a **public** `0.0.0-stage` placeholder. The candidate stays private until approved. Reserve a fresh version for the first automated release. A GitHub Release alone cannot establish the npm package.
+For a new name on npm, a maintainer can [stage the first candidate](https://docs.npmjs.com/staged-publishing/) or publish an initial pilot with explicit approval. Staging creates a **public** `0.0.0-stage` placeholder. The candidate stays private until approved. Reserve a fresh version for the first automated release. A GitHub Release alone cannot establish the `npm` package.
 
 ## Steps
 
@@ -57,7 +57,7 @@ Use the selected package directory unless another target was specified. Reuse it
 ## Rules
 
 - Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Use `@tanaab` for new Tanaab packages. Preserve existing package names and third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
-- Stamp the bare version in `package.json` before building generated files. For the `git` tag `v2.1.0`, use `2.1.0`. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside npm preparation.
+- Stamp the bare version in `package.json` before building generated files. For the `git` tag `v2.1.0`, use `2.1.0`. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside `npm` preparation.
 - For workspaces, select packages explicitly. Prepare each manifest with the same project version before building. The `package-directory` input only selects what to pack. Inspect and exercise each tarball separately.
 - Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. A regular non-Latest release must leave `latest` and `edge` unchanged. Check the selected publisher before relying on that behavior. Outside a GitHub release event, `publish-npm` falls back to the version suffix. It selects `edge` for prerelease versions and `latest` otherwise. Check that fallback against the intended channels before publishing.
 - If delivery fails, check the package version and channel state before retrying. If only the tag update failed, repair that tag with authorization. Never republish an existing version.

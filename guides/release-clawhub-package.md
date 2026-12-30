@@ -71,5 +71,5 @@ After the archive check, use the first step in both jobs. Include the second onl
 ## Related material
 
 - To verify registration and exercise an installed plugin, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).
-- To configure the other registry job, see [Configure npm releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To configure the other registry job, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
 - To coordinate publication across destinations, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).

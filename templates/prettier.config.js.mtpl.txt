@@ -14,7 +14,7 @@ export default {
 {% if the project formats VitePress configuration %}
   overrides: [
     {
-      files: ['.vitepress/**/*.{js,mjs,cjs,ts}'],
+      files: ['**/.vitepress/**/*.{js,mjs,cjs,ts}'],
       options: {
         printWidth: 140,
         objectWrap: 'collapse',

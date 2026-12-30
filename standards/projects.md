@@ -54,7 +54,7 @@ We use two Canon skills to set up and review projects.
 <!-- canon-section: rules -->
 
 - **Start with `main`.** Use `main` as the default branch unless the project requires another name or a rename would break an existing workflow or integration.
-- **Grant access by team.** Give contributors, including agents, Write access through GitHub teams [only for the projects they work on](./security.md#access).
+- **Grant access by project.** Give contributors, including agents, Write access [only for the projects they work on](./security.md#access). Prefer individual grants. Use GitHub teams when several people or agents need the same access.
 - **Protect the default branch.** Restrict who can push to it and who can bypass pull requests. Record approved actors for each permission in `work-repository-settings.json` before [normalizing a project](../guides/work-project-authoring.md#repository-settings). [CI checks](./ci.md#rules) still apply.
 
 ## Boundaries

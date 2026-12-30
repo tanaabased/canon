@@ -29,7 +29,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 Canon collects Tanaab’s values, standards and working examples. Most of the guidance today covers software development and project workflows. Read the handbook directly or install the skills in Codex or OpenClaw to apply the guidance in your project.
 
-- [Audit a project](./skills/project-review/README.md#usage) for gaps between the README and the code.
+- [Audit a project](./skills/project-review/README.md#usage) for gaps between the README and the code. [See a sample report](./skills/project-review/examples/cards.md#full-review).
 - [Preview a GitHub issue](./skills/task-author/README.md#usage) before you publish it.
 - [Check a milestone change](./skills/milestone-author/README.md#usage) before moving issues.
 - [Write a status card](./guides/docs-markdown-cards.md#examples) for a README, issue form or chat.
@@ -149,7 +149,7 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-contributing-advisor`](./skills/contributing-advisor/README.md)           | Contributor setup, development, testing and guide links.      | [Write a contributor document](./guides/docs-contributing.md) |
 | [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                         | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)       |
 | [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md)         | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)     |
-| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Loaded Canon version, author, and list of all shipped skills. | —                                                             |
+| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Canon tour, example prompts, version, author, and skill list. | —                                                             |
 | [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)                       | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                     |
 | [`tanaab-render-model-template`](./skills/render-model-template/README.md)         | Rendering files from `.mtpl.txt` model templates.             | —                                                             |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)            |

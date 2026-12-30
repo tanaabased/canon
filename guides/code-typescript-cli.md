@@ -36,6 +36,9 @@ bun add ansis
 # should add diagnostics when using a debug namespace
 bun add debug
 
+# should add missing declarations for TYPESCRIPT commands that import debug
+bun add --dev @types/debug
+
 # should add type checking for a TYPESCRIPT CLI when missing
 bun add --dev typescript @types/bun
 
