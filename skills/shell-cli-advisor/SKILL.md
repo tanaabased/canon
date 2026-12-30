@@ -1,6 +1,6 @@
 ---
 name: tanaab-shell-cli-advisor
-description: Write, review or normalize Bash, zsh, sh and PowerShell CLIs and wrappers, including quoting, argument forwarding, exit status, streams, help and shell safety.
+description: Build or review small Bash and PowerShell CLIs and wrappers. Maintain existing sh and zsh commands. Check quoting, streams, debug, help and exit status.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, cli]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -57,7 +57,7 @@ The bundled guide is [Build a shell CLI](./guides/shell-cli.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Read **Design command-line output** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [shell starter notes](./references/shell-cli-templates.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
+Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [shell starter notes](./references/shell-cli-templates.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
 
 ### Set up supporting files
 
@@ -71,9 +71,11 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
+Check [quick and full help](./guides/code-cli-output.md#help-output) against the parser and examples. Verify the preferred form comes first, aliases agree and distinct operations explain their outcomes and show only applicable flags.
+
 Find maintained Bash, zsh, sh and PowerShell commands and wrappers from documented invocations, executable bits, shebangs, `*.sh`, `*.bash`, `*.zsh` and `*.ps1` paths. Include extensionless commands, sourced helpers and the matching interaction tests. Distinguish public entrypoints from internal automation. Follow the delegated executable for evidence without widening a wrapper repair to its internals.
 
-Compare arguments, quoted spaces, empty values, option precedence, exit status, native streams, logging, help, version and safety guards across the supported platforms. Check for stale paths and duplicated branches. Preserve intentional platform differences, extract testable units and keep internals behind wrappers. Avoid style-only rewrites.
+Compare arguments, quoted spaces, empty values, option precedence, exit status, native streams, prompt policy, debugging, quick and full help, version and safety guards across the supported platforms. Check for stale paths and duplicated branches. Preserve intentional platform differences, extract testable units and keep internals behind wrappers. Avoid style-only rewrites.
 
 Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
 
@@ -167,5 +169,5 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 ## Related skills
 
 - To test the installed wrapper in an executable example, use `$tanaab-leia-advisor`.
-- To build a CLI the wrapper runs with Bun, use `$tanaab-javascript-cli-advisor`.
+- To build a CLI the wrapper runs with Bun, use `$tanaab-typescript-cli-advisor`.
 - To run the wrapper in a GitHub Actions job, use `$tanaab-github-workflow-advisor`.

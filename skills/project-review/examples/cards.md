@@ -217,21 +217,21 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > **acme/export** · ⚠️ 1 improvement · Flag compatibility remains unverified.
 >
-> - **Selection** · README and JavaScript CLI requested by name
+> - **Selection** · README and TypeScript CLI requested by name
 > - **Coverage** · 1 of 2 advisors ran · 3 files inspected · no collective review
 
 > ## ⚠️ COVERAGE GAPS
 >
 > | Concern     | Unchecked                             | Reason                                      | Next step                                 |
 > | ----------- | ------------------------------------- | ------------------------------------------- | ----------------------------------------- |
-> | CLI options | Flag compatibility in `bin/export.js` | JavaScript CLI Advisor lacks a review mode. | Migrate the advisor and rerun its review. |
+> | CLI options | Flag compatibility in `bin/export.js` | TypeScript CLI Advisor lacks a review mode. | Migrate the advisor and rerun its review. |
 
 > ## 🔎 INDIVIDUAL REVIEWS
 >
 > | Advisor             | Files | Result          | Findings |
 > | ------------------- | ----: | --------------- | -------: |
 > | 01 · README         |     3 | ⚠️ Improvements |        1 |
-> | 02 · JavaScript CLI |     — | ⚪ Unchecked    |        — |
+> | 02 · TypeScript CLI |     — | ⚪ Unchecked    |        — |
 
 > ## 🔎 01 · README
 >

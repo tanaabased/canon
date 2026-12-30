@@ -2,7 +2,7 @@
 
 ## Usage
 
-{% fill the invocation syntax for the installed CLI in a fenced block. Explain aliases, argument conventions and how to open help. Link to installation and state any shared prerequisites. Include shared output and exit behavior when it affects callers. %}
+{% fill the invocation syntax from the installed CLI’s full help at each selected command. Prefer generated Markdown when available and check it against the installed CLI. Show quick and full help where supported. Put usage in a fenced text block. Lead with the preferred form. List equivalent inputs together and expand their shared options under the preferred form once. For distinct operations, put a # should comment above each form and show only its own applicable flags. Keep different behaviors such as -h and --help separate. Omit shell continuations in usage. Explain aliases, argument conventions and how to open help. Link to installation and state any shared prerequisites. Include shared output and exit behavior when it affects callers. %}
 
 ## Commands
 
@@ -32,7 +32,7 @@
 
 #### Examples
 
-{% fill one or more runnable, commented shell examples and the expected result. Prefer a safe preview when supported. Show a meaningful combination of options when it helps the reader. %}
+{% fill one or more runnable shell examples, each preceded by a # should comment naming its expected result. Use shell continuations only when needed to copy a multiline command. Prefer a safe preview when supported. Show a meaningful combination of options when it helps the reader. %}
 {% if the CLI documents more commands locally %}
 
 {% fill repeat the H3 command layout for every remaining local command in the order used by the contents or page outline. Leave separately documented subcommands at their linked destinations. Decide whether to include Options, environment mappings and further details separately for each command. Document aliases with their canonical command. %}

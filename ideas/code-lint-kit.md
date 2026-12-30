@@ -1,7 +1,7 @@
 ---
 author: pirog
 created: 2026-12-10
-updated: 2026-12-28
+updated: 2026-12-30
 impact: medium
 standard: code
 tags: [tooling, kit]
@@ -13,9 +13,9 @@ model-template-partials: []
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# Repo Kit
+# Lint Kit
 
-**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-28
+**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-30
 
 ## Problem
 
@@ -25,13 +25,13 @@ Changing one formatting default means editing copies across projects. Of 19 loca
 
 ### Start with Canon
 
-Try shipping presets as subpath exports of the existing `@tanaab/canon` npm package. Keep the executable defaults beside the policy and have Canon use the same presets it ships. A project's entire `prettier.config.js` could be one line.
+Group the shared presets in `kits/lint/` in Canon. Try shipping them as subpath exports of the existing `@tanaab/canon` npm package. Keep the executable defaults beside the policy and have Canon use the same presets it ships. A project's entire `prettier.config.js` could be one line.
 
 ```js
-export { default } from '@tanaab/canon/prettier';
+export { default } from '@tanaab/canon/lint/prettier';
 ```
 
-Start with Prettier. Then try `@tanaab/canon/eslint` with optional TypeScript and Vue layers. Keep imports independent of plugin startup and load only the dependencies each layer needs. Test the packed package in a clean consumer, preserve existing imports and check what a formatting-only install brings along. Revisit a [separate package](./review-shared-tooling.md#what-would-justify-extraction) such as `@tanaab/repo-kit` if install size, plugin dependencies or release cadence become a burden.
+Start with Prettier. Then try `@tanaab/canon/lint/eslint` with optional TypeScript and Vue layers. Keep imports independent of plugin startup and load only the dependencies each layer needs. Test the packed package in a clean consumer, preserve existing imports and check what a formatting-only install brings along. Revisit a [separate package](./review-shared-tooling.md#what-would-justify-extraction) such as `@tanaab/lintkit` if install size, plugin dependencies or release cadence become a burden.
 
 | Surface          | What adoption could do                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

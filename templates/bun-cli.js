@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { format, inspect } from 'node:util';
+import { format, inspect, parseArgs } from 'node:util';
 
 import ansis from 'ansis';
 import Debug from 'debug';
-import parser from 'yargs-parser';
 
 const CLI_NAME = path.basename(process.argv[1] ?? 'bun-cli');
 const DEBUG_NAMESPACE = '@tanaab/bun-cli';
@@ -16,9 +16,16 @@ const color = ansis.extend({
 });
 const { bold, dim, green, red, tp, ts, yellow } = color;
 
-function getScriptVersion() {
+const SCRIPT_VERSION = '';
+
+function getSourceVersion() {
+  const bin = import.meta.dirname;
+  const root = path.dirname(bin);
+  if (path.basename(bin) !== 'bin' || !existsSync(path.join(root, '.git')))
+    return '0.0.0-unreleased';
   try {
-    return execFileSync('git', ['describe', '--tags', '--always', '--abbrev=1'], {
+    return execFileSync('git', ['describe', '--tags', '--match', 'v[0-9]*', '--always'], {
+      cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
@@ -27,60 +34,7 @@ function getScriptVersion() {
   }
 }
 
-let SCRIPT_VERSION;
-
-// keep a single top-level placeholder so release automation can stamp the entrypoint in place.
-if (!SCRIPT_VERSION) {
-  SCRIPT_VERSION = getScriptVersion();
-}
-
-const CLI_VERSION = SCRIPT_VERSION;
-
 const debug = Debug(DEBUG_NAMESPACE);
-
-function valueEnabled(value) {
-  switch (
-    String(value ?? '')
-      .trim()
-      .toLowerCase()
-  ) {
-    case '':
-    case '0':
-    case 'false':
-    case 'no':
-    case 'off':
-      return false;
-    default:
-      return true;
-  }
-}
-
-function enabledDisplay(value) {
-  return valueEnabled(value) ? 'on' : 'off';
-}
-
-function splitCsv(value) {
-  if (!value) {
-    return [];
-  }
-
-  return String(value)
-    .split(',')
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-}
-
-function csvDisplay(values) {
-  return values.length > 0 ? values.join(',') : 'none';
-}
-
-if (
-  process.argv.includes('--debug') ||
-  valueEnabled(process.env.TANAAB_DEBUG) ||
-  process.env.RUNNER_DEBUG === '1'
-) {
-  Debug.enable(process.env.DEBUG ?? '*');
-}
 
 function normalizeMessage(message, stream) {
   if (typeof message === 'string') {
@@ -94,22 +48,14 @@ function normalizeMessage(message, stream) {
 }
 
 function writeLine(stream, message = '', ...args) {
-  const normalizedMessage = normalizeMessage(message, stream);
-  stream.write(format(normalizedMessage, ...args) + '\n');
+  const line = format(normalizeMessage(message, stream), ...args);
+  const styled = stream.isTTY || process.env.FORCE_COLOR;
+  stream.write((styled ? line : ansis.strip(line)) + '\n');
 }
 
 function writeStatus(stream, label, colorize, message = '', ...args) {
   const normalizedMessage = normalizeMessage(message, stream);
-  stream.write(`${bold(colorize(label))} ${format(normalizedMessage, ...args)}\n`);
-}
-
-function trace(message = '', ...args) {
-  if (typeof message === 'string') {
-    debug(message, ...args);
-    return;
-  }
-
-  debug('%O', message);
+  writeLine(stream, `${bold(colorize(label))} ${format(normalizedMessage, ...args)}`);
 }
 
 function log(message = '', ...args) {
@@ -133,179 +79,186 @@ function fail(message = '', exitCode = 1) {
   process.exit(exitCode);
 }
 
-function parseArgs(rawArgv) {
-  const parserOptions = buildParserOptions();
+function switchValue(value) {
+  const key = String(value).trim().toLowerCase();
+  if (['1', 'true', 'yes', 'on', 'enabled'].includes(key)) return true;
+  if (['', '0', 'false', 'no', 'off', 'disabled'].includes(key)) return false;
+}
 
-  return parser(rawArgv, {
-    alias: {
-      help: ['h'],
-      version: ['V'],
+function enabled(value, name) {
+  const result = switchValue(value ?? '0');
+  if (result === undefined) throw new Error(`expected on or off for ${name}`);
+  return result;
+}
+
+function configureDebug(value) {
+  // the debug library already handles DEBUG selectors
+  if (value === undefined && process.env.DEBUG !== undefined) return;
+  const setting = value ?? (process.env.RUNNER_DEBUG === '1' ? 'on' : 'off');
+  const active = switchValue(setting);
+  if (active === undefined) Debug.enable(setting);
+  else Debug.enable(active ? `${DEBUG_NAMESPACE},${DEBUG_NAMESPACE}:*` : '');
+}
+
+function resolveInvocation(args) {
+  // attach switch values to avoid consuming a subcommand or child flag
+  const end = args.indexOf('--');
+  return parseArgs({
+    args: args.map((arg, i) =>
+      (end < 0 || i < end) && ['--debug', '--auto', '--force'].includes(arg) ? `${arg}=1` : arg,
+    ),
+    allowPositionals: true,
+    options: {
+      h: { type: 'boolean' },
+      help: { type: 'boolean' },
+      version: { type: 'boolean', short: 'V' },
+      debug: { type: 'string' },
+      force: { type: 'string' },
+      auto: { type: 'string' },
+      item: { type: 'string', multiple: true },
     },
-    boolean: ['debug', 'force', 'help', 'version'],
-    configuration: {
-      'boolean-negation': true,
-      'camel-case-expansion': false,
-      'parse-numbers': false,
-      'strip-aliased': true,
-      'strip-dashed': true,
-    },
-    ...parserOptions,
   });
 }
 
-function buildDefaults() {
-  return Object.freeze({
-    force: false,
-    item: [],
+function showHelp(full) {
+  if (!full) {
+    return log(`${tp('USAGE:')}
+  ${bold(CLI_NAME)} ${dim('[options]')}
+
+${tp('OPTIONS:')}
+  ${bold('--auto')}           use defaults without prompting
+  ${bold('--force')}          keep duplicate items
+  ${bold('--item <value>')}   add an item (repeatable)
+
+  ${bold('--debug')}          send diagnostics to stderr
+  ${bold('-h / --help')}      show quick / full help
+  ${bold('-V, --version')}    show the version`);
+  }
+  log(`${tp('USAGE:')}
+
+  ${bold(CLI_NAME)}
+    ${dim('[--auto]')}
+    ${dim('[--force]')}
+    ${dim('[--item <value>...]')}
+    ${dim('[--debug]')}
+    ${dim('[-h]')}
+    ${dim('[--help]')}
+    ${dim('[--version]')}
+
+${tp('DESCRIPTION:')}
+
+  collect items for a report and print the list and count.
+
+${tp('OPTIONS:')}
+
+  ${bold('--auto')}
+
+  skip the optional item prompt. overrides ${dim('TANAAB_AUTO')}. defaults to off.
+
+  ${bold('--force')}
+
+  keep duplicate items. overrides ${dim('TANAAB_FORCE')}. defaults to off.
+
+  ${bold('--item <value>')}
+
+  repeat this flag to replace the comma-separated list in ${dim('TANAAB_ITEM')}.
+
+
+  ${bold('--debug')}
+
+  send diagnostics to ${dim('stderr')}. overrides ${dim('TANAAB_DEBUG')}.
+  select a namespace with ${dim('--debug=' + DEBUG_NAMESPACE)}.
+  use ${dim('--debug=false')} to silence inherited diagnostics.
+
+  ${bold('-h / --help')}
+
+  use ${dim('-h')} for quick help or ${dim('--help')} for this reference.
+
+  ${bold('-V, --version')}
+
+  print the version and exit.
+
+${tp('ENVIRONMENT:')}
+
+  ${bold('CI')}
+
+  enable to skip prompts in automated runs.
+
+  ${bold('DEBUG')}
+
+  select debug namespaces when ${dim('--debug')} and ${dim('TANAAB_DEBUG')} are unset.
+
+  ${bold('FORCE_COLOR')}
+
+  set to ${dim('1')} to enable styling in redirected output.
+
+  ${bold('NONINTERACTIVE')}
+
+  enable to skip prompts even in a terminal.
+
+  ${bold('NO_COLOR')}
+
+  set a nonempty value to disable terminal styling.
+
+  ${bold('RUNNER_DEBUG')}
+
+  set to ${dim('1')} to enable diagnostics unless overridden.
+
+${tp('EXAMPLES:')}
+
+  ${dim('# should collect a and b once each')}
+  ${bold(CLI_NAME)} ${dim('--force=false --item a --item a --item b')}
+
+${tp('NOTES:')}
+
+  • explicit ${dim('--force=false')} drops duplicates even with ${dim('TANAAB_FORCE=1')}.`);
+}
+
+async function runCli({ auto, force, items, positionals }) {
+  if (
+    !auto &&
+    !items.length &&
+    !positionals.length &&
+    process.stdin.isTTY &&
+    process.stderr.isTTY &&
+    !enabled(process.env.CI, 'CI') &&
+    !enabled(process.env.NONINTERACTIVE, 'NONINTERACTIVE')
+  ) {
+    const { createInterface } = await import('node:readline/promises');
+    const prompt = createInterface({ input: process.stdin, output: process.stderr });
+    try {
+      const item = await prompt.question('optional item: ');
+      if (item) items.push(item);
+    } finally {
+      prompt.close();
+    }
+  }
+  debug('force=%s auto=%s items=%d', force ? 'on' : 'off', auto ? 'on' : 'off', items.length);
+  if (positionals.length) warn('handle or reject positional arguments before shipping this CLI');
+  const selected = force ? items : [...new Set(items)];
+  note('received repeatable items: %s', selected.join(',') || 'none');
+  success('%s %s', tp('collected'), ts(String(selected.length)));
+}
+
+async function main(args) {
+  const { values, positionals } = resolveInvocation(args);
+  if (values.h || values.help) return showHelp(values.help);
+  if (values.version) {
+    const version = SCRIPT_VERSION || getSourceVersion();
+    return log(`v${version.replace(/^v/, '')}`);
+  }
+  configureDebug(values.debug ?? process.env.TANAAB_DEBUG);
+  await runCli({
+    auto: enabled(values.auto ?? process.env.TANAAB_AUTO, '--auto'),
+    force: enabled(values.force ?? process.env.TANAAB_FORCE, '--force'),
+    items:
+      values.item ??
+      (process.env.TANAAB_ITEM ?? '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    positionals,
   });
 }
 
-function buildEnvironment() {
-  return Object.freeze({
-    force: valueEnabled(process.env.TANAAB_FORCE),
-    item: splitCsv(process.env.TANAAB_ITEM),
-  });
-}
-
-function buildParserOptions() {
-  const repeatableOptions = [...buildRepeatableOptions()];
-  if (repeatableOptions.length === 0) {
-    return {};
-  }
-
-  return { array: repeatableOptions };
-}
-
-function buildRepeatableOptions() {
-  return Object.freeze(['item']);
-}
-
-function buildEnvironmentVariables() {
-  return [
-    '  TANAAB_DEBUG    set to a truthy value to show debug messages',
-    '  TANAAB_FORCE    set to a truthy value to enable force mode',
-    `  TANAAB_ITEM     comma-separated defaults, replaced by any --item flags ${dim(`[default: ${csvDisplay(buildEnvironment().item)}]`)}`,
-  ];
-}
-
-function toOptionKey(flag) {
-  return flag.replace(/^--(?:no-)?/, '').replace(/-([a-z])/g, (_, char) => char.toUpperCase());
-}
-
-function collectExplicitOptionKeys(rawArgv) {
-  const explicitKeys = new Set();
-
-  for (const arg of rawArgv) {
-    if (!arg.startsWith('--')) {
-      continue;
-    }
-
-    explicitKeys.add(toOptionKey(arg.split('=')[0]));
-  }
-
-  return explicitKeys;
-}
-
-function resolveInvocation(rawArgv, argv) {
-  const defaults = buildDefaults();
-  const environment = buildEnvironment();
-  const repeatableOptions = new Set(buildRepeatableOptions());
-  const explicitOptionKeys = collectExplicitOptionKeys(rawArgv);
-  const positionals = [...argv._];
-  const flagOptions = { ...argv };
-  delete flagOptions._;
-  delete flagOptions.help;
-  delete flagOptions.version;
-  const options = {
-    ...defaults,
-    ...environment,
-  };
-
-  for (const [key, value] of Object.entries(flagOptions)) {
-    if (value === undefined) {
-      continue;
-    }
-
-    if (typeof value === 'boolean' && value === false && !explicitOptionKeys.has(key)) {
-      continue;
-    }
-
-    // any CLI-provided repeatable flag replaces the env-seeded list for that option.
-    if (
-      Array.isArray(value) &&
-      value.length === 0 &&
-      !explicitOptionKeys.has(key) &&
-      repeatableOptions.has(key)
-    ) {
-      continue;
-    }
-
-    options[key] = value;
-  }
-
-  return { defaults, environment, explicitOptionKeys, options, positionals, repeatableOptions };
-}
-
-function renderHelp(invocation) {
-  const environmentVariables = buildEnvironmentVariables();
-  const sections = [
-    `USAGE: ${bold(CLI_NAME)} ${dim('[options] [arguments...]')}`,
-    '',
-    `${tp('OPTIONS')}:
-  --force            enables force mode ${dim(`[default: ${enabledDisplay(invocation.options.force)}]`)}
-  --item <value>     adds a repeatable item ${dim(`[default: ${csvDisplay(invocation.options.item)}]`)}
-  --debug            shows debug messages
-  -h, --help         displays this message
-  -V, --version      shows the CLI version`,
-  ];
-
-  if (environmentVariables.length > 0) {
-    sections.push('', `${tp('ENVIRONMENT VARIABLES')}:\n${environmentVariables.join('\n')}`);
-  }
-
-  sections.push(
-    '',
-    `${tp('EXAMPLES')}:
-  # use only c and d
-  TANAAB_ITEM=a,b ${CLI_NAME} --item c --item d`,
-  );
-
-  return sections.join('\n').trim();
-}
-
-async function runCli({ options, positionals }) {
-  trace('running %s script version: %s', CLI_NAME, SCRIPT_VERSION);
-  trace('resolved options %O', options);
-  trace('received positionals %O', positionals);
-
-  if (positionals.length > 0) {
-    warn('handle or reject positional arguments before shipping this CLI');
-  }
-
-  note('received repeatable items: %s', csvDisplay(options.item));
-  note('replace runCli() with project-specific behavior');
-  success('wire your command execution flow here');
-}
-
-async function main(rawArgv) {
-  const argv = parseArgs(rawArgv);
-
-  if (argv.help) {
-    log(renderHelp(resolveInvocation(rawArgv, argv)));
-    return;
-  }
-
-  if (argv.version) {
-    log(CLI_VERSION);
-    return;
-  }
-
-  const invocation = resolveInvocation(rawArgv, argv);
-  await runCli(invocation);
-}
-
-await main(process.argv.slice(2)).catch((error) => {
-  const message = error instanceof Error ? error.message : error;
-  trace(error);
-  fail(message);
-});
+await main(process.argv.slice(2)).catch((error) => fail(error.message));

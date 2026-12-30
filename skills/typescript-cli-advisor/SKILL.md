@@ -1,6 +1,6 @@
 ---
-name: tanaab-javascript-cli-advisor
-description: Write, review or normalize Bun CLIs in JavaScript or TypeScript. Check parsing, help, option precedence, package entrypoints and shipped executables.
+name: tanaab-typescript-cli-advisor
+description: Build, review or normalize TypeScript and JavaScript CLIs with Bun. Check parsing, help, environment overrides, debugging and shipped executables.
 license: MIT
 metadata:
   type: advisor
@@ -8,11 +8,11 @@ metadata:
   standard: code
   owner: code
   tags: [code, cli, javascript, typescript, bun]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
-    homepage: https://github.com/tanaabased/canon/tree/main/skills/javascript-cli-advisor
+    homepage: https://github.com/tanaabased/canon/tree/main/skills/typescript-cli-advisor
 ---
 
 <!--
@@ -27,7 +27,7 @@ model-template-partials:
 model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 -->
 
-# JavaScript CLI Advisor
+# TypeScript CLI Advisor
 
 ## Modes
 
@@ -43,7 +43,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Locate the guide
 
-For each target, start at its directory and look for `contributing/javascript-cli.md` under each documentation source, from the nearest component up to the repository. Use the nearest match.
+For each target, start at its directory and look for `contributing/typescript-cli.md` under each documentation source, from the nearest component up to the repository. Use the nearest match. If the new filename is absent, use an existing `javascript-cli.md` in the same folder. On an approved migration, verify the old source against its recorded baseline, preserve local changes, update both contributor links and replace the old copy only after verification. Resolve competing copies before writing.
 
 Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Honor the requested scope. Seed at project scope unless the guide belongs to a component. Check existing links and resolve conflicting locations before adding a copy.
 
@@ -51,13 +51,13 @@ During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For 
 
 ### Load primary guidance
 
-If the selected `contributing/javascript-cli.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+If the selected guide exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
-The bundled guide is [Build a JavaScript or TypeScript CLI](./guides/javascript-cli.md).
+The bundled guide is [Build a TypeScript or JavaScript CLI](./guides/typescript-cli.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Read **Design command-line output** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [Bun starter notes](./references/bun-cli-template.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
+Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [Bun starter notes](./references/bun-cli-template.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
 
 ### Set up supporting files
 
@@ -71,7 +71,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Find command names in `package.json` bin mappings, workspace manifests, documented invocations and executable JavaScript or TypeScript entrypoints. Trace source, imports, build scripts and emitted paths, including both shebangs. Include the parser, defaults, environment handling, help, version, output and tests for each selected command. Exclude ordinary modules and automation scripts without a CLI contract.
+Check [quick and full help](./guides/code-cli-output.md#help-output) against the parser and examples. Verify the preferred form comes first, aliases agree and distinct operations explain their outcomes and show only applicable flags.
+
+Find command names in `package.json` bin mappings, workspace manifests, documented invocations and executable JavaScript or TypeScript entrypoints. Trace each source entrypoint through imports and build scripts to its shipped commands. Check script shebangs, installed launchers and native executables as applicable. Include the parser, defaults, environment handling, prompt policy, quick and full help, debug selection, version, output and tests for each selected command. Exclude ordinary modules and automation scripts without a CLI contract.
 
 Compare the source and shipped entrypoints with their package metadata, supported runtime and examples. Treat generated files as evidence and correct their source. Check for duplicated option logic, overloaded entrypoints, misplaced internals and stale public claims. Preserve aligned behavior. Extract a parser or renderer when it removes conflicting implementations. Split commands only for distinct public interfaces.
 
@@ -139,13 +141,13 @@ Use existing files without prompting. Update only on explicit request within set
 
 ## Adopt the guide
 
-Follow [Seed materials](#seed-materials) using this installed skill's `portable/javascript-cli.md` as the managed source for `contributing/javascript-cli.md` under the selected documentation root. Include the [guide links](#link-contributor-guides) in the offer.
+Follow [Seed materials](#seed-materials) using this installed skill's `portable/typescript-cli.md` as the managed source for `contributing/typescript-cli.md` under the selected documentation root. Include the [guide links](#link-contributor-guides) in the offer.
 
 After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Follow [Update materials](#update-materials) using `contributing/javascript-cli.md` under the selected documentation root and this installed skill's `portable/javascript-cli.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
+Follow [Update materials](#update-materials) using `contributing/typescript-cli.md` under the selected documentation root and this installed skill's `portable/typescript-cli.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 

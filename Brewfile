@@ -9,6 +9,7 @@ brew "gh"
 brew "git"
 brew "jq"
 brew "openssh"
+brew "powershell"
 
 # select the NODE major even when CI pins a specific release
 node_file = File.join(__dir__, ".node-version")

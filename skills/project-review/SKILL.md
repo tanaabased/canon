@@ -59,7 +59,7 @@ Translate the request into filters on `standard` (governing domain), `owner` (ma
 | Code and docs    | `standard` is `code` or `docs`                                                           |
 | Docs-owned work  | `owner` is `docs`                                                                        |
 | Frontend         | `tags` includes `frontend`                                                               |
-| JavaScript CLIs  | `tags` includes both `cli` and `javascript`                                              |
+| TypeScript CLIs  | `tags` includes both `cli` and `typescript`                                              |
 | Review our tests | Include the `test` standard and advisors whose search criteria cover the requested tests |
 
 For broad requests, use descriptions and search criteria to check applicability, including required but absent targets. Keep explicit filters intact when matches are sparse. Record the filters and selected names.

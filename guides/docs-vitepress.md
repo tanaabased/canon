@@ -42,7 +42,7 @@ bun install --frozen-lockfile --ignore-scripts
 | --------- | --------------------------------------------------------------------------------------------- |
 | `regular` | A walkthrough, concept, collection entry or [component page](#component-pages).               |
 | `install` | Supported installation paths, activation and a first successful run.                          |
-| `cli`     | Commands, arguments and examples beyond what installed help already explains.                 |
+| `cli`     | Commands and examples from the CLI’s full help or generated Markdown.                         |
 | `config`  | Settings, defaults, precedence and working examples.                                          |
 | `api`     | Handwritten API references. Use the structure only to check coverage of generated references. |
 

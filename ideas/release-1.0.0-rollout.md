@@ -1,7 +1,7 @@
 ---
 author: pirog
 created: 2026-12-14
-updated: 2026-12-29
+updated: 2026-12-30
 impact: high
 standard: release
 tags: [adoption, skill, packaging, discovery]
@@ -15,7 +15,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 # Canon 1.0.0 rollout
 
-**🔥 High impact** · By `pirog` · Created 2026-12-14 · Updated 2026-12-29
+**🔥 High impact** · By `pirog` · Created 2026-12-14 · Updated 2026-12-30
 
 ## Problem
 
@@ -61,7 +61,7 @@ For each gap, record the request, what someone had to do by hand and the smalles
 
 - **Guidance.** Try clearer definitions for disputed terms, better descriptions for missed skills and existing template checks for missed partials. Save a failing example before adding an extraction tool or discovery skill.
 - **Coding.** The [Coding standard](../standards/coding.md#languages) settled the language choices. Try the [earlier examples](#coding-pilot) against the guides and keep only examples that expose a gap.
-- **Shared packages.** Compare the [Agent Kit](./agents-agent-kit.md), [CLI Kit](./code-cli-kit.md) and [Repo Kit](./code-repo-kit.md) against the [shared tooling criteria](./review-shared-tooling.md). Check which consumers need shared behavior and which just need an example. Revisit [Marketplace distribution](./release-independent-components.md#github-marketplace-pilot) when an action needs its own listing.
+- **Shared packages.** Compare the [shared tooling criteria](./review-shared-tooling.md#what-would-justify-extraction) with three proposed destinations. Keep [Agent Kit](./agents-agent-kit.md) as shared Canon skills, ship [Lint Kit](./code-lint-kit.md) from Canon’s `kits/lint/` and pilot [CLI Kit](./code-cli-kit.md) separately as `@tanaab/clikit`.
 - **Component documentation.** During the Theme rollout, try the [component page guidance](../guides/docs-vitepress.md#component-pages) with the installed [Component Playground](https://github.com/tanaabased/component-playground) and a plain code example. Consider a separate advisor only if multiple projects still need the same authoring or review decisions beyond the package documentation.
 - **Project work.** Look for repeated gaps in project creation, bug assessment, PR preparation, changelog evidence, [selective testing](../guides/ci-selective-testing.md) and [reviewer handoffs](./review-pull-request.md). Compare responsibilities across Canon, Agent System and reviewers before adding an advisor. Save any missing check from Project Review and try extending an existing guide first.
 - **VitePress.** Pilot a [README and companion migration](../guides/docs-vitepress-site.md#move-repository-documentation) on a real site. Compare routes, landing pages and references before extracting navigation templates. Evaluate [plugin candidates](./code-vitepress-plugin.md) separately.
@@ -71,7 +71,7 @@ For each gap, record the request, what someone had to do by hand and the smalles
 Can a contributor use the guides to decide where each change belongs?
 
 - Add YAML validation to an existing JavaScript package without migrating its neighbors. Check [module placement](../guides/code-typescript-module.md#placement), [project checks](../guides/code-typescript-module.md#project-checks) and the [consumer runtime](../standards/testing.md#design).
-- Compare a [shell wrapper](../guides/code-shell-cli.md) that forwards arguments and exit status with a [JavaScript CLI](../guides/code-javascript-cli.md) that resolves several config files. Can both follow the same [output conventions](../guides/code-cli-output.md) while the second tests its [logic](../guides/code-typescript-function.md) independently?
+- Compare a [shell wrapper](../guides/code-shell-cli.md) that forwards arguments and exit status with a [TypeScript CLI](../guides/code-typescript-cli.md) that resolves several config files. Can both follow the same [output conventions](../guides/code-cli-output.md) while the second tests its [logic](../guides/code-typescript-function.md) independently?
 - Add an interaction to a [Vue component](../guides/code-vue-component.md), place it beside a usage example on a [VitePress page](../guides/docs-vitepress.md) and change a site-wide style in the [theme](../guides/code-vitepress-theme.md).
 - Expose a reusable operation from a Bun-backed [action](../guides/code-github-action.md). Change who gets a credential in the [calling workflow](../guides/ci-github-workflow.md).
 - Register a [Codex hook](../guides/code-codex-plugin.md) or [OpenClaw command](../guides/code-openclaw-plugin.md). Keep reusable parsing separate from registration and the host’s verified identity and workspace.

@@ -53,7 +53,7 @@ Use `preview` with `write` or `normalize` to see proposed changes. Review leaves
 Use $tanaab-shell-cli-advisor to review this Bash wrapper for lost empty arguments, quoting errors and hidden child failures.
 
 # add a PowerShell option
-Use $tanaab-shell-cli-advisor to add a repeatable -Item parameter that replaces TANAAB_ITEM and update the help and tests.
+Use $tanaab-shell-cli-advisor to add an array-valued -Item parameter so -Item a,b replaces TANAAB_ITEM and update the help and tests.
 
 # preview a repair
 Use $tanaab-shell-cli-advisor to preview normalizing this shell command’s diagnostics without changing its pipeline output.

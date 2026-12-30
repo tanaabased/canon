@@ -1,342 +1,213 @@
 #!/bin/bash
 set -euo pipefail
-# describe what this CLI does.
-#
-# examples:
-#
-#   $ ./bash-cli.sh
-#   $ ./bash-cli.sh --debug
-#   $ TANAAB_ITEM=a,b ./bash-cli.sh --item c --item d
-#
-# option precedence: CLI options override environment variables, which override defaults.
-#
-# run `./bash-cli.sh --help` for more advanced usage.
 
-abort() {
-  printf "%s\n" "$@" >&2
-  exit 1
-}
-
-value_enabled() {
-  case "${1:-}" in
-    '' | 0 | false | FALSE | False | no | NO | No | off | OFF | Off)
-      return 1
-      ;;
-    *)
-      return 0
-      ;;
-  esac
-}
-
-# shellcheck disable=SC2292
-if [ -z "${BASH_VERSION:-}" ]; then
-  abort "Bash is required to interpret this script."
-fi
-
-if [[ -n "${POSIXLY_CORRECT+1}" ]]; then
-  abort "Bash must not run in POSIX mode. Please unset POSIXLY_CORRECT and try again."
-fi
-
-if { [[ -t 1 ]] || value_enabled "${FORCE_COLOR:-}"; } && [[ -z "${NO_COLOR-}" ]]; then
-  tty_escape() { printf "\033[%sm" "$1"; }
-else
-  tty_escape() { :; }
-fi
-
-tty_mkbold() { tty_escape "1;$1"; }
-tty_mkdim() { tty_escape "2;$1"; }
-tty_bold="$(tty_mkbold 39)"
-tty_dim="$(tty_mkdim 39)"
-tty_green="$(tty_escape 32)"
-tty_red="$(tty_mkbold 31)"
-tty_reset="$(tty_escape 0)"
-tty_yellow="$(tty_escape 33)"
-tty_tp="$(tty_escape '38;2;0;200;138')"   # #00c88a
-tty_ts="$(tty_escape '38;2;219;39;119')"  # #db2777
-
-CLI_NAME_SOURCE="${BASH_SOURCE[0]:-${0}}"
-CLI_NAME="${CLI_NAME_SOURCE##*/}"
-
-case "${CLI_NAME}" in
-  '' | stdin | bash | -bash | sh | -sh)
-    CLI_NAME="bash-cli.sh"
-    ;;
-esac
-# keep a single top-level assignment so release automation can stamp the entrypoint in place.
-SCRIPT_VERSION="${SCRIPT_VERSION:-$(git describe --tags --always --abbrev=1 2>/dev/null || printf '%s' '0.0.0-unreleased')}"
-DEBUG="${TANAAB_DEBUG:-${DEBUG:-${RUNNER_DEBUG:-}}}"
-FORCE="${TANAAB_FORCE:-}"
-ITEMS_CSV="${TANAAB_ITEM:-}"
-ORIGOPTS="$*"
-
-# shellcheck disable=SC2034
-declare -a POSITIONALS=()
-
-chomp() {
-  printf "%s" "${1/"$'\n'"/}"
-}
-
-debug_enabled() {
-  value_enabled "${DEBUG:-}"
-}
-
-force_enabled() {
-  value_enabled "${FORCE:-}"
-}
-
-trim_whitespace() {
-  local value="$1"
-
-  value="${value#"${value%%[![:space:]]*}"}"
-  value="${value%"${value##*[![:space:]]}"}"
-
-  printf "%s" "${value}"
-}
-
-append_array_value() {
-  local array_name="$1"
-  local value
-  local quoted
-
-  value="$(trim_whitespace "$2")"
-  if [[ -n "${value}" ]]; then
-    printf -v quoted '%q' "${value}"
-    eval "${array_name}+=(${quoted})"
-  fi
-}
-
-append_csv_to_array() {
-  local array_name="$1"
-  local old_ifs="${IFS}"
-  local entry
-  local -a values=()
-
-  if [[ -z "${2}" ]]; then
-    return 0
-  fi
-
-  IFS=','
-  read -r -a values <<< "${2}"
-  IFS="${old_ifs}"
-
-  if [[ "${#values[@]}" -eq 0 ]]; then
-    return 0
-  fi
-
-  for entry in "${values[@]}"; do
-    append_array_value "${array_name}" "${entry}"
-  done
-}
-
-array_join() {
-  local delimiter="$1"
-  local array_name="$2"
-  local item
-  local first="1"
-  local value_count="0"
-  local -a values=()
-
-  eval "value_count=\${#${array_name}[@]}"
-  if [[ "${value_count}" -eq 0 ]]; then
-    return 0
-  fi
-
-  eval "values=(\"\${${array_name}[@]}\")"
-
-  for item in "${values[@]}"; do
-    if [[ "${first}" == "1" ]]; then
-      printf "%s" "${item}"
-      first="0"
-    else
-      printf "%s%s" "${delimiter}" "${item}"
-    fi
-  done
-}
-
-shell_join() {
-  local arg
-
-  printf "%s" "${1:-}"
-  if [[ $# -eq 0 ]]; then
-    return 0
-  fi
-
-  shift
-
-  for arg in "$@"; do
-    printf " "
-    printf "%s" "${arg// /\ }"
-  done
-}
-
-# shellcheck disable=SC2034
-declare -a ITEMS=()
-append_csv_to_array ITEMS "${ITEMS_CSV}"
+CLI_NAME="${0##*/}"
+# keep one assignment for release stamping
+SCRIPT_VERSION=""
 
 show_version() {
-  printf "%s\n" "${SCRIPT_VERSION}"
-  exit 0
-}
-
-debug() {
-  if debug_enabled; then
-    printf "${tty_dim}debug${tty_reset} %s\n" "$(shell_join "$@")" >&2
+  local version="$SCRIPT_VERSION" bin
+  if [[ -z "$version" ]]; then
+    bin="$(CDPATH='' cd -P -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if [[ "${bin##*/}" == bin && -e "$bin/../.git" ]]; then
+      version="$(git -C "$bin/.." describe --tags --match 'v[0-9]*' --always 2>/dev/null)" || version=''
+    fi
   fi
-}
-
-log() {
-  printf "%s\n" "$(shell_join "$@")"
-}
-
-note() {
-  printf "${tty_ts}note${tty_reset}: %s\n" "$(chomp "$(shell_join "$@")")"
-}
-
-success() {
-  printf "${tty_green}done${tty_reset}: %s\n" "$(chomp "$(shell_join "$@")")"
-}
-
-warn() {
-  printf "${tty_yellow}warn${tty_reset}: %s\n" "$(chomp "$(shell_join "$@")")" >&2
+  version="${version:-0.0.0-unreleased}"
+  printf 'v%s\n' "${version#v}"
 }
 
 fail() {
-  local message="$1"
-  local exit_code="${2:-1}"
-
-  printf "${tty_red}error${tty_reset}: %s\n" "$(chomp "${message}")" >&2
-  exit "${exit_code}"
+  printf '%serror%s: %s\n' "$tty_red" "$tty_err_reset" "$1" >&2
+  exit 1
 }
+
+switch_value() {
+  case "$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')" in
+    1|true|yes|on|enabled) printf 'on' ;;
+    ''|0|false|no|off|disabled) printf 'off' ;;
+    *) fail "expected on or off for $2" ;;
+  esac
+}
+
+tty_bold='' tty_dim='' tty_reset='' tty_green='' tty_tp='' tty_ts=''
+tty_red='' tty_yellow='' tty_err_dim='' tty_err_reset=''
+if [[ -z "${NO_COLOR:-}" ]]; then
+  if [[ -t 1 || "${FORCE_COLOR:-0}" == 1 ]]; then
+    tty_bold=$'\033[1m' tty_dim=$'\033[2m' tty_reset=$'\033[0m'
+    tty_green=$'\033[32m' tty_tp=$'\033[38;2;0;200;138m' tty_ts=$'\033[38;2;219;39;119m'
+  fi
+  if [[ -t 2 || "${FORCE_COLOR:-0}" == 1 ]]; then
+    tty_red=$'\033[31m' tty_yellow=$'\033[33m'
+    tty_err_dim=$'\033[2m' tty_err_reset=$'\033[0m'
+  fi
+fi
 
 usage() {
-  local debug_display="off"
-  local force_display="off"
-  local items_display="none"
-
-  if debug_enabled; then
-    debug_display="on"
-  fi
-
-  if force_enabled; then
-    force_display="on"
-  fi
-
-  items_display="$(array_join "," ITEMS)"
-  items_display="${items_display:-none}"
-
-  cat <<EOS
-USAGE: ${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}[options] [arguments...]${tty_reset}
+  if [[ "$1" == -h ]]; then
+    cat <<EOF_HELP
+${tty_tp}USAGE:${tty_reset}
+  ${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}[options]${tty_reset}
 
 ${tty_tp}OPTIONS:${tty_reset}
-  --force               enables force mode ${tty_dim}[default: ${force_display}]${tty_reset}
-  --item <value>        adds a repeatable item ${tty_dim}[default: ${items_display}]${tty_reset}
-  --debug               shows debug messages ${tty_dim}[default: ${debug_display}]${tty_reset}
-  --version             shows the CLI version
-  -h, --help            displays this help message
+  ${tty_bold}--auto${tty_reset}           use defaults without prompting
+  ${tty_bold}--force${tty_reset}          keep duplicate items
+  ${tty_bold}--item <value>${tty_reset}   add an item (repeatable)
 
-${tty_tp}ENVIRONMENT VARIABLES:${tty_reset}
-  TANAAB_DEBUG          enables debug output
-  TANAAB_FORCE          enables force mode
-  TANAAB_ITEM           comma-separated defaults, replaced by any --item flags
+  ${tty_bold}--debug${tty_reset}          send diagnostics to stderr
+  ${tty_bold}-h / --help${tty_reset}      show quick / full help
+  ${tty_bold}--version${tty_reset}        show the version
+EOF_HELP
+    return
+  fi
+  cat <<EOF_HELP
+${tty_tp}USAGE:${tty_reset}
+
+  ${tty_bold}${CLI_NAME}${tty_reset}
+    ${tty_dim}[--auto]${tty_reset}
+    ${tty_dim}[--force]${tty_reset}
+    ${tty_dim}[--item <value>...]${tty_reset}
+    ${tty_dim}[--debug]${tty_reset}
+    ${tty_dim}[-h]${tty_reset}
+    ${tty_dim}[--help]${tty_reset}
+    ${tty_dim}[--version]${tty_reset}
+
+${tty_tp}DESCRIPTION:${tty_reset}
+
+  collect items for a report and print the list and count.
+
+${tty_tp}OPTIONS:${tty_reset}
+
+  ${tty_bold}--auto${tty_reset}
+
+  skip the optional item prompt. overrides ${tty_dim}TANAAB_AUTO${tty_reset}. defaults to off.
+
+  ${tty_bold}--force${tty_reset}
+
+  keep duplicate items. overrides ${tty_dim}TANAAB_FORCE${tty_reset}. defaults to off.
+
+  ${tty_bold}--item <value>${tty_reset}
+
+  repeat this flag to replace the comma-separated list in ${tty_dim}TANAAB_ITEM${tty_reset}.
+
+
+  ${tty_bold}--debug${tty_reset}
+
+  send diagnostics to ${tty_dim}stderr${tty_reset}. overrides ${tty_dim}TANAAB_DEBUG${tty_reset}.
+  use ${tty_dim}--debug=false${tty_reset} to silence inherited diagnostics.
+
+  ${tty_bold}-h / --help${tty_reset}
+
+  use ${tty_dim}-h${tty_reset} for quick help or ${tty_dim}--help${tty_reset} for this reference.
+
+  ${tty_bold}--version${tty_reset}
+
+  print the version and exit.
+
+${tty_tp}ENVIRONMENT:${tty_reset}
+
+  ${tty_bold}CI${tty_reset}
+
+  enable to skip prompts in automated runs.
+
+  ${tty_bold}FORCE_COLOR${tty_reset}
+
+  set to ${tty_dim}1${tty_reset} to enable styling in redirected output.
+
+  ${tty_bold}NONINTERACTIVE${tty_reset}
+
+  enable to skip prompts even in a terminal.
+
+  ${tty_bold}NO_COLOR${tty_reset}
+
+  set a nonempty value to disable terminal styling.
+
+  ${tty_bold}RUNNER_DEBUG${tty_reset}
+
+  set to ${tty_dim}1${tty_reset} to enable diagnostics unless overridden.
 
 ${tty_tp}EXAMPLES:${tty_reset}
-  # use only c and d
-  TANAAB_ITEM=a,b ./${CLI_NAME} --item c --item d
 
-EOS
-  if [[ "${1:-0}" != "noexit" ]]; then
-    exit "${1:-0}"
-  fi
+  ${tty_dim}# should collect a and b once each${tty_reset}
+  ./${tty_bold}${CLI_NAME}${tty_reset} ${tty_dim}--force=false --item a --item a --item b${tty_reset}
+
+${tty_tp}NOTES:${tty_reset}
+
+  • explicit ${tty_dim}--force=false${tty_reset} drops duplicates even with ${tty_dim}TANAAB_FORCE=1${tty_reset}.
+EOF_HELP
 }
 
-parse_args() {
-  local has_cli_items=0
-  while [[ $# -gt 0 ]]; do
-    case "$1" in
-      --force)
-        FORCE="1"
-        shift
-        ;;
-      --force=*)
-        FORCE="${1#*=}"
-        shift
-        ;;
-      --item | --item=*)
-        if [[ "${has_cli_items}" == 0 ]]; then
-          ITEMS=()
-          has_cli_items=1
-        fi
-        if [[ "$1" == --item ]]; then
-          [[ $# -ge 2 ]] || fail "--item requires a value"
-          shift
-          append_array_value ITEMS "$1"
-        else
-          append_array_value ITEMS "${1#*=}"
-        fi
-        shift
-        ;;
-      --debug)
-        DEBUG="1"
-        shift
-        ;;
-      --debug=*)
-        DEBUG="${1#*=}"
-        shift
-        ;;
-      -h | --help)
-        usage
-        ;;
-      --version)
-        show_version
-        ;;
-      --)
-        shift
-        while [[ $# -gt 0 ]]; do
-          POSITIONALS+=("$1")
-          shift
-        done
-        ;;
-      -*)
-        usage "noexit"
-        fail "unrecognized option ${tty_bold}$1${tty_reset}! See available options in usage above."
-        ;;
-      *)
-        POSITIONALS+=("$1")
-        shift
-        ;;
-    esac
+items=()
+positionals=()
+auto="${TANAAB_AUTO-}"
+force="${TANAAB_FORCE-}"
+debug=0
+if [[ "${RUNNER_DEBUG:-}" == 1 ]]; then debug=1; fi
+debug="${TANAAB_DEBUG-$debug}"
+
+while (( $# )); do
+  case "$1" in
+    -h|--help) usage "$1"; exit 0 ;;
+    --version) show_version; exit 0 ;;
+    --auto) auto=1 ;;
+    --auto=*) auto="${1#*=}" ;;
+    --force) force=1 ;;
+    --force=*) force="${1#*=}" ;;
+    --debug) debug=1 ;;
+    --debug=*) debug="${1#*=}" ;;
+    --item)
+      [[ $# -gt 1 && "$2" != -* ]] || fail '--item requires a value'
+      shift
+      items+=("$1") ;;
+    --item=*) items+=("${1#*=}") ;;
+    --) shift; positionals+=("$@"); break ;;
+    -*) fail "unrecognized option $1. try $CLI_NAME -h" ;;
+    *) positionals+=("$1") ;;
+  esac
+  shift
+done
+
+auto="$(switch_value "$auto" --auto)"
+force="$(switch_value "$force" --force)"
+debug="$(switch_value "$debug" --debug)"
+
+if (( ! ${#items[@]} )) && [[ -n "${TANAAB_ITEM:-}" ]]; then
+  IFS=, read -r -a entries <<< "$TANAAB_ITEM"
+  for entry in "${entries[@]}"; do
+    entry="${entry#"${entry%%[![:space:]]*}"}"
+    entry="${entry%"${entry##*[![:space:]]}"}"
+    if [[ -n "$entry" ]]; then items+=("$entry"); fi
   done
-}
+fi
 
 run_cli() {
-  local items_display="none"
-  local positionals_display="none"
-
-  items_display="$(array_join "," ITEMS)"
-  items_display="${items_display:-none}"
-
-  if [[ "${#POSITIONALS[@]}" -gt 0 ]]; then
-    positionals_display="$(shell_join "${POSITIONALS[@]}")"
+  local item existing duplicate
+  local -a selected=()
+  if [[ "$auto" == off && -t 0 && -t 2 && ${#items[@]} == 0 && ${#positionals[@]} == 0 ]]; then
+    local ci noninteractive
+    ci="$(switch_value "${CI-}" CI)"
+    noninteractive="$(switch_value "${NONINTERACTIVE-}" NONINTERACTIVE)"
+    if [[ "$ci" == off && "$noninteractive" == off ]]; then
+      if read -r -p 'optional item: ' item && [[ -n "$item" ]]; then items+=("$item"); fi
+    fi
   fi
-
-  debug "raw args ${CLI_NAME} ${ORIGOPTS}"
-  debug raw DEBUG="${DEBUG:-}"
-  debug raw FORCE="${FORCE:-}"
-  debug raw ITEMS="${items_display}"
-  debug raw POSITIONALS="${positionals_display}"
-
-  if [[ "${#POSITIONALS[@]}" -gt 0 ]]; then
-    warn "handle or reject positional arguments before shipping this CLI"
+  if [[ "$debug" == on ]]; then
+    printf '%sdebug%s force=%s auto=%s items=%s\n' "$tty_err_dim" "$tty_err_reset" "$force" "$auto" "${#items[@]}" >&2
   fi
-
-  note "received repeatable items: ${items_display}"
-  note "replace run_cli() with project-specific behavior"
-  success "wire your command execution flow here"
+  if (( ${#positionals[@]} )); then
+    printf '%swarn%s: handle or reject positional arguments before shipping this CLI\n' "$tty_yellow" "$tty_err_reset" >&2
+  fi
+  # guard empty array expansion with nounset in BASH 3.2
+  for item in ${items[@]+"${items[@]}"}; do
+    duplicate=0
+    for existing in ${selected[@]+"${selected[@]}"}; do
+      if [[ "$existing" == "$item" ]]; then duplicate=1; break; fi
+    done
+    if [[ "$force" == on || "$duplicate" == 0 ]]; then selected+=("$item"); fi
+  done
+  local IFS=,
+  printf '%snote%s: received repeatable items: %s\n' "$tty_ts" "$tty_reset" "${selected[*]:-none}"
+  printf '%sdone%s: %scollected%s %s%s%s\n' "$tty_green" "$tty_reset" "$tty_tp" "$tty_reset" "$tty_ts" "${#selected[@]}" "$tty_reset"
 }
 
-main() {
-  parse_args "$@"
-  run_cli
-}
-
-main "$@"
+run_cli

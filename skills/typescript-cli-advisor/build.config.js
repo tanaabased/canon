@@ -5,7 +5,7 @@
 import render from '../../lib/skill-render.js';
 
 export const canon = {
-  externalize: ['standards/*.md', { 'guides/javascript-cli.md': 'portable/javascript-cli.md' }],
+  externalize: ['standards/*.md', { 'guides/typescript-cli.md': 'portable/typescript-cli.md' }],
 };
 
 export default { copy: [], render };

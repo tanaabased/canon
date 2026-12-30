@@ -132,6 +132,8 @@ Several companions can share a type. For example, global operator settings and a
 
 ### Link commands and settings
 
+For a CLI reference, use the installed command’s `--help` at each documented level. Check examples and declared defaults against the implementation. Use generated Markdown when available. Otherwise adapt the CLI partial from that evidence. Keep installation and the first useful invocation in the README.
+
 Use one table of contents near the top of every CLI reference and any configuration reference with several sections or separately documented keys. Follow the document’s section order and omit sections that don’t apply. For a CLI, use **Usage**, **Commands**, **Global options**, then **Environment**.
 
 - Indent entries one level under **Commands**, **Configuration** or the filename. Keep full names such as `cache sync` and `git.worktrees` on the same level as their peers. A space or dot in a name doesn’t require another level.

@@ -1,7 +1,7 @@
 ---
 author: pirog
 created: 2026-12-10
-updated: 2026-12-25
+updated: 2026-12-30
 impact: medium
 standard: code
 tags: [tooling, review, kit, skill]
@@ -15,7 +15,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 # Package extraction audit
 
-**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-25
+**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-30
 
 ## Problem
 
@@ -35,15 +35,15 @@ If repeated audits justify a skill, keep it available by explicit invocation on 
 
 During [Project Review](../skills/project-review/SKILL.md#collective-review), identify the callers, the behavior they need to share, and a change each caller would otherwise have to make. Check whether an existing skill, action, package, or host already provides it. Describe what consumers could delete and which choices they would keep. Weigh that saving against installation, upgrades, compatibility, and maintenance. A separate repo makes sense when someone can own its releases and consumers can adopt them independently.
 
-The [project boundaries](../standards/projects.md#boundaries) can help decide whether a shared tool merits its own repository. The domain that owns a decision would still name the adopted tool, link to it, and say when to use it. For example, a branding standard could point to Theme for shared visual assets. The [Repo Kit proposal](./code-repo-kit.md) would belong to Coding. Domain pages could introduce first-party tools at the decision they support, without maintaining another package inventory.
+The [project boundaries](../standards/projects.md#boundaries) can help decide whether a shared tool merits its own repository. The domain that owns a decision would still name the adopted tool, link to it, and say when to use it. For example, a branding standard could point to Theme for shared visual assets. The [Lint Kit proposal](./code-lint-kit.md) would belong to Coding. Domain pages could introduce first-party tools at the decision they support, without maintaining another package inventory.
 
 ### Findings from the current catalog
 
 | Area                                  | Evidence and next decision                                                                                                                                                                                                                                                                                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CLI presentation                      | [CLI Kit](./code-cli-kit.md) could replace repeated color and output handling in two JS/TS commands. The empty `NO_COLOR` case gives the pilot a concrete decision to settle.                                                                                                                                                                                                     |
+| CLI presentation                      | [CLI Kit](./code-cli-kit.md) could replace repeated parsing, presentation and help code through `@tanaab/clikit`. The empty `NO_COLOR` case gives the pilot a concrete decision to settle.                                                                                                                                                                                        |
 | Skill scaffolding                     | Compare the [skill validation helpers](#skill-validation) with what the installed Skill Advisor already provides.                                                                                                                                                                                                                                                                 |
-| Agent setup and maintenance           | [Agent Kit](./agents-agent-kit.md) could distribute optional maintenance scripts and prompts to Tanaab workspaces using the general Agent System runtime.                                                                                                                                                                                                                         |
+| Agent setup and maintenance           | [Agent Kit](./agents-agent-kit.md) could ship optional maintenance skills in Canon and supply their scripts and prompts to Tanaab workspaces using the general Agent System runtime.                                                                                                                                                                                              |
 | Work tracking                         | Repositories can adapt the three issue templates seeded by [Task Author](../skills/task-author/SKILL.md). GitHub consumes those files from each repo. Project Author, Task Author and Milestone Author apply related work decisions. Compare each operation with Agent System before moving it, preserving the standalone path for teams using Canon directly.                    |
 | Plugins, releases, changelogs, and CI | Codex Tools packages plugins. Tanaab Actions already supplies preparation, validation, and destination-specific publication steps. Use those owners for repeated executable work. Keep host contracts, release destinations, and the choice of checks visible in the repo. [Plugin guide](../guides/code-codex-plugin.md) · [npm release guide](../guides/release-npm-package.md) |
 | Vue, documentation, and testing       | Theme, Component Playground, and Leia already implement shared rendering, demos, and executable scenarios. README structure, what a test proves, when to document an API, and the scope of a review still require judgment. Revisit Agent System’s fixture tooling if a second project needs the same recording and replay workflow.                                              |
@@ -52,7 +52,7 @@ The [project boundaries](../standards/projects.md#boundaries) can help decide wh
 
 EMORI and SMUTLORD each check front matter and section order. Try moving one wrapper such as [Me’s Skill Author](https://github.com/pirog/me/blob/main/skills/skill-author/SKILL.md) from the old scaffolder to the installed [Skill Advisor](../skills/skill-advisor/SKILL.md) and annotated templates. Verify that the workspace keeps its namespace, branding and authoring instructions.
 
-Consider `@tanaab/skill-kit` only if a second caller, such as a CI job, still needs the same validator without an installed skill.
+Consider `@tanaab/skillkit` only if a second caller, such as a CI job, still needs the same validator without an installed skill.
 
 ## Deliverable
 

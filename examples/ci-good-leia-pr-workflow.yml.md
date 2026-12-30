@@ -2,7 +2,7 @@
 
 Use this workflow for an installed behavior that a unit test cannot exercise. Each matrix entry names a real `examples/<scenario>/README.md`. Choose the preparation step according to what that scenario runs.
 
-- **JavaScript CLI:** build the distributed entrypoint, put its directory on `PATH`, and invoke the command by its installed name. A script distributed directly can be staged with its executable bit intact.
+- **TypeScript CLI:** build the distributed entrypoint, put its directory on `PATH`, and invoke the command by its installed name. A script distributed directly can be staged with its executable bit intact.
 - **Shell CLI:** stage the shipped script or wrapper. Use the project’s release step if the scenario checks a stamped version. Select a runner with the shells the CLI promises to support.
 - **OpenClaw plugin:** pack the candidate, select the supported host version, and give the scenario an isolated profile and the tarball path. A plugin-install scenario consumes that tarball and can omit the CLI-specific `dist/` path and script stamp.
 

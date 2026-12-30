@@ -1,8 +1,8 @@
 ---
 author: pirog
 created: 2026-12-10
-updated: 2026-12-25
-impact: medium
+updated: 2026-12-30
+impact: high
 standard: code
 tags: [cli, typescript, tooling, kit]
 ---
@@ -15,36 +15,46 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 # CLI Kit
 
-**🟡 Medium impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-25
+**🔥 High impact** · By `pirog` · Created 2026-12-10 · Updated 2026-12-30
 
 ## Problem
 
-Several CLIs implement the same output rules differently. A change to a flag can also leave terminal help and the published manual disagreeing.
+Our commands reimplement parsing, output and help. The same flags can produce different results across starters. A change to a default can also leave the terminal and published manual disagreeing.
 
 ## Proposal
 
-`@tanaab/cli-kit` could give JavaScript and TypeScript command authors a common implementation of Tanaab’s [CLI conventions](../guides/code-cli-output.md). A command could use the kit to write human status messages to the appropriate stream and keep JSON output free of color and status text. Each CLI would still own its verbs, flags, help examples, and exit behavior.
+Build `@tanaab/clikit` as a standalone project implementing the [shared CLI conventions](../guides/code-cli-output.md). Let authors opt into only the capabilities they need. Commands own their verbs, input definitions, examples, effects and exit behavior.
 
-Start with color handling. [Canon’s CLI helpers](../lib/bun-cli-support.js) and [Agent System](https://github.com/tanaabased/openclaw-agent-system/blob/main/cli/output.ts) check whether `NO_COLOR` exists. [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/cli/presentation.ts) checks its value. Decide what an empty value should do, then try the same helper in two callers. Compare terminal, piped, and JSON output. Removing both local implementations while preserving the intended output would justify sharing the helper. Shell CLIs can follow the same conventions independently.
+### Levels
+
+| Level                 | Target                   | Capabilities                                                                                                                                                                            |
+| --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · Single command    | Bun, Bash and PowerShell | Options, environment overrides, defaults, `--auto`, debug, version, progressive help and human and machine output. Ship self-contained shell starters with native switches and streams. |
+| 2 · Multiple commands | Bun                      | Add command files, global and local options, aliases, nested routes, plugin contributions and lazy handler loading.                                                                     |
+| 3 · Application       | Bun                      | Add configuration discovery, layering, validation and injection into the CLI, the application it wraps or both. The application owns its schema and business rules.                     |
+
+Keep the path from defining a command to writing its `run` function short. Default to Tanaab’s theme. Allow overrides for individual colors or an entire theme without changing how handlers express actions, targets and status. Compare [Canon](../lib/bun-cli-support.js), [Agent System](https://github.com/tanaabased/openclaw-agent-system/blob/main/cli/output.ts) and [Codex Tools](https://github.com/tanaabased/codex-tools/blob/main/cli/presentation.ts) on empty `NO_COLOR`, pipes and JSON.
+
+For Bun, evaluate [core-next’s debug wrapper](https://github.com/lando/core-next/blob/main/_new/lib/debug.js) for managing lowercase namespaces. Respect explicit off and runner debugging. Keep shell debugging boolean and use native PowerShell diagnostics.
+
+### Distribution
+
+Make [distribution](../guides/code-typescript-cli.md#distribution) independent of the CLI level. Build a Node or Bun script or a standalone executable from one TypeScript entrypoint. Keep the Bun source runnable throughout development. Let `npm` generate Windows launchers.
+
+Aim for direct downloads of compiled executables, including signed and notarized macOS builds. Keep signing and notarization in the release workflow.
 
 ### Self-documenting commands
 
-Borrow the [Git help pattern](https://git-scm.com/docs/git-help). Let people and agents ask for more detail as they need it.
+Borrow [Git’s short usage](https://git-scm.com/docs/gitcli) and [full reference](https://git-scm.com/docs/git-help). At each command, `-h` shows quick usage and `--help` gives the full local reference, including immediate children. A bare multi-command tool shows quick usage. Avoid a `help` subcommand. Keep help available offline before initialization, prompts or credentials.
 
-| Request                                          | What to show                                                                                                                        |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `tool --help`                                    | Short overview, common commands, global options and how to get more help.                                                           |
-| `tool help <command>` or `tool <command> --help` | The same full reference with usage, arguments, options, defaults, environment variables, precedence, examples and failure behavior. |
-| `tool help <topic>`                              | A shared topic such as configuration when it spans several commands.                                                                |
+Use the [CLI help layout](../guides/code-cli-output.md#help-output) for both views. Record the preferred invocation, equivalent input forms and the outcome and flags of each distinct operation. Keep descriptions, accepted values, defaults, environment mappings, examples and caveats with command definitions. Expose a build-time renderer, for example `renderMarkdown(cli)` from `@tanaab/clikit/docs`. Generate plain Markdown directly for a [companion reference](../guides/docs-readme.md#link-commands-and-settings) or [VitePress](../guides/docs-vitepress.md). Leave navigation and site presentation to the site. Exclude terminal styling, wrapping and local values. Until then, use the installed full help and the [CLI partial](../templates/readme-companion-cli.md.mtpl.txt) to maintain references.
 
-Keep help available offline without credentials, prompts or side effects. Print plain text when piped. A single-command tool can go straight to the reference.
+### Startup and configuration
 
-#### One source, two outputs
+For level 2 and above, measure startup before adding a cache. Prefer a build-time manifest for known commands. For dynamic plugins, evaluate [Lando’s task cache](https://github.com/lando/core-next/blob/main/hooks/lando-generate-tasks-cache.js). Cache routing, discovery and help metadata with module paths. Import only the selected handler. Check plugin changes, cold starts and the tradeoff of refreshing after a run.
 
-Read flags, accepted values and defaults from the command definitions. Keep explanations and examples beside them. Render that information as terminal help or [Markdown](../guides/docs-readme.md#link-commands-and-settings). A build could run `tool help --all --format markdown > docs/cli.md` to publish the full reference. Render Markdown directly so terminal colors, wrapping and local environment values never leak into the page.
-
-Pilot one command where `--port` overrides `PORT` and both override the configuration file. Change the default once. Verify the installed command and both help paths agree, rebuild the page and check that the published default changed too.
+For level 3, compare [devtool’s configuration sources](https://github.com/tanaabased/devtool/blob/main/lib/config.ts) and per-revision resolution with Lando’s application configuration. Keep configuration resolution independent of command discovery.
 
 ## Deliverable
 
-Two commands sharing the same color behavior and one working example of terminal help and Markdown generated from the same command definition.
+Pilot level 1 in two commands. Remove duplicate helpers, compare output with and without color and exercise unattended runs across all three starters. Change a port default once and verify both help views and the generated manual. Then try an external command and a layered application in Bun. Check that `--port` wins over `PORT`, configuration and defaults in that order.
