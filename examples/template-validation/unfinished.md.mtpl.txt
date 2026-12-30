@@ -1,0 +1,3 @@
+{% if the project has a website %}
+[Website]({% fill the project website URL %})
+[Support]({% fill the support URL %})

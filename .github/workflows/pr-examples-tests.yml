@@ -1,3 +1,7 @@
+# model-template: pr-examples-tests.yml.mtpl.txt
+# model-template-partials: [workflow-bun-setup.yml.mtpl.txt]
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
 name: Example Tests
 
 on:
@@ -7,53 +11,80 @@ permissions:
   contents: read
 
 jobs:
-  examples:
-    name: ${{ matrix.example }} / ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+  packaged:
+    name: ${{ matrix.example }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-24.04
-        example:
-          - cli-templates
-          - codex
-          - guide-validation
-          - openclaw
-          - skill-validation
-          - template-validation
-    env:
-      LEIA_TIMEOUT: '120'
-      OPENCLAW_HIDE_BANNER: '1'
+        include:
+          - { example: bash-cli, shell: bash }
+          - { example: guide-validation, shell: bash }
+          - { example: powershell-cli, shell: pwsh }
+          - { example: skill-validation, shell: bash }
+          - { example: template-validation, shell: bash }
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+      # model-template-partial: workflow-bun-setup.yml.mtpl.txt
       - name: Install Bun
         uses: tanaabased/actions/setup-bun@v1
       - name: Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
-      - name: Install OpenClaw
-        if: matrix.example == 'openclaw'
-        uses: tanaabased/actions/setup-openclaw@v1
-        with:
-          package-field: openclaw.build.openclawVersion
+      # /model-template-partial
       - name: Build candidate plugin skills
         run: bun run build:plugin --in-place
       - name: Pack candidate
         id: pack
         uses: tanaabased/actions/npm-pack@v1
-      - name: Set up Codex
-        if: matrix.example == 'codex'
-        id: codex
-        uses: tanaabased/actions/setup-codex@v1
-        with:
-          version: '0.154.0'
+      - name: Unpack the candidate outside the checkout
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball-path }}
+        run: tar -xzf "$TARBALL" -C "$RUNNER_TEMP"
+      - name: Put packaged commands on PATH
+        run: |
+          echo "$RUNNER_TEMP/package/skills/guide-advisor/scripts" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/package/skills/skill-advisor/scripts" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/package/skills/template-advisor/scripts" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/package/skills/shell-cli-advisor/templates" >> "$GITHUB_PATH"
+      - name: Stage the PowerShell starter from its reference
+        if: matrix.example == 'powershell-cli'
+        run: |
+          source="$RUNNER_TEMP/package/skills/shell-cli-advisor/references/powershell-cli-example.ps1.md"
+          sed -n '/^```powershell$/,/^```$/p' "$source" | sed '1d;$d' > "$RUNNER_TEMP/package/packing-list.ps1"
+          echo "$RUNNER_TEMP/package" >> "$GITHUB_PATH"
       - name: Run example
         uses: tanaabased/actions/run-leia@v1
-        env:
-          CODEX_TOOLS_TEST_CODEX: ${{ steps.codex.outputs.executable-path }}
-          CANON_TARBALL: ${{ steps.pack.outputs.tarball-path }}
+        with:
+          scenarios: examples/${{ matrix.example }}/README.md
+          shell: ${{ matrix.shell }}
+          retry: 0
+          stdin: false
+
+  cli:
+    name: ${{ matrix.example }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [typescript-cli, typescript-cli-commands, typescript-cli-package]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Install Node.js
+        uses: tanaabased/actions/setup-node@v1
+      # model-template-partial: workflow-bun-setup.yml.mtpl.txt
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      # /model-template-partial
+      - name: Run example
+        uses: tanaabased/actions/run-leia@v1
         with:
           scenarios: examples/${{ matrix.example }}/README.md
           shell: bash
+          retry: 0
+          stdin: false

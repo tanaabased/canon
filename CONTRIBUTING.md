@@ -66,9 +66,18 @@ bun run test
 bun run lint
 ```
 
-The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball. Try the bundled validators to [repair a guide link](./examples/guide-validation/README.md), [check another publisher’s skill](./examples/skill-validation/README.md) or [close a template condition](./examples/template-validation/README.md).
+### Examples
 
-Keep [CLI starters](./examples/cli-templates/README.md), [Codex discovery and cache recovery](./examples/codex/README.md) and [OpenClaw installation](./examples/openclaw/README.md) on isolated CI runners. Never run the OpenClaw scenario against your normal profile.
+Open a scenario below to see the commands and expected results. Keep installation, cache changes and shell starter tests on disposable CI runners. Never run the host examples against your normal profile.
+
+| Workflow                                                | Scenarios                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Codex](./.github/workflows/pr-codex-tests.yml)         | [Install and discover skills](./examples/codex/README.md) · [Recover a missing skill](./examples/codex-upgrade/README.md)                                                                                                                                                                                  |
+| [OpenClaw](./.github/workflows/pr-openclaw-tests.yml)   | [Check skill visibility](./examples/openclaw/README.md) · [Toggle guidance](./examples/openclaw-guidance/README.md)                                                                                                                                                                                        |
+| [Validators](./.github/workflows/pr-examples-tests.yml) | [Repair a guide link](./examples/guide-validation/README.md) · [Check a standalone advisor](./examples/skill-validation/README.md) · [Close a template condition](./examples/template-validation/README.md)                                                                                                |
+| [CLI](./.github/workflows/pr-examples-tests.yml)        | [Merge settings](./examples/typescript-cli/README.md) · [Route subcommands](./examples/typescript-cli-commands/README.md) · [Ship a Node command](./examples/typescript-cli-package/README.md) · [Pack a list in Bash](./examples/bash-cli/README.md) or [PowerShell](./examples/powershell-cli/README.md) |
+
+For worked examples, see [adopting a guide](./examples/guide-adoption/skill-good-commit-guide.md), [organizing a growing library](./examples/capability-layout/project-good-growing-a-library.md), [writing an advisor](./examples/skill-authoring/skill-good-issue-summary.md) and [selecting tests](./examples/selective-testing/ci-good-example-selection.md).
 
 ### Skills, guides and templates
 
