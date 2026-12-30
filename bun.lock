@@ -10,7 +10,9 @@
         "@lezer/markdown": "1.8.3",
         "@tanaab/actions": "github:tanaabased/actions#75f7aac03e82dba25d3e0aecb935bc1cbda04652",
         "@tanaab/codex-tools": "1.2.1",
+        "ansis": "^4.5.0",
         "clawhub": "^0.28.0",
+        "debug": "^4.4.3",
         "eslint": "^10.10.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-vue": "^10.11.0",
@@ -101,6 +103,8 @@
     "ansi-regex": ["ansi-regex@6.3.0", "", {}, "sha512-WpDfL7NO6j7tH88IDBNVdUJxDh9nmCteAVW9dsep846XdwF4naCBK+/tGLX3KJgcpgMRXCFlTM2hKGoK9FsdrQ=="],
 
     "ansi-styles": ["ansi-styles@4.3.0", "", { "dependencies": { "color-convert": "^2.0.1" } }, "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg=="],
+
+    "ansis": ["ansis@4.6.2", "", {}, "sha512-6trINiWJ9ihLLBlRggiE7HRXYA9zHwjHuDiyeP7c6B1epqi5qRISfQ6E8DzVwM/TMl+MiqHIcKllX/SXwmBR4Q=="],
 
     "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
 

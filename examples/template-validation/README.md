@@ -14,7 +14,8 @@ Run from this directory with Bun and Template Advisor’s `scripts/` on `PATH`. 
 
 ```bash
 # should identify the unfinished condition
-error=$(validate-template.js unfinished.md.mtpl.txt 2>&1) || test "$?" = 1
+error=$(validate-template.js unfinished.md.mtpl.txt 2>&1) || exit_code=$?
+test "${exit_code:-0}" = 1
 grep -F 'Missing endif' <<< "$error"
 ```
 

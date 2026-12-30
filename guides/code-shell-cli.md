@@ -112,7 +112,7 @@ For [multiple commands](./code-cli-output.md#multiple-commands), check routing a
 
 ### GitHub Actions
 
-For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Put the shipped entrypoint on `PATH`. Add a Windows runner when behavior depends on Windows, such as reading the registry, or when the project requires it. A PowerShell command alone doesn't require Windows CI.
+For CI-backed scenarios, render the [workflow template](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Put the shipped entrypoint on `PATH`. Add a Windows runner when behavior depends on Windows, such as reading the registry, or when the project requires it. A PowerShell command alone doesn't require Windows CI.
 
 ## Examples
 

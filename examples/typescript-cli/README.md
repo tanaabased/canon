@@ -6,7 +6,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 # Merge settings for one run
 
-Start with the [shared settings](./base.json) and apply [local overrides](./local.json). The [command](./bin/merge.ts) merges top-level keys from left to right. Later values win and the input files stay untouched.
+Start with the [shared settings](./base.json) and apply [local overrides](./local.json). The [command](./bin/merge.ts) merges top-level keys from left to right. Later values win.
 
 Run from this directory with Bun and `jq`. Use `./bin/merge.ts -h` for a quick reminder or `--help` for the full reference.
 

@@ -14,7 +14,9 @@ Run from this directory with Bun. Try `./bin/sites.ts` to see the available comm
 
 ```bash
 # should show the filter in quick help for list
-./bin/sites.ts list -h | grep -F -- '--prefix'
+help=$(./bin/sites.ts list -h)
+grep -F 'sites [options] list' <<< "$help"
+grep -F -- '--prefix' <<< "$help"
 
 # should include an example in the full reference for url
 ./bin/sites.ts url --help | grep -F 'sites url docs'
@@ -24,8 +26,8 @@ Switch to the [preview inventory](./preview.json) before choosing a command. Fil
 
 ```bash
 # should find only the docs preview
-test "$(./bin/sites.ts --file preview.json list --prefix doc)" = docs
+test "$(./bin/sites.ts --file preview.json list --prefix doc)" = docs-preview
 
 # should resolve the preview address instead of the production address
-./bin/sites.ts --file preview.json url docs | grep -Fx 'https://preview.example.org/docs'
+./bin/sites.ts --file preview.json url docs-preview | grep -Fx 'https://preview.example.org/docs'
 ```

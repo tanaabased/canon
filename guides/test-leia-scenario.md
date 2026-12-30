@@ -119,7 +119,7 @@ Use the installed Leia CLI directly if a wrapper shadows the candidate or remove
 
 Check how the existing workflow selects the example. Preserve that approach when adding coverage. For label-driven selection, follow the [selective testing guide](#related-material).
 
-For a new fixed matrix, render the [workflow template](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`. See the [worked example](../examples/ci-good-leia-pr-workflow.yml.md).
+For a new fixed matrix, render the [workflow template](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`.
 
 - Prepare dependencies and the candidate in a shared sequence on fresh runners. Keep scenario behavior in the README. Use one matrix entry per example named for its directory. Keep a full run available when selection is uncertain.
 - For OpenClaw scenarios, use the [OpenClaw setup step](../templates/workflow-openclaw-setup.yml.mtpl.txt) in install mode by default. Run `openclaw-setup` in the example when onboarding is part of the journey. Skip it when CI already prepared the profile. Install the candidate in the example when that’s the behavior under test.

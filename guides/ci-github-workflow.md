@@ -112,7 +112,7 @@ List only the rolling tags that should move in `sync-tags`, one per line. Supply
 
 ### Pull request checks
 
-Use the [lint](../examples/ci-good-lint-pr-workflow.yml.md) and [unit test](../examples/ci-good-unit-tests-pr-workflow.yml.md) workflows when a Bun project runs those commands independently. A lint failure can then surface without waiting for unit tests.
+For independent Bun checks, render the [PR check template](../templates/pr-check.yml.mtpl.txt) once for `bun run lint` and once for `bun run test`. A lint failure can then surface without waiting for unit tests.
 
 ### Action test matrix
 

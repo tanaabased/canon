@@ -17,11 +17,11 @@ Use the [Codex Tests](https://github.com/tanaabased/canon/actions/workflows/pr-c
 codex-tools install "$CANON"
 ```
 
-The [skill list](./list-skills.js) starts a fresh Codex app-server and prints enabled skills from `skills/list`. It doesn’t call a model.
+The [skill list](../../scripts/list-codex-skills.js) starts a fresh Codex app-server and prints enabled skills from `skills/list`. It doesn’t call a model.
 
 ```bash
 # should discover both skills in the new session
-bun list-skills.js > "$TMPDIR/skills"
+bun ../../scripts/list-codex-skills.js > "$TMPDIR/skills"
 grep -Fx 'tanaab:tanaab-project-review' "$TMPDIR/skills"
 grep -Fx 'tanaab:tanaab-npm-release-advisor' "$TMPDIR/skills"
 ```

@@ -147,7 +147,7 @@ For [multiple commands](./code-cli-output.md#multiple-commands), check routing a
 
 ### GitHub Actions
 
-For CI-backed scenarios, use the [workflow example](../examples/ci-good-leia-pr-workflow.yml.md) in `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Build the executable, put it on `PATH` and use `setup-bun` for the build and harness. Add `setup-node` for Node targets.
+For CI-backed scenarios, render the [workflow template](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Build the executable, put it on `PATH` and use `setup-bun` for the build and harness. Add `setup-node` for Node targets.
 
 ## Examples
 

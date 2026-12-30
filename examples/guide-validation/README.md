@@ -14,7 +14,8 @@ Run from this directory with Bun and Guide Advisor’s `scripts/` on `PATH`. [Ex
 
 ```bash
 # should identify the stale checklist path
-error=$(validate-guide.js guides/release.md 2>&1) || test "$?" = 1
+error=$(validate-guide.js guides/release.md 2>&1) || exit_code=$?
+test "${exit_code:-0}" = 1
 grep -F 'missing or out-of-tree link: ../launch.md' <<< "$error"
 ```
 
