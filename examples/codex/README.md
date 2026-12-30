@@ -2,7 +2,7 @@
 
 Install the candidate npm payload in a disposable Codex home and marketplace, damage representative owned cache files, and synchronize them. A fresh native `skills/list` must discover Project Review and the npm release advisor after recovery. No model call or live installation is involved.
 
-The Examples workflow supplies the candidate tarball, Bun and Codex Tools. `setup-codex` provides the isolated home and the CLI for the [native discovery helper](https://github.com/tanaabased/codex-tools/tree/main/examples/native). Run this scenario only in CI on Ubuntu. It deliberately changes the installed cache. For executable commands, see [skill tools](../skill-tools/README.md).
+The Examples workflow supplies the candidate tarball, Bun and Codex Tools. `setup-codex` provides the isolated home and the CLI for the [native discovery helper](https://github.com/tanaabased/codex-tools/tree/main/examples/native). Run this scenario only in CI on Ubuntu. It deliberately changes the installed cache.
 
 ## Setup
 

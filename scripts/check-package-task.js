@@ -62,12 +62,26 @@ for (const file of tracked.filter((file) => path.matchesGlob(file, 'skills/*/bui
 }
 const revision = process.env.CANON_SOURCE_REVISION ?? guideRevision(source);
 await processResources(root, plans, revision, packedInfo.package.version, false, source);
-for (const file of ['hooks/hooks.json', 'hooks/model-template.js']) {
+const resources = tracked.filter((file) =>
+  path.matchesGlob(file, 'skills/*/{assets/*,guides/*.md,templates/*,README.md}'),
+);
+for (const file of ['hooks/hooks.json', 'hooks/model-template.js', ...resources]) {
   assert.deepEqual(
     await readFile(path.join(root, file)),
     await readFile(path.join(source, file)),
     file,
   );
+}
+// The packaged commands must start from the guide directory without GitHub access.
+for (const [command, usage] of [
+  ['repository-policy.js', 'inspect OWNER/REPO'],
+  ['project-issues.js', 'inspect ORG|OWNER/REPO'],
+]) {
+  const help = execFileSync(process.execPath, ['--no-install', '../scripts/' + command, '--help'], {
+    cwd: path.join(root, 'skills/project-author/guides'),
+    encoding: 'utf8',
+  });
+  assert.ok(help.includes(usage), command);
 }
 assert.deepEqual(openClaw.skills, ['./skills'], 'OpenClaw must expose the shared skills.');
 const pluginInfo = execFileSync(

@@ -66,7 +66,9 @@ bun run test
 bun run lint
 ```
 
-The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball: [skill tools](https://github.com/tanaabased/canon/blob/main/examples/skill-tools/README.md), [CLI starters](https://github.com/tanaabased/canon/blob/main/examples/cli-templates/README.md), [Codex discovery and cache recovery](https://github.com/tanaabased/canon/blob/main/examples/codex/README.md), and [OpenClaw installation](https://github.com/tanaabased/canon/blob/main/examples/openclaw/README.md). Keep platform-dependent and host-mutating scenarios on isolated CI runners; do not run the OpenClaw scenario against your normal profile.
+The [Examples workflow](https://github.com/tanaabased/canon/blob/main/.github/workflows/pr-examples-tests.yml) runs Leia against the candidate tarball. Try the bundled validators to [repair a guide link](./examples/guide-validation/README.md), [check another publisher’s skill](./examples/skill-validation/README.md) or [close a template condition](./examples/template-validation/README.md).
+
+Keep [CLI starters](./examples/cli-templates/README.md), [Codex discovery and cache recovery](./examples/codex/README.md) and [OpenClaw installation](./examples/openclaw/README.md) on isolated CI runners. Never run the OpenClaw scenario against your normal profile.
 
 ### Skills, guides and templates
 

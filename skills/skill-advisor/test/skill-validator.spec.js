@@ -311,6 +311,21 @@ describe('skill advisor validation', () => {
     }
   });
 
+  it('should link both issue planners directly to dependency guidance', async () => {
+    for (const skill of ['task-author', 'milestone-author']) {
+      const instructions = await read('../' + skill + '/SKILL.md');
+      assert.ok(instructions.includes('](./guides/work-issue-dependencies.md)'), skill);
+    }
+  });
+
+  it('should report missing frontmatter and the missing CODEX companion together', async () => {
+    await mkdir(dir);
+    await writeFile(path.join(dir, 'SKILL.md'), '# Issue Summary\n');
+    const errors = (await check()).join('\n');
+    assert.match(errors, /frontmatter/);
+    assert.match(errors, /agents\/openai\.yaml/);
+  });
+
   it('should reject incomplete metadata, unresolved tokens and invalid topic tags', async () => {
     for (const [from, to, reason] of [
       ['org: tanaab', 'org: pirog', /metadata.org/],
@@ -321,6 +336,7 @@ describe('skill advisor validation', () => {
       ['[work, issues]', '[work, work]', /unique/],
       ['[work, issues]', '[work, 3]', /unique/],
       ['🤖', '🦉', /emoji/],
+      ['openclaw:', 'other:', /metadata\.openclaw must be a mapping/],
       ['type: operation', 'type: workflow', /metadata.type/],
       ['Read the issue', '{{ action }} the issue', /placeholders/],
       ['Read the issue', 'Read {{ canon_version }}', /placeholders/],

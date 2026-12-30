@@ -17,10 +17,12 @@ jobs:
         os:
           - ubuntu-24.04
         example:
-          - openclaw
-          - skill-tools
           - cli-templates
           - codex
+          - guide-validation
+          - openclaw
+          - skill-validation
+          - template-validation
     env:
       LEIA_TIMEOUT: '120'
       OPENCLAW_HIDE_BANNER: '1'
@@ -32,6 +34,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile --ignore-scripts
       - name: Install OpenClaw
+        if: matrix.example == 'openclaw'
         uses: tanaabased/actions/setup-openclaw@v1
         with:
           package-field: openclaw.build.openclawVersion
@@ -41,6 +44,7 @@ jobs:
         id: pack
         uses: tanaabased/actions/npm-pack@v1
       - name: Set up Codex
+        if: matrix.example == 'codex'
         id: codex
         uses: tanaabased/actions/setup-codex@v1
         with:
