@@ -111,10 +111,12 @@ it('should show delivery details and report each toggle', async () => {
 
 ## Verification
 
+Prefer the package’s test scripts. To run the installed Vitest directly, use the path to your spec.
+
 ```sh
 # should run the interaction and then the whole VUE suite
-bunx vitest run components/DisclosurePanel.test.ts
-bunx vitest run
+bunx --no-install vitest run components/DisclosurePanel.test.ts
+bunx --no-install vitest run
 ```
 
 Confirm the test runs once in the intended suite. Check that a broken payload fails the assertion. After a move, compare the collected files before and after, check fixture paths and run the package’s lint and type checks. Report any browser behavior you couldn’t verify.

@@ -49,9 +49,9 @@ Resolve one repository and release, including the package selection where applic
 
 ### Resolve the release
 
-1. Resolve the requested revision. For `write`, use the selected checkout. For release decisions, use the remote target, its workflows and current GitHub records. At that revision, resolve both release and changelog guides from the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Check existing links before adding a copy. Read `contributing/releases.md` in full. Only if absent, read [Prepare a GitHub Release](./guides/release-preparation.md) in full. Follow the selected guide’s rules and resources. If empty, unreadable or uncertain, pause dependent work.
+1. Resolve the requested revision. For `write`, use the selected checkout. For release decisions, use the remote target, its workflows and current GitHub records. At that revision, resolve both release and changelog guides from the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Look for `releases.md` and `changelog.md` there. If either filename is absent, check that directory for `managed-by: tanaab/canon` and the matching `source` (`guides/release-preparation.md` for releases or `guides/docs-changelog.md` for changelogs). Ask which to use if several match. Check existing links before adding a copy. Read the selected release guide in full. Only if absent, read [Prepare a GitHub Release](./guides/release-preparation.md) in full. Follow the selected guide’s rules and resources. If empty, unreadable or uncertain, pause dependent work.
 2. Read [Releases](./standards/releases.md). For projects we control, require a scoped root `package.json` name and version, a shared changelog and repository sync even when there are no registry jobs. For an external or uncertain owner, follow the project’s existing process and ask before adopting Canon defaults. A namespace or write access alone never establishes authority.
-3. For release decisions, check readiness using the selected guide. Read the target’s `contributing/changelog.md` in full or, only if absent, [Write a changelog entry](./guides/docs-changelog.md). Pause dependent work if that guidance is empty or unreadable. Repeat guide selection if the revision changes. Report omissions, inaccuracies, duplicates and other discrepancies. Offer `$tanaab-changelog-advisor` for changes. Never edit, commit or push the changelog here.
+3. For release decisions, check readiness using the selected guide. Read the selected changelog guide in full or, only if absent, [Write a changelog entry](./guides/docs-changelog.md). Pause dependent work if that guidance is empty or unreadable. Repeat guide selection if the revision changes. Report omissions, inaccuracies, duplicates and other discrepancies. Offer `$tanaab-changelog-advisor` for changes. Never edit, commit or push the changelog here.
 4. In preview, show proposed files or the tag, status, notes and expected deployments, then stop. Block dependent writes on failed checks, conflicting inputs or missing evidence. Report missing setup with an offer to configure it. Continue independent read-only checks.
 
 ### Execute the requested mode
@@ -83,10 +83,11 @@ Record the repository, branch (if any), reviewed commit, tag, status, verified e
 <!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
 
 1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
-2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Never reseed starters. Extend them only by native command for missing dependencies. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
-3. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
-4. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
-5. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
+2. Never reseed starters. Prefer native commands for missing dependencies. Compare each relevant starter’s proposed state with its template, even if dependencies are already present. Include only missing configuration required for this setup. Preserve equivalent settings and unrelated local choices.
+3. In non-preview `write`, offer missing files, dependencies and required configuration together per scope. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+4. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+5. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+6. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
 
 <!-- /model-template-partial -->
 
@@ -110,7 +111,7 @@ Use existing files without prompting. Update only on explicit request within set
 
 <!-- /model-template-partial -->
 
-For `contributing/releases.md` under the selected documentation root, use the original portable copy from the recorded Canon release or verified build and the installed `portable/releases.md`. [Check the guide links](#link-contributor-guides) after adoption, refresh or confirming a requested refresh is current.
+Refresh the selected release guide at its existing path. Use the original portable copy from the recorded Canon release or verified build and the installed `portable/releases.md`. [Check the guide links](#link-contributor-guides) after adoption, refresh or confirming a requested refresh is current.
 
 ## Link contributor guides
 

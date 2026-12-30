@@ -43,13 +43,13 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Locate the guide
 
-Use the repository’s root `CHANGELOG.md` as the target even when the request concerns one component. Look for `contributing/changelog.md` in the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Check existing links before adding a copy. Honor the requested scope for explicit guide adoption or refresh.
+Use the repository’s root `CHANGELOG.md` as the target even when the request concerns one component. Look for `contributing/changelog.md` in the repository’s documentation source. If that filename is absent, look in the same directory for a guide with `managed-by: tanaab/canon` and `source: guides/docs-changelog.md`. Ask which to use if several match. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Check existing links before adding a copy. Honor the requested scope for explicit guide adoption or refresh.
 
 During a non-preview `write`, check for [guide adoption](#adopt-the-guide). For a requested refresh, follow [Update the guide](#update-the-guide). Guide adoption and refresh require the installed portable copy.
 
 ### Load primary guidance
 
-If the selected `contributing/changelog.md` exists in the target repository, use it as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
+Use the selected repository guide as the primary guide. Follow its rules and resource links. Use the bundled guide only when the repository guide is absent.
 
 The bundled guide is [Write a changelog entry](./guides/changelog.md).
 
@@ -102,10 +102,11 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 <!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
 
 1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
-2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Never reseed starters. Extend them only by native command for missing dependencies. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
-3. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
-4. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
-5. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
+2. Never reseed starters. Prefer native commands for missing dependencies. Compare each relevant starter’s proposed state with its template, even if dependencies are already present. Include only missing configuration required for this setup. Preserve equivalent settings and unrelated local choices.
+3. In non-preview `write`, offer missing files, dependencies and required configuration together per scope. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+4. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+5. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+6. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
 
 <!-- /model-template-partial -->
 
@@ -133,7 +134,7 @@ After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Follow [Update materials](#update-materials) using `contributing/changelog.md` under the selected documentation root and this installed skill's `portable/changelog.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
+Follow [Update materials](#update-materials) using the selected repository guide at its existing path and this installed skill's `portable/changelog.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 

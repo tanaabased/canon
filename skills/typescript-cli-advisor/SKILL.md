@@ -43,7 +43,7 @@ Use `preview` with `write` or `normalize` to show the proposed changes without a
 
 ### Locate the guide
 
-For each target, start at its directory and look for `contributing/typescript-cli.md` under each documentation source, from the nearest component up to the repository. Use the nearest match. If the new filename is absent, use an existing `javascript-cli.md` in the same folder. On an approved migration, verify the old source against its recorded baseline, preserve local changes, update both contributor links and replace the old copy only after verification. Resolve competing copies before writing.
+For each target, start at its directory and look for `contributing/typescript-cli.md` under each documentation source, from the nearest component up to the repository. If the filename is absent, check that directory for a guide with `managed-by: tanaab/canon` and `source: guides/code-typescript-cli.md`. Ask about multiple matches. If neither lookup finds a guide, check for legacy `javascript-cli.md` before moving up. On an approved migration, verify the old source against its recorded baseline, preserve local changes, update both contributor links and replace the old copy only after verification. Resolve competing copies before writing.
 
 Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Honor the requested scope. Seed at project scope unless the guide belongs to a component. Check existing links and resolve conflicting locations before adding a copy.
 
@@ -116,10 +116,11 @@ Verify and repeat review until no actionable findings remain or progress stalls.
 <!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
 
 1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
-2. In non-preview `write`, group missing files and dependency changes into one offer per scope. Never reseed starters. Extend them only by native command for missing dependencies. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
-3. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
-4. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
-5. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
+2. Never reseed starters. Prefer native commands for missing dependencies. Compare each relevant starter’s proposed state with its template, even if dependencies are already present. Include only missing configuration required for this setup. Preserve equivalent settings and unrelated local choices.
+3. In non-preview `write`, offer missing files, dependencies and required configuration together per scope. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+4. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+5. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+6. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
 
 <!-- /model-template-partial -->
 
@@ -147,7 +148,7 @@ After adoption, [link the guide](#link-contributor-guides).
 
 ## Update the guide
 
-Follow [Update materials](#update-materials) using `contributing/typescript-cli.md` under the selected documentation root and this installed skill's `portable/typescript-cli.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
+Follow [Update materials](#update-materials) using the selected repository guide at its existing path and this installed skill's `portable/typescript-cli.md`. Retrieve the original portable guide from the recorded Canon release or verified build.
 
 [Check the guide links](#link-contributor-guides) after updating the guide or confirming it is current.
 

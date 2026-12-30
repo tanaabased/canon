@@ -64,7 +64,7 @@ Choose one row before processing the templates. Apply the adoption decision to b
 | Contributors need a self-contained repository copy, as with Changelog Advisor. | Link the bundled guide in **Workflow**.                                     | Keep            |
 | The procedure varies by target type, as with Skill Advisor.                    | Link the guides in **Types** only. Keep the selection step in **Workflow**. | Omit            |
 
-For a single guide, derive the filename from the public skill ID by removing the namespace and final `-advisor`, then adding `.md`. Use that filename for the bundled guide and any portable and repository copies. For **Types**, use each guide's own filename.
+For a single guide, derive the filename from the public skill ID by removing the namespace and final `-advisor`, then adding `.md`. Use that filename for the bundled guide, portable copy and new adoptions. Preserve a renamed repository copy identified by its [source metadata](./skill-packaging.md#portable-guides). For **Types**, use each guide's own filename.
 
 ### Supporting files
 

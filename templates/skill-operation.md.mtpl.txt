@@ -69,6 +69,10 @@ For example, take rates from the agreement effective for the billing
 period and hours from approved time entries. Stop on conflicting rates
 unless a stated precedence rule resolves them.
 
+For adopted guides, check the expected filename first. If absent, use
+the unique match in that directory by managed-by and original source.
+Ask about ambiguous matches and preserve the selected path on refresh.
+
 Link required bundled files directly. Require reading the selected form,
 guide or instructions in full. Give self-contained procedures inline.
 Distinguish confirmed absence from denied access, stale data and

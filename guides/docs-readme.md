@@ -40,7 +40,9 @@ Omit empty optional sections. Preview each finished page and [check the reader�
 | ------------- | ------------------------------------------------ | ---------------------------------------------------------- | --------- |
 | `SECURITY.md` | [SECURITY.md](../templates/SECURITY.md.mtpl.txt) | Required for every Tanaab project. Seed only when missing. | `starter` |
 
-Check only that the project has a `.github/SECURITY.md`, `SECURITY.md` or `docs/SECURITY.md` and the README links to it. Leave the policy’s contents to the project. If the file is missing, report it and offer to add the starter at the repository root with approval. If you can’t check the file, report that separately. Add the link once the file exists.
+Link the root README to the existing `.github/SECURITY.md`, `SECURITY.md` or `docs/SECURITY.md`. Leave the policy’s contents to the project. Before offering setup, confirm the policy is missing from both the checkout and the default branch. Report missing policies and unavailable checks separately.
+
+Offer the root starter only for a verified `tanaabased` repository and get approval before adding it. Elsewhere, follow the project’s reporting process or ask the maintainer for the right contact. Add the link once the file exists.
 
 ## Rules
 
