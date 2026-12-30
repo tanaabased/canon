@@ -9,7 +9,7 @@
         uses: tanaabased/actions/test-discovery@v1
         with:
           patterns: |
-            {% fill literal repository-relative globs for this suite, one per line indented twelve spaces. Use examples/*/README.md for standard Leia scenarios. Match only colocated component specs for a component suite. %}
+            {% fill literal repository-relative globs for this suite, one per line indented twelve spaces. Use examples/*/README.md for standard Leia scenarios. For a component suite, match its specs wherever they currently live. %}
 {% if the workflow uses a custom discovery prefix %}
           prefix: '{% fill the distinct label prefix including the colon, escaping single quotes by doubling them %}'
 {% endif %}

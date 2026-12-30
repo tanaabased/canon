@@ -65,7 +65,7 @@ Use the package that owns the component suite unless another target directory wa
 | `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                         | `starter` |
 | `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for component tests.           | `starter` |
 | `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when component tests need explicit checkout or line-ending rules. | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage, generated reports or test caches would otherwise show up in Git.          | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when coverage, generated reports or test caches would otherwise appear in `git status`.  | `starter` |
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                        | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                  | `starter` |
 | `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                       | `starter` |
@@ -89,7 +89,7 @@ Use the boundary each assertion exercises, even in a mixed file. A component can
 
 ### Fixtures and evidence
 
-- Keep real internal decisions in the path. A fake service supplies a response or records an effect. When an external response shape matters, [record and refresh a test fixture](./test-recorded-responses.md). It must leave the code under test responsible for making the decision.
+- Let the code under test make the decision. Give it the simplest representative input that can expose the failure. If a response is hard to reproduce accurately, consider a sanitized example from the real service. Check live compatibility separately when it matters.
 - Use a real temporary directory, socket or child process when its native behavior is the point. Isolate resources per test. Register cleanup immediately after acquisition with a teardown hook or a `finally` block so a failed assertion leaves no files, handles or child processes behind. Control incidental time and avoid fixed sleeps.
 - Check meaningful results. For a file update, read back the file and check any required preservation of content or mode. For a rejected request, check the protected effect never happened. Assert call order or exact messages only when the contract requires them.
 - Preserve distinct safety, recovery and compatibility checks. Shrink fixtures and remove redundant permutations before extending timeouts. Move isolated edge cases into unit tests when the wiring adds no evidence.

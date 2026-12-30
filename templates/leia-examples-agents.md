@@ -4,4 +4,4 @@ Before writing or reviewing a scenario, read the nearest applicable `contributin
 
 Inspect the commands and helpers before running them. Follow the repository’s execution restrictions. Use fresh CI runners for scenarios that change the machine, need secrets or depend on a specific platform. Run those locally only with explicit authorization.
 
-Keep instructions shared by this project’s examples here. Put each scenario’s prerequisites, expected result and cleanup in its own README.
+Keep instructions shared by this project’s examples here. Each README should show one result a reader can reproduce from its directory. Check every command against that promise.

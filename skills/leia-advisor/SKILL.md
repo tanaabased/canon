@@ -1,6 +1,6 @@
 ---
 name: tanaab-leia-advisor
-description: Write, review or normalize executable Markdown scenarios for @lando/leia. Check installed behavior, debug assertions and find gaps in example coverage.
+description: Write, review or normalize runnable Markdown examples for @lando/leia. Check what readers can do with the installed product and what the tests actually prove.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: test
   owner: test
   tags: [test]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -57,7 +57,7 @@ The bundled guide is [Write a Leia scenario](./guides/leia.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Read the repository's example instructions and execution restrictions. When the scenario relies on recorded responses, follow the fixture guide linked from the selected guide. Inspect commands and helpers before running anything. In review or preview, skip runs that would change the target or host and report what remains unverified.
+Read the repository's example instructions and execution restrictions. Inspect commands and helpers before running anything. In review or preview, skip runs that would change the target or host and report what remains unverified.
 
 ### Set up supporting files
 
@@ -65,13 +65,23 @@ Check the selected guide’s prerequisites and the **Inventory** rows that apply
 
 Use the package that owns the examples. Honor an explicit setup target. If the selected guide has no inventory, skip file setup. Report unavailable requirements and continue independent work.
 
+### Read the example as a user
+
+State the one result a reader came for. Draft the shortest useful walkthrough from the reader’s perspective. Compare it with the original checks before editing. Use a short introduction in place of “What belongs here” unless local guidance requires those headings. Keep useful limits and regression context near the step they explain.
+
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
+Check the proposed README itself, including in preview. If it still contains runtime loops, process management or inventories of internal checks, separate that work from the walkthrough. Show where distinct coverage will survive. If a helper or relocation is missing, show the usable portion, name the gap and retain the original coverage until its replacement works.
+
 ## Search criteria
 
 Start with the requested journey or scenario. Look for `examples/*/README.md` at the root and in relevant packages. Include other Markdown files explicitly selected by the request, Leia scripts or CI. Check executable blocks and runner selection in both directions. Flag missing paths, skipped checks and scenarios that never exercise the promised result.
+
+- Match each promise to evidence and each action or assertion back to the promise, even inside a single `# should` block. For unrelated checks, identify the smallest useful home or existing coverage. Don’t broaden the introduction to make them fit.
+- Follow the example by hand from its directory using only documented prerequisites. Flag hidden CI paths, dependencies on earlier shells or scenarios, redundant preflights, brittle log checks and cleanup of disposable state.
+- Would you publish each block as usage documentation? When the answer is no, show a simpler command or consumer. If an interface is missing, describe the proposed command’s inputs, result and failure behavior separately. Keep the action and the evidence visible even when setup needs a helper.
 
 Trace the candidate from build or installation to the command the example runs. Compare the public behavior with the assertions and identify which plausible failures would still pass. Check for missing coverage at the installed boundary even when no scenario exists. For a new scenario, start guide lookup at its intended directory.
 
@@ -167,5 +177,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 ## Related skills
 
 - To test collaborating modules without installing the product, use `$tanaab-typescript-component-test-advisor`.
+- To select independent examples by change, use `$tanaab-selective-testing-advisor`.
 - To run scenarios in a CI matrix, use `$tanaab-github-workflow-advisor`.
 - To link a working example from the product README, use `$tanaab-readme-advisor`.

@@ -73,4 +73,4 @@ For installation or runtime compatibility, test the delivered product outside th
 <!-- canon-section: rules -->
 
 - **Match the claim to the check.** Draw only the conclusions the evidence supports. A package listing can establish which files shipped. It can’t establish that the package works.
-- **Separate gaps from defects.** Report demonstrated violations as findings. Explain what sampling, substitutions or skipped checks leave unverified. A [recorded response](../guides/test-recorded-responses.md) can show how we handle that input. It can’t tell us what the provider returns today.
+- **Separate gaps from defects.** Report demonstrated violations as findings. Explain what sampling, substitutions or skipped checks leave unverified. A fixture can show how we handle that input. It can’t tell us what the provider returns today.

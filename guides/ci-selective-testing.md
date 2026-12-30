@@ -2,7 +2,7 @@
 standard: ci
 owner: ci
 tags: [ci, test]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -42,11 +42,11 @@ Choose a repository and revision. Gather the PR workflows, test commands, requir
 
 Keep required checks and a small set of essential smoke tests on every revision. If a suite finishes while a longer required job runs, splitting it may save runner minutes without getting anyone an answer sooner. Count the cost of maintaining the groups too.
 
-A legacy `test/` directory gives you one group, `ci:test`. Move specs beside their owners before splitting the suite. Specs beside their code in `import/` and `export/` naturally form two groups. Several components can share one group.
+Start with the groups the current layout gives you. A flat `test/` directory gives you one group, `ci:test`. Specs in `test/import/` and `test/export/` give you two. Even two broad groups can save time when a change affects only one. Recommend moving specs beside their owners, but don’t wait for that move to adopt selective testing.
 
 ### Label flow
 
-- **Make groups predictable.** Call [`tanaabased/actions/test-discovery`](https://github.com/tanaabased/actions/tree/main/test-discovery) directly with literal repository-relative globs and a verified action ref. The immediate parent directory names the group. A single call matching both `import/test/` and `export/test/` fails because both produce `ci:test`. Use distinct parent names or separate calls with nonoverlapping globs and distinct prefixes. Give independent workflows distinct prefixes too.
+- **Make groups predictable.** Call [`tanaabased/actions/test-discovery`](https://github.com/tanaabased/actions/tree/main/test-discovery) directly with literal repository-relative globs and a verified action ref. The immediate parent directory names the group. A single call matching both `import/test/` and `export/test/` fails because both produce `ci:test`. Use distinct parent names or separate calls with nonoverlapping globs and distinct prefixes. If a label selects tests in another workflow unintentionally, give that workflow its own prefix.
 - **Separate selection from execution.** Subscribe to `pull_request` events `labeled` and `synchronize`. An authorized reviewer or agent applies the group labels, then adds `ci:discovery-done` separately. To revise a selection, remove the done label, adjust the groups and reapply it. Use the workflow’s prefix for both kinds of label.
 - **Reassess every push.** With the done label present, a push reruns the previous selection. Check it against the entire current PR diff, including renames, deletions and shared dependencies. A new push can invalidate a perfectly good selection.
 - **Select nothing when nothing applies.** If the complete diff and inventory rule out every group in a suite, record why for that revision and leave its marker off. Check executable examples, generated inputs, builds and packaging before treating an edit as prose-only. Required checks still run.

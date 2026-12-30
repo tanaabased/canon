@@ -1,1 +1,0 @@
-../../../guides/test-recorded-responses.md

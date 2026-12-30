@@ -11,7 +11,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 </p>
 
 <p align="center">
-  Catch a broken install by running the same commands you give your users.
+  Write an example people can follow and Leia can test.
 </p>
 
 <p align="center">
@@ -29,8 +29,8 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 Turn a user journey into a readable example that Leia can run against the shipped product.
 
-- [Choose the right scenario](./guides/leia.md#scope-and-placement) for a failure a source checkout could hide.
-- [Check the result](./guides/leia.md#assertions-and-output) even when a command exits successfully.
+- [Choose the right scenario](./guides/leia.md#scope-and-placement) that answers one reader question.
+- [Check the result](./guides/leia.md#assertions-and-output) with the fewest commands that show what happened.
 - [Verify the example](./guides/leia.md#verification) against the intended build.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
@@ -59,7 +59,7 @@ Use $tanaab-leia-advisor to review examples/install/README.md. Would it catch a 
 Use $tanaab-leia-advisor to write an example that installs the local tarball into a temporary directory and checks the installed command's version.
 
 # preview a correction
-Use $tanaab-leia-advisor to preview normalizing examples/install/README.md to catch a missing executable.
+Use $tanaab-leia-advisor to preview normalizing examples/install/README.md. Which checks belong elsewhere?
 
 # refresh the contributor guide
 Use $tanaab-leia-advisor to refresh docs/contributing/leia.md and flag conflicts.

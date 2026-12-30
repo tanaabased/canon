@@ -1,0 +1,29 @@
+<!--
+model-template: leia-example.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# {% fill the task a reader wants to accomplish %}
+
+{% fill one or two sentences showing the starting situation, what the reader will try and the result they should see. Link a relevant issue if it explains a surprising case. %}
+{% if the example runs only in CI or the reader needs tools, credentials, a disposable environment or a prepared product %}
+
+{% fill how to prepare the example locally from this directory when supported. For CI-only examples, name the workflow, what it supplies and where to check the result. Name variables without values and warn about any external effects. %}
+{% endif %}
+{% if the example needs executable preparation %}
+
+## Setup
+
+{% fill the minimum preparation as top-level fenced shell blocks. Start each blank-line-separated test with # should and its purpose. Use inputs beside the README. %}
+{% endif %}
+
+## Testing
+
+{% fill the commands you would show in the product docs as top-level fenced shell blocks. Start each blank-line-separated test with # should and one observable outcome. Keep the action and its check visible, usually in one to three lines. Each test starts a fresh shell. Explain non-obvious steps between fences. Cover only the promise in the introduction. %}
+{% if teardown is the promised behavior, a resource outlives the runner or leftover state affects other work in the same environment %}
+
+## Cleanup
+
+{% fill top-level fenced shell blocks that undo only this run’s changes, starting each test with # should and the result. Handle partial setup safely. Omit housekeeping for disposable runner state. %}
+{% endif %}
