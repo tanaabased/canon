@@ -105,7 +105,9 @@ export default function checkTemplate(
   if (condition) fail(condition.start, 'Missing endif for this condition.');
 
   const blocks = partialBlocks(text);
-  if (partial || blocks.length || overrides.size) {
+  if (file.endsWith('.json.mtpl.txt')) {
+    if (blocks.length) throw new Error('Omit partial comments in strict JSON.');
+  } else if (partial || blocks.length || overrides.size) {
     const block = blocks[0];
     if (
       includes.length ||

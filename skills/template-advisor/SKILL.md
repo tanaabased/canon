@@ -58,7 +58,7 @@ When running a guide’s command from the target project, resolve the script pat
 
 ## Search criteria
 
-Scan only files ending in `.mtpl.txt` under `templates/` and `skills/*/templates/` in the target project, including dotfiles and fixed starters. Check a misnamed file only when explicitly requested. Review each source once. Flag embedded rendering checklists. Check that partials have paired boundaries. Check every declared include and its named targets from each parent path, including conditional variants and skill mirrors. Follow symlinks and check each link's filename. Flag missing templates referenced by the guides or skills in scope. Skip generated copies, rendered outputs and examples quoted in documentation.
+Scan only files ending in `.mtpl.txt` under `templates/` and `skills/*/templates/` in the target project, including dotfiles and fixed starters. Check a misnamed file only when explicitly requested. Review each source once. Flag embedded rendering checklists. Require paired partial boundaries only in formats that support comments. Omit them in strict JSON. Check every declared include and its named targets from each parent path, including conditional variants and skill mirrors. Follow symlinks and check each link's filename. Flag missing templates referenced by the guides or skills in scope. Skip generated copies, rendered outputs and examples quoted in documentation.
 
 ## Review
 

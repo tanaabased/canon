@@ -1,0 +1,1 @@
+../../../templates/hook-command.json.mtpl.txt

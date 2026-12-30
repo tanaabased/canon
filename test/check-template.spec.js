@@ -95,6 +95,23 @@ describe('utils/check-template', () => {
     }
   });
 
+  it('should omit partial comments only for strict JSON', () => {
+    const check = (ext, body) =>
+      checkTemplate(`parent.${ext}.mtpl.txt`, `{% include part.${ext}.mtpl.txt %}`, {
+        readInclude: () => body,
+      });
+    check('json', '{"type":"command"}');
+    assert.throws(() => check('md', 'No markers'), /Wrap the partial/);
+    assert.throws(
+      () =>
+        check(
+          'json',
+          '// model-template-partial: part.json.mtpl.txt\n{}\n// /model-template-partial',
+        ),
+      /Omit partial comments/,
+    );
+  });
+
   it('should match parent instructions to named fills and conditions on either side of an include', () => {
     const directory = mkdtempSync(path.join(tmpdir(), 'canon-parent-'));
     try {

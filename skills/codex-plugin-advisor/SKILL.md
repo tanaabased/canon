@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, plugins, codex]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -75,7 +75,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Find `plugin.json` and `.codex-plugin/plugin.json` at the requested root and in nested packages. Confirm Codex intent from the schema, marketplace entries, documented installs or packaging scripts. Follow those signals to find a missing manifest too. A generic `plugin.json` or standalone skill alone is insufficient.
 
-Trace declared skill folders, MCP files, hooks, assets and runtime imports. Inspect package file lists, `cloud.config.js`, build and cache settings, discovery tests and upgrade instructions. Check both marked and unmarked setup files. For published plugins, trace the marketplace source to the npm package and its release job. For archive migration, identify current consumers and compare installation paths.
+Trace declared skill folders, MCP files, hooks, assets and runtime imports. Inspect package file lists, `cloud.config.js`, build and cache settings, discovery tests and upgrade instructions. Compare the build output with the marketplace source and the paths used to install, sync and check the plugin. Trace native Leia tests from `setup-codex` through the candidate they exercise. Check both marked and unmarked setup files. For published plugins, trace the marketplace source to the npm package and its release job. For archive migration, identify current consumers and compare installation paths.
 
 Skip vendored code, unrelated fixtures and generated copies as targets. Use artifacts, installation records and workflows as evidence. Limit repairs to the selected plugin’s manifest, host integration, package entries, resources, checks and instructions. Preserve other hosts in a shared package. Report missing evidence separately. Never change live installations, trust, credentials or registry state.
 
@@ -170,5 +170,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 - To write or validate a skill the plugin ships, use `$tanaab-skill-advisor`.
 - To configure trusted publishing and `npm` release channels, use `$tanaab-npm-release-advisor`.
+- To publish a native OpenClaw integration to ClawHub, use `$tanaab-openclaw-plugin-advisor`.
+- To exercise the installed plugin in a scenario, use `$tanaab-leia-advisor`.
 - To run plugin checks on pull requests, use `$tanaab-github-workflow-advisor`.
 - To explain how to install and use the plugin, use `$tanaab-readme-advisor`.

@@ -30,14 +30,14 @@ jobs:
         uses: tanaabased/actions/setup-node@v1
 {% endif %}
 {% include workflow-bun-setup.yml.mtpl.txt %}
-{% if the scenario requires a separately installed Codex host %}
-{% include workflow-codex-setup.yml.mtpl.txt %}
-{% endif %}
 {% if the scenario requires an OpenClaw host %}
 {% include workflow-openclaw-setup.yml.mtpl.txt %}
 {% endif %}
 {% if the candidate needs preparation before Leia starts %}
       {% fill release-shaped build, pack or installation steps required by this scenario as YAML list items indented six spaces. Use the candidate from this checkout. %}
+{% endif %}
+{% if the scenario uses the standalone Codex CLI or app-server %}
+{% include workflow-codex-setup.yml.mtpl.txt %}
 {% endif %}
       - name: Run example
         uses: tanaabased/actions/run-leia@v1

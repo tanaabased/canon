@@ -61,8 +61,10 @@ Choose files for the results the project needs. Name other automation after its 
 ### Workflow starters
 
 - For lint, unit tests or a full component suite, render [one PR check](../templates/pr-check.yml.mtpl.txt) per gate. Choose a single runner or an OS matrix.
-- For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt). Include Codex or OpenClaw setup only when the scenarios need a separately installed host.
+- For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt). Include OpenClaw setup when the scenarios need that host.
 - For selective [example tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) or [component tests](../templates/pr-selective-component-tests.yml.mtpl.txt), confirm the project has an independent way to run the full suite on the same revision. Otherwise keep the full check.
+
+For either Leia workflow, use [setup-codex](../templates/workflow-codex-setup.yml.mtpl.txt) before Leia when the scenario runs the standalone CLI or app-server. Let the action set `PATH`, `CODEX_HOME` and `CODEX_TOOLS_CODEX_HOME`. Prepare any tarball it consumes first. Skip setup for static checks, OpenClaw’s bundled Codex provider and tests of Codex Tools’ own CLI provisioning.
 
 Render each starter into the corresponding [workflow file](#workflow-files). Preserve required check names, trigger filters and project-specific setup. Verify the action refs and inputs before use.
 

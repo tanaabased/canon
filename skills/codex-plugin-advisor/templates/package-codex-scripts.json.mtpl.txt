@@ -1,0 +1,1 @@
+../../../templates/package-codex-scripts.json.mtpl.txt

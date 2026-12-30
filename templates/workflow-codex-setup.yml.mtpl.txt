@@ -1,8 +1,11 @@
 # model-template-partial: workflow-codex-setup.yml.mtpl.txt
       - name: Set up Codex
+{% if a later step consumes Codex setup outputs %}
+        id: {% fill the step ID referenced by the consumer, normally codex %}
+{% endif %}
         uses: tanaabased/actions/setup-codex@v1
 {% if the Codex setup needs explicit project inputs %}
         with:
-          {% fill verified Codex setup inputs as YAML entries indented ten spaces. Prefer the project's package-field when declared. Use an isolated test profile or state directory when needed. %}
+          {% fill verified Codex setup inputs as YAML entries indented ten spaces. Use the project's @openai/codex dependency by default. Set package-field for a custom pin or version for a compatibility target. Only supply agent-system when it is a prerequisite. For a prepared Agent System candidate use the earlier pack step's tarball-path. Set workspace to the fixture directory or '' for an unbound install. Omit agent-system when testing installation itself. %}
 {% endif %}
 # /model-template-partial
