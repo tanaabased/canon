@@ -141,7 +141,6 @@ test -n "$(my-cli --version)"
 - Build with Bun and run the project's type check for TypeScript. Verify the source uses `#!/usr/bin/env bun`, the built executable names the consumer runtime and the package’s `bin` works outside the checkout.
 - Try help, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and `SCRIPT_VERSION` against the [output conventions](./code-cli-output.md).
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
-- When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.
 

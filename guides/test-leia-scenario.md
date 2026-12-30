@@ -30,7 +30,7 @@ Use the project's installed Leia 2.x and existing runner. If setup is missing, p
 bun add --dev '@lando/leia@^2.0.0'
 ```
 
-Expose `"leia": "bun ./node_modules/.bin/leia"` in `package.json`. Use an exact beta only for an intentional prerelease rollout. For version changes, follow [Recommend a tool change](./code-tool-updates.md).
+Expose `"leia": "bun ./node_modules/.bin/leia"` in `package.json`. Use an exact beta only for an intentional prerelease rollout.
 
 ## Steps
 

@@ -170,7 +170,9 @@ Check that the same tarball path reaches inspection and the dry run within each 
 
 ### Package consumption
 
-For an ESM library, set `TARBALL` to the absolute archive path and `PACKAGE_NAME` to the expected public import. Run this check in a disposable environment.
+For packages that rely on a framework or bundler, build a small app or site outside the checkout against the installed tarball. Use public imports for components and styles. Reuse an existing consumer check when it covers the same candidate.
+
+For an ESM library that runs directly in Node, set `TARBALL` to the absolute archive path and `PACKAGE_NAME` to the expected public import. Run this check in a disposable environment.
 
 ```sh
 # should create a consumer outside the checkout
@@ -193,5 +195,6 @@ Use evidence from an approved release to confirm the published version and distr
 
 - To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
 - To adjust release triggers, job permissions or repository synchronization, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To expose Vue components and styles from a theme or library, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md#shared-packages).
 - To verify the packed plugin installs and loads in Codex, see [Build a Codex plugin](https://github.com/tanaabased/canon/blob/main/guides/code-codex-plugin.md).
 - To verify the packed plugin installs and loads in OpenClaw, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).

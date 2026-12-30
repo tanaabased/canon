@@ -220,8 +220,8 @@ If a skill has one simple request, keep it in **Usage** and skip a separate quic
 [Install Canon](https://github.com/tanaabased/canon/blob/main/docs/installation.md) for Codex or OpenClaw.
 
 ```text
-# show the installed package name, version and skill count
-Use $tanaab-plugin-info to show which version of Canon is installed.
+# show the loaded package name, version and skill count
+Use $tanaab-plugin-info to show which version of Canon this session loaded.
 ```
 ````
 
@@ -271,8 +271,8 @@ Readers still have to choose a skill and invent a way to check that it works.
 [Install Canon](./docs/installation.md) and start a fresh task or chat.
 
 ```text
-# check which version is available
-Use $tanaab-plugin-info to show the installed Canon version and skill count.
+# check which version the agent loaded
+Use $tanaab-plugin-info to show the loaded Canon version and skill count.
 ```
 
 Expect the package name, version and number of skills.

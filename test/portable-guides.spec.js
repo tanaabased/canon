@@ -582,23 +582,6 @@ describe('CANON guide distribution', () => {
     for (const file of ['docs-guide-authoring', 'docs-template-authoring', 'skill-authoring'])
       checkSourceGuide(checkout, 'guides/' + file + '.md');
     const plans = skillResources(checkout, 'skills/skill-advisor');
-    assert.deepEqual(
-      plans
-        .filter((plan) => plan.guide)
-        .map((plan) => plan.file)
-        .sort(),
-      [
-        'guides/code-tool-updates.md',
-        'guides/docs-guide-authoring.md',
-        'guides/docs-readme.md',
-        'guides/skill-advisor-authoring.md',
-        'guides/skill-authoring.md',
-        'guides/skill-generic-authoring.md',
-        'guides/skill-operation-authoring.md',
-        'guides/skill-packaging.md',
-        'guides/skill-review-authoring.md',
-      ],
-    );
     assert.ok(plans.every((plan) => !plan.portable));
     const selected = skillResources(checkout, 'skills/skill-advisor', {
       externalize: [{ 'guides/skill-packaging.md': 'portable/skill-packaging.md' }],

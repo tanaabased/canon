@@ -77,6 +77,12 @@ Destinations are relative to the package that owns the component unless marked a
 - Reuse theme tokens and classes. Keep component-specific layout and state styles local. Extract shared behavior into a composable or child component when the same responsibility recurs.
 - Cancel or ignore stale async results after a newer request or unmount. Clean up listeners and timers. Keep essential interactions usable if an enhancement fails.
 
+### Shared packages
+
+Expose components and styles through the theme or library’s package exports. A theme can export `.vue` files directly when the host compiles them. For a prebuilt library, use [Vite library mode](https://vite.dev/guide/build#library-mode) separately from the docs build. Externalize `vue` and declare it as a peer dependency so the app supplies the runtime.
+
+If the library also supports plain Vue, keep VitePress adapters in separate exports and make the VitePress peer dependency optional.
+
 ## Examples
 
 ### Component
@@ -121,7 +127,7 @@ Open the [two panels](#component) in the app. Expect buttons labeled `Delivery` 
 
 For asynchronous behavior, finish controlled requests out of order and unmount while a request is pending. Check that stale results cannot change the visible state.
 
-For a published library, [build a consumer against the candidate tarball](./release-vue-library.md#consumer-build) to check public imports and styles.
+For packaged components, install the candidate tarball in a small app or site outside the checkout. Import a component and its styles through the public package paths and build the consumer. Test each supported adapter in its host. Reuse an existing Leia example that covers this.
 
 ## Related material
 
@@ -129,5 +135,7 @@ For a published library, [build a consumer against the candidate tarball](./rele
 - To document a component on a VitePress site, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md#component-pages).
 - To register a component for one site, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md#themes).
 - To share a component across sites through a theme, see [Build a VitePress theme](https://github.com/tanaabased/canon/blob/main/guides/code-vitepress-theme.md#steps).
+- To see a package used in both Vue and VitePress, see [Component Playground’s consumer examples](https://github.com/tanaabased/component-playground/tree/main/examples).
+- To publish the package, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
 - To extract a standalone helper from a component, see [Write a TypeScript or JavaScript function](https://github.com/tanaabased/canon/blob/main/guides/code-typescript-function.md).
 - To test an extracted helper in isolation, see [Write a TypeScript or JavaScript unit test](https://github.com/tanaabased/canon/blob/main/guides/test-typescript-unit.md).

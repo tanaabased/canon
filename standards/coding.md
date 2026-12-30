@@ -1,7 +1,6 @@
 ---
 id: code
-tags:
-  [code, frontend, javascript, typescript, vitepress, bun, cli, plugins, codex, openclaw, tooling]
+tags: [code, frontend, javascript, typescript, vitepress, bun, cli, plugins, codex, openclaw]
 status: complete
 ---
 
@@ -132,7 +131,7 @@ This list is non-exhaustive. Prefer the listed library when it fits the task and
 - **Don’t reinvent the wheel.** Check existing code, platform features and maintained libraries before building your own. Prefer maintained Tanaab tools when they fit.
 - **Avoid overengineering.** Solve the problem at hand. Leave out options, dependencies and infrastructure that no current use case needs.
 - **Abstract when it helps.** Introduce an abstraction when it simplifies existing code, isolates a real dependency or lets callers share a decision. Wait for a real consumer before adding an extension point.
-- **Use the approved tools.** Choose new languages, frameworks, styling tools and code checks from their respective lists, even in existing projects. Libraries are recommendations. [Recommend a tool change](../guides/code-tool-updates.md) only when the benefit justifies the compatibility and migration costs.
+- **Use the approved tools.** Choose new languages, frameworks, styling tools and code checks from their respective lists, even in existing projects. Libraries are recommendations. Recommend a change only when the benefit justifies the compatibility and migration costs. For upgrades, check which version actually runs, respect intentional pins and distinguish compatible updates from migrations.
 - **Propose additions in Canon.** When no approved choice fits, propose a change to this standard in a Canon pull request. Explain the use case, why existing choices fall short and which guides or templates need to change. Approval takes effect when the pull request merges.
 - **Build for the host.** Target the format and APIs of the host that runs the code. Keep development, builds and CI compatible with the supported runtimes.
 
@@ -140,6 +139,6 @@ This list is non-exhaustive. Prefer the listed library when it fits the task and
 
 <!-- canon-section: exceptions -->
 
-- **Respect existing projects.** Keep the language and tools of the nearest package or component, even when unlisted. Preserve intentional pins and release channels. Convert languages only on request. Weigh compatibility and migration cost before switching tools.
+- **Respect existing projects.** Keep the language, tools and release channels of the nearest package or component, even when unlisted. Convert languages only on request.
 - **Use what’s already installed.** CI runners and provisioned machines can skip Homebrew setup when they already provide compatible tools. The repository still needs its root `Brewfile`.
 - **Bootstrap with what’s available.** Use tools already present on the host to install missing dependencies. For example, a script that installs Bun must run without Bun.

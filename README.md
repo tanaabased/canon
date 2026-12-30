@@ -50,11 +50,11 @@ Canon collects Tanaab’s values, standards and working examples. Most of the gu
 
 ## Quickstart
 
-[Install Canon](./docs/installation.md) for your host. Start a fresh Codex task or OpenClaw chat and try the first prompt. You should see the installed version and skill count.
+[Install Canon](./docs/installation.md) for your host. Start a fresh Codex task or OpenClaw chat and try the first prompt. You should see the version your agent loaded and how many skills it ships.
 
 ```text
 # check the installation
-Use $tanaab-plugin-info to show the installed Canon version and skill count.
+Use $tanaab-plugin-info to show the loaded Canon version and skill count.
 ```
 
 Open a project you work on and try either example. The issue preview needs read access to its GitHub repository.
@@ -148,7 +148,7 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 | [`tanaab-contributing-advisor`](./skills/contributing-advisor/README.md)           | Contributor setup, development, testing and guide links.      | [Write a contributor document](./guides/docs-contributing.md) |
 | [`tanaab-guide-advisor`](./skills/guide-advisor/README.md)                         | Writing and checking Canon guides.                            | [Write a Canon guide](./guides/docs-guide-authoring.md)       |
 | [`tanaab-markdown-card-advisor`](./skills/markdown-card-advisor/README.md)         | Markdown cards for reports and status updates.                | [Format a Markdown card](./guides/docs-markdown-cards.md)     |
-| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Installed Canon version, author, and shipped skill inventory. | —                                                             |
+| [`tanaab-plugin-info`](./skills/plugin-info/README.md)                             | Loaded Canon version, author, and list of all shipped skills. | —                                                             |
 | [`tanaab-readme-advisor`](./skills/readme-advisor/README.md)                       | Project and component READMEs and companion guides.           | [Write a README](./guides/docs-readme.md)                     |
 | [`tanaab-render-model-template`](./skills/render-model-template/README.md)         | Rendering files from `.mtpl.txt` model templates.             | —                                                             |
 | [`tanaab-skill-advisor`](./skills/skill-advisor/README.md)                         | Writing, reviewing, normalizing and validating skills.        | [Choose a skill type](./guides/skill-authoring.md)            |

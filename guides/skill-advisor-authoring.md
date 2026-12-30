@@ -125,7 +125,6 @@ The reviewer has no boundary for the search or way to spot missing entries.
 ## Verification
 
 - Run the [common skill checks](./skill-authoring.md#verification) for the files, prompts, discovery and packaging.
-- Before changing a skill's preferred tool, check the [evidence for the recommendation](./code-tool-updates.md) and the cost of switching.
 - For shared commands, check a valid and an invalid target in another project from both the source and packaged guide directories. Expect identical findings and unchanged targets.
 - Try a correct artifact, a violation and a missing item. Review and preview must leave all three untouched. Normalize only authorized findings. For **Types**, check guide selection across a mixed collection.
 - For inventory, try a missing requirement, a working starter with a useful template change, an intentional override and an unreadable file. Expect a defect, an optional improvement, no finding and a coverage gap, respectively. Declining setup must leave files intact.

@@ -119,7 +119,6 @@ test -n "$(./dist/my-script.sh --version)"
 - Run the applicable syntax and static checks below. Try help and version output. Verify changed placeholders, defaults, streams, logs and version reporting against the [output conventions](./code-cli-output.md).
 - Check that failures explain what to do and reject invalid or destructive targets before acting.
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
-- When reviewing scenario tooling, [assess Leia and `run-leia`](./code-tool-updates.md) where they apply.
 - Verify Windows-specific behavior on a pinned Windows runner. Run portable PowerShell checks with `pwsh` on the existing runner.
 
 When PowerShell is available, parse the changed script and run `PSScriptAnalyzer` if the project uses it. Exercise `-Help`, `-Version`, `-Debug` and explicit overrides with `pwsh -NoProfile`.

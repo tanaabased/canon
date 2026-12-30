@@ -83,4 +83,3 @@ Verify links and local definitions in affected skill bundles. Run `$tanaab-stand
 
 - To explain how to apply a decision in a repeatable procedure, see [Write a Canon guide](https://github.com/tanaabased/canon/blob/main/guides/docs-guide-authoring.md).
 - To update a starter affected by the decision, see [Write a model template](https://github.com/tanaabased/canon/blob/main/guides/docs-template-authoring.md).
-- To check whether a proposed tool change justifies switching, see [Recommend a tool change](https://github.com/tanaabased/canon/blob/main/guides/code-tool-updates.md).

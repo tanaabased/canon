@@ -6,7 +6,7 @@ metadata:
   type: generic
   org: tanaab
   tags: [plugins]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🧩'
