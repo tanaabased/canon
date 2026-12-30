@@ -25,7 +25,11 @@ Install Bun and sign in with `gh`. Run commands from this guide’s directory. T
 
 ## Steps
 
-Look up the owner in [repository settings](../references/work-repository-settings.json). Shared defaults cover repository features and merge settings. Only the selected owner supplies access lists.
+Check each repository before proposing Canon changes, even in a batch. Follow an explicit adoption decision for this task first, then the **Canon** policy in the root `AGENTS.md`. Otherwise, skip forks used to contribute upstream and use the [owner defaults](../references/project-canon.json) for other repositories. Skip unlisted owners. Set aside forks of unclear purpose for confirmation.
+
+Include repositories marked `apply` and leave out those marked `skip`. For `ask`, offer adoption once at the requested scope and include only accepted repositories.
+
+Check the owner’s [repository settings](../references/work-repository-settings.json) separately. Adopting Canon doesn’t grant write access. Shared defaults cover repository features and merge settings. Only the selected owner supplies access lists.
 
 - **`tanaabased`.** Manage repository settings, access and Canon issue definitions. Use the Tanaab description prefix and security starter.
 - **`pirog`.** Manage personal repository settings and labels. Adding personal fields requires a separate account-wide request.

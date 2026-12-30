@@ -17,7 +17,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Why
 
-A standard lets people working on different tasks make the same decision. For example, a release author and a publishing workflow must agree on which npm channel a GitHub release updates. Otherwise a correctly prepared release can reach the wrong users.
+A standard lets people working on different tasks make the same decision. For example, a release author and a publishing workflow must agree on which `npm` channel a GitHub release updates. Otherwise a correctly prepared release can reach the wrong users.
 
 ## Steps
 

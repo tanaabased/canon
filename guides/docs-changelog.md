@@ -42,7 +42,7 @@ Keep existing first-release notes when normalizing history. A first `stable` rel
 
 For later releases, use the requested change, pull request or version range. For an open range, start at the latest applicable versioned tag reachable from the target revision (normally `HEAD`). On a maintenance branch, stay on that release line. Check remote tags when possible without updating local refs during review or preview. If history is incomplete, report the gap.
 
-Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Git log revision ranges](https://git-scm.com/docs/git-log)
+Include new capabilities, fixes, security changes, and other outcomes readers would notice. Routine dependency bumps, internal CI changes, and small documentation edits usually need an entry only when they change something a reader can do or needs to know. Check earlier sections for an existing entry about the same change. For a known release tag such as `v1.2.0`, inspect the range with `git log --oneline v1.2.0..HEAD`. [Revision ranges for `git log`](https://git-scm.com/docs/git-log)
 
 ### Write the entries
 

@@ -27,7 +27,7 @@ The template checker needs Bun and local files only. You can skip `bun install`.
 
 ## Steps
 
-1. Copy the working file into Canon's root `templates/` directory. If only one skill needs it, use that skill's `templates/` directory instead. Append `.mtpl.txt` to the filename.
+1. Copy the working file into Canon’s root `templates/` directory when a standalone guide or multiple skills use it. Use a skill’s own `templates/` directory only when that skill is the sole consumer. Append `.mtpl.txt` to the filename.
 2. Add the [template marker](#template-markers) for a whole file. Identify what stays the same, which values change and which sections are optional. If the body needs no edits, skip to step 6.
 3. Wrap each optional block in `if` and `endif`. Keep repeated decisions consistent.
 4. When several templates share a block or a variant needs its own rules, put the block in a [partial](#partials) and insert an `include` where it belongs. Leave one-off content inline.

@@ -85,7 +85,7 @@ Retain the files inspected, evidence, exclusions, gaps and optional inventory up
 
 ### Collective review
 
-1. **Find relationships.** Connect shared decisions, dependencies and handoffs across advisors, including passing checks. Follow a suggested next task from a skill and its guide when available. Check that both routes reach the right owner and that neither side assumes the other did the work. If nothing connects, say so and stop this pass.
+1. **Find relationships.** Connect shared decisions, dependencies and handoffs across advisors, including passing checks. For skills and guides in scope, check every declared handoff against what the destination actually covers. Compare routes for the same task, including inline instructions. Skills and guides can offer different follow-ups. Flag work both sides assume the other handles. If nothing connects, say so and stop this pass.
 2. **Trace a real use.** Prioritize the caller's question, consequential failures and widely shared dependencies. Follow the implementation and its tests through to the user-visible result. Where relevant, trace a retry or recovery and a change that requires coordinated updates. Distinguish observations from predictions.
 3. **Check both sides.** Apply the relevant questions below to the evidence, even when the reports agree. Record missing evidence as a gap and continue independent comparisons.
 4. **Challenge the conclusion.** Look for counterexamples and deliberate differences in versions, environments or permissions. Distinguish caller permissions from delegated access. Check dynamic and generated consumers before recommending removal. Explain the tradeoff and how to verify the change.

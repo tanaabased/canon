@@ -62,7 +62,7 @@ When running a guide’s command from the target project, resolve the script pat
 
 Start with the requested source guides or scan `guides/*.md` in the target project. Follow skill symlinks back to the source and review each guide once. Flag missing guides named in the request or referenced by an advisor. Skip generated copies, adopted contributor guides and archived material.
 
-Check that **Related material** explains what each link helps readers do. Follow the links and flag missing destinations, repeated pointers or required steps hidden in optional reading.
+Check that each **Related material** bullet starts with a distinct task. Follow every link and verify the destination helps readers do that task. Flag broken, misleading or repeated pointers and required steps hidden in optional reading. Flag a missing route only when you can name a concrete follow-up readers can’t already find in the guide.
 
 ## Review
 

@@ -151,8 +151,8 @@ Use ✅ RELEASE SETUP for verified files and list deferred setup separately. Use
 
 ## Related skills
 
-- To change release triggers, jobs or permissions, use `$tanaab-github-workflow-advisor`.
+- To configure release triggers, jobs, permissions or `sync-tags`, use `$tanaab-github-workflow-advisor`.
 - To configure `npm` packaging, trusted publishing and channels, use `$tanaab-npm-release-advisor`.
 - To prepare a plugin for ClawHub distribution, use `$tanaab-openclaw-plugin-advisor`.
-- To configure rolling tags for a published action, use `$tanaab-github-action-advisor`.
+- To choose the rolling tags an action or catalog exposes to callers, use `$tanaab-github-action-advisor`.
 - To review the repository beyond release readiness, use `$tanaab-project-review`.
