@@ -52,8 +52,10 @@ jobs:
         if: matrix.example == 'powershell-cli'
         run: |
           source="$RUNNER_TEMP/package/skills/shell-cli-advisor/references/powershell-cli-example.ps1.md"
-          sed -n '/^```powershell$/,/^```$/p' "$source" | sed '1d;$d' > "$RUNNER_TEMP/package/packing-list.ps1"
-          echo "$RUNNER_TEMP/package" >> "$GITHUB_PATH"
+          sed -n '/^```powershell$/,/^```$/p' "$source" | sed '1d;$d' > "$RUNNER_TEMP/packing-list.ps1"
+          # Leia resolves --shell pwsh to pwsh.exe even on Linux.
+          ln -s "$(command -v pwsh)" "$RUNNER_TEMP/pwsh.exe"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Run example
         uses: tanaabased/actions/run-leia@v1
         with:
