@@ -20,7 +20,10 @@
 {% endif %}
           commands: |
             {% fill the project's preparation commands, normally bun run format:write.
-            The action stamps package.json. Stamp versioned host manifests with
+            The action stamps package.json at its root. Before building, use
+            PREPARE_RELEASE_VERSION to stamp each selected workspace package.json
+            unless it inherits the prepared version during the build.
+            Stamp versioned host manifests with
             PREPARE_RELEASE_VERSION, e.g. version-injector openclaw.plugin.json
             --style json --version "$PREPARE_RELEASE_VERSION" on one line.
             Use the same preparation and artifact checks for each destination.

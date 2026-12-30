@@ -171,3 +171,5 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To change the behavior of a single function, use `$tanaab-typescript-function-advisor`.
 - To test collaboration across the module boundary, use `$tanaab-typescript-component-test-advisor`.
 - To run lint and type checks on pull requests, use `$tanaab-github-workflow-advisor`.
+- To prepare a GitHub Release for a separately published package, use `$tanaab-release-author`.
+- To configure `npm` publishing for a separately packaged module, use `$tanaab-npm-release-advisor`.

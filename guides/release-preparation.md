@@ -117,5 +117,5 @@ gh release edit v1.4.3 --repo "$repo" --draft=false --latest=false
 
 - To configure release triggers, jobs, permissions or `sync-tags`, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md#release-composition).
 - To configure `npm` packaging, trusted publishing and channels, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
-- To prepare a plugin for ClawHub distribution, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).
+- To configure ClawHub publication for an OpenClaw plugin, see [Configure ClawHub releases](https://github.com/tanaabased/canon/blob/main/guides/release-clawhub-package.md).
 - To choose the rolling tags an action or catalog exposes to callers, see [Build a GitHub Action](https://github.com/tanaabased/canon/blob/main/guides/code-github-action.md#distribution).

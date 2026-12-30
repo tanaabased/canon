@@ -167,4 +167,5 @@ npm install --prefix "${SITE:?set the consumer directory}" --ignore-scripts --no
 - To build a Vue component for the theme, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md).
 - To use the theme in a site or override it locally, see [Build a VitePress site](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress-site.md#themes).
 - To write pages that use the theme’s components and containers, see [Write VitePress documentation](https://github.com/tanaabased/canon/blob/main/guides/docs-vitepress.md#presentation).
-- To publish the theme package through a release workflow, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To configure `npm` publishing for the theme package, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).

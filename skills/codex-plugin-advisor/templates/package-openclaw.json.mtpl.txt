@@ -1,0 +1,1 @@
+../../../templates/package-openclaw.json.mtpl.txt

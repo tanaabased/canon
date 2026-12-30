@@ -132,6 +132,7 @@ For project setup, see [module setup](./guides/code-typescript-module.md#before-
 
 | Skill                                                                              | Owns                                                                 | Guide                                                             |
 | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [`tanaab-clawhub-release-advisor`](./skills/clawhub-release-advisor/README.md)     | ClawHub archives, release jobs and channel tags for native plugins.  | [Configure ClawHub releases](./guides/release-clawhub-package.md) |
 | [`tanaab-github-action-advisor`](./skills/github-action-advisor/README.md)         | GitHub Action metadata, implementation and caller tests.             | [Build a GitHub Action](./guides/code-github-action.md)           |
 | [`tanaab-github-workflow-advisor`](./skills/github-workflow-advisor/README.md)     | GitHub Actions triggers, permissions, jobs and reusable workflows.   | [Write a GitHub Actions workflow](./guides/ci-github-workflow.md) |
 | [`tanaab-npm-release-advisor`](./skills/npm-release-advisor/README.md)             | npm package identity, tarball validation, channels, and publication. | [Configure npm releases](./guides/release-npm-package.md)         |

@@ -8,7 +8,7 @@ metadata:
   standard: release
   owner: release
   tags: [release, packaging, publishing]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'

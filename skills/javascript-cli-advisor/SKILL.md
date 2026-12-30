@@ -171,5 +171,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To test an option or argument parser in isolation, use `$tanaab-typescript-unit-test-advisor`.
 - To separate command registration from shared logic, use `$tanaab-typescript-module-advisor`.
 - To write a shell wrapper that forwards arguments and exit status, use `$tanaab-shell-cli-advisor`.
+- To check readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
 - To check the packaged executable and configure `npm` publishing, use `$tanaab-npm-release-advisor`.
 - To run CLI checks or synchronize the repository on release, use `$tanaab-github-workflow-advisor`.

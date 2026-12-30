@@ -25,8 +25,11 @@ alone doesn't set the consumer minimum. Omit development-only tools. %},
 {% if the package exposes executable commands %}
   "bin": {% fill the command-to-entrypoint JSON object or the supported single executable path as a JSON string %},
 {% endif %}
-{% if the package declares an OpenClaw integration %}
-  "openclaw": {% fill the JSON object from the plugin's actual entrypoints and manifest. Preserve host-specific fields. %},
+{% if the package declares a native OpenClaw code plugin %}
+{% include package-openclaw.json.mtpl.txt %}
+{% endif %}
+{% if the package has OpenClaw metadata without a native code plugin %}
+  "openclaw": {% fill the existing or requested JSON object without adding plugin entrypoints %},
 {% endif %}
 {% if distribution uses an explicit file list %}
   "files": {% fill the JSON array of shipped paths including required built outputs, manifests and resources. Check the packed contents. %},

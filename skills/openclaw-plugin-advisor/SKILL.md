@@ -1,6 +1,6 @@
 ---
 name: tanaab-openclaw-plugin-advisor
-description: Build, review or normalize native OpenClaw code plugins. Check manifests, SDK registration, plugin commands, installed entrypoints and ClawHub packages.
+description: Build, review or normalize native OpenClaw code plugins. Check manifests, SDK registration, plugin commands, installed entrypoints and packaged resources.
 license: MIT
 metadata:
   type: advisor
@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, plugins, openclaw]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -63,10 +63,6 @@ Check the selected guide’s prerequisites and the **Inventory** rows that apply
 
 Use the requested directory or the selected plugin root. Reuse inherited settings. Keep repository-wide setup outside nested plugins unchanged. Report missing prerequisites and continue independent checks.
 
-### Check distribution
-
-For distribution work, read the npm procedure linked from the primary guide’s **Distribution** section. Follow local publishing decisions. Compare plugin preparation and archive checks across the release and rehearsal jobs. Only offer to adopt the primary plugin guide.
-
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
@@ -75,7 +71,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Find `openclaw.plugin.json` at the requested root and in nested packages. Check `package.json#openclaw`, SDK imports, registration and documented installation to spot missing manifests or entries. Exclude skills-only bundles and projects that only consume OpenClaw.
 
-Trace declared source and runtime paths to registration, commands, services, configuration, tests and shipped resources. Inspect marked and unmarked setup files. For published plugins, trace both npm and ClawHub delivery through release workflows and reusable calls. Compare the documented installation paths with each package’s file list and built entries.
+Trace declared source and runtime paths to registration, commands, services, configuration, tests and shipped resources. Check which directory developers link and which entry the host loads. Trace Leia setup through installation of the candidate. Inspect marked and unmarked setup files. For published plugins, identify npm and ClawHub targets and documented exceptions. Leave registry workflow changes to the release advisors. Compare the documented installation paths with each package’s file list and built entries.
 
 Skip vendored code, unrelated fixtures and generated copies as targets. Use artifacts, installation records and workflows as evidence. Limit repairs to the selected plugin’s manifest, host integration, package entries, resources, checks and instructions. Preserve other hosts in a shared package. Report missing evidence separately. Never change live installations, trust, credentials or registry state.
 
@@ -169,7 +165,10 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 ## Related skills
 
 - To write or validate a skill the plugin ships, use `$tanaab-skill-advisor`.
+- To check readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
 - To configure trusted publishing and `npm` release channels, use `$tanaab-npm-release-advisor`.
+- To configure ClawHub publication and rehearsal, use `$tanaab-clawhub-release-advisor`.
+- To exercise the installed plugin in a scenario, use `$tanaab-leia-advisor`.
 - To run plugin checks on pull requests, use `$tanaab-github-workflow-advisor`.
 - To explain how to install and configure the plugin, use `$tanaab-readme-advisor`.
 - To separate plugin registration from shared modules, use `$tanaab-typescript-module-advisor`.

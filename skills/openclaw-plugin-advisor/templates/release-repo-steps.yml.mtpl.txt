@@ -1,1 +1,0 @@
-../../../templates/release-repo-steps.yml.mtpl.txt

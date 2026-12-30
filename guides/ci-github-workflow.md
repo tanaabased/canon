@@ -61,10 +61,12 @@ Choose files for the results the project needs. Name other automation after its 
 ### Workflow starters
 
 - For lint, unit tests or a full component suite, render [one PR check](../templates/pr-check.yml.mtpl.txt) per gate. Choose a single runner or an OS matrix.
-- For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt). Include OpenClaw setup when the scenarios need that host.
+- For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt).
 - For selective [example tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) or [component tests](../templates/pr-selective-component-tests.yml.mtpl.txt), confirm the project has an independent way to run the full suite on the same revision. Otherwise keep the full check.
 
-For either Leia workflow, use [setup-codex](../templates/workflow-codex-setup.yml.mtpl.txt) before Leia when the scenario runs the standalone CLI or app-server. Let the action set `PATH`, `CODEX_HOME` and `CODEX_TOOLS_CODEX_HOME`. Prepare any tarball it consumes first. Skip setup for static checks, OpenClaw’s bundled Codex provider and tests of Codex Tools’ own CLI provisioning.
+For either Leia workflow, use [setup-openclaw](../templates/workflow-openclaw-setup.yml.mtpl.txt) when the scenario needs OpenClaw. Install mode puts the CLI and helpers on `PATH`. Use `export-env` for paths later steps need. Inputs such as `profile` and `agent-system` also trigger onboarding. Choose those only for a prerequisite. Keep [run mode](https://github.com/tanaabased/actions/tree/main/setup-openclaw#run-mode) separate from setup inputs.
+
+Use [setup-codex](../templates/workflow-codex-setup.yml.mtpl.txt) before Leia when the scenario runs the standalone CLI or app-server. Let the action set `PATH`, `CODEX_HOME` and `CODEX_TOOLS_CODEX_HOME`. Prepare any tarball it consumes first. Skip setup for static checks, OpenClaw’s bundled Codex provider and tests of Codex Tools’ own CLI provisioning.
 
 Render each starter into the corresponding [workflow file](#workflow-files). Preserve required check names, trigger filters and project-specific setup. Verify the action refs and inputs before use.
 
@@ -207,7 +209,8 @@ Checking out a release tag in a publication job can pick up a later commit if re
 - To group expensive tests and check which groups PR labels select, see [Adopt selective testing](https://github.com/tanaabased/canon/blob/main/guides/ci-selective-testing.md).
 - To exercise the installed product with an executable Markdown example, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
 - To change an action’s inputs, implementation or caller tests, see [Build a GitHub Action](https://github.com/tanaabased/canon/blob/main/guides/code-github-action.md).
+- To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
 - To configure trusted publishing and verify the `npm` tarball, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
-- To check release readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To configure ClawHub publication and rehearsal, see [Configure ClawHub releases](https://github.com/tanaabased/canon/blob/main/guides/release-clawhub-package.md).
 - To check event syntax, job dependencies or reusable inputs, see [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 - To handle untrusted inputs in privileged workflows, see [GitHub’s secure use reference](https://docs.github.com/en/actions/reference/security/secure-use).

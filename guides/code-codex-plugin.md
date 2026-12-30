@@ -82,7 +82,7 @@ Use the requested directory or the plugin root. Select only the applicable start
 
 ### Distribution
 
-We release Codex plugins, including Canon, as ordinary `npm` packages. Follow [Configure `npm` releases](./release-npm-package.md) for the [release job](./release-npm-package.md#release-job) and [PR rehearsal](./release-npm-package.md#pull-request-rehearsal). Pack from the directory containing the prepared `package.json`. In each job, validate the extracted plugin and pass that same tarball to `publish-npm`. For a plugin that also supports OpenClaw, share the `npm` job across both hosts.
+We release Codex plugins, including Canon, as ordinary `npm` packages. Pack the directory containing the prepared `package.json`. In rehearsal and release, validate the extracted plugin and pass that same tarball to `publish-npm`. A plugin that also supports OpenClaw shares one `npm` job and adds an independent ClawHub job.
 
 Before replacing archive delivery with `npm`, prove fresh installation and upgrade parity, then switch the marketplace and install instructions. Retain historical assets and any delivery path with an identified consumer, such as an offline installer.
 
@@ -128,7 +128,9 @@ test -f "$candidate/skills/setup/SKILL.md" && test -f "$candidate/skills/setup/g
 ## Related material
 
 - To write or validate a skill the plugin ships, see [Choose a skill type](https://github.com/tanaabased/canon/blob/main/guides/skill-authoring.md).
-- To publish a native OpenClaw integration to ClawHub, see [OpenClaw distribution](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md#distribution).
+- To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To configure trusted publishing and `npm` release channels, see [Configure `npm` releases](https://github.com/tanaabased/canon/blob/main/guides/release-npm-package.md).
+- To configure ClawHub for a plugin that also supports OpenClaw, see [Configure ClawHub releases](https://github.com/tanaabased/canon/blob/main/guides/release-clawhub-package.md).
 - To test an installed plugin, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
 - To run plugin checks on pull requests, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
 - To explain how to install and use the plugin, see [Write a README](https://github.com/tanaabased/canon/blob/main/guides/docs-readme.md).

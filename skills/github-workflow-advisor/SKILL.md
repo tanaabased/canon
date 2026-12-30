@@ -163,5 +163,6 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 - To group expensive tests and check which groups PR labels select, use `$tanaab-selective-testing-advisor`.
 - To exercise the installed product with an executable Markdown example, use `$tanaab-leia-advisor`.
 - To change an action’s inputs, implementation or caller tests, use `$tanaab-github-action-advisor`.
+- To check readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
 - To configure trusted publishing and verify the `npm` tarball, use `$tanaab-npm-release-advisor`.
-- To check release readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
+- To configure ClawHub publication and rehearsal, use `$tanaab-clawhub-release-advisor`.

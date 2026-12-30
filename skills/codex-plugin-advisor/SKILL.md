@@ -63,10 +63,6 @@ Check the selected guide’s prerequisites and the **Inventory** rows that apply
 
 Use the requested directory or the selected plugin root. Reuse inherited settings. Keep repository-wide setup outside nested plugins unchanged. Report missing prerequisites and continue independent checks.
 
-### Check distribution
-
-For distribution work, read the npm procedure linked from the primary guide’s **Distribution** section. Follow local publishing decisions. Compare plugin preparation and archive checks across the release and rehearsal jobs. Only offer to adopt the primary plugin guide.
-
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
@@ -75,7 +71,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Find `plugin.json` and `.codex-plugin/plugin.json` at the requested root and in nested packages. Confirm Codex intent from the schema, marketplace entries, documented installs or packaging scripts. Follow those signals to find a missing manifest too. A generic `plugin.json` or standalone skill alone is insufficient.
 
-Trace declared skill folders, MCP files, hooks, assets and runtime imports. Inspect package file lists, `cloud.config.js`, build and cache settings, discovery tests and upgrade instructions. Compare the build output with the marketplace source and the paths used to install, sync and check the plugin. Trace native Leia tests from `setup-codex` through the candidate they exercise. Check both marked and unmarked setup files. For published plugins, trace the marketplace source to the npm package and its release job. For archive migration, identify current consumers and compare installation paths.
+Trace declared skill folders, MCP files, hooks, assets and runtime imports. Inspect package file lists, `cloud.config.js`, build and cache settings, discovery tests and upgrade instructions. Compare the build output with the marketplace source and the paths used to install, sync and check the plugin. Trace native Leia tests from `setup-codex` through the candidate they exercise. Check both marked and unmarked setup files. For published plugins, trace the marketplace source to the `npm` package and check that both rehearsal and release validate the extracted plugin. Leave registry workflow changes to the release advisors. For archive migration, identify current consumers and compare installation paths.
 
 Skip vendored code, unrelated fixtures and generated copies as targets. Use artifacts, installation records and workflows as evidence. Limit repairs to the selected plugin’s manifest, host integration, package entries, resources, checks and instructions. Preserve other hosts in a shared package. Report missing evidence separately. Never change live installations, trust, credentials or registry state.
 
@@ -169,8 +165,9 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 ## Related skills
 
 - To write or validate a skill the plugin ships, use `$tanaab-skill-advisor`.
+- To check readiness and prepare a GitHub Release draft, use `$tanaab-release-author`.
 - To configure trusted publishing and `npm` release channels, use `$tanaab-npm-release-advisor`.
-- To publish a native OpenClaw integration to ClawHub, use `$tanaab-openclaw-plugin-advisor`.
+- To configure ClawHub for a plugin that also supports OpenClaw, use `$tanaab-clawhub-release-advisor`.
 - To exercise the installed plugin in a scenario, use `$tanaab-leia-advisor`.
 - To run plugin checks on pull requests, use `$tanaab-github-workflow-advisor`.
 - To explain how to install and use the plugin, use `$tanaab-readme-advisor`.
