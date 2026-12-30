@@ -2,7 +2,7 @@
 standard: skill
 owner: skill
 tags: [skill, portability]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -19,13 +19,30 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 An installed skill needs to work without a Canon checkout. Package the resources its readers need and generate a separate copy of each guide that contributors will use outside the skill.
 
+## Before you start
+
+Work from the root of a Canon checkout with the Bun version in `.bun-version`. If dependencies are missing, install them first.
+
+```sh
+# should install the locked dependencies
+bun install --frozen-lockfile --ignore-scripts
+```
+
 ## Steps
 
 1. Use the [inventory](#inventory) to select the build configuration. Follow the template’s instructions for the skill’s entrypoints, resources and portable guides. Canon's `cloud.config.js` selects tracked `skills/*/SKILL.md` files.
 2. Link the icons, guides and shared resources the skill uses. Create relative symlinks and track both ends in `git`. Follow each guide's relative file and image links, including those in supporting guides. Mirror those paths inside the skill. For each model template, also mirror its declared partials at the same paths relative to the template, including conditional variants.
-3. List runnable scripts in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker when the skill has commands.
-4. Leave `{{ canon_version }}` in the source skill. Import Canon's shared `render` configuration and include it in the default export. Codex Tools bundles commands from their source paths, replaces symlinks at their skill-local paths and then stamps `metadata.version` in `SKILL.md` with the prepared package version.
+3. If the skill runs commands, include every file in its `scripts/` directory in `entrypoints` and keep the template's `<!-- packaged-execution -->` marker.
+4. Leave `{{ canon_version }}` in the source skill. Import Canon’s shared `render` configuration and include it in the default export to stamp `metadata.version` at build time.
 5. Declare [link externalization](#link-externalization) in the named `canon` export. Omit it when no links need rewriting.
+6. Track new files in `git`, including `build.config.js`. Build from the repository root.
+
+```sh
+# should build and verify the plugin in dist/
+bun run build:plugin
+```
+
+If the build fails, fix the reported problem and rerun it. The previous build stays in `dist/` until the new one succeeds.
 
 ## Inventory
 
@@ -39,7 +56,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 - Use `copy: []` for skill-local files and symlinks.
 - Add directories as needed. Put instructions in `guides/`, worked examples in `examples/`, lookup material in `references/` and files to copy in `templates/`. Preserve model template filenames. Link required files individually. A directory link must resolve inside the skill. Refer to other skills by public catalog name.
-- When [a script is necessary](../standards/skills.md#design), keep private commands in the skill's `scripts/`. Put shared guide commands in Canon's root `scripts/` and symlink each entrypoint at the same path inside the skill. Write imports relative to the source and track imported project files. Keep helpers with their capability and specs beside their source. Exclude specs from the shipped skill.
+- Reserve the skill’s `scripts/` for [runnable commands](../standards/skills.md#design). Put shared guide commands in Canon’s root `scripts/` and symlink each entrypoint at the same path inside the skill. Keep imported helpers with their capability and specs beside their source, outside the skill’s `scripts/`. Resolve imports from the source, track imported project files and exclude specs from the package.
 
 ### Link externalization
 
@@ -48,7 +65,7 @@ For optional follow-ups in **Related material**, link to the guide on GitHub ins
 Use `canon.externalize` to pin relative Markdown links to the Canon release tag or commit. Paths start at the skill root and match tracked inputs. Leave undeclared files local.
 
 - A string rewrites a file or glob in place in the build checkout. Use `'standards/*.md'` for bundled standards. Their links to guides, ideas, skills and templates point back to Canon. Links to other standards and Markdown references stay local when bundled and point back to Canon otherwise. Mirror definitions locally.
-- A mapping keeps the input and writes a separate copy. For example, `{ 'references/**/*.md': 'exports/{path}' }` maps `references/api/auth.md` to `exports/api/auth.md`. Use `{basename}` for just `auth.md`.
+- A mapping keeps the original and rewrites links in a separate copy. See [Changelog Advisor](#examples).
 - Each pattern must match at least one Markdown file. Select each input once and give each copy a new, unique destination inside the skill.
 
 ### Portable guides
@@ -59,45 +76,47 @@ For skills that adopt or refresh guides, include the [guide linking procedure](.
 
 Leave `portable/` out of source control. Canon generates `portable/<subject>.md` after bundling. The bundled guide keeps its relative links and original front matter. When a portable guide links to a `.mtpl.txt` file, check that **Steps** links to the rendering instructions at the same revision.
 
+### Management metadata
+
+The build stamps each portable guide with `managed-by: tanaab/canon`, the original Canon path in `source` and the package `version`. Leave these fields out of source guides. Keep `source` unchanged when renaming a repository copy.
+
+For other [managed files](../standards/skills.md#repository-materials), extend `render` to supply the same fields. Task Author does this for its YAML issue forms. Use existing Markdown front matter where available. Otherwise put an HTML comment in Markdown or `#` comments in YAML after any template marker.
+
 ## Examples
 
-An operation that distributes two guides and keeps a third for internal use lists only the two to distribute. Keep Codex Tools options in the default export.
+Changelog Advisor bundles `guides/docs-changelog.md` as `guides/changelog.md` and offers a portable copy for adoption as `docs/contributing/changelog.md` by default.
 
 ```js
 import render from '../../lib/skill-render.js';
 
-export default { copy: [], render };
 export const canon = {
-  externalize: [
-    'standards/*.md',
-    { 'guides/intake.md': 'portable/intake.md' },
-    { 'guides/triage.md': 'portable/triage.md' },
-  ],
+  externalize: ['standards/*.md', { 'guides/changelog.md': 'portable/changelog.md' }],
 };
+
+export default { copy: [], render };
 ```
 
-### Management metadata
+Skill Advisor keeps its guides inside the skill and bundles two commands.
 
-For [managed copies](../standards/skills.md#repository-materials) only, set `managed-by` to `tanaab/canon`, `source` to the original path relative to the Canon root and `version` to the distributed package version. Keep `source` unchanged when renaming the local copy.
+```js
+import render from '../../lib/skill-render.js';
 
-Add these fields to existing Markdown front matter. Otherwise use an HTML comment for Markdown or `#` comments for YAML. Place comments after any template marker and preserve the marker.
+export const canon = { externalize: ['standards/*.md'] };
 
-For example, a guide installed as `docs/contributing/changelog.md` from Canon `0.20.0` carries these fields.
-
-```yaml
-managed-by: tanaab/canon
-source: guides/docs-changelog.md
-version: '0.20.0'
+export default {
+  entrypoints: ['scripts/validate-guide.js', 'scripts/validate-skill.js'],
+  copy: [],
+  render,
+};
 ```
 
 ## Verification
 
-- Confirm the build configuration resolves its renderer and entrypoints from the target skill. Leave plugin-wide discovery settings unchanged.
-- Keep symlinks in source only. Compare installed files with their sources, allowing for declared build changes. Use each supported host’s native skill reader to follow required local links and template includes without a checkout. A successful shell read alone cannot establish reader support.
-- Run shared commands against the same target from the guide directory in Canon and in the installed skill.
-- Compare the generated files with the expanded destinations. For guides in `portable/`, check each copy's [management metadata](#management-metadata) against the original Canon source path and prepared package version. Confirm the template comment still matches the bundled guide.
-- Check that file, directory and image links use the exact release tag, including beta tags, or the full commit SHA for development builds. A development link can only show committed changes. Same-page anchors, external URLs and code examples should be unchanged.
-- For guide adoption, check `docs/contributing/`, a root VitePress site and a custom `srcDir`. Try missing files, existing sections and a component whose nearest `AGENTS.md` and `CONTRIBUTING.md` live at different levels. Check each relative path and file pattern from its own document. Follow both entries to the installed guide. Repeat with a second guide and check that refreshing one leaves the other intact. Repeating the same request should produce no diff.
+- Inspect `dist/skills/<skill-directory>/` after a successful build. Check the version in `SKILL.md` against `dist/package.json`. Expect regular files at the mirrored paths and no symlinks.
+- Run shared commands against the same target from the guide directory in Canon and in the packaged skill. Compare the results.
+- Check each declared portable copy’s [management metadata](#management-metadata) and template marker. Rewritten links should use the exact release tag or full development commit SHA. Same-page anchors, external URLs and code examples should stay unchanged.
+- Use each supported host’s native skill reader to follow required local links and template includes without a checkout. A shell read alone can’t establish reader support.
+- For skills that install guides, check adoption and refresh separately using the [advisor](./skill-advisor-authoring.md#verification) or [operation](./skill-operation-authoring.md#verification) checks.
 
 ## Related material
 
