@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, javascript, typescript, bun, ci]
-status: needs-review
+status: complete
 ---
 
 <!--
@@ -74,6 +74,7 @@ Use the action’s package unless another target directory was specified. Skip s
 
 ### Layout and runtime
 
+- When callers repeat the same setup or decision, put it in the action that provides the result. For example, a Homebrew setup action can put `brew` on `PATH` and refresh it once. Each project chooses what to install.
 - Prefer a composite action. Keep short shell commands inline and give each `run` step a shell. For substantial logic, prefer Bun with an ESM entrypoint in `scripts/`, helpers with the action and specs beside their source. Use the host runtime when needed, especially for runtime installers. Read project versions from `.bun-version` and `.node-version`. Keep any matching `.tool-versions` entries aligned.
 - In a catalog, reserve visible top-level directories for actions. Keep helpers with the action that uses them. In catalogs that package `.lib/`, group shared code by capability there, as in `.lib/agent-system/`. Put repository checks in `.github/scripts/`. Compose sibling actions through their public interface using `$/<name>` on supported runners so they follow the same revision. For example, use `$/setup-bun` in the Tanaab catalog and [setup-bun](https://github.com/tanaabased/actions/blob/main/setup-bun/README.md) at `v1` from a standalone action. Avoid circular setup dependencies.
 - Resolve bundled files from `"$GITHUB_ACTION_PATH"` and caller files from explicit inputs or the workspace. Actions must work in another checkout without access to the author's dependencies. Run self-contained scripts directly. When dependencies require bundling, ship the entrypoint named by the wrapper and any linked maps at the published ref. Keep package exports aligned when also shipping a package. For committed bundles, run the build during preparation and check for drift. Type-check TypeScript separately.
@@ -87,21 +88,24 @@ Use the action’s package unless another target directory was specified. Skip s
 ### Diagnostics and dry runs
 
 - Give new public actions a `debug` input. Accept only `auto` (default), `true` or `false`. In automatic mode follow [RUNNER_DEBUG](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) equal to `1`. Explicit values override that signal. Reuse the catalog's resolver where available. Forward the resolved value to helpers and composed actions that support it.
+- When later steps need debug settings, use the resolved mode to supply documented defaults through `GITHUB_ENV`. Preserve explicit caller values and skip those defaults when debugging is off. Keep settings used only during setup local.
 - Use `core.debug` or `::debug::` for runner diagnostics. For explicit verbose output with runner logging off, emit safe informational messages. Keep failures actionable in every mode. Preserve exit status, cleanup, retries and outputs. Never log secrets, full environments or shell traces. Leave caller commands unchanged.
 - For actions that change external systems, expose `dry-run` with a default of `'false'`. Validate the same inputs and local artifacts, use native previews where available and return locally knowable outputs without publication credentials or external writes. Caller commands can still have side effects. Use safe fixtures. Omit this switch for purely local work. Preserve existing controls such as `sync: false` where callers depend on them.
 
 ### Testing
 
+Test the action’s promises in its own caller tests. In consuming workflows, trust a successful step and check only what the project adds. For example, test runtime selection in `setup-bun` and let consumers run `bun install` directly.
+
 - Unit-test input parsing with the project's test runner. Cover defaults, overrides, missing values and malformed inputs. Use the exact environment keys and restore any you change. For inline shell, exercise the relevant step with controlled inputs. There's no need to extract a helper just for the test.
-- Exercise the checked-out action in a GitHub Actions job on supported runners. Use `uses: ./` at the root or `uses: ./<path>` for a subdirectory. Use it for the project's own work when possible. For actions with inputs, try a default where available and an override that changes an observable result. Check public outputs, failures or file changes independently. A helper test alone can miss a broken input mapping.
+- Exercise the checked-out action on supported runners with `uses: ./` at the root or `uses: ./<path>` for a subdirectory. Use it for the project’s own work when possible. Try a default and an override where available. Check the result from a later step, including any promised environment changes. A helper test alone can miss a broken input mapping.
 - Keep runner assertions short. Name each effect and fail with a nonzero exit status when it is missing. Use `if: always()` only when an independent check still makes sense after failure. An error annotation alone does not fail a step.
 - Where supported, check that debug follows the runner, honors explicit overrides and rejects invalid values without disclosing them. Compare failure and cleanup behavior with diagnostics on and off. Use a fake secret and check that it never appears in logs.
 - Check dry runs without publication credentials. Verify that the expected local result exists and the external destination stays unchanged. With a fake destination, check that a malformed `dry-run` value fails before any write. Confirm real writes during an authorized release. Leave job design, triggers, permissions and gates to the workflow author and publication to the release owner.
 
 ### Distribution
 
-- Distribute the action through `git` tags. Publish to npm only if the project also ships a separate package.
-- For public actions, scope rolling tags to the release’s major. A compatible `stable` release such as `v1.2.3` advances `v1` and `v1-edge` to the same prepared commit. A prerelease advances only `v1-edge`. Other releases leave both tags unchanged unless the release owner explicitly selects a major-specific tag for a compatible maintenance fix. A catalog shares these tags across its actions.
+- Distribute the action through `git` tags. Publish to `npm` only if the project also ships a separate package.
+- Use the [GitHub release status](../standards/releases.md#github-releases) to decide which [channels](../standards/releases.md#channels) move. Scope rolling tags to the action’s major version, e.g. `v1` for `stable` and `v1-edge` for `edge`. A catalog shares these tags across its actions. For a compatible maintenance fix, move only the major-specific tag the maintainer explicitly selects.
 - With [immutable releases](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases), keep the movable alias separate from the release tag.
 - For [Marketplace publication](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace), use a public repository with one root metadata file, an available action name and a caller-ready README. Check the publisher agreement and select the listing and category when publishing the release. Nested actions don't get individual listings.
 
@@ -258,7 +262,7 @@ bun run build
 git status --short -- measure-title/dist/
 ```
 
-- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. For public actions, verify the intended `stable` and `edge` tags and check that other majors stayed put. Report any mismatch to the release owner.
+- Verify the hosted run used the candidate checkout and passed each expected assertion. Report missing runner evidence separately. When checking a published release, verify the intended major’s tags and report unexpected movement to the release owner.
 
 ## Related material
 

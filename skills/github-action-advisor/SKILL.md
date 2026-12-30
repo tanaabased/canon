@@ -8,7 +8,7 @@ metadata:
   standard: code
   owner: code
   tags: [code, javascript, typescript, bun, ci]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🦉'
@@ -71,7 +71,9 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 Find `action.yml` or `action.yaml` at the repository root, in catalog directories and under `.github/actions/` within scope. Check opening `model-template: action.yaml.mtpl.txt` comments, local `uses: ./...` calls, sibling `uses: $/...` calls and catalog links for missing or renamed metadata. Include unmarked actions. Skip fixtures, vendored actions and build copies of metadata.
 
-Trace inputs and outputs through the wrapper, scripts, helpers, tests and shipped artifacts. Review shared helpers once. Correct generated files through their source and build.
+Trace inputs, outputs and exported environment values through the wrapper, helpers, tests and shipped artifacts. Review shared helpers once. Correct generated files through their source and build.
+
+Compare callers for repeated setup, conditional defaults and checks that duplicate the action’s own tests. Recommend the smallest change that lets callers rely on the action. Keep project choices and checks for distinct outcomes in the workflow.
 
 Use callers, examples, READMEs and releases as evidence. Report missing public READMEs and contract mismatches. Route README work to README Advisor. Limit workflow edits to requested action calls and assertions. Leave job design, triggers, gates and publishing automation to their owners.
 
