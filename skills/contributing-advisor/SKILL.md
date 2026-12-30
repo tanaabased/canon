@@ -52,7 +52,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Inspect the requested repository or component and its applicable contributor document. Check the root, `.github/`, `docs/` and README links for an existing equivalent. Report a missing target separately from an unreadable one. Skip dependencies, fixtures and generated copies.
+Inspect the requested repository or component and its applicable contributor document. Check the root, `.github/`, `docs/` and README links for an existing equivalent. Look for an opening `model-template: CONTRIBUTING.md.mtpl.txt` comment to find renamed or unlinked documents and confirm their purpose from the content. Report a missing target separately from an unreadable one. Skip dependencies, fixtures and generated copies.
 
 Compare the instructions with development docs, manifests, version files, scripts, test configuration, workflows and examples. Check the Guides section against local and adopted files in the document’s scope. Report missing, duplicate, stale or overly broad entries. Flag conflicts for review before dropping local material. Suggest adoption separately only when a specific guide would replace substantial repeated instructions.
 
