@@ -5,6 +5,7 @@ import prettierConfig from 'eslint-config-prettier';
 import vuePlugin from 'eslint-plugin-vue';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import vueParser from 'vue-eslint-parser';
 
 const restrictedBuiltinImports = builtinModules
@@ -25,9 +26,7 @@ export default defineConfig([
     '**/node_modules/**',
     '**/dist/**',
     '**/coverage/**',
-    '**/temp/**',
     '**/.temp/**',
-    '**/cache/**',
     '**/_site/**',
     '**/.vitepress/cache/**',
     '**/.vitepress/dist/**',
@@ -71,6 +70,14 @@ export default defineConfig([
           message: 'Use ESM named exports instead of exports.* assignments in module files.',
         },
       ],
+    },
+  },
+  {
+    files: ['examples/**/*.ts'],
+    extends: [tseslint.configs.recommended],
+    rules: {
+      '@typescript-eslint/consistent-type-imports': 'error',
+      'no-restricted-imports': ['error', { paths: restrictedBuiltinImports }],
     },
   },
   {

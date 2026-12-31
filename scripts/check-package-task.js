@@ -18,6 +18,14 @@ if (!directory || directory.startsWith('-') || extra.length) {
 
 const root = await realpath(directory);
 for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+  const file = path
+    .relative(root, path.join(entry.parentPath, entry.name))
+    .split(path.sep)
+    .join('/');
+  assert.ok(
+    file !== 'NOTES.md' && !file.endsWith('.spec.js') && !/^(skills\/[^/]+\/)?test\//.test(file),
+    'Unexpected development file: ' + file,
+  );
   if (!entry.isFile() && !entry.isDirectory()) {
     throw new Error(
       `Codex cannot fingerprint the plugin hook with this entry: ${path.join(entry.parentPath, entry.name)}`,
@@ -72,7 +80,7 @@ for (const file of ['hooks/hooks.json', 'hooks/model-template.js', ...resources]
     file,
   );
 }
-// The packaged commands must start from the guide directory without GitHub access.
+// packaged commands must start from the guide directory without GITHUB access.
 for (const [command, usage] of [
   ['repository-policy.js', 'inspect OWNER/REPO'],
   ['project-issues.js', 'inspect ORG|OWNER/REPO'],

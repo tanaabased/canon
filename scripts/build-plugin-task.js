@@ -1,11 +1,9 @@
 import { execFile, execFileSync } from 'node:child_process';
 import {
   copyFile,
-  cp,
   lstat,
   mkdir,
   mkdtemp,
-  readdir,
   readlink,
   realpath,
   rename,
@@ -137,15 +135,18 @@ async function snapshotFiles(root, snapshot, tracked) {
 }
 
 async function stagePlugin(snapshot, staged) {
-  const entries = await readdir(snapshot);
-  await mkdir(staged);
-  for (const entry of entries) {
-    if (entry === '.git' || entry === 'node_modules') continue;
-    await cp(path.join(snapshot, entry), path.join(staged, entry), {
-      recursive: true,
-      verbatimSymlinks: true,
-    });
-  }
+  const output = await run(
+    'list package files',
+    'npm',
+    ['pack', '--dry-run', '--ignore-scripts', '--json'],
+    snapshot,
+  );
+  const [pack] = JSON.parse(output);
+  await snapshotFiles(
+    snapshot,
+    staged,
+    pack.files.map(({ path }) => path),
+  );
 }
 
 async function publishOutput(staged, output, backup) {
