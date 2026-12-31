@@ -1,4 +1,16 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parseArgs, styleText } from 'node:util';
+
+function sourceVersion() {
+  const root = resolve(import.meta.dirname, '../..');
+  if (!existsSync(resolve(root, '.git'))) return '0.0.0-unreleased';
+  return execFileSync('git', ['describe', '--tags', '--match', 'v[0-9]*', '--always'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+}
 
 function slug(title: string) {
   return title
@@ -52,7 +64,7 @@ OPTIONS:
   -h / --help      show quick / full help
   -V, --version    show the version`;
   }
-  if (values.version) return 'v' + (version || '0.0.0-unreleased').replace(/^v/, '');
+  if (values.version) return 'v' + (version || sourceVersion()).replace(/^v/, '');
   const [title] = positionals;
   const result = title && slug(title);
   if (positionals.length !== 1 || !result)

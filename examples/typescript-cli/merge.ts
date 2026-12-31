@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs, styleText } from 'node:util';
 
-const SCRIPT_VERSION = '';
-
 function readSettings(file: string): Record<string, unknown> {
   const data = JSON.parse(readFileSync(file, 'utf8'));
   if (!data || typeof data !== 'object' || Array.isArray(data))
@@ -21,8 +19,7 @@ function help(full: boolean) {
 OPTIONS:
   -i, --input <file>  add a file (repeatable)
 
-  -h / --help         show quick / full help
-  -V, --version       show the version`;
+  -h / --help         show quick / full help`;
 
   return `USAGE:
 
@@ -32,7 +29,6 @@ OPTIONS:
   ${usage}
     [-h]
     [--help]
-    [--version]
 
 DESCRIPTION:
 
@@ -49,10 +45,6 @@ OPTIONS:
 
   show quick usage or this reference.
 
-  ${styleText('bold', '-V, --version')}
-
-  print the version and exit.
-
 EXAMPLES:
 
   ${styleText('dim', '# should apply local settings last')}
@@ -67,11 +59,9 @@ export function main(args: string[]) {
       input: { type: 'string', short: 'i', multiple: true },
       h: { type: 'boolean' },
       help: { type: 'boolean' },
-      version: { type: 'boolean', short: 'V' },
     },
   });
   if (values.h || values.help) return help(Boolean(values.help));
-  if (values.version) return 'v' + (SCRIPT_VERSION || '0.0.0-unreleased');
   if (values.input && positionals.length) throw new Error('choose paths or --input');
   const defaults =
     process.env.MERGE_INPUT?.split(',')

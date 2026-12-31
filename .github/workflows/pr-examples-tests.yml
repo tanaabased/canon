@@ -80,7 +80,7 @@ jobs:
         run: |
           source="$RUNNER_TEMP/package/skills/shell-cli-advisor/references/powershell-cli-example.ps1.md"
           sed -n '/^```powershell$/,/^```$/p' "$source" | sed '1d;$d' > "$RUNNER_TEMP/packing-list.ps1"
-          # Leia resolves --shell pwsh to pwsh.exe even on Linux.
+          # provide the pwsh.exe path LEIA expects on LINUX
           ln -s "$(command -v pwsh)" "$RUNNER_TEMP/pwsh.exe"
       - name: Run example
         uses: tanaabased/actions/run-leia@v1

@@ -15,6 +15,10 @@ Run in [Example Tests](https://github.com/tanaabased/canon/actions/workflows/pr-
 ```bash
 # should turn a page title into a slug during development
 ./bin/slug.ts 'First Flight' | grep -Fx first-flight
+
+# should report the source revision from outside the checkout
+revision=$(git describe --tags --match 'v[0-9]*' --always)
+(cd "$TMPDIR" && "$OLDPWD/bin/slug.ts" --version) | grep -Fx "v${revision#v}"
 ```
 
 The [build](./build.ts) stamps the [package version](./package.json) and replaces the Bun shebang in the output. Install the archive into a fresh prefix so npm creates the launcher a user gets.

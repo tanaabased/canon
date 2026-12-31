@@ -31,3 +31,10 @@ test "$(./bin/sites.ts --file preview.json list --prefix doc)" = docs-preview
 # should resolve the preview address instead of the production address
 ./bin/sites.ts --file preview.json url docs-preview | grep -Fx 'https://preview.example.org/docs'
 ```
+
+Use `--` before a site name that looks like an option.
+
+```bash
+# should look up the site named --help
+./bin/sites.ts --file preview.json url -- --help | grep -Fx 'https://preview.example.org/help'
+```

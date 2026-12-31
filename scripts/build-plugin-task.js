@@ -34,15 +34,15 @@ const exec = promisify(execFile);
 
 async function step(label, execute) {
   const started = performance.now();
-  process.stderr.write(`[build:plugin] Starting ${label}\n`);
+  process.stderr.write(`[build:plugin] starting ${label}\n`);
   try {
     const result = await execute();
     process.stderr.write(
-      `[build:plugin] Finished ${label} (${Math.round(performance.now() - started)} ms)\n`,
+      `[build:plugin] finished ${label} (${Math.round(performance.now() - started)} ms)\n`,
     );
     return result;
   } catch (error) {
-    process.stderr.write(`[build:plugin] Failed at ${label}\n`);
+    process.stderr.write(`[build:plugin] failed at ${label}\n`);
     throw error;
   }
 }
@@ -186,7 +186,7 @@ async function buildDist(root, tracked) {
     } finally {
       await rm(lock, { recursive: true, force: true });
     }
-    process.stdout.write(`Built Canon plugin in ${output}\n`);
+    process.stdout.write(`built CANON plugin in ${output}\n`);
   } finally {
     // if rollback itself failed, leave the last good output at the backup path.
     if (published || !(await statIfPresent(backup))) {

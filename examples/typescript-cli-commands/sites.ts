@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs, styleText } from 'node:util';
 
-const SCRIPT_VERSION = '';
 type Sites = Record<string, string>;
 
 const commands = {
@@ -38,7 +37,6 @@ function help(command: keyof typeof commands | undefined, full: boolean) {
   const options: Row[] = [
     ['--file <path>', 'read this inventory before running a command. defaults to sites.json.'],
     ['-h / --help', 'show quick / full help'],
-    ['-V, --version', 'show the version'],
   ];
   if (command === 'list')
     options.unshift([
@@ -71,7 +69,7 @@ function help(command: keyof typeof commands | undefined, full: boolean) {
   ];
   if (full) {
     if (command === 'list') sections[0] += '\n    [--prefix <text>]';
-    sections[0] += '\n    [-h]\n    [--help]\n    [--version]';
+    sections[0] += '\n    [-h]\n    [--help]';
     sections.push(
       'DESCRIPTION:\n\n  ' + (item?.summary ?? 'look up sites in a JSON inventory') + '.',
     );
@@ -99,10 +97,10 @@ export function main(args: string[]) {
   if (!file) throw new Error('--file needs a path');
   const command = args[0] === 'list' || args[0] === 'url' ? args[0] : undefined;
   if (command) args.shift();
-  if (args.includes('--help') || args.includes('-h') || (!command && !args.length))
-    return help(command, args.includes('--help'));
-  if (args.includes('--version') || args.includes('-V'))
-    return 'v' + (SCRIPT_VERSION || '0.0.0-unreleased');
+  const end = args.indexOf('--');
+  const options = end === -1 ? args : args.slice(0, end);
+  if (options.includes('--help') || options.includes('-h') || (!command && !args.length))
+    return help(command, options.includes('--help'));
   if (!command) throw new Error('choose list or url. try sites -h');
   const sites: Sites = JSON.parse(readFileSync(file, 'utf8'));
   return commands[command].run(sites, args);
