@@ -7,6 +7,10 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 <h1 align="center"><code>lintkit</code></h1>
 
 <p align="center">
+  <img src="./lintkit.png" alt="A green broom sweeping up a semicolon" width="180" />
+</p>
+
+<p align="center">
   Share Canon’s ESLint and Prettier defaults without copying rules between projects.
 </p>
 
@@ -26,7 +30,25 @@ Use Canon 1.1.0 or later, ESLint 10 and Prettier 3.5 or later in major 3. For an
 bun add -d @tanaab/canon eslint@10 prettier@3
 ```
 
-If you only format files, omit ESLint from the command. Canon still installs the shared parser and plugin dependencies. Keep your own compiler and test runner for type checking and tests.
+If you only format files, omit ESLint from the command. Canon still installs the shared parser and plugin dependencies. Keep your own test runner.
+
+### TypeScript and Vue
+
+`lintkit` includes TypeScript 6 for linting. If your project also compiles or checks TypeScript, install the compiler directly:
+
+```sh
+bun add -d typescript@6
+bunx --no-install tsc --noEmit
+```
+
+For Vue projects, include `.vue` files in `tsconfig.json` and run [Vue type checking](../../guides/code-vue-component.md) separately from ESLint. With TypeScript 6 installed, use:
+
+```sh
+bun add -d vue-tsc@3.4.5
+bunx --no-install vue-tsc --noEmit
+```
+
+Stay on TypeScript 6 until [#173](https://github.com/tanaabased/canon/issues/173) is resolved. With TypeScript 7.1.2, `typescript-eslint` 8.79.0 rejects the compiler when the config loads, before linting starts. Separately, `vue-tsc` 3.4.5 cannot load `typescript/lib/tsc`.
 
 <!-- model-template-partial: readme-standard.md.mtpl.txt -->
 
