@@ -10,6 +10,10 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 {% fill name the project or directory, what belongs here and any easily confused work that belongs elsewhere. For a nested file, state only what changes from the parent and omit inherited sections below. %}
 
+{% if this is the repository root %}
+{% fill tell agents to prefer a Git-ignored workspace directory for experiments to reduce approval prompts for outside writes. Name a suitable path from .gitignore, such as .temp/ or .scratch/, respecting local uses. If none is clear, tell agents to check .gitignore before choosing a path. %}
+{% endif %}
+
 {% if this is the root and the maintainer has explicitly selected a persistent Canon policy for this repository %}
 ## Canon
 

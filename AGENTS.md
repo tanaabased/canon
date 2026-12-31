@@ -10,6 +10,8 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 Canon is Tanaab’s handbook for people and agents. Keep repository-wide constraints here. Put reusable workflows in `SKILL.md` so agents load them when the task calls for them.
 
+Prefer this checkout’s Git-ignored `.temp/` for experiments and temporary files to avoid approval prompts for writes outside the workspace.
+
 ## Organization
 
 | Location                     | What belongs here                                                                              |
