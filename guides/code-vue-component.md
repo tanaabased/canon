@@ -39,11 +39,8 @@ bun add --dev typescript@6 vue-tsc
 # should add SASS for SCSS if the project lacks a compatible compiler
 bun add --dev sass
 
-# should support VUE files in an existing ESLINT setup
-bun add --dev eslint-plugin-vue vue-eslint-parser
-
-# should parse TYPESCRIPT in VUE scripts when linting
-bun add --dev typescript-eslint
+# should install the shared checks for VUE and TYPESCRIPT scripts
+bun add --dev @tanaab/canon eslint@10 prettier@3
 ```
 
 Keep an existing checker that covers `.vue` files. For a new TypeScript setup, use `vue-tsc --noEmit` as the `typecheck` script and include the components in `tsconfig.json`. The command above uses TypeScript 6 because `vue-tsc` 3.4.4 can’t load TypeScript 7’s compiler.
@@ -58,16 +55,16 @@ Keep an existing checker that covers `.vue` files. For a new TypeScript setup, u
 
 Destinations are relative to the package that owns the component unless marked as repository root. Reuse inherited settings. Adding a component to an existing app rarely requires new configuration.
 
-| Destination          | Template                                                       | When needed                                                                 | Ownership |
-| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components.    | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | When the package owns component dependencies.                               | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                                | `starter` |
-| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | When this package owns TypeScript settings.                                 | `starter` |
+| Destination          | Template                                                       | When needed                                                                            | Ownership |
+| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                                        | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.                          | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                                       | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.            | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Use `lintkit` for ESLint 10.                                | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | When the package owns component dependencies.                                          | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings. Preserve local overrides after `lintkit`. | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | When this package owns TypeScript settings.                                            | `starter` |
 
 ## Rules
 

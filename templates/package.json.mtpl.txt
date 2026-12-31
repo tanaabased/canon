@@ -54,12 +54,11 @@ Do not add packageManager or duplicate fields represented elsewhere. %},
 {% endif %}
 {% if the package has development dependencies %}
   "devDependencies": {% fill one JSON object using the project's resolved
-ranges. Keep existing tools. For ESLint with Prettier include eslint,
-@eslint/js, globals, eslint-config-prettier and prettier. Add typescript
-and typescript-eslint for TypeScript linting, eslint-plugin-vue and
-vue-eslint-parser only for Vue linting. For TypeScript in Vue components,
-keep a compatible checker or use vue-tsc with a supported TypeScript
-version. Use typescript-eslint when linting those scripts.
+ranges. Keep existing tools. For `lintkit` use @tanaab/canon with the lint exports
+(starting in 1.1.0), eslint 10 for linting and prettier 3.5 or later in
+major 3 for formatting. Keep earlier toolchains until compatible.
+Retain dependencies used by custom rules and scripts. For type checking
+keep typescript and, for Vue components, a compatible checker such as vue-tsc.
 Match host declarations to the type-checking target. Add mocha and any required test declarations
 only for suites using them. Do not invent versions or install every option. %},
 {% endif %}

@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Added [`lintkit`](kits/lint/README.md) for ESLint 10 and Prettier 3.5+. Share JavaScript, TypeScript and Vue checks, catch focused tests and non-strict assertions, and format nested VitePress sites. Updated starters and guides to preserve local exceptions when adopting the configs. [#175](https://github.com/tanaabased/canon/issues/175)
+
 ## v1.0.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.0.0)
 
 **Rebuilt Canon as a handbook for people and agents, with shared values and definitions, 12 standards and 45 practical guides. [#144](https://github.com/tanaabased/canon/issues/144)**

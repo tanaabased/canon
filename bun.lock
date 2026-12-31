@@ -4,8 +4,16 @@
   "workspaces": {
     "": {
       "name": "@tanaab/canon",
-      "devDependencies": {
+      "dependencies": {
         "@eslint/js": "^10.0.1",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-vue": "^10.11.0",
+        "globals": "^17.12.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.79.0",
+        "vue-eslint-parser": "^10.4.1",
+      },
+      "devDependencies": {
         "@lando/leia": "^2.0.0",
         "@lezer/markdown": "1.8.3",
         "@tanaab/actions": "github:tanaabased/actions#75f7aac03e82dba25d3e0aecb935bc1cbda04652",
@@ -15,15 +23,15 @@
         "clawhub": "^0.28.0",
         "debug": "^4.4.3",
         "eslint": "^10.10.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-vue": "^10.11.0",
-        "globals": "^17.12.0",
         "mocha": "^12.0.2",
         "prettier": "^3.9.9",
-        "typescript": "^6.0.3",
-        "typescript-eslint": "^8.79.0",
-        "vue-eslint-parser": "^10.4.1",
       },
+      "peerDependencies": {
+        "eslint": "^10.0.1",
+      },
+      "optionalPeers": [
+        "eslint",
+      ],
     },
   },
   "packages": {

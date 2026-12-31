@@ -2,24 +2,18 @@
 // model-template-partials: []
 // model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
+{% if the project needs local Prettier exceptions %}
+import canon from '@tanaab/canon/lint/prettier';
+
 export default {
-  printWidth: 100,
-  semi: true,
-  singleQuote: true,
-  trailingComma: 'all',
-  arrowParens: 'always',
-  bracketSpacing: true,
-  proseWrap: 'preserve',
-  endOfLine: 'lf',
-{% if the project formats VitePress configuration %}
+  ...canon,
+  {% fill existing project-wide options that differ from the shared defaults, with trailing commas, or leave empty %}
   overrides: [
-    {
-      files: ['**/.vitepress/**/*.{js,mjs,cjs,ts}'],
-      options: {
-        printWidth: 140,
-        objectWrap: 'collapse',
-      },
-    },
+    ...(canon.overrides ?? []),
+    {% fill comma-separated project-only file overrides or leave empty %}
   ],
-{% endif %}
 };
+{% endif %}
+{% if the project needs no local Prettier exceptions %}
+export { default } from '@tanaab/canon/lint/prettier';
+{% endif %}

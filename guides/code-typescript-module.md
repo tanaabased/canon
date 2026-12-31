@@ -39,10 +39,10 @@ For new tooling, prepare `package.json` first. Add only missing dependencies for
 
 ```sh
 # should install the dependencies for the shared lint and format configuration
-bun add -d eslint @eslint/js globals eslint-config-prettier prettier
+bun add -d @tanaab/canon eslint@10 prettier@3
 
-# should add the compiler and lint rules for TYPESCRIPT
-bun add -d typescript typescript-eslint
+# should add the compiler for TYPESCRIPT
+bun add -d typescript
 
 # should provide runtime declarations for TYPESCRIPT targeting BUN
 bun add -d @types/bun
@@ -60,25 +60,29 @@ bun add -d @types/bun
 
 Use the package that owns the module unless another target directory was specified. Select only the files needed here. Check inherited settings and equivalent local files first, including `.mjs` configurations. Root-only rows apply only when the selected package is the repository root. The root `Brewfile` reads the runtime files beside it.
 
-| Destination          | Template                                                       | When needed                                                                                        | Ownership |
-| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                          | `starter` |
-| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for module files.               | `starter` |
-| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when module files need explicit checkout or line-ending rules.     | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise appear in `git status`.    | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                         | `starter` |
-| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                   | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                        | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on modules. Respect existing ESM and CommonJS boundaries.               | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.               | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for module files and lacks shared settings.                | `starter` |
-| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the module needs type checking. Keep existing emit and declaration configs separate. | `starter` |
+| Destination          | Template                                                       | When needed                                                                                                                   | Ownership |
+| -------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | Required at the root for Bun development.                                                                                     | `starter` |
+| `.editorconfig`      | [.editorconfig](../templates/.editorconfig.mtpl.txt)           | Optional at the repository root when setting up consistent editing for module files.                                          | `starter` |
+| `.gitattributes`     | [.gitattributes](../templates/.gitattributes.mtpl.txt)         | Optional at the repository root when module files need explicit checkout or line-ending rules.                                | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | Optional when untracked build outputs or compiler state would otherwise appear in `git status`.                               | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                                                    | `starter` |
+| `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                                              | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                                                   | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on modules. Respect existing ESM and CommonJS boundaries. Use `lintkit` for ESLint 10.             | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when dependencies, public exports, entrypoints or build scripts need setup.                                          | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for module files and lacks shared settings. Preserve local overrides after `lintkit`. | `starter` |
+| `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the module needs type checking. Keep existing emit and declaration configs separate.                            | `starter` |
 
 ## Rules
 
 ### Project checks
 
-Configure checks at the package or workspace that owns them. Match file patterns and globals to the sources and tests it maintains. Preserve local exclusions and exceptions. For example, a Vue snippet in documentation alone doesn’t require a Vue lint configuration. Use `.mjs` for ES module configs in a CommonJS package.
+Configure checks at the package or workspace that owns them. For ESLint 10 and Prettier 3.5 or later in major 3, use `lintkit` from `@tanaab/canon` 1.1.0 or later. Re-export the defaults from `@tanaab/canon/lint/eslint` and `@tanaab/canon/lint/prettier`. TypeScript and Vue support apply by file. Keep type checking separate.
+
+When migrating, compare the old and new file lists and effective settings for representative files. Replace copied defaults, retain custom scripts and remove a dependency only after checking its other uses. Keep incompatible toolchains in place. Flag unexplained differences for review. Repeat the migration and verify it produces no further changes.
+
+Match file patterns and globals to the sources and tests it maintains. Preserve local exclusions and exceptions. For example, a Vue snippet in documentation alone doesn’t require a Vue lint configuration. Use `.mjs` for ES module configs in a CommonJS package.
 
 Point editors and CI at the same configuration. For gradual adoption, use `allowJs` to include JavaScript alongside TypeScript. Check types explicitly even when the build succeeds.
 
