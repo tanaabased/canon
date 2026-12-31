@@ -39,7 +39,6 @@ package.json
 packages/
   cli/
     bin/config.ts
-    config.component.spec.ts
     package.json
   merge/
     index.ts
@@ -48,4 +47,4 @@ packages/
     package.json
 ```
 
-Here the CLI delegates merging to the library. Keep the library’s growing folders inside its package if it still needs them. Check that existing public imports work after the move and both packages run their own tests.
+`bin/config.ts` only launches the command. Keep merge logic and its tests together in the library. After the move, check that existing imports still work and run the installed command against a pair of configuration files.

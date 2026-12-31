@@ -9,7 +9,6 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > **acme/export** · Improvements recommended. The CSV can silently reorder selected rows.
 >
 > - **Scope** · `export/` · source inspection and one local reproduction
-> - **Standards** · `code` or `docs`
 > - **Selection** · GitHub Action, README and Changelog requested by name
 > - **Advisors** · 3 selected, 3 completed
 > - **Coverage** · 6 distinct files inspected
@@ -43,7 +42,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > - **Evidence** · `export.spec.js:18` supplies `A, B` and expects `A, B`.
 > - **Impact** · A regression in row ordering can reach production undetected.
 > - **Recommendation** · Supply `B, A` and assert that the original sequence survives.
-> - **Verification** · Confirm the revised test fails against the current implementation and passes after C1.
+> - **Verification** · Confirm the revised test fails against the current implementation and passes after X1.
 >
 > **Otherwise** · Action metadata, input declarations and runtime configuration are consistent.
 
@@ -78,13 +77,13 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > | Concern      | Result                                                   |
 > | ------------ | -------------------------------------------------------- |
 > | Ownership    | ✅ The exporter owns row order.                          |
-> | Consistency  | ❌ C1 · Documented behavior differs from implementation  |
+> | Consistency  | ❌ X1 · Documented behavior differs from implementation  |
 > | Completeness | ✅ All selected rows reached the CSV.                    |
 > | Cohesion     | ✅ The wrapper delegates CSV generation to the exporter. |
-> | Simplicity   | C1 · Removing the sort avoids a new ordering option.     |
+> | Simplicity   | X1 · Removing the sort avoids a new ordering option.     |
 > | Verification | ⚠️ A1 · The sorted fixture hides the defect.             |
 >
-> ### ❌ C1 · Export silently changes the order of selected rows
+> ### ❌ X1 · Export silently changes the order of selected rows
 >
 > The README promises selection order. The implementation sorts the rows alphabetically before writing the CSV.
 >
@@ -111,7 +110,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > ### 2. Correct the export behavior
 >
-> - ❌ **C1** · Remove the unintended sort. Run the updated test and verify a representative CSV export.
+> - ❌ **X1** · Remove the unintended sort. Run the updated test and verify a representative CSV export.
 >
 > ### 3. Clean up documentation
 >
@@ -122,6 +121,81 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > **Dependencies** · Step 2 depends on step 1. Step 3 can proceed independently.
 >
 > **Completion** · Rerun the affected reviews and confirm all four findings are resolved.
+>
+> No repository changes were made.
+
+## Ordinary review of test placement
+
+> ## 🔎 PROJECT REVIEW
+>
+> **acme/paths** · ✅ 0 findings · ℹ️ 1 optional update
+>
+> **Scope** · Unit test placement · TypeScript Unit Test Advisor · 1 selected, 1 completed · 4 files inspected · source only
+
+> ## 🔎 01 · TYPESCRIPT UNIT TEST
+>
+> **Reviewed** · `AGENTS.md`, `parse.ts`, `test/parse.spec.ts`, `package.json`
+>
+> ✅ The spec follows the current layout and matches the runner’s glob.
+>
+> - ℹ️ **Optional update** · Move the spec beside `parse.ts` so changes to the parser and its tests travel together. Update the local instructions, import and test glob together. Compare discovered cases before and after.
+
+## Enforced review of the same placement
+
+> ## 🔎 PROJECT REVIEW
+>
+> **acme/paths** · Enforced · ⚠️ 1 improvement · Adoption gap
+>
+> **Scope** · Unit test placement · TypeScript Unit Test Advisor · 1 selected, 1 completed · 4 files inspected · source only
+>
+> **05 · Testing** · 1 check needs work. The current glob still finds the spec.
+
+> ## 🧪 05 · TESTING
+>
+> | Check         | Applies | Status        | Evidence                                                  |
+> | ------------- | ------- | ------------- | --------------------------------------------------------- |
+> | E1 Unit tests | Yes     | 🔧 Needs work | `test/parse.spec.ts` is separate from `parse.ts`. See U1. |
+
+> ## 🔎 01 · TYPESCRIPT UNIT TEST
+>
+> **Reviewed** · `AGENTS.md`, `parse.ts`, `test/parse.spec.ts`, `package.json`
+>
+> ### ⚠️ U1 · Adopt colocated specs
+>
+> `AGENTS.md:7` directs specs to `test/`. Moving the spec alone would put it outside the `test/*.spec.ts` glob at `package.json:9`.
+
+> ## 📋 RECOMMENDATIONS
+>
+> ### 1. Move the spec with its runner changes
+>
+> - ⚠️ **U1** · Confirm the instruction change. Move the spec to `parse.spec.ts`, correct the import and update the glob. Compare discovered cases before and after.
+>
+> No repository changes were made.
+
+## Naming only
+
+> ## 🔎 PROJECT REVIEW
+>
+> **acme/paths** · ℹ️ 1 minor fix · New configuration keys only
+>
+> - **Coverage** · 2 files inspected · source only · direct naming check · no advisors or collective review
+> - **01 · Organization and naming** · O7 needs work. Of 3 keys, 1 matches, 1 differs and 1 uses a required spelling. None unchecked.
+
+> ## 📁 01 · ORGANIZATION AND NAMING
+>
+> | Check     | Applies | Status        | Evidence                                                                                                  |
+> | --------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------- |
+> | O7 Naming | Yes     | 🔧 Needs work | `config.yml` defines `cache-path` and `cacheMode`. GitHub owns `runs-on` in `.github/workflows/test.yml`. |
+>
+> ### ℹ️ N1 · Inconsistent project keys
+>
+> `config.yml:3` introduces `cacheMode` alongside kebab-case settings. Use `cache-mode` so readers can predict the spelling. The key has no published consumers.
+
+> ## 📋 RECOMMENDATIONS
+>
+> ### 1. Align the new key
+>
+> - ℹ️ **N1** · Rename the key, check callers for the old spelling and leave GitHub’s key intact.
 >
 > No repository changes were made.
 
@@ -148,10 +222,10 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > | Concern      | Result                                      |
 > | ------------ | ------------------------------------------- |
-> | Completeness | ⚠️ C1 · The link breaks after installation. |
-> | Verification | C1 · The link check uses the checkout.      |
+> | Completeness | ⚠️ X1 · The link breaks after installation. |
+> | Verification | X1 · The link check uses the checkout.      |
 >
-> ### ⚠️ C1 · Installed users lose offline help
+> ### ⚠️ X1 · Installed users lose offline help
 >
 > - **Evidence** · `README.md:24` directs installed users to `docs/offline.md`. The file list at `package.json:12` excludes it. The supplied `pack-list.json` contains the README alone under documentation.
 > - **Impact** · Users working offline cannot reach the recovery instructions.
@@ -163,7 +237,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 >
 > ### 1. Ship offline help
 >
-> - ⚠️ **C1** · Add the page to the file list and check its link in the next unpacked archive.
+> - ⚠️ **X1** · Add the page to the file list and check its link in the next unpacked archive.
 >
 > No repository changes were made.
 
@@ -176,7 +250,7 @@ Each report uses a fictional checkout. The Package advisor illustrates a project
 > - **Selection** · Changelog requested by name · 1 advisor selected, 1 completed
 > - **Coverage** · `CHANGELOG.md` checked against the supplied diff · individual review only
 >
-> ✅ All applicable checks passed. Entries match the supplied changes, preserve release placeholders and follow the formatting conventions.
+> ✅ **02 · Documentation** · D6 verified. Entries match the supplied changes, preserve release placeholders and follow the formatting conventions.
 
 ## Passing review with optional updates
 

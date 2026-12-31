@@ -27,7 +27,7 @@ Choose a repository and revision. Gather the PR workflows, test commands, requir
 
 1. **Find the wait.** Compare similar runs. Separate queue time, setup and test execution. Compare both time to feedback and total runner minutes, including repeated setup. [Decide whether a split is worth it](#is-it-worth-it).
 2. **Map the coverage.** For each expensive suite, trace the behaviors it checks to the code, shared dependencies and fixtures that can break them. Compare current and proposed test paths, triggers, jobs, runners and required checks. Separate estimates from measured results.
-3. **Choose groups.** Start with independently runnable capabilities or modules. Split a scenario only when its parts can fail independently, isolate their state and matter to different changes. Map shared code to every affected group. Keep the current layout if there’s no worthwhile split.
+3. **Choose groups.** Start with independently runnable capabilities or modules. For Leia, separate independent reader tasks before grouping them. Keep dependent steps together. Several focused examples can still run together when they cover the same changes or selection saves little time. Map shared code to every affected group.
 4. **Wire the selection.** Follow [the label flow](#label-flow) and pass the selected files to the project’s runner. Start with a draft or a trial alongside the full run. Keep the existing checks until you’ve [verified coverage](#verification) and agreed on any change to required checks.
 
 ## Rules
@@ -87,6 +87,7 @@ Pass `steps.components.outputs.files` to the runner as a JSON list. Check that r
 
 ## Related material
 
+- To separate independent tasks into readable examples, see [Write a Leia scenario](https://github.com/tanaabased/canon/blob/main/guides/test-leia-scenario.md).
 - To adjust workflow permissions, triggers or required checks, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
 - To suggest test groups in a PR description, see [Write a pull request](https://github.com/tanaabased/canon/blob/main/guides/work-pull-request.md).
 - To preview test selection or apply labels to one PR when authorized, see [Select tests for a pull request](https://github.com/tanaabased/canon/blob/main/guides/ci-pull-request-labeling.md).

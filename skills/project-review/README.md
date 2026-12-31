@@ -27,13 +27,13 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Overview
 
-Project Review checks a project’s repository or selected paths against the available Canon advisors. It reports findings in chat and leaves the checkout unchanged.
+Project Review checks a project’s repository or selected paths with the [project checklist](./references/project-review.md) and the available Canon advisors. It reports findings in chat and leaves the checkout unchanged. Ordinary reviews recommend Canon improvements. Add `enforce` to check every applicable requirement in scope and see adoption gaps by group.
 
 - [Narrow the review](./SKILL.md#select-advisors) to a subject, a directory or named advisors.
 - [Review a single concern](./SKILL.md#individual-review) using the selected advisor’s own checks.
 - [Identify coverage gaps](./SKILL.md#check-coverage) and see which checks need an advisor or access to more evidence.
 - [Compare related work](./SKILL.md#collective-review) to find contradictions and decide where to fix them.
-- [See sample reports](./examples/cards.md) for findings and incomplete coverage. Ask for full detail to see separate cards for passing advisors too.
+- [See sample reports](./examples/cards.md) for findings and incomplete coverage. Ask for every check to see the evidence by group. Ask for passing advisor cards when you need those details too.
 
 <!-- model-template-partial: readme-skill.md.mtpl.txt -->
 
@@ -46,6 +46,9 @@ Try one request at a time. Replace the sample directory and advisor names as nee
 ```text
 # compare documentation across the repository
 Use $tanaab-project-review to review this repository with the documentation advisors. Show conflicts and coverage gaps.
+
+# check test adoption without changing the project
+Use $tanaab-project-review with enforce to check the testing group. Show which Canon requirements we still need to adopt.
 
 # see which tests the available advisors can assess
 Use $tanaab-project-review to review the export tests for lost rows. Show any checks the advisors could not perform.

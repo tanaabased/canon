@@ -71,7 +71,7 @@ For a tour, give a screenful of practical guidance in one **🚴 CANON TOUR** ca
 
 > ## 🚴 CANON TOUR
 >
-> [Canon](https://github.com/tanaabased/canon#readme) is Tanaab’s handbook for people and agents. This copy ships **42 skills** for planning work, writing code and docs, testing changes and shipping releases.
+> [Canon](https://github.com/tanaabased/canon#readme) is Tanaab’s handbook for people and agents. This copy ships **43 skills** for planning work, writing code and docs, testing changes and shipping releases.
 >
 > ### How the pieces fit together
 >

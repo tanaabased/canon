@@ -51,7 +51,7 @@ bun add -d @types/mocha
 
 1. Name a plausible mistake and what it would cost the caller. Check existing coverage, including higher-level tests. Add a case when it provides useful protection beyond those checks.
 2. Choose the smallest public input that exposes the mistake. Derive the expected result from the contract, an independently calculated example or an authoritative source such as package metadata.
-3. Put `<stem>.spec.ts` or `<stem>.spec.js` beside the source, matching its casing. Recommend moving detached specs there. Check imports and runner discovery after a move. Exclude `*.component.spec.*` from separate unit runs. Keep JavaScript suites in JavaScript unless migration was requested.
+3. Put `<stem>.spec.ts` or `<stem>.spec.js` beside the source, matching its casing. Recommend moving detached specs there. For a CLI, keep `bin/` for thin launchers and put specs beside the modules they call. Check imports and runner discovery after a move. Exclude `*.component.spec.*` from separate unit runs. Keep JavaScript suites in JavaScript unless migration was requested.
 4. Choose any remaining [inventory](#inventory) rows needed for this task. Follow the templates using the project’s runtime, scripts and file patterns. Skip unneeded options.
 5. Exercise the real decision. Assert the result or consequential effect, including an error or a prohibited write when relevant. Verify that a plausible wrong implementation would fail.
 

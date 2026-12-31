@@ -59,6 +59,8 @@ The bundled guide is [Adopt selective testing](./guides/selective-testing.md).
 
 ### Scope the migration
 
+For a Leia migration, use `$tanaab-leia-advisor` to assess the walkthroughs before choosing groups. Base discovery on the resulting scenario paths and fixtures. If only CI wiring is in scope, preserve the scenarios and report needed splits separately. Report example quality and selection coverage separately.
+
 For an assessment or migration plan, keep the checkout unchanged. Show the current and proposed coverage, paths, job setup, labels, measured costs and unknowns. Include a draft workflow in the response when useful. Recommend keeping full runs when the evidence doesn’t justify a split.
 
 Implement only requested local changes. Keep test moves and workflow edits within the agreed scope. Never apply PR labels, dispatch runs, change repository settings or activate CI. Report hosted checks that still need verification.
@@ -163,6 +165,7 @@ Include proposed edits in the adoption offer. After adoption or an explicit refr
 
 ## Related skills
 
+- To rewrite or split executable examples, use `$tanaab-leia-advisor`.
 - To adjust workflow permissions, triggers or required checks, use `$tanaab-github-workflow-advisor`.
 - To suggest test groups in a PR description, use `$tanaab-pull-request-advisor`.
 - To preview test selection or apply labels to one PR when authorized, use `$tanaab-pull-request-labeler`.

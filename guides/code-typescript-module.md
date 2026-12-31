@@ -88,7 +88,7 @@ Use the root `.bun-version` and `.node-version` files for development and CI. Re
 
 - Start at the repository root. A small merge package needs only `index.ts`, `merge.ts`, `merge.spec.ts`, `merge-arrays.ts` and `merge-arrays.spec.ts` for its runtime and unit tests. Skip the extra `merge/` or `src/` layer.
 - Group by capability as the code grows. In a catalog, treat each independently usable component as a root. Split larger capabilities again, as in `delivery/review/` and `delivery/publish/`. Add `lib/` or `utils/` inside a capability only when the distinction helps.
-- Put commands in `bin/` and automation in `scripts/` at the owning root. Keep import-only modules out of both. Give executables a shebang and executable mode. Where root scripts distinguish internal commands from automation, use `-cli` and `-task` respectively before the extension.
+- Reserve `bin/` for thin command launchers and `scripts/` for automation at the owning root. Keep import-only modules out of both. Put command logic and its specs together outside `bin/`. Give executables a shebang and executable mode. Where root scripts distinguish internal commands from automation, use `-cli` and `-task` respectively before the extension.
 - Trace callers before sharing. Two GitHub commands that parse SSH keys can keep the parser in `tools/github/`. A path check used across capabilities might belong in `paths/`. Prefer `shared/` or `common/` over root `lib/` or `utils/` only when there’s no clearer common owner.
 - Keep unit specs beside the implementation and component specs beside the entry point. For example, `delivery/review/submit.ts` can have both `submit.spec.ts` and `submit.component.spec.ts`. Reserve `test/` for shared fixtures, harnesses or checks without one owner.
 

@@ -69,6 +69,8 @@ Use the package that owns the examples. Honor an explicit setup target. If the s
 
 State the one result a reader came for. Draft the shortest useful walkthrough from the reader’s perspective. Compare it with the original checks before editing. Use a short introduction in place of “What belongs here” unless local guidance requires those headings. Keep useful limits and regression context near the step they explain.
 
+For existing scenarios, account for each independent task, including checks hidden in setup or a single long block. In review, identify what to keep, rewrite, split or relocate and why. In normalization, write the authorized walkthroughs in separate scenario directories with their inputs. In preview, show the proposed paths and actual command blocks. Name any coverage still awaiting a working replacement.
+
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.

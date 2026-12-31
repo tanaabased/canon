@@ -96,7 +96,9 @@ Use the boundary each assertion exercises, even in a mixed file. A component can
 
 ### Placement and discovery
 
-Put `<stem>.component.spec.ts` or `<stem>.component.spec.js` beside the entry point under test, matching its casing. Recommend migrating detached specs there. Reserve `test/` for shared support and checks without one owner. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
+Put `<stem>.component.spec.ts` or `<stem>.component.spec.js` beside the entry point under test, matching its casing. Recommend migrating detached specs there. For a CLI, reserve `bin/` for thin launchers. Put specs beside the modules that implement the command.
+
+Reserve `test/` for shared support and checks without one owner. Use the existing runner. For new standalone JavaScript or TypeScript coverage, prefer Mocha and `node:assert/strict`. Use a module or subsystem path for `describe` and a lowercase `should` phrase for each expected outcome.
 
 If separate selection is useful, choose patterns that avoid double execution. A broad `**/*.spec.ts` pattern also matches `**/*.component.spec.ts`. Check the exclusions as well as the includes. Check any platform-specific suite separately. A test that asserts file permissions may belong in a native OS suite even when the rest of the subsystem is portable. For expensive suites, allow focused selection through the existing runner. Preserve build and fixture preparation for subsets and full coverage at the designated gate.
 

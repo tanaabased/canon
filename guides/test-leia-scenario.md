@@ -61,6 +61,13 @@ Use the package that owns the examples unless a different target was requested. 
 - **Review the introduction both ways.** Each promise needs a check. Each check, including those buried inside a longer block, needs to advance that promise. Move unrelated checks to their own example or a cheaper test. Don’t widen the introduction to keep them.
 - **Keep distinct coverage.** Before removing duplication, locate the surviving check for each failure, including safety and platform differences. Report uncovered behavior. Add another install, restart, platform or provider call only when it reveals a different problem.
 
+### Rework an existing example
+
+1. Read every block, including setup and cleanup. Name the task each action or check serves. Look inside long scripts and compare the checks with any notes about work awaiting relocation.
+2. Write the walkthrough you would publish for each independent task. For example, keep detecting drift, repairing it and confirming recovery together. Give rotating an installation ID its own directory, even if both start with the same install. Recreate any required starting state independently. A fresh install can miss a failure that only occurs on upgrade.
+3. Match each original failure to a step in the new walkthroughs or a specific test elsewhere. Keep the old check until its replacement works. If the public command can’t express the result simply, identify the missing capability. Don’t hide a second task in setup or move the whole script into a helper.
+4. Update fixtures, links and runner inputs together. Read each result again as a first-time user. Rework any unrelated check or command you still wouldn’t publish. Verify the new examples independently on their original platforms.
+
 ### Working directory
 
 Start in the example directory. Name required tools, credentials by variable name and any disposable environment the reader needs. Explain how to prepare the example locally when supported. For CI-only examples, name the workflow, what it supplies and where to check the result. Keep checkout paths such as `GITHUB_WORKSPACE` in the workflow. An example must run without leftovers from another one.
