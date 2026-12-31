@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { inspectInventory, previewTests } from '../utils/inventory.js';
+import { inspectInventory, previewTests } from '../inventory.js';
 
 const [, , command, source] = process.argv;
 if (!['inventory', 'preview'].includes(command)) throw new Error('Expected inventory or preview');

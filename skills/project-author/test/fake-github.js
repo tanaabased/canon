@@ -1,4 +1,4 @@
-import repositoryPolicy from '../utils/repository-policy.js';
+import repositoryPolicy from '../repository/repository-policy.js';
 
 export const TARGET = 'tanaabased/widget';
 const canonicalPolicy = repositoryPolicy(TARGET);

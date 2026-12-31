@@ -40,7 +40,7 @@ Use kebab-case. Prefix guides, references and ideas with the governing standard 
 
 ## Runtime boundaries
 
-- Preserve [host identity and permissions](./standards/agents.md#agent-system). Invoke bare `gh` with the inherited `PATH`, environment and working directory. Select the repository explicitly. In scripts use [the shared runner](./lib/run-github-cli.js) and preserve streams, exit status and denials.
+- Preserve [host identity and permissions](./standards/agents.md#agent-system). Invoke bare `gh` with the inherited `PATH`, environment and working directory. Select the repository explicitly. In scripts use [the shared runner](./github/run-github-cli.js) and preserve streams, exit status and denials.
 - Name handoffs by public skill ID. Installed skills must work without repository instructions or symlinks.
 - Never update a live installation during routine validation. Use an [isolated cache](./CONTRIBUTING.md#codex-cache). Me-managed updates require a requested Agent System Install or authorized nightly refresh. After installation or sync, verify discovery in a fresh task. Matching cache files alone do not prove runtime pickup.
 

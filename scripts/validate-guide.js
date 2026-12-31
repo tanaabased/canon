@@ -2,7 +2,7 @@
 import { realpathSync } from 'node:fs';
 import path from 'node:path';
 
-import { checkSourceGuide } from '../lib/guide-validation.js';
+import { checkSourceGuide } from '../guide-validation/guide-validation.js';
 
 const files = process.argv.slice(2);
 if (!files.length || files.includes('--help')) {

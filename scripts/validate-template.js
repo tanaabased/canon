@@ -2,7 +2,10 @@
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
-import checkTemplate, { readTemplate, templateGlobs } from '../utils/check-template.js';
+import checkTemplate, {
+  readTemplate,
+  templateGlobs,
+} from '../template-validation/check-template.js';
 
 const inputs = process.argv.slice(2);
 if (inputs.includes('--help')) {

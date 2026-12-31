@@ -6,10 +6,10 @@ import { pathToFileURL } from 'node:url';
 
 import { runCLI } from '@tanaab/codex-tools';
 
-import { collectPluginInfo } from '../lib/plugin-info.js';
-import { skillResources, processResources } from '../lib/portable-guides.js';
-import guideRevision from '../utils/guide-revision.js';
-import parseSkillFrontmatter from '../utils/parse-skill-frontmatter.js';
+import { collectPluginInfo } from '../packaging/plugin-info.js';
+import { skillResources, processResources } from '../packaging/portable-guides.js';
+import guideRevision from '../packaging/guide-revision.js';
+import parseSkillFrontmatter from '../skill-validation/parse-skill-frontmatter.js';
 
 const [directory, ...extra] = process.argv.slice(2);
 if (!directory || directory.startsWith('-') || extra.length) {

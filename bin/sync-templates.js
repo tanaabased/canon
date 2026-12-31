@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { spawnSync } from 'node:child_process';
 
-import { syncTemplates } from '../lib/sync-templates.js';
+import { syncTemplates } from '../template-validation/sync-templates.js';
 
 const baselines = new Map();
 function previous(file) {

@@ -3,7 +3,7 @@
 // model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
 import render from '{% fill the relative import from this skill to the
-plugin’s shared skill renderer, normally ../../lib/skill-render.js %}';
+plugin’s shared skill renderer, normally ../../packaging/skill-render.js %}';
 {% if the skill bundles standards or externalizes Markdown links %}
 
 export const canon = {

@@ -1,5 +1,5 @@
 import policy from '../../../references/work-task-management-schema.json' with { type: 'json' };
-import { desiredOptionColor } from '../utils/desired-option-color.js';
+import { desiredOptionColor } from '../fields/desired-option-color.js';
 
 const TYPE_NAMES = Object.freeze(['Task', 'Bug', 'Feature']);
 const COLOR_FIELD_NAMES = Object.freeze(['Work size', 'Complexity', 'Impact']);

@@ -87,7 +87,7 @@ For other [managed files](../standards/skills.md#repository-materials), extend `
 Changelog Advisor bundles `guides/docs-changelog.md` as `guides/changelog.md` and offers a portable copy for adoption as `docs/contributing/changelog.md` by default.
 
 ```js
-import render from '../../lib/skill-render.js';
+import render from '../../packaging/skill-render.js';
 
 export const canon = {
   externalize: ['standards/*.md', { 'guides/changelog.md': 'portable/changelog.md' }],
@@ -99,7 +99,7 @@ export default { copy: [], render };
 Skill Advisor keeps its guides inside the skill and bundles two commands.
 
 ```js
-import render from '../../lib/skill-render.js';
+import render from '../../packaging/skill-render.js';
 
 export const canon = { externalize: ['standards/*.md'] };
 

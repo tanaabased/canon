@@ -49,7 +49,7 @@ Try the adoption path on one fresh repo and one with local overrides. On request
 
 ### Portable guides
 
-The contributor pilot found that all 21 portable guides needed formatting after Canon stamped their versions and expanded links. Four needed only quote changes. The other 17 also needed table alignment. Formatting the finished copies once with Canon’s existing Prettier config satisfied Canon, Merge and Actions. Use those guides as a compatibility check when changing the preset. Canon can fix [packaging](../lib/portable-guides.js) independently of preset adoption.
+The contributor pilot found that all 21 portable guides needed formatting after Canon stamped their versions and expanded links. Four needed only quote changes. The other 17 also needed table alignment. Formatting the finished copies once with Canon’s existing Prettier config satisfied Canon, Merge and Actions. Use those guides as a compatibility check when changing the preset. Canon can fix [packaging](../packaging/portable-guides.js) independently of preset adoption.
 
 ### Place in Canon
 

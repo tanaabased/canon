@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
-import { checkGuideLinks } from '../lib/guide-validation.js';
-import { skillResources, renderResource } from '../lib/portable-guides.js';
-import extractHeadings from '../utils/extract-top-level-skill-headings.js';
-import parseFrontmatter from '../utils/parse-skill-frontmatter.js';
-import { templateSelections } from '../utils/template-format.js';
+import { checkGuideLinks } from '../guide-validation/guide-validation.js';
+import { skillResources, renderResource } from '../packaging/portable-guides.js';
+import extractHeadings from '../skill-validation/extract-top-level-skill-headings.js';
+import parseFrontmatter from '../skill-validation/parse-skill-frontmatter.js';
+import { templateSelections } from '../template-validation/template-format.js';
 
 const root = realpathSync(path.join(import.meta.dir, '..'));
 const read = (file) => readFileSync(path.join(root, file), 'utf8');

@@ -1,15 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process';
-import {
-  copyFile,
-  lstat,
-  mkdir,
-  mkdtemp,
-  readlink,
-  realpath,
-  rename,
-  rm,
-  symlink,
-} from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -17,9 +7,14 @@ import { promisify } from 'node:util';
 import { runCLI } from '@tanaab/codex-tools';
 import { file as bunFile } from 'bun';
 
-import { skillResources, processResources, rewriteResources } from '../lib/portable-guides.js';
-import guideRevision from '../utils/guide-revision.js';
-import stampDevelopmentVersion from '../lib/stamp-development-version.js';
+import {
+  skillResources,
+  processResources,
+  rewriteResources,
+} from '../packaging/portable-guides.js';
+import { snapshotFiles, statIfPresent } from '../packaging/snapshot-files.js';
+import guideRevision from '../packaging/guide-revision.js';
+import stampDevelopmentVersion from '../packaging/stamp-development-version.js';
 
 const args = process.argv.slice(2);
 const inPlace = args.length === 1 && args[0] === '--in-place';
@@ -101,37 +96,6 @@ async function packageSkills(root, tracked, revision) {
     const { version } = await bunFile(path.join(root, 'package.json')).json();
     await processResources(root, resources, revision, version, true);
   });
-}
-
-async function statIfPresent(file) {
-  try {
-    return await lstat(file);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return undefined;
-  }
-}
-
-async function snapshotFiles(root, snapshot, tracked) {
-  for (const file of tracked) {
-    const source = path.join(root, file);
-    const parent = path.dirname(source);
-    const resolvedParent = await realpath(parent).catch((error) => {
-      if (error.code !== 'ENOENT') throw error;
-      return undefined;
-    });
-    if (!resolvedParent) continue;
-    if (resolvedParent !== parent) throw new Error(`Expected a regular tracked parent: ${file}`);
-    const stat = await statIfPresent(source);
-    if (!stat) continue;
-    if (!stat.isFile() && !stat.isSymbolicLink()) {
-      throw new Error(`Expected a tracked file or link: ${file}`);
-    }
-    const target = path.join(snapshot, file);
-    await mkdir(path.dirname(target), { recursive: true });
-    if (stat.isSymbolicLink()) await symlink(await readlink(source), target);
-    else await copyFile(source, target);
-  }
 }
 
 async function stagePlugin(snapshot, staged) {

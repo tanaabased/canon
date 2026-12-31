@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-import { collectPluginInfo } from '../../../lib/plugin-info.js' with { type: 'macro' };
+import { collectPluginInfo } from '../../../packaging/plugin-info.js' with { type: 'macro' };
 
 const args = process.argv.slice(2);
 const usage = 'USAGE: bun plugin-info.js';
@@ -15,7 +15,10 @@ if (args.length) throw new Error(usage);
 const info = collectPluginInfo();
 const root = path.resolve(import.meta.dir, '../../..');
 function describeCheckout(root) {
-  if (!existsSync(path.join(root, '.git')) || !existsSync(path.join(root, 'lib/plugin-info.js'))) {
+  if (
+    !existsSync(path.join(root, '.git')) ||
+    !existsSync(path.join(root, 'packaging/plugin-info.js'))
+  ) {
     return;
   }
   const git = spawnSync('git', ['describe', '--tags', '--long', '--always', '--dirty'], {

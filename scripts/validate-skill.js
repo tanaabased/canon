@@ -1,15 +1,15 @@
 #!/usr/bin/env bun
 
-import { bold, dim, renderCliHelp, writeLine } from '../lib/bun-cli-support.js';
+import { bold, dim, renderCliHelp, writeLine } from '../cli/bun-cli-support.js';
 import {
   DEFAULT_SKILL_NAMESPACE,
   DEFAULT_SKILL_ORG,
   SKILL_ORG_IDS,
   formatSkillContainerIds,
-} from '../skills/skill-advisor/utils/skill-identity.js';
-import { validateSkillDir } from '../skills/skill-advisor/lib/skill-validator.js';
-import formatSkillValidationReport from '../skills/skill-advisor/utils/format-skill-validation-report.js';
-import parseValidateSkillArgs from '../skills/skill-advisor/utils/parse-validate-skill-args.js';
+} from '../skills/skill-advisor/validation/skill-identity.js';
+import { validateSkillDir } from '../skills/skill-advisor/validation/skill-validator.js';
+import formatSkillValidationReport from '../skills/skill-advisor/cli/format-skill-validation-report.js';
+import parseValidateSkillArgs from '../skills/skill-advisor/cli/parse-validate-skill-args.js';
 
 function renderUsage(stream = process.stdout) {
   return renderCliHelp(

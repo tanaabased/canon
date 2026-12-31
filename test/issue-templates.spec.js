@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { YAML } from 'bun';
 
 import config from '../skills/task-author/build.config.js';
-import render from '../lib/skill-render.js';
+import render from '../packaging/skill-render.js';
 
 const renderer =
   '# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow\n';
