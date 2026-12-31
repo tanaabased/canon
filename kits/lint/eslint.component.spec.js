@@ -109,6 +109,20 @@ describe('kits/lint/eslint', () => {
     }
   });
 
+  for (const directory of ['.temp', '.tmp', '.scratch']) {
+    it(`should ignore ${directory} at root and nested depths`, async () => {
+      for (const path of [`${directory}/probe.js`, `packages/demo/${directory}/nested/probe.js`]) {
+        assert.equal(await eslint.isPathIgnored(path), true, path);
+      }
+    });
+  }
+
+  it('should lint ordinary temp and cache source directories', async () => {
+    for (const directory of ['src/temp', 'src/cache']) {
+      assert.deepEqual(await messages(`${directory}/probe.js`, 'debugger;'), ['no-debugger']);
+    }
+  });
+
   it('should keep Bun modules and legitimate source directories', async () => {
     assert.deepEqual(await messages('src/cache/main.tsx', "import 'bun'; import 'bun:test'"), []);
     assert.deepEqual(await messages('src/temp/main.js', "import 'bun:sqlite'"), []);

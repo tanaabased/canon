@@ -17,6 +17,8 @@ export default defineConfig([
     '**/dist/**',
     '**/coverage/**',
     '**/.temp/**',
+    '**/.tmp/**',
+    '**/.scratch/**',
     '**/_site/**',
     '**/.vitepress/cache/**',
     '**/.vitepress/dist/**',

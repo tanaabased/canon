@@ -115,7 +115,7 @@ export default {
 
 ### Ignoring files
 
-ESLint skips dependencies, `dist/`, `coverage/`, `.temp/`, `_site/` and VitePress cache and build output. Ordinary `cache/` and `temp/` directories remain in scope. Add project-specific formatting exclusions such as `generated/` to `.prettierignore`.
+ESLint skips `.temp/`, `.tmp/` and `.scratch/` at any depth. Ordinary `cache/` and `temp/` directories remain in scope. ESLint also skips dependencies, `dist/`, `coverage/`, `_site/` and VitePress cache and build output. Add project-specific formatting exclusions such as `generated/` to `.prettierignore`.
 
 ## Advanced
 
