@@ -70,7 +70,7 @@ Use `$tanaab-readme-advisor`, `$tanaab-contributing-advisor`, `$tanaab-agents-md
 | Check           | Where it applies and what to verify                                                                                                                                                         |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | D1 READMEs      | Compare the root and independently usable component READMEs with the appropriate rendered layouts. Check the first task, current commands and component links.                              |
-| D2 Companions   | Match CLI, configuration and API references to supported interfaces. Identify misplaced content and its owner. Keep generated references under their generator.                             |
+| D2 Companions   | Match CLI, configuration and API references to supported interfaces. Check for lowercase filenames in the owning README’s `docs/` directory. Leave generated references to their generator. |
 | D3 Security     | Locate the project's `SECURITY.md` and its README link. Check whether existing reporting instructions remain reachable.                                                                     |
 | D4 Contributors | Compare `CONTRIBUTING.md` with the contributor template, actual source setup and safe checks. Compare `DEV.md`, `DEVELOPMENT.md` and other legacy instructions for omissions and conflicts. |
 | D5 Agents       | Check `AGENTS.md` scope, local constraints, validation and adoption choices. Check nested files for distinct local needs, useful exceptions and agent voice.                                |

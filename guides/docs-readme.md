@@ -120,7 +120,7 @@ A new command alone doesn’t warrant a CLI reference. If a flag overrides a set
 
 Leave contributor guides in `contributing/` under the documentation source directory. Link to them from `CONTRIBUTING.md`.
 
-Use the first matching row for each companion. Choose by the question it answers, even when the filename differs. Keep established paths. For new documents use lowercase filenames in the `docs/` directory beside the owning README.
+Use the first matching row for each companion. Choose by the question it answers, even when the filename differs. Use lowercase filenames in the `docs/` directory beside the owning README. During a project migration, move existing companions there too. Update incoming links, relative links and package paths together. If a published path must stay stable, preserve it and record the reason.
 
 | Type       | Choose it when readers need to                                                 | Suggested names                                     | Body partial                                                      |
 | ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------- |
