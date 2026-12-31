@@ -1,6 +1,6 @@
 # Pick tests for a change
 
-Suppose a repository discovers `examples/*/README.md`. The immediate parent gives each scenario its group. A worked example such as this file is outside that pattern. Canon still runs every scenario. These are practice decisions.
+Canon groups each executable `examples/*/README.md` by its parent directory. This worked example has no `README.md`, so it stays out of the test matrix.
 
 | Change across the whole pull request                                  | Groups to select               | Why                                                         |
 | --------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------- |
@@ -16,3 +16,7 @@ Suppose a repository discovers `examples/*/README.md`. The immediate parent give
 Start with the merge fix. Apply `ci:typescript-cli`, then `ci:discovery-done` separately. A new push also changes the Node build. The original label only reruns the merge scenario.
 
 Remove the done label, add `ci:typescript-cli-package` and restore the done label. Confirm that both jobs ran against the new revision. If nothing applies, leave the completion label off and record the reason. Required checks still run.
+
+## Run everything
+
+Select all scenario labels and add `ci:discovery-done` last to repeat the full selection on each push. If discovery itself is in doubt, add `ci:full` for a one-time run of the fixed matrices without discovery. Remove it after the run.

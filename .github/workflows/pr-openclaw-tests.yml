@@ -1,25 +1,46 @@
-# model-template: pr-examples-tests.yml.mtpl.txt
-# model-template-partials: [workflow-bun-setup.yml.mtpl.txt, workflow-openclaw-setup.yml.mtpl.txt]
+# model-template: pr-selective-examples-tests.yml.mtpl.txt
+# model-template-partials: [workflow-test-discovery.yml.mtpl.txt, workflow-bun-setup.yml.mtpl.txt, workflow-openclaw-setup.yml.mtpl.txt]
 # model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
 name: OpenClaw Tests
 
 on:
   pull_request:
+    types: [labeled, synchronize]
 
 permissions:
   contents: read
 
 jobs:
+  # model-template-partial: workflow-test-discovery.yml.mtpl.txt
+  discover:
+    name: Discover OpenClaw examples
+    if: >-
+      github.event.label.name == 'ci:discovery-done' ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ci:discovery-done'))
+    runs-on: ubuntu-24.04
+    outputs:
+      openclaw: ${{ steps.openclaw.outputs.files }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: openclaw
+        uses: tanaabased/actions/test-discovery@v1
+        with:
+          patterns: |
+            examples/openclaw*/README.md
+  # /model-template-partial
+
   openclaw:
-    name: ${{ matrix.example }} / ubuntu-24.04
+    needs: discover
+    if: needs.discover.outputs.openclaw != '[]'
+    name: ${{ matrix.scenario }} / ubuntu-24.04
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        example: [openclaw, openclaw-guidance]
-    steps:
+        scenario: ${{ fromJSON(needs.discover.outputs.openclaw) }}
+    steps: &openclaw-steps
       - name: Checkout code
         uses: actions/checkout@v7
       # model-template-partial: workflow-bun-setup.yml.mtpl.txt
@@ -45,7 +66,20 @@ jobs:
           OPENCLAW_HIDE_BANNER: '1'
           CANON_TARBALL: ${{ steps.pack.outputs.tarball-path }}
         with:
-          scenarios: examples/${{ matrix.example }}/README.md
+          scenarios: ${{ matrix.scenario }}
           shell: bash
           retry: 0
           stdin: false
+
+  full-openclaw:
+    if: github.event.label.name == 'ci:full'
+    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - examples/openclaw/README.md
+          - examples/openclaw-guidance/README.md
+    steps: *openclaw-steps

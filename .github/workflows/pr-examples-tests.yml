@@ -1,31 +1,53 @@
-# model-template: pr-examples-tests.yml.mtpl.txt
-# model-template-partials: [workflow-bun-setup.yml.mtpl.txt]
+# model-template: pr-selective-examples-tests.yml.mtpl.txt
+# model-template-partials: [workflow-test-discovery.yml.mtpl.txt, workflow-bun-setup.yml.mtpl.txt]
 # model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
 
 name: Example Tests
 
 on:
   pull_request:
+    types: [labeled, synchronize]
 
 permissions:
   contents: read
 
 jobs:
+  # model-template-partial: workflow-test-discovery.yml.mtpl.txt
+  discover:
+    name: Discover examples
+    if: >-
+      github.event.label.name == 'ci:discovery-done' ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ci:discovery-done'))
+    runs-on: ubuntu-24.04
+    outputs:
+      packaged: ${{ steps.packaged.outputs.files }}
+      cli: ${{ steps.cli.outputs.files }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: packaged
+        uses: tanaabased/actions/test-discovery@v1
+        with:
+          patterns: |
+            examples/{bash-cli,bun-cli,powershell-cli}/README.md
+            examples/*-validation/README.md
+      - id: cli
+        uses: tanaabased/actions/test-discovery@v1
+        with:
+          patterns: |
+            examples/typescript-cli*/README.md
+  # /model-template-partial
+
   packaged:
-    name: ${{ matrix.example }} / ubuntu-24.04
+    needs: discover
+    if: needs.discover.outputs.packaged != '[]'
+    name: ${{ matrix.scenario }} / ubuntu-24.04
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { example: bash-cli, shell: bash }
-          - { example: bun-cli, shell: bash }
-          - { example: guide-validation, shell: bash }
-          - { example: powershell-cli, shell: pwsh }
-          - { example: skill-validation, shell: bash }
-          - { example: template-validation, shell: bash }
-    steps:
+        scenario: ${{ fromJSON(needs.discover.outputs.packaged) }}
+    steps: &packaged-steps
       - name: Checkout code
         uses: actions/checkout@v7
       # model-template-partial: workflow-bun-setup.yml.mtpl.txt
@@ -63,20 +85,22 @@ jobs:
       - name: Run example
         uses: tanaabased/actions/run-leia@v1
         with:
-          scenarios: examples/${{ matrix.example }}/README.md
-          shell: ${{ matrix.shell }}
+          scenarios: ${{ matrix.scenario }}
+          shell: ${{ matrix.scenario == 'examples/powershell-cli/README.md' && 'pwsh' || 'bash' }}
           retry: 0
           stdin: false
 
   cli:
-    name: ${{ matrix.example }} / ubuntu-24.04
+    needs: discover
+    if: needs.discover.outputs.cli != '[]'
+    name: ${{ matrix.scenario }} / ubuntu-24.04
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        example: [typescript-cli, typescript-cli-commands, typescript-cli-package]
-    steps:
+        scenario: ${{ fromJSON(needs.discover.outputs.cli) }}
+    steps: &cli-steps
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install Node.js
@@ -90,7 +114,38 @@ jobs:
       - name: Run example
         uses: tanaabased/actions/run-leia@v1
         with:
-          scenarios: examples/${{ matrix.example }}/README.md
+          scenarios: ${{ matrix.scenario }}
           shell: bash
           retry: 0
           stdin: false
+
+  full-packaged:
+    if: github.event.label.name == 'ci:full'
+    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - examples/bash-cli/README.md
+          - examples/bun-cli/README.md
+          - examples/guide-validation/README.md
+          - examples/powershell-cli/README.md
+          - examples/skill-validation/README.md
+          - examples/template-validation/README.md
+    steps: *packaged-steps
+
+  full-cli:
+    if: github.event.label.name == 'ci:full'
+    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - examples/typescript-cli/README.md
+          - examples/typescript-cli-commands/README.md
+          - examples/typescript-cli-package/README.md
+    steps: *cli-steps
