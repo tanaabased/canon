@@ -83,7 +83,7 @@ For previews, check actual files, workflow fanout and intended effects against c
 
 ## Failure handling
 
-Stop writes on changed inputs, incomplete evidence, denial or missing permission. Report confirmed effects and what remains. After an uncertain write, reconcile it by reading the target before continuing. Never blindly retry or replay a marker. On drift, reassess from fresh evidence without restoring old labels automatically. If coverage is uncertain, require the independent full run and report if unavailable. Leave waiting and recovery to the caller. In unattended reviews, stop and report any step requiring interactive approval.
+Stop writes on changed inputs, incomplete evidence, denial or missing permission. Report confirmed effects and what remains. After an uncertain write, reconcile it by reading the target before continuing. Never blindly retry or replay a marker. On drift, reassess from fresh evidence without restoring old labels automatically. For uncertain impact, select all groups only after verifying the inventory independently. If discovery is incomplete, report the gap and require a separate full run or a repair before approval. Leave waiting and recovery to the caller. In unattended reviews, stop and report any step requiring interactive approval.
 
 ## Output
 

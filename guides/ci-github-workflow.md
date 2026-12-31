@@ -62,7 +62,7 @@ Choose files for the results the project needs. Name other automation after its 
 
 - For lint, unit tests or a full component suite, render [one PR check](../templates/pr-check.yml.mtpl.txt) per gate. Choose a single runner or an OS matrix.
 - For a fixed list of Leia scenarios, render [example tests](../templates/pr-examples-tests.yml.mtpl.txt).
-- For selective [example tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) or [component tests](../templates/pr-selective-component-tests.yml.mtpl.txt), confirm the project has an independent way to run the full suite on the same revision. Otherwise keep the full check.
+- For selective [example tests](../templates/pr-selective-examples-tests.yml.mtpl.txt) or [component tests](../templates/pr-selective-component-tests.yml.mtpl.txt), verify that selecting all groups covers the full suite. Compare the files and runners with an inventory independent of discovery and check actual jobs on the same revision. Keep the full check until coverage matches.
 
 For either Leia workflow, use [setup-openclaw](../templates/workflow-openclaw-setup.yml.mtpl.txt) when the scenario needs OpenClaw. Install mode puts the CLI and helpers on `PATH`. Use `export-env` for paths later steps need. Inputs such as `profile` and `agent-system` also trigger onboarding. Choose those only for a prerequisite. Keep [run mode](https://github.com/tanaabased/actions/tree/main/setup-openclaw#run-mode) separate from setup inputs.
 

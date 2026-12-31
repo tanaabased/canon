@@ -58,7 +58,7 @@ Start with the groups the current layout gives you. A flat `test/` directory giv
 - **Separate selection from execution.** Subscribe to `pull_request` events `labeled` and `synchronize`. An authorized reviewer or agent applies the group labels, then adds `ci:discovery-done` separately. To revise a selection, remove the done label, adjust the groups and reapply it. Use the workflow’s prefix for both kinds of label.
 - **Reassess every push.** With the done label present, a push reruns the previous selection. Check it against the entire current PR diff, including renames, deletions and shared dependencies. A new push can invalidate a perfectly good selection.
 - **Select nothing when nothing applies.** If the complete diff and inventory rule out every group in a suite, record why for that revision and leave its marker off. Check executable examples, generated inputs, builds and packaging before treating an edit as prose-only. Required checks still run.
-- **Keep a full run available.** An empty result alone can mean selection hasn’t happened. Reassess missing or stale selections. If coverage remains uncertain, run the full suite independently of discovery. If that’s unavailable, block completion.
+- **Keep a full run available.** If the impact is unclear, select every group. First compare discovery with the suite’s own file and runner inventory at the same revision. Verify that every expected job ran. If discovery is incomplete or broken, use a separate full run or block completion until coverage is restored.
 - **Keep setup simple.** Share harmless preparation across a matrix, including a scoped test credential on the test step when every scenario is trusted to use it. Split jobs for different privileges and workflows for different triggers. A label never grants access to secrets.
 
 ## Examples
@@ -84,7 +84,7 @@ For the component job, check out the revision under test, then select the specs.
     patterns: modules/**/*.component.spec.js
 ```
 
-Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Verify the independent full run before switching to selection.
+Pass `steps.components.outputs.files` to the runner as a JSON list. Check that runner defaults don’t add every spec back in. See the [Mocha](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/mocha.yml) and [Leia](https://github.com/tanaabased/actions/blob/main/test-discovery/examples/leia.yml) examples. Both show selected runs. Compare the all-group selection with a passing full run before switching to selection.
 
 ## Verification
 

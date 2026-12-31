@@ -38,7 +38,7 @@ Open the PR, its full diff, checks and workflows. Note the base and head commits
 - **Separate scope from risk.** How far does the change reach? How costly would a failure be? A single authentication check can matter more than forty debug strings.
 - **Follow the behavior.** Include every group that tests the change directly or through a clear dependency. Broaden coverage to plausible indirect failures as reach or consequences grow.
 - **Skip only what you can rule out.** If the complete diff and inventory show no affected group, record why for this revision and skip that selective suite. Check executable examples, build inputs and package contents before calling an edit prose-only.
-- **When uncertain, run everything.** If you can’t establish coverage, use the project’s independent full run. If it’s unavailable, report the gap and withhold approval. An empty list of files alone proves nothing.
+- **When uncertain, run everything.** If the impact is unclear, select every group after checking discovery against the full suite’s files and runners. If discovery is incomplete or broken, use a separate full run or report the gap and withhold approval. An empty selection alone proves nothing.
 
 ### Label order
 

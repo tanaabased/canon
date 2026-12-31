@@ -9,7 +9,7 @@ metadata:
   standard: project
   owner: project
   tags: [project, adoption]
-  status: needs-review
+  status: complete
   version: '{{ canon_version }}'
   openclaw:
     emoji: '🤖'
