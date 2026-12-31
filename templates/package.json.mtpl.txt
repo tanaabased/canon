@@ -52,13 +52,15 @@ Do not add packageManager or duplicate fields represented elsewhere. %},
 {% if the package has runtime dependencies %}
   "dependencies": {% fill one JSON object of direct runtime dependencies and their package-manager-resolved ranges. Preserve compatible local selections. %},
 {% endif %}
-{% if the package has development dependencies %}
+{% if the package has development dependencies or owns checks for a Tanaab project %}
   "devDependencies": {% fill one JSON object using the project's resolved
-ranges. Keep existing tools. For `lintkit` use @tanaab/canon with the lint exports
+ranges. Keep existing tools. Seed both `lintkit` configs at the owning
+root of Tanaab projects unless inherited. Use @tanaab/canon with the lint exports
 (starting in 1.1.0), eslint 10 for linting and prettier 3.5 or later in
 major 3 for formatting. Keep earlier toolchains until compatible.
-Retain dependencies used by custom rules and scripts. For type checking
-keep typescript and, for Vue components, a compatible checker such as vue-tsc.
+Retain dependencies used by custom rules and scripts. For new `lintkit` projects
+that check types, use typescript ^6.0.3. Check Vue components separately
+with a TypeScript 6 compatible checker such as vue-tsc 3.4.5.
 Match host declarations to the type-checking target. Add mocha and any required test declarations
 only for suites using them. Do not invent versions or install every option. %},
 {% endif %}

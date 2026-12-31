@@ -70,15 +70,15 @@ Start with a map of existing files and headings, proposed destinations, incoming
 
 Use the package that owns the site build unless a different directory is specified. For example, a root package that builds `docs/` owns the setup at the root. Reuse inherited settings. Skip optional files when the corresponding feature is unused.
 
-| Destination          | Template                                                       | When needed                                                                         | Ownership |
-| -------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                                     | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.                       | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                                    | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.         | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For site-owned linting. Use `lintkit` for ESLint 10.                                | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required in the package that declares site dependencies and commands.               | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the site owns its Prettier settings. Preserve local overrides after `lintkit`. | `starter` |
+| Destination          | Template                                                       | When needed                                                                       | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                                   | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.                     | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                                  | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.       | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited. | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required in the package that declares site dependencies and commands.             | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited. | `starter` |
 
 ## Rules
 

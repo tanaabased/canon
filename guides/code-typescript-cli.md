@@ -66,9 +66,9 @@ Use the directory that owns the command unless another scope was requested. Reus
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                                                   | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                                             | `starter` |
 | `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                                                  | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on CLI files. Respect existing ESM and CommonJS boundaries. Use `lintkit` for ESLint 10.          | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.                                            | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required at the project root for the namespaced name and version. Add entrypoints, dependencies and build scripts as needed. | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for CLI files and lacks shared settings. Preserve local overrides after `lintkit`.   | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.                                            | `starter` |
 | `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the command needs type checking. Keep existing emit and declaration configs separate.                          | `starter` |
 
 ## Rules

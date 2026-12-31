@@ -42,6 +42,30 @@ describe('kits/lint/eslint', () => {
       "await import('node:fs/promises')",
     ],
     ['a.cjs', 'canon/node-imports', "require('os')", "require('node:os')"],
+    [
+      'a.mjs',
+      'canon/node-imports',
+      "const { strict, equal } = await import('node:assert'); strict(equal)",
+      "const { strict: assert } = await import('node:assert'); assert(true)",
+    ],
+    [
+      'a.mjs',
+      'canon/node-imports',
+      "(await import('node:assert')).equal(1, 1)",
+      "(await import('node:assert')).strict(true)",
+    ],
+    [
+      'a.mjs',
+      'canon/node-imports',
+      "(await import('assert')).strict(true)",
+      "await import('node:assert/strict')",
+    ],
+    [
+      'a.cjs',
+      'canon/node-imports',
+      "require('node:assert').equal(1, 1)",
+      "require('node:assert').strict(true)",
+    ],
     ['a.cts', 'canon/node-imports', "require('node:assert')", "require('node:assert/strict')"],
     [
       'a.js',

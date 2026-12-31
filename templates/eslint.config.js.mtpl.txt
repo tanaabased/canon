@@ -4,10 +4,11 @@
 
 {% if the project needs local ESLint rules, globals or exclusions %}
 import canon from '@tanaab/canon/lint/eslint';
+{% fill any imports needed by local overrides, including plugins and presets, or leave empty %}
 
 export default [
   ...canon,
-  {% fill comma-separated flat config objects preserving project-only ignores, runtime globals, runner settings and rules. Keep global ignores in an object with only ignores. %}
+  {% fill comma-separated flat config objects or spread presets preserving project-only ignores, runtime globals, runner settings and rules. Keep global ignores in an object with only ignores. %}
 ];
 {% endif %}
 {% if the project needs no local ESLint rules, globals or exclusions %}

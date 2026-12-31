@@ -1,5 +1,18 @@
 import { isBuiltin } from 'node:module';
 
+function usesStrictOnly(node) {
+  const parent = node.parent;
+  if (parent.type === 'MemberExpression') {
+    return parent.object === node && !parent.computed && parent.property.name === 'strict';
+  }
+  return (
+    parent.type === 'VariableDeclarator' &&
+    parent.id.type === 'ObjectPattern' &&
+    parent.id.properties.length > 0 &&
+    parent.id.properties.every((property) => !property.computed && property.key?.name === 'strict')
+  );
+}
+
 export default {
   meta: {
     type: 'problem',
@@ -43,17 +56,11 @@ export default {
         check(node.source);
       },
       ImportExpression(node) {
-        check(node.source);
+        const expression = node.parent;
+        check(node.source, expression.type === 'AwaitExpression' && usesStrictOnly(expression));
       },
       "CallExpression[callee.name='require']"(node) {
-        const parent = node.parent;
-        check(
-          node.arguments[0],
-          (parent.type === 'MemberExpression' && parent.property.name === 'strict') ||
-            (parent.type === 'VariableDeclarator' &&
-              parent.id.type === 'ObjectPattern' &&
-              parent.id.properties.every((p) => p.key?.name === 'strict')),
-        );
+        check(node.arguments[0], usesStrictOnly(node));
       },
     };
   },
