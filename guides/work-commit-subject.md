@@ -26,7 +26,7 @@ For the repository’s first commit, use exactly `initial payload delivery`, eve
 For later issue-backed commits, follow these steps.
 
 1. Find the backing issue in the task or linked pull request. Confirm an unclear number before using it.
-2. Describe what this commit changes. Keep explanations in the body and preserve the body, trailers and comments when editing.
+2. Describe the change in the subject. If the reason would be hard to infer from the diff, leave a blank line and explain the constraint or tradeoff in the body. Preserve existing body text, trailers and comments when editing the subject.
 3. Check [who supplies the prefix](#prefix-ownership) before delivery.
 
 ## Rules
@@ -42,6 +42,15 @@ Supply the full subject, including on follow-ups. If the tool making that commit
 
 For issue #42 and pull request #73, the recorded subject is `#42: add OPENCLAW delivery support`. A follow-up might be `#42: fix the retry example in README.md`.
 
+For a retry change, explain why the limit matters.
+
+```text
+#42: retry delivery only before the server accepts the request
+
+a timeout after acceptance can hide a successful delivery. retrying
+then would send the same notification twice.
+```
+
 ## Verification
 
 Check whether this is the repository’s first commit. For later commits, check the draft against the diff, issue and prefix owner. After delivery, run this in the repository. Append a SHA for an earlier commit.
@@ -51,7 +60,7 @@ Check whether this is the repository’s first commit. For later commits, check 
 git log -1 --format=%s
 ```
 
-Check the exact initial subject or the issue number, spacing, verb and casing. Report discrepancies without rewriting history.
+Check the exact initial subject or the issue number, spacing, verb and casing. If there’s a body, verify its rationale against the issue or diff. Report discrepancies without rewriting history.
 
 ## Exceptions
 

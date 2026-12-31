@@ -1,6 +1,6 @@
 ---
 name: tanaab-commit-message-advisor
-description: Write, review or normalize initial and issue-backed commit subjects, including staged changes and pull request follow-ups.
+description: Write, review or normalize commit subjects and optional bodies for initial commits, staged changes and pull request follow-ups.
 license: MIT
 metadata:
   type: advisor
@@ -59,7 +59,7 @@ The bundled guide is [Write a commit subject](./guides/commit-message.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Confirm a first commit from repository history or the caller. A shallow checkout alone cannot establish it. For a draft, use the supplied change or the intended staged diff. Return the subject in chat unless the caller selects a draft file. When another workflow is making the commit, give it the subject to supply. This advisor never stages changes, creates commits or rewrites history.
+Confirm a first commit from repository history or the caller. A shallow checkout alone cannot establish it. For a draft, use the supplied change or the intended staged diff. Return the subject in chat unless the caller selects a draft file. For a full message, include a body when the evidence supports a useful explanation. Honor subject-only requests. When another workflow is making the commit, give it the subject to supply. This advisor never stages changes, creates commits or rewrites history.
 
 ### Execute the requested mode
 
@@ -67,7 +67,7 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
-Inspect the supplied subjects, selected draft or requested commits and their issue links. For a repository review, use the requested change range or the current branch’s commits since its known base. If no range or draft can be identified, report the missing scope. Check unprefixed subjects as well as prefixed ones. Distinguish an uncommitted draft from a recorded subject. Skip unrelated history and the guide’s machine-owned exceptions. For recorded commits, report proposed corrections only.
+Inspect the supplied subjects, selected draft or requested commits and their issue links. For a full message, check the body against the reason for the change. For a repository review, use the requested change range or the current branch’s commits since its known base. If no range or draft can be identified, report the missing scope. Check unprefixed subjects as well as prefixed ones. Distinguish an uncommitted draft from a recorded subject. Skip unrelated history and the guide’s machine-owned exceptions. For recorded commits, report proposed corrections only.
 
 ## Review
 
