@@ -1,6 +1,6 @@
 ---
 name: tanaab-codex-plugin-advisor
-description: Build, review or normalize Codex plugins. Check manifests, bundled resources, hooks, native skill discovery and upgrades from archives to npm.
+description: Build, review or normalize Codex plugins. Check manifests, resources, hooks, skill discovery, upgrades and Codex Cloud delivery.
 license: MIT
 metadata:
   type: advisor
@@ -56,6 +56,8 @@ Use the selected repository guide as the primary guide. Follow its rules and res
 The bundled guide is [Build a Codex plugin](./guides/codex-plugin.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
+
+Use the stated release or deployment target to select the guide’s distribution steps. For Codex Cloud, follow Codex Tools’ Cloud Package and Cloud Verify guidance and distinguish artifact checks from a live install. Skip Cloud steps for local-only requests.
 
 ### Set up supporting files
 

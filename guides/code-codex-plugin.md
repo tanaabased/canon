@@ -82,6 +82,10 @@ Use the requested directory or the plugin root. Select only the applicable start
 
 ### Distribution
 
+Choose the delivery path from the requested release or deployment target. For a local-only install or cache refresh, follow [Development](#development). A `cloud.config.js` file alone doesn’t mean the release targets Codex Cloud.
+
+For Codex Cloud, follow Codex Tools’ [Cloud Package](https://github.com/tanaabased/codex-tools/blob/main/CLI.md#codex-tools-cloud-package) when preparing the release. Use [Cloud Verify](https://github.com/tanaabased/codex-tools/blob/main/CLI.md#codex-tools-cloud-verify) with the same source configuration on the extracted archive you’ll ship. For an existing release, extract and verify that release directly.
+
 We release Codex plugins, including Canon, as ordinary `npm` packages. Pack the directory containing the prepared `package.json`. In rehearsal and release, validate the extracted plugin and pass that same tarball to `publish-npm`. A plugin that also supports OpenClaw shares one `npm` job and adds an independent ClawHub job.
 
 Before replacing archive delivery with `npm`, prove fresh installation and upgrade parity, then switch the marketplace and install instructions. Retain historical assets and any delivery path with an identified consumer, such as an offline installer.
@@ -120,6 +124,7 @@ test -f "$candidate/skills/setup/SKILL.md" && test -f "$candidate/skills/setup/g
 ```
 
 - **Package.** Run [validate-codex-plugin](https://github.com/tanaabased/actions/tree/main/validate-codex-plugin) on the extracted candidate. Confirm it selected the intended manifest. Check its name, version and declared paths. Check the target client’s startup warnings for ignored manifest fields. Run a shipped command against a temporary fixture outside the checkout. Help alone can skip runtime imports.
+- **Codex Cloud.** Report which artifact and skills passed Cloud Verify. Report live installation separately. Only a check in the target Cloud environment can confirm that it discovers the installed skill, reads its resources and runs its bundled commands where applicable. Mark any untested behavior as unverified.
 - **Discovery.** Install the candidate in a disposable Codex home and marketplace. Check expected skills with a fresh app-server’s `skills/list` using the [native discovery example](https://github.com/tanaabased/codex-tools/tree/main/examples/native).
 - **Hooks.** Run the packaged handler outside the checkout. To verify delivery, trigger the event in a fresh test session after the operator reviews hook trust. Report handler execution and host delivery separately.
 - **Upgrades.** Start with a supported older cache. Remove an owned file and add unrelated content. Verify sync restores missing resources, retires obsolete owned paths and preserves unrelated files. Retain cleanup selectors while supported caches need them.
