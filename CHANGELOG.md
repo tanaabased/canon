@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+## v1.1.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.1.0)
+
 - Added [`lintkit`](https://github.com/tanaabased/canon/blob/main/kits/lint/README.md) to `@tanaab/canon` so projects can share ESLint and Prettier settings without copying them. [#175](https://github.com/tanaabased/canon/issues/175)
 - Updated `$tanaab-agents-md-advisor` to prefer Git-ignored workspace directories for temporary files.
 - Updated `$tanaab-changelog-advisor` to check that each bullet covers one change in one sentence.
