@@ -2,29 +2,88 @@
 
 ### Shared
 
-- Added portable contributor guides and task links in `AGENTS.md` and `CONTRIBUTING.md`. [#144](https://github.com/tanaabased/canon/issues/144)
-- Replaced author skills such as `$tanaab-readme-author` and `$tanaab-changelog-author` with advisors that can write, review and normalize files. [#144](https://github.com/tanaabased/canon/issues/144)
-- Split `$tanaab-vitepress-author` into `$tanaab-vitepress-docs-advisor`, `$tanaab-vitepress-site-advisor` and `$tanaab-vitepress-theme-advisor`. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `apply`, `ask` and `skip` policies so agents know when to use Canon, ask first or follow a project’s conventions. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added a guided tour to `$tanaab-plugin-info` that groups installed skills by task and suggests three prompts to try. [#144](https://github.com/tanaabased/canon/issues/144)
+- Expanded Canon from 27 to 43 skills, backed by 12 standards and 45 guides for people and agents. [#144](https://github.com/tanaabased/canon/issues/144)
+- Introduced 37 skill IDs and retired 21 as part of the redesign, including splits, consolidations and renames. [#144](https://github.com/tanaabased/canon/issues/144)
+- Made contributor guides portable, with links from `AGENTS.md` and `CONTRIBUTING.md` and a record of the Canon revision each guide came from. [#144](https://github.com/tanaabased/canon/issues/144)
+- Replaced generic GitHub authentication checks with reads of the repository or issue the task actually needs. [#162](https://github.com/tanaabased/canon/pull/162)
+- Replaced single-purpose writing skills with advisors that can draft, review or normalize existing work. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `bun run build:plugin` to verify a new `dist/` before replacing the last working build, leaving source links intact. [#160](https://github.com/tanaabased/canon/pull/160)
 
-### `$tanaab-plugin-info`
+### Reviewing and migrating projects
 
-- Added a guided tour with prompts based on installed skills as the default Codex prompt for Canon. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `enforce` to `$tanaab-project-review` for checking a whole repository or selected paths against every applicable Canon requirement. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added a verification pass to `$tanaab-project-migrator` that revisits affected checks and reports remaining work and exceptions. [#144](https://github.com/tanaabased/canon/issues/144)
+- Combined architecture and testing reviews in `$tanaab-project-review`, with findings ranked by impact and gaps in evidence listed separately. [#144](https://github.com/tanaabased/canon/issues/144)
+- Introduced `$tanaab-project-migrator` to preview file moves, guide adoption and test changes before applying them. [#144](https://github.com/tanaabased/canon/issues/144)
 
-### `$tanaab-project-migrator`
+### Planning and tracking work
 
-- Added migration previews, guided changes and verification across code, documentation, tests, CI and packaging. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-commit-message-advisor` for the first commit, issue-backed changes and follow-up commits on a pull request. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-idea-advisor` to capture proposals, compare overlapping ideas and record why an idea closed in its deletion commit. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added work size, complexity and impact assessments to `$tanaab-task-author` when creating or normalizing issues. [#144](https://github.com/tanaabased/canon/issues/144)
+- Combined planning and progress checks in `$tanaab-milestone-author`, which offers to close nonempty milestones once all issues are closed. [#144](https://github.com/tanaabased/canon/issues/144)
+- Extended `$tanaab-project-author` to preview repository settings, access, labels and issue fields against the owner’s policy. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-task-author` to use the repository’s issue forms and split larger tasks into linked sub-issues with blockers. [#144](https://github.com/tanaabased/canon/issues/144)
 
-### `$tanaab-project-review`
+### Writing and organizing code
 
-- Combined `$tanaab-architecture-review` and `$tanaab-testing-review` into a project review that reports coverage gaps and supports `enforce`. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-typescript-module-advisor` to group JavaScript and TypeScript by capability and move tests alongside the code they exercise. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added Bash and PowerShell examples to `$tanaab-shell-cli-advisor` for repeated options, debug output and noninteractive use. [#144](https://github.com/tanaabased/canon/issues/144)
+- Separated function design from module layout so `$tanaab-typescript-function-advisor` can check inputs, results and side effects in isolation. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-typescript-cli-advisor` with quick and full help, environment overrides and a single Bun entrypoint that can ship to Node. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-vue-advisor` to check how components expose props, slots, events and keyboard interactions. [#144](https://github.com/tanaabased/canon/issues/144)
 
-### `$tanaab-pull-request-labeler`
+### Testing and continuous integration
 
-- Added a way to preview and apply selective CI labels based on the pull request diff and available test groups. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-selective-testing-advisor` to identify suites worth splitting, map examples to labels and check selection against a full run. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-typescript-unit-test-advisor` for isolated behavior and `$tanaab-typescript-component-test-advisor` for wiring and recovery. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-vue-component-test-advisor` to test rendered controls, visible state and emitted events with Vitest and Vue Test Utils. [#144](https://github.com/tanaabased/canon/issues/144)
+- Fixed the CLI examples so `sites url -- --help` treats `--help` as a name and `slug` reports its source version from any directory. [#144](https://github.com/tanaabased/canon/issues/144)
+- Introduced `$tanaab-leia-advisor` to turn a user task into a runnable Markdown example with setup, commands and observable results. [#144](https://github.com/tanaabased/canon/issues/144)
+- Reworked Canon’s examples into 13 runnable Leia scenarios and added a check for scenarios missing from CI or discovered more than once. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-github-action-advisor` to check an action’s declared inputs and outputs against its implementation and a calling workflow. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-github-workflow-advisor` with reusable setup steps, selective test matrices and release rehearsals. [#144](https://github.com/tanaabased/canon/issues/144)
 
-### `$tanaab-task-author`
+### Opening and reviewing pull requests
 
-- Combined issue creation and normalization with form setup and splitting issues into sub-issues with blockers. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-pull-request-advisor` to draft titles, summaries and test evidence and distinguish `Closes` from `Refs`. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-pull-request-labeler` to preview or apply test labels based on the full diff, dependencies and available test groups. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added re-review guidance to `$tanaab-pull-request-review` for checking fixes and outstanding findings against the latest commit. [#144](https://github.com/tanaabased/canon/issues/144)
+- Introduced `$tanaab-pull-request-review` to check scope, CI, documentation and changelog coverage, then recommend a GitHub verdict. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### Writing documentation
+
+- Added `$tanaab-agents-md-advisor` to define repository scope, point agents to local guides and trim instructions that no longer help. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-contributing-advisor` for source installation, safe local checks, issue submission and a list of adopted guides. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-markdown-card-advisor` for consistent previews, findings and results in chat, Markdown and GitHub forms. [#144](https://github.com/tanaabased/canon/issues/144)
+- Extended `$tanaab-changelog-advisor` to review unreleased changes by default or normalize a selected release, range or full history. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-readme-advisor` to choose a layout and move longer installation, CLI, configuration and API instructions into companion pages. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### Building VitePress sites
+
+- Added `$tanaab-vitepress-docs-advisor` for navigation, containers and theme components, with checks for content lost in Markdown exports. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-vitepress-theme-advisor` for reusable themes, subthemes and global components, including installation in a consuming site. [#144](https://github.com/tanaabased/canon/issues/144)
+- Split site setup into `$tanaab-vitepress-site-advisor`, with starters for documentation and marketing sites and a plan for moving existing pages. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### Creating skills and templates
+
+- Added `$tanaab-guide-advisor` to check whether someone can follow a guide and verify the result without an agent. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-standard-advisor` to clarify which decisions a standard owns and where its exceptions apply. [#144](https://github.com/tanaabased/canon/issues/144)
+- Introduced `$tanaab-standards-review` to trace decisions from Canon’s standards into guides, skills, templates and examples. [#144](https://github.com/tanaabased/canon/issues/144)
+- Paired `$tanaab-template-advisor` for writing templates with `$tanaab-render-model-template` for filling them with project details. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-skill-advisor` to check overlapping triggers, missing coverage and whether a skill ships the resources it needs. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### Packaging plugins and publishing releases
+
+- Added `$tanaab-clawhub-release-advisor` for OpenClaw plugin archives, publisher access and dry runs. [#144](https://github.com/tanaabased/canon/issues/144)
+- Added `$tanaab-npm-release-advisor` to check the packed archive, trusted publishing and distribution tags. [#144](https://github.com/tanaabased/canon/issues/144)
+- Disabled automatic invocation of `$tanaab-cloud-reader-format-probe`, which checks which bundled files Codex Cloud can read. [#144](https://github.com/tanaabased/canon/issues/144)
+- Extended `$tanaab-release-author` to check unreleased entries against the previous tag before drafting GitHub release notes. [#144](https://github.com/tanaabased/canon/issues/144)
+- Separated release jobs so maintainers can retry repository, npm or ClawHub publication independently. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-codex-plugin-advisor` to check hooks, packaged skills and discovery after installation or an update. [#144](https://github.com/tanaabased/canon/issues/144)
+- Updated `$tanaab-openclaw-plugin-advisor` to verify the installed plugin’s entrypoints, commands and bundled resources. [#144](https://github.com/tanaabased/canon/issues/144)
 
 ## v0.16.0 - [November 21, 2026](https://github.com/tanaabased/canon/releases/tag/v0.16.0)
 
