@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+## v1.0.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.0.0)
+
 - Rebuilt Canon as a handbook for people and agents, with shared values and definitions, 12 standards and 45 practical guides. [#144](https://github.com/tanaabased/canon/issues/144)
 
 ### A new foundation

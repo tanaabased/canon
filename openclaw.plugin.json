@@ -2,8 +2,10 @@
   "id": "tanaab",
   "name": "Tanaab Canon",
   "description": "Shared Tanaab skills and operating guidance.",
-  "version": "0.16.0",
-  "activation": { "onStartup": true },
+  "version": "1.0.0",
+  "activation": {
+    "onStartup": true
+  },
   "skills": ["./skills"],
   "configSchema": {
     "type": "object",
