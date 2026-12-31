@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { withOwnerSupport, requireSupportedOwner } from './repository-access.js';
 import { RepositoryPolicyClient } from './repository-policy-client.js';
 import {
   CREATION_PLAN,
@@ -16,7 +17,18 @@ function clientFor(remote) {
   return new RepositoryPolicyClient({ runner: remote.runner, sleep: () => {} });
 }
 
-describe('project-author main push restrictions', () => {
+describe('skills/project-author/repository/repository-access', () => {
+  it('should keep an existing warning intact when checking the same preview twice', () => {
+    const report = { target: 'lando/widget', warnings: ['existing warning'] };
+    const first = withOwnerSupport(report, 'Organization');
+    const second = withOwnerSupport(report, 'Organization');
+
+    assert.deepEqual(report.warnings, ['existing warning']);
+    assert.deepEqual(first, second);
+    assert.equal(first.warnings.length, 2);
+    assert.throws(() => requireSupportedOwner(first), /Preview only/);
+  });
+
   it('should apply and verify the allowlist during organization repository creation', () => {
     const remote = createRemote({ exists: false });
     const report = clientFor(remote).create(TARGET, CREATION_PLAN);

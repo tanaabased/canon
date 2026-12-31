@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { inspectMetadata, applyMetadata } from './repository-metadata.js';
 import { RepositoryPolicyClient } from './repository-policy-client.js';
 import {
   CREATION_PLAN,
@@ -20,10 +21,10 @@ function setup(overrides = {}) {
   return { client, plan, remote };
 }
 
-describe('skills/project-author/repository/repository-policy-client metadata', () => {
+describe('skills/project-author/repository/repository-metadata', () => {
   it('should preview the complete topic set and private-topic warning without writes', () => {
     const { client, plan, remote } = setup();
-    const report = client.inspectMetadata(TARGET, plan);
+    const report = inspectMetadata(client, TARGET, plan);
     assert.equal(report.status, 'drifted');
     assert.deepEqual(report.current, plan.current);
     assert.deepEqual(report.desired, plan.desired);
@@ -38,7 +39,7 @@ describe('skills/project-author/repository/repository-policy-client metadata', (
   it('should replace topics with the reviewed full set while leaving settings alone', () => {
     const { client, plan, remote } = setup();
     const repository = { ...remote.repository };
-    const report = client.applyMetadata(TARGET, plan);
+    const report = applyMetadata(client, TARGET, plan);
     assert.equal(report.status, 'aligned');
     assert.deepEqual(report.current, plan.desired);
     assert.deepEqual(remote.repository, { ...repository, description: METADATA.description });
