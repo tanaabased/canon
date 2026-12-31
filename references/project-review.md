@@ -119,7 +119,12 @@ Use `$tanaab-typescript-unit-test-advisor`, `$tanaab-typescript-component-test-a
 
 ### E5 · Executable examples
 
-Read each selected README and trace its actions and assertions to one reader outcome. Identify independent tasks, setup mixed into assertions and blocks unsuitable for documentation. Show a simpler command or a concrete reason it needs a different interface. List unread scenarios as unchecked even if CI discovers every file.
+Read each selected README. Assess two questions independently.
+
+- **Scope.** Do all actions and checks serve one reader task? Keep related assertions together. Split independent tasks even when that grows the CI matrix.
+- **Readability.** Can a reader follow the command and recognize the result without decoding the harness? Trace each helper from the test’s working directory. Compare setup, testing, cleanup and support code together. Flag a shorter README that hides the action or its proof in a helper. Show a simpler command or the specific interface gap.
+
+List unread scenarios as unchecked even if CI discovers every file.
 
 ## ⚙️ 06 · CI
 

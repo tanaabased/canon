@@ -53,7 +53,7 @@ Use installed Canon skills or the collection the caller supplied at one revision
 
 When local instructions conflict with the proposed migration, cite the rule and trace its consumers. Preserve justified exceptions with their reason and scope. A rule describing the old layout alone does not exempt it. Propose updating the instruction and its consumers together. If intent or approval is unclear, ask and pause only the affected change.
 
-For Leia examples, use `$tanaab-leia-advisor` for the [E5 walkthrough review](./references/project-review.md#e5--executable-examples) before designing selective execution. In `migrate`, apply authorized scenario edits with their fixtures, links and workflow entries. Report unfinished content work separately from discovery and hosted execution.
+Give Leia a dedicated [E5 walkthrough pass](./references/project-review.md#e5--executable-examples). Use `$tanaab-selective-testing-advisor` to organize the suite migration and `$tanaab-leia-advisor` for individual walkthroughs. Include scenarios absent from CI. Reconcile the original inventory before closing E5. Keep walkthrough quality separate from discovery and hosted execution. Planning workflows doesn’t authorize enabling selection.
 
 ### Execute the requested mode
 
@@ -65,8 +65,9 @@ Show the proposed order, exact moves, edits, additions and removals, behavior to
 
 1. Reconcile the current inventory with the request or accepted preview. Apply only authorized changes. Surface new scope, conflicts or losses before acting on them. Capture baseline checks where safe. Before switching to selective testing, establish a passing full run. If a coupled change is outside scope, defer the whole move.
 2. Work in checklist order unless dependencies require a different order. Keep a move with its callers, discovery and packaging changes. Use each owning advisor's `normalize` for existing material and `write` for authorized creation. Use the named operations for their own tasks. Follow their setup, adoption and replacement rules. Never infer permission to replace unmanaged files, change access, publish or deploy.
-3. Read back each change. Run the affected checks and compare with baseline. Rebuild affected inventory rows after moves, renames and generation. Revisit dependent criteria when inputs change, including newly applicable tooling, guides and CI. Reuse passing results for unchanged inputs.
-4. Run [verification](#verification). If actionable findings remain, repeat only affected groups. Stop when satisfied, when work needs a decision or when a pass makes no progress. Report recurring or conflicting fixes instead of alternating between them.
+3. For E5, normalize each group with its fixtures, links and workflow entries. Route internal checks to the owning test advisor. Verify the replacement before removing old coverage. A blocked example leaves that item open. Continue with the rest.
+4. Read back each change. Run the affected checks and compare with baseline. Rebuild affected inventory rows after moves, renames and generation. Revisit dependent criteria when inputs change, including newly applicable tooling, guides and CI. Reuse passing results for unchanged inputs.
+5. Run [verification](#verification). If actionable findings remain, repeat only affected groups. Stop when satisfied, when work needs a decision or when a pass makes no progress. Report recurring or conflicting fixes instead of alternating between them.
 
 #### Verify
 

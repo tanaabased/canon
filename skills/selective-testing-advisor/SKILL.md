@@ -59,7 +59,9 @@ The bundled guide is [Adopt selective testing](./guides/selective-testing.md).
 
 ### Scope the migration
 
-For a Leia migration, use `$tanaab-leia-advisor` to assess the walkthroughs before choosing groups. Base discovery on the resulting scenario paths and fixtures. If only CI wiring is in scope, preserve the scenarios and report needed splits separately. Report example quality and selection coverage separately.
+For a Leia migration, follow the guide’s suite-wide sequence. Inventory promises and verify them against the bodies with `$tanaab-leia-advisor`. Settle reader tasks, then plan workflows and cleanup before rewriting commands. If only CI wiring is in scope, preserve the scenarios and report needed splits separately.
+
+Work through one resulting walkthrough at a time. When delegation is authorized and available, give each author one task and have a different reviewer inspect the result. Pass along the same mode, scope and permission limits. Otherwise use a separate review pass. Return failures to the author with a specific reason. Recheck changed examples and shared consumers until resolved or progress stalls. Reconcile displaced checks across the suite. Report readability, coverage, discovery and hosted results separately.
 
 For an assessment or migration plan, keep the checkout unchanged. Show the current and proposed coverage, paths, job setup, labels, measured costs and unknowns. Include a draft workflow in the response when useful. Recommend keeping full runs when the evidence doesn’t justify a split.
 

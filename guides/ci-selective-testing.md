@@ -27,7 +27,7 @@ Choose a repository and revision. Gather the PR workflows, test commands, requir
 
 1. **Find the wait.** Compare similar runs. Separate queue time, setup and test execution. Compare both time to feedback and total runner minutes, including repeated setup. [Decide whether a split is worth it](#is-it-worth-it).
 2. **Map the coverage.** For each expensive suite, trace the behaviors it checks to the code, shared dependencies and fixtures that can break them. Compare current and proposed test paths, triggers, jobs, runners and required checks. Separate estimates from measured results.
-3. **Choose groups.** Start with independently runnable capabilities or modules. For Leia, separate independent reader tasks before grouping them. Keep dependent steps together. Several focused examples can still run together when they cover the same changes or selection saves little time. Map shared code to every affected group.
+3. **Choose groups.** Start with independently runnable capabilities or modules. For Leia, [plan the walkthroughs](#migrate-leia-examples) before choosing jobs. Several focused examples can still run together when they cover the same changes or selection saves little time. Map shared code to every affected group.
 4. **Wire the selection.** Follow [the label flow](#label-flow) and pass the selected files to the project’s runner. Start with a draft or a trial alongside the full run. Keep the existing checks until you’ve [verified coverage](#verification) and agreed on any change to required checks.
 
 ## Rules
@@ -43,6 +43,14 @@ Choose a repository and revision. Gather the PR workflows, test commands, requir
 Keep required checks and a small set of essential smoke tests on every revision. If a suite finishes while a longer required job runs, splitting it may save runner minutes without getting anyone an answer sooner. Count the cost of maintaining the groups too.
 
 Start with the groups the current layout gives you. A flat `test/` directory gives you one group, `ci:test`. Specs in `test/import/` and `test/export/` give you two. Even two broad groups can save time when a change affects only one. Recommend moving specs beside their owners, but don’t wait for that move to adopt selective testing.
+
+### Migrate Leia examples
+
+1. **Inventory the promises.** Collect the `# should` lines from setup, testing and cleanup across the suite, including examples missing from CI. Keep their source paths. Read the bodies and helpers for missing or misleading promises. A first install can hide a second install that verifies existing jobs survive.
+2. **Outline the examples.** Group the promises by reader task before moving commands. Give each task a path, starting state, action and observable result. Combine duplicates. Account for every distinct failure, including checks that need a different home.
+3. **Plan the workflows.** Map each path to its runners, setup, access, fixtures and cleanup. Reuse a matrix for compatible jobs. Separate materially different environments when that removes branching or expensive preparation. Check that cleanup still recognizes the workflow and its resources.
+4. **Rewrite and review.** Write each walkthrough from the public command and the result a reader can verify. Review the result as documentation. Revisit failed examples and their dependencies until they pass or you can name the obstacle.
+5. **Reconcile the suite.** Look across examples for duplicate stories, repeated setup and displaced checks. Map each original failure to working evidence, an agreed retirement or an open gap. Compare actual discovery with the workflow plan and run the full suite successfully before enabling selection.
 
 ### Label flow
 

@@ -66,6 +66,16 @@ For each gap, record the request, what someone had to do by hand and the smalles
 - **Project work.** Look for repeated gaps in project creation, bug assessment, PR preparation, changelog evidence, [selective testing](../guides/ci-selective-testing.md) and [reviewer handoffs](./review-pull-request.md). Compare responsibilities across Canon, Agent System and reviewers before adding an advisor. Save any missing check from Project Review and try extending an existing guide first.
 - **VitePress.** Pilot a [README and companion migration](../guides/docs-vitepress-site.md#move-repository-documentation) on a real site. Compare routes, landing pages and references before extracting navigation templates. Evaluate [plugin candidates](./code-vitepress-plugin.md) separately.
 
+### Agent System migration
+
+Start with the [Agent System examples](https://github.com/tanaabased/openclaw-agent-system/tree/main/examples) and their local instructions. Recheck these pilot findings against the revision being migrated.
+
+- **Workflows.** Group standalone Codex jobs that need only the package and an isolated profile. Keep Secret Service and the test vault with enrollment. Account for the old Git shim build of Canon before removing its checkout. Preserve both pickup runtimes and both OS runners.
+- **Setup.** Share GitHub identity checks, SSH preparation and run-specific search filters across admission, concurrency and routing. Scope the filter to the scenario, run and attempt. Keep the assignment, review or reply visible when it’s the point of the example. Check the strict AIMock registrations and local scenario list together.
+- **Observation.** Start with scoped `notifications status --json`. Consider exposing the assessment run, checkout identity and reply receipt for a specific feedback source without private message text. Pair `refresh-notifications.ts` with a bounded wait for that exact turn. Separate the review trigger from `wait-review.mts`. Show the actual reply on GitHub, the file at the pushed commit or the verdict on that revision. Check for duplicate effects on refresh.
+- **Cleanup.** Trace draft updates through `scripts/gha-fixture-cleanup.ts`. A PR with no closing reference can leave its branch behind. Verify ownership and cleanup after Gateway shutdown, including unlinked drafts and pickup milestones left by canceled jobs.
+- **Coverage.** Reconcile the hosted maintenance success path, native Codex shell routing and credential retries with their replacements. Keep the full suite until isolated CI runs prove the examples and cleanup work.
+
 ### Coding pilot
 
 Can a contributor use the guides to decide where each change belongs?

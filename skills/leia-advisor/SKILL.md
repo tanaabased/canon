@@ -67,15 +67,15 @@ Use the package that owns the examples. Honor an explicit setup target. If the s
 
 ### Read the example as a user
 
-State the one result a reader came for. Draft the shortest useful walkthrough from the reader’s perspective. Compare it with the original checks before editing. Use a short introduction in place of “What belongs here” unless local guidance requires those headings. Keep useful limits and regression context near the step they explain.
+State the one result a reader came for. Use a short introduction in place of “What belongs here” unless local guidance requires those headings. Keep useful limits and regression context near the step they explain.
 
-For existing scenarios, account for each independent task, including checks hidden in setup or a single long block. In review, identify what to keep, rewrite, split or relocate and why. In normalization, write the authorized walkthroughs in separate scenario directories with their inputs. In preview, show the proposed paths and actual command blocks. Name any coverage still awaiting a working replacement.
+For existing scenarios, follow the selected guide’s rework instructions. Start with the `# should` outline and check it against every block and helper. For a suite migration, return the proposed journeys and runner needs to the workflow planner before writing commands. In preview, show paths and representative command blocks. In normalization, write each walkthrough from its reader’s task and observable result. Account for displaced checks and name missing evidence.
 
 ### Execute the requested mode
 
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
-Check the proposed README itself, including in preview. If it still contains runtime loops, process management or inventories of internal checks, separate that work from the walkthrough. Show where distinct coverage will survive. If a helper or relocation is missing, show the usable portion, name the gap and retain the original coverage until its replacement works.
+Read Testing as usage documentation. Compare the most complicated blocks with the originals. If a split just moves the script, show a simpler version in review or preview. Apply it only in an authorized write or normalization. Keep fixture construction and process bookkeeping outside the walkthrough. Keep the actual command and observable result visible. When a simpler check needs a missing interface or another test, name the gap, retain coverage and leave the example open.
 
 ## Search criteria
 

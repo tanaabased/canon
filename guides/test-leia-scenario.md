@@ -63,10 +63,11 @@ Use the package that owns the examples unless a different target was requested. 
 
 ### Rework an existing example
 
-1. Read every block, including setup and cleanup. Name the task each action or check serves. Look inside long scripts and compare the checks with any notes about work awaiting relocation.
-2. Write the walkthrough you would publish for each independent task. For example, keep detecting drift, repairing it and confirming recovery together. Give rotating an installation ID its own directory, even if both start with the same install. Recreate any required starting state independently. A fresh install can miss a failure that only occurs on upgrade.
-3. Match each original failure to a step in the new walkthroughs or a specific test elsewhere. Keep the old check until its replacement works. If the public command can’t express the result simply, identify the missing capability. Don’t hide a second task in setup or move the whole script into a helper.
-4. Update fixtures, links and runner inputs together. Read each result again as a first-time user. Rework any unrelated check or command you still wouldn’t publish. Verify the new examples independently on their original platforms.
+1. Collect each `# should` line under its original path and section. Read the commands and helpers, including setup and cleanup. Add any hidden behavior and correct promises the checks don’t prove.
+2. Outline one reader task per directory. Keep dependent steps together, such as detecting drift, repairing it and confirming recovery. Compare nearby examples for overlap. For a suite migration, agree on the paths and runner requirements before writing commands.
+3. Recreate the starting state independently. A fresh install can miss an upgrade failure. Use static fixtures for stable inputs. Share repeated preparation when it’s incidental to the task. Keep the action a reader came to learn in Testing.
+4. Set the old script aside. Write the public command and the result a reader can check. For example, show the edited file at the new commit. A changed commit ID alone can’t prove the edit. Match each original failure to a working check. Keep existing coverage until verified or explicitly retired.
+5. Review setup, commands, helpers and cleanup together. Could a reader follow the example without decoding a fixture or querying private records? Rewrite unclear steps or name the missing interface. Update links and runner inputs together and verify each example on its original platforms.
 
 ### Working directory
 
@@ -84,9 +85,11 @@ When shortening an existing example, start with the steps you’d teach a first-
 
 Use `## Setup` for necessary preparation and `## Testing` for the actions and results. Explain non-obvious choices between fences. Begin every blank-line-separated test with `# should ...` and name one outcome. Lowercase ordinary words, capitalize proper names and acronyms in full and preserve exact literals.
 
+Leia can run a fenced YAML example as shell commands. Link to sample configuration instead. Check the parsed blocks against the outline, including any without a `# should` line.
+
 Use Leia’s shell defaults unless a test needs different behavior. Leia already enables `-e` and `pipefail` for Bash and Zsh. With `sh`, it sets only `-e`.
 
-Leia starts a fresh shell for each test. Keep dependent shell variables and commands together, one command per line. Use a file in an isolated directory for state that must survive between tests. Don’t rely on an earlier `cd` or `export`.
+Leia starts a fresh shell for each test and can continue after a failure. Keep a guard and the action it protects in the same test. For example, verify a job is paused before deleting it in that block. Use an isolated file for state shared across tests. Don’t rely on an earlier `cd` or `export`.
 
 ### Assertions and output
 
@@ -100,7 +103,7 @@ Leia starts a fresh shell for each test. Keep dependent shell variables and comm
 2. For a library, put a tiny consumer beside the README. Show the meaningful call and result. A library doesn’t need a CLI to have examples.
 3. Use a narrow helper for test-only work such as starting a mock, waiting for readiness or correlating records. Keep it beside the example until shared. Consider a hidden test command only when it needs product internals. Keep the user’s action and expected result visible in the README.
 
-Wait for readiness with a deadline. Report early exits separately from timeouts. Test reusable helper logic independently. If a helper would contain the whole test, reconsider what belongs at this level.
+Wait for readiness with a deadline. Report early exits separately from timeouts. Check helper paths after each directory change. Test reusable helper logic independently. A waiter can return the matching review. Keep the command that requests it and the check for approval in the walkthrough.
 
 ### Model-backed scenarios
 
