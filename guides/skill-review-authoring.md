@@ -57,7 +57,7 @@ Destinations are relative to the directory containing the target `SKILL.md`. Reu
 
 - [Choose automatic or explicit invocation](./skill-authoring.md#discovery). Check neighboring skills for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
 - Keep always-on constraints in repository instructions. Use a template alone when someone only needs to fill in a file.
-- Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
+- Use lowercase words separated by hyphens. Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin or agent workspace.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve project branding and custom host settings. Canon uses 🔎 `#ffb000` for this type.
 - Include a remote prompt only when the agent can work from source.
 

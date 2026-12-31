@@ -73,7 +73,7 @@ Decide whether to offer [setup for supporting files](../standards/skills.md#repo
 ### Identity and discovery
 
 - [Choose automatic or explicit invocation](./skill-authoring.md#discovery). Check neighboring skills for competing triggers, contradictory instructions, missing handoffs and obsolete callers.
-- Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin.
+- Keep the namespace in the public name, standalone folder and Codex prompt. Omit it from the folder inside a plugin or agent workspace.
 - Copy [`standard`, `owner` and `tags`](../standards/skills.md#metadata) from the bundled primary guide. Ignore supporting guides.
 - With several primary guides, check `standard` and `owner` separately. Each field must agree across all guides or be absent from all of them. Resolve differences before filling the template. Combine tags without duplicates, keeping the standard ID first when assigned.
 - Choose the skill's [editorial status](./docs-guide-authoring.md#editorial-status) independently of its guides. Preserve custom host settings. Include a remote prompt only when the agent can work from source.

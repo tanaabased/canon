@@ -63,11 +63,13 @@ Use `$tanaab-project-review` to combine advisors across a repository and `$tanaa
 
 For every skill type, use the selected guide's **Rules** and templates to check `SKILL.md`, `README.md` and `agents/openai.yaml`. Check conditional sections, includes, fixed text and filled values.
 
-- Match the folder to the public name, omitting the namespace inside a plugin. Follow local links and check both images.
+- Match the folder to the public name, omitting the namespace inside a plugin or agent workspace. Follow local links and check both images.
 - Check that the README and Codex prompts name the skill and request a supported mode. Try a named request in a test workspace.
 - With the usual plugins loaded, check that the host still lists the intended skills. In fresh chats, try an ordinary request without the skill name, one for its closest alternative and one that needs neither. Verify which skill actually loads. An explicit-only skill should stay out of all three.
 - If a clear request repeatedly selects the wrong skill, check the ID first on hosts that omit descriptions. If the request itself could mean two different jobs, clarify the intended outcome before acting. A vague request alone is a poor reason to rename a skill.
 - For Canon plugin builds, [verify the packaged resources](./skill-packaging.md#verification), including the renderer and entrypoints.
+
+The validator recognizes an agent workspace by `.agent-system/agent.yaml`. For example, keep `emori-voice` in `skills/voice/` and pass `--namespace emori`. Use `--container agent-workspace` when checking a copy outside the workspace. A plugin manifest at the same level takes precedence.
 
 For other publishers or layouts, pass explicit options to the selected guide’s validator command, for example `--org pirog --namespace piro --container codex-plugin`. Expect `status: ok`. Correct errors and rerun the check. Assess warnings separately. If the checker is unavailable, use the manual checks and report the skipped command.
 

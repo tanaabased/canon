@@ -176,12 +176,12 @@ async function validateSkillMarkdown(root, content, frontmatter, namespace, erro
 
 function validateFolderName({ container, errors, folderName, frontmatterName, namespace }) {
   const namespacePrefix = getSkillNamespacePrefix(namespace);
-  const pluginContained = isPluginSkillContainer(container);
+  const omitPrefix = isPluginSkillContainer(container) || container === 'agent-workspace';
 
-  if (pluginContained) {
+  if (omitPrefix) {
     if (folderName.startsWith(namespacePrefix)) {
       errors.push(
-        `Plugin-contained skill folders must omit the public namespace prefix \`${namespacePrefix}\`: expected \`${stripSkillNamespace(frontmatterName || folderName, namespace)}\`.`,
+        `Skill folders in plugins and agent workspaces must omit the public namespace prefix \`${namespacePrefix}\`: expected \`${stripSkillNamespace(frontmatterName || folderName, namespace)}\`.`,
       );
     }
   } else if (!folderName.startsWith(namespacePrefix)) {
@@ -198,7 +198,7 @@ function validateFolderName({ container, errors, folderName, frontmatterName, na
   }
 
   if (frontmatterName) {
-    const expectedFolderName = pluginContained
+    const expectedFolderName = omitPrefix
       ? stripSkillNamespace(frontmatterName, namespace)
       : frontmatterName;
     if (folderName !== expectedFolderName) {

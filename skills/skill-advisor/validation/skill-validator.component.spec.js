@@ -156,6 +156,22 @@ describe('skill advisor validation', () => {
     assert.match((await check(options)).join(), /omit the public namespace/);
   });
 
+  it('should keep the agent namespace in the public name and omit it from the workspace folder', async () => {
+    await mkdir(path.join(root, '.agent-system'));
+    await writeFile(path.join(root, '.agent-system', 'agent.yaml'), 'agent: {id: emori}\n');
+    const content = example.replaceAll('tanaab-issue-summary', 'emori-issue-summary');
+    const host = companion.replace('tanaab-issue-summary', 'emori-issue-summary');
+    const options = { namespace: 'emori' };
+    dir = path.join(root, 'skills', 'issue-summary');
+    await writeSkill(content, host);
+    assert.deepEqual((await validateSkillDir(dir, options)).errors, []);
+    await writeSkill(example);
+    assert.match((await validateSkillDir(dir, options)).errors.join(), /starting with emori-/);
+    dir = path.join(root, 'skills', 'emori-issue-summary');
+    await writeSkill(content, host);
+    assert.match((await validateSkillDir(dir, options)).errors.join(), /omit the public namespace/);
+  });
+
   it('should preserve section order and one conditional execution marker after including partials', () => {
     for (const [type, contract] of skillTypes) {
       const template = assembledTemplate(type);

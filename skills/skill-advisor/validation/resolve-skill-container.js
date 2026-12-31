@@ -4,10 +4,10 @@ import pathExists from './path-exists.js';
 import { SKILL_CONTAINER_IDS, formatSkillContainerIds } from './skill-identity.js';
 
 /**
- * resolves folder-policy context from an explicit override or containing plugin manifest.
+ * resolves folder-policy context from an explicit override or the nearest plugin or workspace manifest.
  *
  * @param {string} startPath skill directory or parent directory to inspect.
- * @param {unknown} override explicit standalone, CODEX-plugin, or OPENCLAW-plugin context.
+ * @param {unknown} override explicit container id.
  * @returns {Promise<string>} resolved container id.
  * @throws {Error} when an explicit override is unsupported.
  */
@@ -30,6 +30,9 @@ export default async function resolveSkillContainer(startPath, override) {
     }
     if (await pathExists(path.join(currentPath, 'openclaw.plugin.json'))) {
       return 'openclaw-plugin';
+    }
+    if (await pathExists(path.join(currentPath, '.agent-system', 'agent.yaml'))) {
+      return 'agent-workspace';
     }
     previousPath = currentPath;
     currentPath = path.dirname(currentPath);
