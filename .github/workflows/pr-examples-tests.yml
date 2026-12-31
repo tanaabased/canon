@@ -47,7 +47,7 @@ jobs:
       fail-fast: false
       matrix:
         scenario: ${{ fromJSON(needs.discover.outputs.packaged) }}
-    steps: &packaged-steps
+    steps:
       - name: Checkout code
         uses: actions/checkout@v7
       # model-template-partial: workflow-bun-setup.yml.mtpl.txt
@@ -100,7 +100,7 @@ jobs:
       fail-fast: false
       matrix:
         scenario: ${{ fromJSON(needs.discover.outputs.cli) }}
-    steps: &cli-steps
+    steps:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install Node.js
@@ -118,34 +118,3 @@ jobs:
           shell: bash
           retry: 0
           stdin: false
-
-  full-packaged:
-    if: github.event.label.name == 'ci:full'
-    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        scenario:
-          - examples/bash-cli/README.md
-          - examples/bun-cli/README.md
-          - examples/guide-validation/README.md
-          - examples/powershell-cli/README.md
-          - examples/skill-validation/README.md
-          - examples/template-validation/README.md
-    steps: *packaged-steps
-
-  full-cli:
-    if: github.event.label.name == 'ci:full'
-    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        scenario:
-          - examples/typescript-cli/README.md
-          - examples/typescript-cli-commands/README.md
-          - examples/typescript-cli-package/README.md
-    steps: *cli-steps

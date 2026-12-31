@@ -19,4 +19,4 @@ Remove the done label, add `ci:typescript-cli-package` and restore the done labe
 
 ## Run everything
 
-Select all scenario labels and add `ci:discovery-done` last to repeat the full selection on each push. If discovery itself is in doubt, add `ci:full` for a one-time run of the fixed matrices without discovery. Remove it after the run.
+Select every scenario label, then add `ci:discovery-done` separately. On each push, compare the jobs that ran with the `examples/*/README.md` files at that revision. If a scenario is missing, resolve the gap before approving the PR.

@@ -40,7 +40,7 @@ jobs:
       fail-fast: false
       matrix:
         scenario: ${{ fromJSON(needs.discover.outputs.codex) }}
-    steps: &codex-steps
+    steps:
       - name: Checkout code
         uses: actions/checkout@v7
       # model-template-partial: workflow-bun-setup.yml.mtpl.txt
@@ -76,16 +76,3 @@ jobs:
           shell: bash
           retry: 0
           stdin: false
-
-  full-codex:
-    if: github.event.label.name == 'ci:full'
-    name: Full / ${{ matrix.scenario }} / ubuntu-24.04
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        scenario:
-          - examples/codex/README.md
-          - examples/codex-upgrade/README.md
-    steps: *codex-steps
