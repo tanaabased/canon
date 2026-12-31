@@ -7,7 +7,10 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 <h1 align="center"><code>lintkit</code></h1>
 
 <p align="center">
-  <img src="./lintkit.png" alt="A green broom sweeping up a semicolon" width="180" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./lintkit-dark.png" />
+    <img src="./lintkit-light.png" alt="LINTKIT" width="180" />
+  </picture>
 </p>
 
 <p align="center">
