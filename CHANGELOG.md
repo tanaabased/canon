@@ -1,7 +1,30 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-- Added a guided tour to `$tanaab-plugin-info` with example prompts based on the installed skills. It's the default prompt for Canon in Codex. [#144](https://github.com/tanaabased/canon/issues/144)
-- Combined `$tanaab-architecture-review` and `$tanaab-testing-review` into `$tanaab-project-review`, which now compares advisor findings and reports coverage gaps. [#144](https://github.com/tanaabased/canon/issues/144)
+### Shared
+
+- Added portable contributor guides and task links in `AGENTS.md` and `CONTRIBUTING.md`. [#144](https://github.com/tanaabased/canon/issues/144)
+- Replaced author skills such as `$tanaab-readme-author` and `$tanaab-changelog-author` with advisors that can write, review and normalize files. [#144](https://github.com/tanaabased/canon/issues/144)
+- Split `$tanaab-vitepress-author` into `$tanaab-vitepress-docs-advisor`, `$tanaab-vitepress-site-advisor` and `$tanaab-vitepress-theme-advisor`. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### `$tanaab-plugin-info`
+
+- Added a guided tour with prompts based on installed skills as the default Codex prompt for Canon. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### `$tanaab-project-migrator`
+
+- Added migration previews, guided changes and verification across code, documentation, tests, CI and packaging. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### `$tanaab-project-review`
+
+- Combined `$tanaab-architecture-review` and `$tanaab-testing-review` into a project review that reports coverage gaps and supports `enforce`. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### `$tanaab-pull-request-labeler`
+
+- Added a way to preview and apply selective CI labels based on the pull request diff and available test groups. [#144](https://github.com/tanaabased/canon/issues/144)
+
+### `$tanaab-task-author`
+
+- Combined issue creation and normalization with form setup and splitting issues into sub-issues with blockers. [#144](https://github.com/tanaabased/canon/issues/144)
 
 ## v0.16.0 - [November 21, 2026](https://github.com/tanaabased/canon/releases/tag/v0.16.0)
 
