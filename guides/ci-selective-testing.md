@@ -50,7 +50,7 @@ Start with the groups the current layout gives you. A flat `test/` directory giv
 2. **Outline the examples.** Group the promises by reader task before moving commands. Give each task a path, starting state, action and observable result. Combine duplicates. Account for every distinct failure, including checks that need a different home.
 3. **Plan the workflows.** Map each path to its runners, setup, access, fixtures and cleanup. Reuse a matrix for compatible jobs. Separate materially different environments when that removes branching or expensive preparation. Check that cleanup still recognizes the workflow and its resources.
 4. **Rewrite and review.** Write each walkthrough from the public command and the result a reader can verify. Review the result as documentation. Revisit failed examples and their dependencies until they pass or you can name the obstacle.
-5. **Reconcile the suite.** Look across examples for duplicate stories, repeated setup and displaced checks. Map each original failure to working evidence, an agreed retirement or an open gap. Compare actual discovery with the workflow plan and run the full suite successfully before enabling selection.
+5. **Reconcile the suite.** Identify the failures only the combined run catches. If there are none, propose retiring it. Count repeated setup across runners and map shared inputs to every affected group. Match each original failure to working evidence, an agreed retirement or an open gap. Compare actual discovery with the workflow plan and run the full suite successfully before enabling selection.
 
 ### Label flow
 

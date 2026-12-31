@@ -85,11 +85,11 @@ When shortening an existing example, start with the steps you’d teach a first-
 
 Use `## Setup` for necessary preparation and `## Testing` for the actions and results. Explain non-obvious choices between fences. Begin every blank-line-separated test with `# should ...` and name one outcome. Lowercase ordinary words, capitalize proper names and acronyms in full and preserve exact literals.
 
-Leia can run a fenced YAML example as shell commands. Link to sample configuration instead. Check the parsed blocks against the outline, including any without a `# should` line.
+Leia can run a fenced YAML example as shell commands. Link to sample configuration instead. Compare the parsed tests with the outline. Look for blocks without a `# should` line and missing blank lines that join two tests.
 
 Use Leia’s shell defaults unless a test needs different behavior. Leia already enables `-e` and `pipefail` for Bash and Zsh. With `sh`, it sets only `-e`.
 
-Leia starts a fresh shell for each test and can continue after a failure. Keep a guard and the action it protects in the same test. For example, verify a job is paused before deleting it in that block. Use an isolated file for state shared across tests. Don’t rely on an earlier `cd` or `export`.
+Leia starts a fresh shell for each test and can continue after a failure. Keep a guard and the action it protects in the same test. For example, verify a job is paused before deleting it in that block. Use an isolated file for state shared across tests. Don’t rely on an earlier `cd` or `export`. If a `cd` would leave a reader in the wrong directory for the next command, run that step in a subshell.
 
 ### Assertions and output
 

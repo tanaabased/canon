@@ -121,7 +121,7 @@ Use `$tanaab-typescript-unit-test-advisor`, `$tanaab-typescript-component-test-a
 
 Read each selected README. Assess two questions independently.
 
-- **Scope.** Do all actions and checks serve one reader task? Keep related assertions together. Split independent tasks even when that grows the CI matrix.
+- **Scope.** Do all actions and checks serve one reader task? Keep related assertions together. Split independent tasks even when that grows the CI matrix. If the combined example remains, identify the distinct failure it catches and the setup it repeats across runners.
 - **Readability.** Can a reader follow the command and recognize the result without decoding the harness? Trace each helper from the test’s working directory. Compare setup, testing, cleanup and support code together. Flag a shorter README that hides the action or its proof in a helper. Show a simpler command or the specific interface gap.
 
 List unread scenarios as unchecked even if CI discovers every file.
