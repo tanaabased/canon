@@ -2,7 +2,7 @@
 standard: ci
 owner: ci
 tags: [ci]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -89,6 +89,7 @@ A trusted matrix can pass the same narrowly scoped test credential directly to t
 - Prefer the [Tanaab Actions catalog](https://github.com/tanaabased/actions#readme) when the selected release supports the runner, inputs and host. Use `tanaabased/actions/<action>@v1` unless the project requires an immutable pin. Keep an upstream action when the wrapper cannot meet the contract. When testing an action under development, call the checked-out copy so the test exercises the proposed changes.
 - Compare the selected action and runtime versions with stable releases supported by the project. Verify the release notes and inputs before recommending a change. Respect deliberate pins and prerelease channels. Explain the benefit, compatibility cost and verification needed. Report unavailable evidence.
 - For JavaScript and TypeScript, prefer `setup-bun` for development and `setup-node` for Node consumers. Let those actions read `.bun-version` and `.node-version` from the repository root. A Bun harness launching an installed Node CLI needs both runtimes.
+- When a job needs [Homebrew](#homebrew-dependencies), use `setup-homebrew` once before the first `brew` command on a runner with Homebrew installed. Let the action set `PATH`, refresh metadata when needed and disable automatic updates for later steps.
 - Run the owning package’s scripts. For compatibility jobs, use its `package.json` engine ranges to choose versions to test, such as the minimum supported Node.js version. Set an explicit runtime input only for a compatibility target or host requirement. Check what earlier steps provide first.
 - Keep dependency installation, caching and project checks in the caller. For Bun projects use `bun install --frozen-lockfile --ignore-scripts`. Run the project’s type check for TypeScript.
 - When a job rewrites tracked files, format and validate the final result before committing, syncing or pushing it.
@@ -120,18 +121,19 @@ An action catalog tests `setup-bun` on Ubuntu, macOS and Windows because each ru
 
 ### Homebrew dependencies
 
-When a runner uses Homebrew, put it on `PATH` first. Unless the project pins or explicitly refreshes its own installation, disable implicit updates for the job and refresh immediately before the first install on each runner. Clear the override only for the refresh.
+On `ubuntu-24.04` and `macos-26`, [`setup-homebrew`](https://github.com/tanaabased/actions/tree/v1/setup-homebrew) uses the runner’s existing Homebrew. Omit `brewfiles` to prepare Homebrew without installing packages.
 
 ```yaml
-env:
-  HOMEBREW_NO_AUTO_UPDATE: '1'
-steps:
-  - name: Refresh Homebrew when needed
-    shell: bash
-    run: HOMEBREW_NO_AUTO_UPDATE= brew update-if-needed
-  - name: Install dependencies
-    shell: bash
-    run: brew bundle --file "$GITHUB_WORKSPACE/Brewfile" --no-upgrade
+- uses: tanaabased/actions/setup-homebrew@v1
+```
+
+To install dependencies, check out the repository first and name each Brewfile explicitly. For multiple files, use a YAML block with one workspace-relative path per line in installation order. The action runs `brew bundle install --no-upgrade` for each file.
+
+```yaml
+- uses: actions/checkout@v7
+- uses: tanaabased/actions/setup-homebrew@v1
+  with:
+    brewfiles: Brewfile
 ```
 
 ## Violations

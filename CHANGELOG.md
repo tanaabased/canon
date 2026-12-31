@@ -1,6 +1,11 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-- Added [`lintkit`](kits/lint/README.md) to `@tanaab/canon` so projects can share ESLint and Prettier settings without copying them. [#175](https://github.com/tanaabased/canon/issues/175)
+- Added [`lintkit`](https://github.com/tanaabased/canon/blob/main/kits/lint/README.md) to `@tanaab/canon` so projects can share ESLint and Prettier settings without copying them. [#175](https://github.com/tanaabased/canon/issues/175)
+- Updated `$tanaab-agents-md-advisor` to prefer Git-ignored workspace directories for temporary files.
+- Updated `$tanaab-changelog-advisor` to check that each bullet covers one change in one sentence.
+- Updated `$tanaab-github-workflow-advisor` to recommend `setup-homebrew` for Homebrew setup and Brewfile installation.
+- Updated `$tanaab-project-migrator` to move existing README companions into `docs/` and repair their links.
+- Updated `$tanaab-skill-advisor` to recognize agent workspaces when validating namespaced skills.
 - Updated Tanaab project starters to use `lintkit` by default while preserving local overrides. [#175](https://github.com/tanaabased/canon/issues/175)
 
 ## v1.0.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.0.0)
