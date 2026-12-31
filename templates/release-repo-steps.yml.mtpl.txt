@@ -1,0 +1,50 @@
+# model-template-partial: release-repo-steps.yml.mtpl.txt
+      - name: Checkout release source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+{% if project preparation commands need Node.js %}
+      - name: Install Node.js
+        uses: tanaabased/actions/setup-node@v1
+{% endif %}
+{% if project preparation commands need installed dependencies %}
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+{% endif %}
+{% if the parent template is release.yml.mtpl.txt and this job manages rolling action tags %}
+      - name: Select rolling action tags
+        id: aliases
+        {% fill the project's verified GitHub release status lookup, indented by eight spaces.
+        Return a newline-separated tags output for the released major. Latest moves stable and
+        edge, prerelease only edge, other releases neither. Stop if the status is unknown.
+        Never guess Latest from the version or the absence of prerelease. %}
+{% endif %}
+      - name: Prepare repository release
+        uses: tanaabased/actions/publish-repo@v1
+        with:
+{% if the parent template is pr-release-tests.yml.mtpl.txt %}
+          dry-run: true
+          version: v9.9.9-ci.${{ github.event.pull_request.head.sha }}
+          release-date: '2026-01-01T00:00:00Z'
+          release-url: ${{ github.event.pull_request.html_url }}
+{% endif %}
+{% if the parent template is release.yml.mtpl.txt and release targets can be commit SHAs %}
+          sync-branch: {% fill the verified branch mapping for these targets. Stop if the intended branch cannot be determined. %}
+{% endif %}
+{% if the parent template is release.yml.mtpl.txt %}
+          sync-token: ${{ secrets.{% fill the approved repository sync secret name, never its value %} }}
+{% endif %}
+{% if the parent template is release.yml.mtpl.txt and this job manages rolling action tags %}
+          sync-tags: ${{ steps.aliases.outputs.tags }}
+{% endif %}
+{% if the project needs additional tracked files prepared or checked %}
+          commands: |
+            {% fill the same project commands in both workflows, indented by twelve spaces.
+            The action stamps package.json and CHANGELOG.md after commands run.
+            Use PREPARE_RELEASE_VERSION for additional manifests and generated artifacts.
+            Format and validate command-owned changes here. Never push or publish. %}
+{% endif %}
+# /model-template-partial

@@ -1,6 +1,7 @@
-import canonicalPolicy from '../references/canonical-repository-settings.json' with { type: 'json' };
+import repositoryPolicy from '../repository/repository-policy.js';
 
-export const TARGET = 'acme/widget';
+export const TARGET = 'tanaabased/widget';
+const canonicalPolicy = repositoryPolicy(TARGET);
 export const METADATA = {
   description: 'Tanaab-based widget tooling',
   topics: ['automation', 'developer-tools', 'javascript'],
@@ -85,7 +86,7 @@ export function canonicalRepository(overrides = {}) {
     ...canonicalPolicy.repository,
     archived: true,
     description: 'Unmanaged description',
-    owner: { login: 'acme', type: 'Organization' },
+    owner: { login: 'tanaabased', type: 'Organization' },
     private: true,
     visibility: 'private',
     ...overrides,
@@ -93,28 +94,30 @@ export function canonicalRepository(overrides = {}) {
 }
 
 export function createRemote(overrides = {}) {
+  const target = overrides.target ?? TARGET;
+  const login = target.split('/')[0];
   const remote = {
     acceptInvitations: true,
     branches: [{ name: 'main' }],
     commands: [],
     creationDefaultBranch: 'main',
     directCollaborators: [{ login: 'tanaabot', permission: 'write', role_name: 'write' }],
-    emptyInitializationBranch: 'main',
     exists: true,
     failAuth: false,
     failProtection: false,
     failTopics: false,
     ignoreTopics: false,
     invitations: [],
-    mainExists: true,
     ownerType: 'Organization',
     permission: { permission: 'write', role_name: 'write' },
+    ownerPermission: { permission: 'admin', role_name: 'admin' },
     protection: protectionResponse(),
-    repository: canonicalRepository(),
+    repository: canonicalRepository({ owner: { login, type: 'Organization' } }),
     topics: [],
     ...overrides,
   };
 
+  remote.repository.full_name = target;
   remote.runner = (args, options = {}) => {
     const body = options.input ? JSON.parse(options.input) : null;
     remote.commands.push({ args: [...args], body });
@@ -128,13 +131,13 @@ export function createRemote(overrides = {}) {
     if (args[0] === 'repo' && args[1] === 'create') {
       const defaultBranch = remote.creationDefaultBranch;
       remote.exists = true;
-      remote.mainExists = defaultBranch === 'main';
-      remote.branches = [{ name: defaultBranch }];
+      remote.branches = args.includes('--add-readme') ? [{ name: defaultBranch }] : [];
       remote.repository = canonicalRepository({
+        full_name: target,
         default_branch: defaultBranch,
         description: args[args.indexOf('--description') + 1],
         has_wiki: true,
-        owner: { login: 'acme', type: remote.ownerType },
+        owner: { login, type: remote.ownerType },
         private: false,
         visibility: 'public',
       });
@@ -142,18 +145,18 @@ export function createRemote(overrides = {}) {
       remote.permission = null;
       remote.directCollaborators = [];
       remote.protection = null;
-      return success({ nameWithOwner: TARGET });
+      return success({ nameWithOwner: target });
     }
 
     const endpoint = args[1];
     const methodIndex = args.indexOf('--method');
     const method = methodIndex === -1 ? 'GET' : args[methodIndex + 1];
 
-    if (endpoint === '/users/acme') {
-      return success({ login: 'acme', type: remote.ownerType });
+    if (endpoint === `/users/${login}`) {
+      return success({ login, type: remote.ownerType });
     }
 
-    if (endpoint === `/repos/${TARGET}`) {
+    if (endpoint === `/repos/${target}`) {
       if (!remote.exists) {
         return failure(404, 'Not Found');
       }
@@ -166,34 +169,51 @@ export function createRemote(overrides = {}) {
     if (!remote.exists) {
       return failure(404, 'Not Found');
     }
-    if (endpoint === `/repos/${TARGET}/topics`) {
+    if (endpoint === `/repos/${target}/topics`) {
       if (method === 'PUT') {
         if (remote.failTopics) return failure(403, 'Topic update forbidden');
         if (!remote.ignoreTopics) remote.topics = [...body.names];
       }
       return success({ names: remote.topics });
     }
-    if (endpoint === `/repos/${TARGET}/branches/main`) {
-      return remote.mainExists ? success({ name: 'main' }) : failure(404, 'Not Found');
+    const branchPath = `/repos/${target}/branches/${encodeURIComponent(remote.repository.default_branch)}`;
+    const branch = remote.branches.find(
+      ({ name }) => endpoint === `/repos/${target}/branches/${encodeURIComponent(name)}`,
+    );
+    if (branch) return success(branch);
+    if (endpoint === branchPath || endpoint === `/repos/${target}/branches/main`) {
+      return failure(404, 'Not Found');
     }
-    if (endpoint === `/repos/${TARGET}/branches?per_page=100`) {
+    if (endpoint === `/repos/${target}/branches?per_page=100`) {
       return success(remote.branches);
     }
-    if (endpoint === `/repos/${TARGET}/invitations?per_page=100`) {
+    if (endpoint === `/repos/${target}/invitations?per_page=100`) {
       return collectionSuccess(remote.invitations, args);
     }
-    if (endpoint === `/repos/${TARGET}/collaborators?affiliation=direct&per_page=100`) {
+    if (endpoint === `/repos/${target}/collaborators?affiliation=direct&per_page=100`) {
       return collectionSuccess(remote.directCollaborators, args);
     }
-    if (endpoint === `/repos/${TARGET}/collaborators/tanaabot/permission`) {
+    if (endpoint === `/repos/${target}/collaborators/pirog/permission`) {
+      return remote.ownerPermission ? success(remote.ownerPermission) : failure(404, 'Not Found');
+    }
+    if (endpoint === `/repos/${target}/collaborators/pirog` && method === 'PUT') {
+      remote.ownerPermission = { permission: 'write', role_name: 'write' };
+      remote.directCollaborators.push({ login: 'pirog', ...remote.ownerPermission });
+      return success({ permission: body.permission });
+    }
+    if (
+      endpoint === `/repos/${target}/collaborators/tanaabot/permission` ||
+      endpoint === `/repos/${target}/collaborators/rtfm-47/permission`
+    ) {
       return remote.permission ? success(remote.permission) : failure(404, 'Not Found');
     }
-    if (endpoint === `/repos/${TARGET}/collaborators/tanaabot` && method === 'PUT') {
+    if (endpoint === `/repos/${target}/collaborators/tanaabot` && method === 'PUT') {
       if (remote.acceptInvitations) {
         remote.permission = { permission: 'write', role_name: 'write' };
-        remote.directCollaborators = [
-          { login: 'tanaabot', permission: 'write', role_name: 'write' },
-        ];
+        remote.directCollaborators = remote.directCollaborators.filter(
+          ({ login }) => login !== 'tanaabot',
+        );
+        remote.directCollaborators.push({ login: 'tanaabot', ...remote.permission });
         remote.invitations = [];
       } else {
         remote.permission = null;
@@ -201,7 +221,7 @@ export function createRemote(overrides = {}) {
       }
       return success({ permission: body.permission });
     }
-    if (endpoint === `/repos/${TARGET}/branches/main/protection`) {
+    if (endpoint === `${branchPath}/protection`) {
       if (method === 'GET') {
         return remote.protection ? success(remote.protection) : failure(404, 'Not Found');
       }
@@ -214,22 +234,15 @@ export function createRemote(overrides = {}) {
       );
       return success(remote.protection);
     }
-    if (
-      endpoint === `/repos/${TARGET}/branches/main/protection/required_signatures` &&
-      method === 'DELETE'
-    ) {
+    if (endpoint === `${branchPath}/protection/required_signatures` && method === 'DELETE') {
       remote.protection.required_signatures = { enabled: false };
       return success();
     }
-    if (endpoint === `/repos/${TARGET}/contents/README.md` && method === 'PUT') {
-      const defaultBranch = remote.emptyInitializationBranch;
-      remote.mainExists = defaultBranch === 'main';
-      remote.branches = [{ name: defaultBranch }];
-      remote.repository.default_branch = defaultBranch;
+    if (endpoint === `/repos/${target}/contents/README.md` && method === 'PUT') {
+      remote.branches = [{ name: remote.repository.default_branch }];
       return success({ content: { path: 'README.md' } });
     }
-    if (endpoint === `/repos/${TARGET}/branches/master/rename` && method === 'POST') {
-      remote.mainExists = true;
+    if (endpoint === `${branchPath}/rename` && method === 'POST') {
       remote.branches = [{ name: 'main' }];
       remote.repository.default_branch = 'main';
       return success({ name: 'main' });

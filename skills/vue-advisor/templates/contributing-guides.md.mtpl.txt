@@ -1,0 +1,1 @@
+../../../templates/contributing-guides.md.mtpl.txt

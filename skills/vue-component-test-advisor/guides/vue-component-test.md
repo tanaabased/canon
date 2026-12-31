@@ -1,0 +1,1 @@
+../../../guides/test-vue-component.md

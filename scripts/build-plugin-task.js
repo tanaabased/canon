@@ -1,22 +1,20 @@
 import { execFile, execFileSync } from 'node:child_process';
-import {
-  copyFile,
-  cp,
-  lstat,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readlink,
-  realpath,
-  rename,
-  rm,
-  symlink,
-} from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 import { runCLI } from '@tanaab/codex-tools';
+import { file as bunFile } from 'bun';
+
+import {
+  skillResources,
+  processResources,
+  rewriteResources,
+} from '../packaging/portable-guides.js';
+import { snapshotFiles, statIfPresent } from '../packaging/snapshot-files.js';
+import guideRevision from '../packaging/guide-revision.js';
+import stampDevelopmentVersion from '../packaging/stamp-development-version.js';
 
 const args = process.argv.slice(2);
 const inPlace = args.length === 1 && args[0] === '--in-place';
@@ -36,15 +34,15 @@ const exec = promisify(execFile);
 
 async function step(label, execute) {
   const started = performance.now();
-  process.stderr.write(`[build:plugin] Starting ${label}\n`);
+  process.stderr.write(`[build:plugin] starting ${label}\n`);
   try {
     const result = await execute();
     process.stderr.write(
-      `[build:plugin] Finished ${label} (${Math.round(performance.now() - started)} ms)\n`,
+      `[build:plugin] finished ${label} (${Math.round(performance.now() - started)} ms)\n`,
     );
     return result;
   } catch (error) {
-    process.stderr.write(`[build:plugin] Failed at ${label}\n`);
+    process.stderr.write(`[build:plugin] failed at ${label}\n`);
     throw error;
   }
 }
@@ -59,10 +57,10 @@ async function trackedFiles(root, label) {
   return [...new Set(files.split('\0').filter(Boolean))];
 }
 
-async function packageSkills(root, tracked) {
+async function packageSkills(root, tracked, revision) {
+  const resources = [];
   const configPath = path.join(root, 'cloud.config.js');
   const { default: cloudConfig } = await import(pathToFileURL(configPath).href);
-  const shared = tracked.filter((file) => /^(references|templates)\//.test(file));
   const documents = tracked.filter(
     (file) => path.basename(file) === 'SKILL.md' && isSelected(file, cloudConfig.skills),
   );
@@ -71,10 +69,14 @@ async function packageSkills(root, tracked) {
     const configFile = path.join(directory, 'build.config.js');
     if (!tracked.includes(configFile)) throw new Error(`${configFile}: required for Canon skills.`);
 
-    const { default: config } = await import(pathToFileURL(path.join(root, configFile)).href);
-    const missingCopy = shared.find((file) => !isSelected(file, config.copy));
-    if (missingCopy) {
-      throw new Error(`${configFile}: shared resource is not selected: ${missingCopy}`);
+    const { default: config, canon } = await import(
+      pathToFileURL(path.join(root, configFile)).href
+    );
+    resources.push(...skillResources(root, directory, canon, false, tracked));
+    if (!Array.isArray(config.copy) || config.copy.length) {
+      throw new Error(
+        `${configFile}: use copy: [] and mirror shared resources with relative symlinks.`,
+      );
     }
     const uncovered = tracked.find(
       (file) =>
@@ -85,53 +87,30 @@ async function packageSkills(root, tracked) {
       throw new Error(`${configFile}: command must match entrypoints: ${uncovered}`);
     }
   }
+  rewriteResources(root, resources, revision);
   await step('package skills with Codex Tools', async () => {
     const status = await runCLI(['cloud', 'package', configPath]);
     if (status !== 0) throw new Error(`Skill packaging failed (exit ${status}).`);
   });
-}
-
-async function statIfPresent(file) {
-  try {
-    return await lstat(file);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return undefined;
-  }
-}
-
-async function snapshotFiles(root, snapshot, tracked) {
-  for (const file of tracked) {
-    const source = path.join(root, file);
-    const parent = path.dirname(source);
-    const resolvedParent = await realpath(parent).catch((error) => {
-      if (error.code !== 'ENOENT') throw error;
-      return undefined;
-    });
-    if (!resolvedParent) continue;
-    if (resolvedParent !== parent) throw new Error(`Expected a regular tracked parent: ${file}`);
-    const stat = await statIfPresent(source);
-    if (!stat) continue;
-    if (!stat.isFile() && !stat.isSymbolicLink()) {
-      throw new Error(`Expected a tracked file or link: ${file}`);
-    }
-    const target = path.join(snapshot, file);
-    await mkdir(path.dirname(target), { recursive: true });
-    if (stat.isSymbolicLink()) await symlink(await readlink(source), target);
-    else await copyFile(source, target);
-  }
+  await step('prepare externalized copies', async () => {
+    const { version } = await bunFile(path.join(root, 'package.json')).json();
+    await processResources(root, resources, revision, version, true);
+  });
 }
 
 async function stagePlugin(snapshot, staged) {
-  const entries = await readdir(snapshot);
-  await mkdir(staged);
-  for (const entry of entries) {
-    if (entry === '.git') continue;
-    await cp(path.join(snapshot, entry), path.join(staged, entry), {
-      recursive: true,
-      verbatimSymlinks: true,
-    });
-  }
+  const output = await run(
+    'list package files',
+    'npm',
+    ['pack', '--dry-run', '--ignore-scripts', '--json'],
+    snapshot,
+  );
+  const [pack] = JSON.parse(output);
+  await snapshotFiles(
+    snapshot,
+    staged,
+    pack.files.map(({ path }) => path),
+  );
 }
 
 async function publishOutput(staged, output, backup) {
@@ -160,6 +139,15 @@ async function buildDist(root, tracked) {
   let published = false;
   try {
     await step('copy tracked inputs to snapshot', () => snapshotFiles(root, snapshot, tracked));
+    const description = await run(
+      'describe source revision',
+      'git',
+      ['describe', '--tags', '--match', 'v[0-9]*', '--always', '--dirty'],
+      root,
+    );
+    await step('stamp development manifests', () =>
+      stampDevelopmentVersion(snapshot, description.trim()),
+    );
     // CODEX TOOLS needs a GIT index; build one from the snapshot, never from the source checkout.
     await run(
       'initialize snapshot Git repository',
@@ -168,11 +156,26 @@ async function buildDist(root, tracked) {
       snapshot,
     );
     await run('index snapshot files', 'git', ['add', '--force', '--all'], snapshot);
-    await packageSkills(snapshot, await trackedFiles(snapshot, 'list tracked snapshot files'));
+    // CODEX TOOLS verifies bundled dependencies against the snapshot's own node_modules.
+    await run(
+      'install locked snapshot dependencies',
+      'bun',
+      ['install', '--frozen-lockfile', '--ignore-scripts', '--prefer-offline'],
+      snapshot,
+    );
+    await packageSkills(
+      snapshot,
+      await trackedFiles(snapshot, 'list tracked snapshot files'),
+      revision,
+    );
     await step('stage built plugin files', () => stagePlugin(snapshot, staged));
     const verifier = fileURLToPath(new URL('./check-package-task.js', import.meta.url));
     await step('verify staged plugin', () =>
-      execFileSync(process.execPath, [verifier, staged], { cwd: snapshot, stdio: 'inherit' }),
+      execFileSync(process.execPath, [verifier, staged], {
+        cwd: snapshot,
+        stdio: 'inherit',
+        env: { ...process.env, CANON_SOURCE_REVISION: revision },
+      }),
     );
     await mkdir(lock);
     try {
@@ -183,7 +186,7 @@ async function buildDist(root, tracked) {
     } finally {
       await rm(lock, { recursive: true, force: true });
     }
-    process.stdout.write(`Built Canon plugin in ${output}\n`);
+    process.stdout.write(`built CANON plugin in ${output}\n`);
   } finally {
     // if rollback itself failed, leave the last good output at the backup path.
     if (published || !(await statIfPresent(backup))) {
@@ -193,6 +196,7 @@ async function buildDist(root, tracked) {
 }
 
 const root = await step('resolve build directory', () => realpath('.'));
+const revision = guideRevision(root);
 const tracked = await trackedFiles(root, 'list tracked source files (git ls-files --cached -z)');
-if (inPlace) await packageSkills(root, tracked);
+if (inPlace) await packageSkills(root, tracked, revision);
 else await buildDist(root, tracked);

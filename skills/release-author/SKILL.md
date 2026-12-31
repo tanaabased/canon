@@ -1,147 +1,159 @@
 ---
 name: tanaab-release-author
-description: Tanaab-based release drafting and readiness workflow implemented through GitHub Releases. Use when a user wants to prepare a changelog-backed release draft, verify the next tag, or review release readiness.
+description: Set up GitHub releases, check readiness or the next tag, draft release notes and publish a reviewed draft only on explicit request.
 license: MIT
 metadata:
-  type: integration
-  owner: tanaab
-  tags:
-    - tanaab
-    - integration
-    - release
+  type: operation
+  org: tanaab
+  standard: release
+  owner: release
+  tags: [release, publishing]
+  status: complete
+  version: '{{ canon_version }}'
   openclaw:
-    emoji: '🚀'
+    emoji: '🤖'
     homepage: https://github.com/tanaabased/canon/tree/main/skills/release-author
     requires:
-      bins:
-        - git
-        - gh
+      bins: [git, gh]
 ---
+
+<!--
+model-template: skill-operation.md.mtpl.txt
+model-template-partials:
+  - skill-packaged-execution.md.mtpl.txt
+  - skill-seed-materials.md.mtpl.txt
+  - skill-update-materials.md.mtpl.txt
+  - skill-guide-links.md.mtpl.txt
+  - skill-output.md.mtpl.txt
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
 # Release Author
 
-## Overview
+## Modes
 
-Tanaab-based release drafting and readiness workflow implemented through GitHub Releases for Tanaab and allied projects.
+| Mode      | Effect                                                    | Instructions        |
+| --------- | --------------------------------------------------------- | ------------------- |
+| `review`  | Assess readiness or check a proposed tag without changes. | [Review](#review)   |
+| `write`   | Set up or update approved release files.                  | [Write](#write)     |
+| `draft`   | Prepare notes and create an unpublished GitHub Release.   | [Draft](#draft)     |
+| `publish` | Publish a verified draft only on explicit request.        | [Publish](#publish) |
 
-Use this skill to assess release readiness without changes, or to prepare a release from the repository's current changelog contract, choose the next release tag, and create a GitHub Release draft that a human can review and publish.
+Use `preview` with `write`, `draft` or `publish` to show proposed effects without changing files, refs or GitHub. Treat readiness questions and unclear intent as read-only.
 
-## Required Reading
+## Target and inputs
 
-Read each applicable document in full, or the explicitly named section, before dependent work. Reuse complete reads already in context. If required material is unavailable, report the gap and pause only the dependent work.
-
-- **Always:** [GitHub CLI Routing](./references/github-cli-routing.md) and [Verification Boundaries](./references/verification-boundaries.md).
-- **Before assessing or preparing release text:** [Documentation Standards](./references/documentation-standards.md) and [Changelog Format and Examples](./references/changelog-format-and-examples.md).
-- **Before selecting npm channels:** [Coding Stack — npm Package Publishing](./references/coding-stack-preferences.md#npm-package-publishing).
-- **Before authoring issue-backed commits:** [Commit Subjects](./references/commit-subjects.md).
-
-## When to Use
-
-- Review release readiness or verify a proposed next tag without editing files or creating a release.
-- Create a GitHub Release draft for a Tanaab or allied repository.
-- Turn the current unreleased `CHANGELOG.md` entries into release body text.
-- Choose the next `v<semver>` release tag when the user has not supplied one.
-- Confirm release preconditions before triggering a `release.published` workflow through human publication.
-
-## When Not to Use
-
-- Do not use this skill for ordinary `CHANGELOG.md` drafting without release creation intent; use `$tanaab-changelog-author`.
-- Do not edit release workflows, packaging scripts, or `prepare-release` wiring unless the user asks for workflow authoring separately.
-- Do not invent a multi-package versioning or publication strategy while drafting a release; require that repository contract to exist first.
-- Do not publish a release directly by default; create a draft unless the user explicitly asks to publish immediately.
-- Do not bump `package.json` or other stamped version files locally before drafting the release; the release workflow owns that mutation.
-
-## Prerequisites
-
-- Confirm the target repo has `package.json`, `CHANGELOG.md`, and a GitHub remote.
-- For release preparation, confirm the local worktree is clean before checking out the release target branch; pause if unrelated local changes exist.
-- Confirm access by reading the target repository and branch. A successful read does not authorize creating a release.
-- Apply [the shared GitHub CLI routing contract](./references/github-cli-routing.md): invoke bare `gh` through the inherited `PATH`, environment, and current working directory without an absolute executable or subprocess override.
-- Confirm `.github/workflows/release.yml` is triggered by `release.published` before relying on draft publication as the release gate.
-- Inspect root workspaces and their manifests. When more than one publishable workspace exists, identify the repo's fixed-version or independent-version and tag strategy before deriving a release.
-- Resolve the GitHub default branch and use it as the release target unless the user explicitly specifies another branch.
-- For release preparation, check out the release target branch, pull its latest remote state, and fetch tags before deriving the release range or version. Readiness review uses read-only evidence under [Readiness Review](#readiness-review).
-
-## Inputs
-
-- Accept an explicit version or tag from the user when supplied; normalize it to a `v<semver>` tag for the release.
-- Accept an explicit release target branch when supplied; otherwise use the GitHub default branch.
-- Accept an explicit GitHub status choice independently of the SemVer tag: prerelease, regular Latest, or regular non-Latest. GitHub prereleases cannot be Latest.
-- In a single-package repo, otherwise derive the base version from `package.json.version` and the latest matching `v*` tag.
-- In a workspace repo, derive package versions and tags only from its explicit release contract; never treat a private coordinator root's version as the publishable package version.
-- Use the unreleased `CHANGELOG.md` entries prepared by `$tanaab-changelog-author` as the release notes source.
-
-## Outputs
-
-Readiness review returns a readiness assessment, proposed or verified next tag when supported, blockers, and evidence gaps without making changes. Release preparation returns:
-
-- A pushed changelog update on the release target branch when unreleased entries changed during the release prep.
-- A GitHub Release draft whose tag and title are identical, such as `v0.2.1`.
-- A release body containing only the upcoming release entries, not the full changelog and not the tokenized unreleased heading.
-- A clear handoff that publishing the draft is the human approval step that triggers the `release.published` workflow.
-
-## Failure Handling
-
-During readiness review, report these conditions as blockers or evidence gaps without repairing them. During release preparation, stop before the dependent action.
-
-- Stop on a dirty worktree, failed checkout, failed pull, failed tag fetch, missing `gh` auth, or missing release workflow.
-- Stop when `package.json.version` is not semver-valid or conflicts with the latest reachable release tag in a way that makes the next version ambiguous.
-- Stop when multiple publishable workspaces exist but their package selection, fixed-versus-independent versioning, or tag naming is unclear.
-- Stop when the release workflow only stamps a single root package but the requested release requires multiple independently publishable workspaces.
-- Stop when the changelog has no unreleased entries unless the user explicitly wants an empty or manually supplied release body.
-- Stop when the proposed release tag already exists remotely; do not silently reuse or move it.
-- Stop when `gh release create` fails and report the exact remote error instead of retrying with a different release shape.
-- If a draft release is created but later validation is uncertain, surface the draft URL and the remaining manual check instead of publishing.
+Resolve one repository and release, including the package selection where applicable. Accept an explicit target branch or commit, version, GitHub status or notes. Use the host's authorized GitHub tools and verified identity. Invoke `gh` by name with the inherited working directory and environment and select the repository explicitly. Read access grants no write permissions.
 
 ## Workflow
 
-Resolve intent before acting: readiness questions and next-tag verification follow Readiness Review; an explicit request to prepare or create a release enters Release Preparation.
+### Resolve the release
 
-### Readiness Review
+1. Resolve the requested revision. For `write`, use the selected checkout. For release decisions, use the remote target, its workflows and current GitHub records. At that revision, resolve both release and changelog guides from the repository’s documentation source. Default to `docs/contributing/`. For VitePress, use `contributing/` under the site root or its configured `srcDir`. Look for `releases.md` and `changelog.md` there. If either filename is absent, check that directory for `managed-by: tanaab/canon` and the matching `source` (`guides/release-preparation.md` for releases or `guides/docs-changelog.md` for changelogs). Ask which to use if several match. Check existing links before adding a copy. Read the selected release guide in full. Only if absent, read [Prepare a GitHub Release](./guides/release-preparation.md) in full. Follow the selected guide’s rules and resources. If empty, unreadable or uncertain, pause dependent work.
+2. Read [Releases](./standards/releases.md). For projects we control, require a scoped root `package.json` name and version, a shared changelog and repository sync even when there are no registry jobs. For an external or uncertain owner, follow the project’s existing process and ask before adopting Canon defaults. A namespace or write access alone never establishes authority.
+3. For release decisions, check readiness using the selected guide. Read the selected changelog guide in full or, only if absent, [Write a changelog entry](./guides/docs-changelog.md). Pause dependent work if that guidance is empty or unreadable. Repeat guide selection if the revision changes. Report omissions, inaccuracies, duplicates and other discrepancies. Offer `$tanaab-changelog-advisor` for changes. Never edit, commit or push the changelog here.
+4. In preview, show proposed files or the tag, status, notes and expected deployments, then stop. Block dependent writes on failed checks, conflicting inputs or missing evidence. Report missing setup with an offer to configure it. Continue independent read-only checks.
 
-1. Resolve the repository and requested target branch, using the GitHub default branch when none is supplied. Record the inspected revision and working-tree state without switching branches, pulling, or fetching.
-2. Inspect that target's package and workspace versions, versioned tags, changelog, release workflow, and available validation evidence through existing Git refs and read-only GitHub queries. Compare unreleased entries with changes since the latest versioned tag. Keep uncommitted content distinct from the release target; report unavailable or stale evidence instead of treating the current checkout as proof of remote readiness.
-3. Assess the applicable release prerequisites and requested next tag using the version and GitHub-status rules below. Report ready, blocked, or uncertain, with concrete blockers, missing evidence, and any proposed corrections. Do not present readiness as successful publication.
-4. Stop without editing files, updating Git refs, committing, pushing, or creating or publishing a release. Release preparation requires an explicit request.
+### Execute the requested mode
 
-### Release Preparation
+#### Review
 
-1. Resolve the target with `gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'` unless the user explicitly supplied another branch.
-2. Check `git status --short`, check out and pull the latest target branch, and fetch tags.
-3. Inspect the root package, any workspace manifests, relevant package versions, matching tags, `CHANGELOG.md`, and `.github/workflows/release.yml`.
-4. Use `$tanaab-changelog-author` to update the unreleased changelog entries when they are incomplete for the upcoming release.
-5. If the changelog changed, commit and push that changelog update to the target branch before creating the draft release, applying the shared [commit-subject convention](./references/commit-subjects.md) for issue-backed commits.
-6. Choose the release tag: explicit user version wins; otherwise default to patch, use minor for meaningful user or developer additions, and reserve major for explicit or unusually large incompatible changes.
-7. Confirm the proposed tag does not already exist on the remote before creating the release.
-8. Select GitHub status independently of the tag. Honor an explicit status choice; otherwise default a SemVer prerelease tag such as `v1.0.0-beta.2` to GitHub prerelease and any other tag to regular Latest. Never invent a prerelease suffix automatically, and reject a request to make a GitHub prerelease Latest.
-9. Extract the release body from the current unreleased changelog block, preserving useful `###` subsections and bullets while stripping the tokenized release heading.
-10. Create the GitHub Release draft with `gh release create <tag> --target <target-branch> --title <tag> --draft --notes-file <file>`. Add `--prerelease --latest=false` for a GitHub prerelease, `--latest` for regular Latest, or `--latest=false` for regular non-Latest, regardless of SemVer syntax.
-11. Read back the draft's target branch, draft flag, title, prerelease flag, and body source with `gh release view <tag> --json targetCommitish,isDraft,name,isPrerelease,body`. A draft cannot report `isLatest: true`; record the selected Latest intent for the publication handoff. After publication, verify the resulting GitHub `isLatest` and `isPrerelease` fields through the release node in GraphQL (the `gh release view` JSON fields do not include `isLatest`). If publication is left to a human, make this a handoff check rather than claiming it was already verified.
+Report the assessment and stop. A repository review or green checks on a different revision cannot establish release readiness.
 
-## Release Workflow
+#### Write
 
-- For release preparation, draft is the default because publication is the review gate that triggers repos using `release.published`.
-- Use tag and title equality exactly: `v0.2.1` tag means `v0.2.1` title.
-- SemVer tags supply only the default GitHub status: ordinary tags default to regular Latest, and prerelease-suffixed tags default to GitHub prerelease and non-Latest. An explicit GitHub status choice overrides that default; no first-release exception applies. See [npm publishing signals](./references/coding-stack-preferences.md#npm-package-publishing) for how published GitHub status selects npm tags.
-- [`prepare-release`](https://github.com/tanaabased/actions/blob/main/prepare-release/README.md) owns release-time package stamping; its project-specific commands stamp additional manifests after the draft is published.
-- For `prepare-release`-backed repos, the release tag should be the semver-valid value consumed by `github.event.release.tag_name`.
-- Do not assume that the single-package `prepare-release` contract covers multiple publishable workspaces; require explicit repo-local release wiring before using it for that shape.
+Use [Seed materials](#seed-materials) for missing files and [Update materials](#update-materials) for requested edits. Verify the result without creating a draft or publishing.
 
-## Bundled Resources
+#### Draft
 
-- None. Keep the release flow local to this skill until another live skill needs the same contract.
+Wait for corrections to reach the target and recheck readiness before drafting. A release request grants no permission to edit the checkout.
 
-## Validation
+Follow the selected guide’s draft procedure. Check for a matching draft before creating one. Verify the saved result and hand off the URL, reviewed commit and intended status. Stop unless the user explicitly requested publication.
 
-- For readiness review, confirm the assessment identifies its target revision, distinguishes stale or missing evidence, and leaves local and remote state unchanged. The remaining checks apply to release preparation.
-- Apply [verification boundaries](./references/verification-boundaries.md). Retain the draft readback to confirm the publication gate and release target; successful downstream publishers do not need additional registry or installation probes by default.
-- Confirm the selected target branch was current before deriving the release tag and notes.
-- Confirm the release workflow uses `release.published` when draft publication is expected to trigger automation.
-- Confirm explicit versions override auto bump selection and are normalized to `v<semver>`.
-- Confirm auto bump selection covers patch, minor, explicit major, and explicit prerelease cases.
-- Confirm package/tag mismatches, dirty worktrees, existing remote tags, and missing changelog entries pause before remote release creation.
-- Confirm workspace repos do not derive a release from a private coordinator root or proceed without an explicit package-version and tag contract.
-- Confirm the release body is only the upcoming changelog entries and excludes the tokenized unreleased heading.
-- Confirm the GitHub Release is a draft unless immediate publication was explicitly requested.
-- Confirm the release's `targetCommitish` matches the selected target branch.
-- Confirm explicit GitHub status choices override SemVer defaults, draft readback checks only fields a draft can report, and the publication handoff calls for a published-status readback.
+#### Publish
+
+Require explicit publication authority for this repository and release. For an immediate release, prepare and verify the draft first. For an existing draft, resume from its saved identity. Recheck the draft, target, status and checks before publishing. Apply the agreed status to that draft and verify the result. Never invoke downstream publishers separately.
+
+### Pause and resume
+
+Record the repository, branch (if any), reviewed commit, tag, status, verified effects and draft URL when available. Recheck them before resuming. If the target, notes, status or deployment scope changed, reassess and resolve any changed decision before writing. Reuse unchanged approvals.
+
+## Seed materials
+
+<!-- model-template-partial: skill-seed-materials.md.mtpl.txt -->
+
+1. Select only **Inventory** rows this skill offers. Resolve from the requested directory, otherwise the stated base or repository root. Reuse local or inherited settings. Leave out-of-scope parents alone. Offer guide adoption separately.
+2. Never reseed starters. Prefer native commands for missing dependencies. Compare each relevant starter’s proposed state with its template, even if dependencies are already present. Include only missing configuration required for this setup. Preserve equivalent settings and unrelated local choices.
+3. In non-preview `write`, offer missing files, dependencies and required configuration together per scope. Offer unmanaged replacements only at managed destinations. Skip unrelated files, managed copies and incomplete management headers. Report and skip unreadable paths.
+4. Use `$tanaab-render-model-template` to preview `.mtpl.txt` results before writing. Copy finished files unchanged. Keep replacement paths. Skip and explain missing or invalid sources or instructions.
+5. Check format and supported markers. Managed files need `managed-by: tanaab/canon`, expected `source` and installed `version`. Starters remain repository-owned without management metadata.
+6. Show changes and losses. Require explicit approval for setup and each replacement. Recheck paths before writing. Skip and report changed destinations. Verify results. On decline, use existing setup and report blocked checks.
+
+<!-- /model-template-partial -->
+
+Resolve setup files from the repository root using the local guide’s inventory or, if absent, the [bundled inventory](./guides/release-preparation.md#inventory). Preserve equivalent workflows and existing destinations. Offer `publish-repo` and its read-only rehearsal together. Confirm the namespace, version, sync branch and secret name. Add registry jobs only for explicitly selected destinations.
+
+When the project lacks a release guide, separately offer the installed `portable/releases.md` as managed `contributing/releases.md` under the repository’s documentation source with [both inventory updates](#link-contributor-guides). Skip adoption and refresh from unbuilt source. When installation is unavailable or declined, keep using the selected guide.
+
+## Update materials
+
+<!-- model-template-partial: skill-update-materials.md.mtpl.txt -->
+
+Use existing files without prompting. Update only on explicit request within setup’s scope and ownership rules.
+
+**Starters.** For supported edits, prefer native dependency commands. Otherwise render on a copy. Propose minimal changes, preserve local choices and repository ownership, and verify approved edits.
+
+**Managed files.** Skip starters and unmanaged files. A template marker or version alone cannot establish management. On conflict, failed check or failed render, leave that file unchanged and explain why.
+
+1. Require `managed-by: tanaab/canon`, expected `source` and a `version` on both copies. Match the distribution to the installed version. Recover the recorded baseline.
+2. Compare baseline, local and distributed bodies in destination format. Preview each template with `$tanaab-render-model-template`, its own inputs and matching partials. Use finished files directly, including guides containing template examples.
+3. Skip unchanged files. Merge compatible local edits and verify before recording the new version.
+
+<!-- /model-template-partial -->
+
+Refresh the selected release guide at its existing path. Use the original portable copy from the recorded Canon release or verified build and the installed `portable/releases.md`. [Check the guide links](#link-contributor-guides) after adoption, refresh or confirming a requested refresh is current.
+
+## Link contributor guides
+
+<!-- model-template-partial: skill-guide-links.md.mtpl.txt -->
+
+Include proposed edits in the adoption offer. After adoption or an explicit refresh succeeds, check both documents even if the guide was current. Skip ordinary use, previews, declines and failed refreshes.
+
+1. From the owning project or component, search up to the repository root for the nearest `AGENTS.md` and contributor document independently. At each scope, check for `CONTRIBUTING.md` at its root, in `.github/` and in `docs/`. Check README links for an existing equivalent. If a target is ambiguous or unreadable, report it and pause that update. Create missing files at the owning root as `AGENTS.md` or `CONTRIBUTING.md`. Start new or empty files with `# Agent instructions` or `# Contributing`, respectively.
+2. Read both. Follow the [agent](./templates/agents-guides.md.mtpl.txt) and [contributor](./templates/contributing-guides.md.mtpl.txt) templates. Describe the local guide’s task, name the component in shared documents and resolve links from each document.
+3. For **Applies to**, use the guide’s full scope from **Search criteria** or, if absent, its declared targets. Exclude context-only resources. Resolve patterns and exclusions relative to `CONTRIBUTING.md`. Use exact paths if globs overreach and plain language for non-file targets such as commit messages.
+4. Pin the contributor source comment using the guide’s `source` and exact tag or full commit from pinned Canon links or a verified build. If uncertain, keep the local link and report missing provenance. Never infer it from a development version.
+5. Match resolved paths across headings. Reuse equivalent sections or insert missing ones. Update in place. Rename **Files** to **Applies to**. Keep one entry per guide and one fallback per section. Preserve other entries, local instructions and file markers. Report conflicts without overwriting.
+6. Verify links and agent instructions. Check coverage against intended targets, nested exclusions and neighboring components. Fix misses or overreach and recheck. Leave matches unchanged.
+
+<!-- /model-template-partial -->
+
+## Verification
+
+For setup, validate the manifest and both workflows. Compare preparation, permissions, triggers and destinations. Report a pending PR rehearsal separately. For release operations, apply the selected guide’s verification checks. Distinguish saved draft, publication and each destination’s result.
+
+## Failure handling
+
+Never retry a denial or change accounts. Report the failed step and relevant error without secrets. After an uncertain write, inspect the target branch, matching drafts, tags and published releases before any retry. Preserve confirmed work. If a draft exists but verification failed, return its URL when known and leave it unpublished. If publication succeeded, report any missing destination separately and never republish to recover it.
+
+## Output
+
+<!-- model-template-partial: skill-output.md.mtpl.txt -->
+
+Return one Markdown card. Keep the report separate from the public release notes.
+
+### Markdown cards
+
+Read [Format a Markdown card](./guides/docs-markdown-cards.md) before formatting. Consult the matching [card example](./examples/cards.md). Replace sample values with current evidence. Include the repository, branch, reviewed revision, tag and status when known. Link verified results only.
+
+Use ✅ RELEASE SETUP for verified files and list deferred setup separately. Use 🔎 RELEASE READINESS for assessments and 📋 RELEASE PREVIEW for proposals. Show the version rationale, checks, blockers and gaps. Preview proposed files for setup or notes and effects for a release. Use ✅ RELEASE DRAFT or ✅ RELEASE PUBLISHED for a verified result. Show the next step or delivery status. For incomplete operations use ⚠️ RELEASE INCOMPLETE and name confirmed effects and the next safe check. For rejected actions use ❌ RELEASE FAILED and explain recovery.
+
+<!-- /model-template-partial -->
+
+## Related skills
+
+- To configure release triggers, jobs, permissions or `sync-tags`, use `$tanaab-github-workflow-advisor`.
+- To configure `npm` packaging, trusted publishing and channels, use `$tanaab-npm-release-advisor`.
+- To configure ClawHub publication for an OpenClaw plugin, use `$tanaab-clawhub-release-advisor`.
+- To choose the rolling tags an action or catalog exposes to callers, use `$tanaab-github-action-advisor`.
+- To review the repository beyond release readiness, use `$tanaab-project-review`.

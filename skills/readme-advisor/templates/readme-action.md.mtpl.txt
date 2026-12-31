@@ -1,0 +1,1 @@
+../../../templates/readme-action.md.mtpl.txt

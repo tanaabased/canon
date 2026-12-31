@@ -1,0 +1,36 @@
+# model-template: pr-selective-component-tests.yml.mtpl.txt
+# model-template-partials: {% fill a YAML list of selected partial filenames in include order, or [] if none %}
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: Component Tests
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+{% include workflow-test-discovery.yml.mtpl.txt %}
+  component-tests:
+    needs: discover
+    if: needs.discover.outputs.files != '[]'
+    runs-on: {% fill the pinned runner label for the component suite %}
+    steps:
+      - uses: actions/checkout@v7
+{% if the component suite needs a Node runtime %}
+      - uses: tanaabased/actions/setup-node@v1
+{% endif %}
+{% if the project uses Bun with a frozen lockfile %}
+{% include workflow-bun-setup.yml.mtpl.txt %}
+{% endif %}
+{% if the component suite needs other setup %}
+      {% fill remaining setup as YAML steps indented six spaces, including a locked dependency install if Bun did not already supply it %}
+{% endif %}
+      - name: Run selected component tests
+        shell: bash
+        env:
+          SPECS: ${{ needs.discover.outputs.files }}
+        run: |
+          {% fill the verified command that consumes only the selected files, indented ten spaces. For Mocha with jq and xargs available, use jq -j '.[] | ., "\u0000"' <<< "$SPECS" | xargs -0 ./node_modules/.bin/mocha --no-config --no-package -- when no runner setup is required. Preserve required runner options. Never splice file paths into shell source. %}

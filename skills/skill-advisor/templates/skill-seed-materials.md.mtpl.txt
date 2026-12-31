@@ -1,0 +1,1 @@
+../../../templates/skill-seed-materials.md.mtpl.txt

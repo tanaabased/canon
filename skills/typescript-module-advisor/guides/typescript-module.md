@@ -1,0 +1,1 @@
+../../../guides/code-typescript-module.md

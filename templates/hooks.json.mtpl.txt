@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "{% fill the supported event that triggers the handler, e.g. UserPromptSubmit. Confirm it with the plugin owner if unclear %}": [
+      {
+        "hooks": [
+{% include hook-command.json.mtpl.txt %}
+        ]
+      }
+    ]
+  }
+}

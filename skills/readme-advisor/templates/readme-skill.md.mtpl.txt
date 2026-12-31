@@ -1,0 +1,1 @@
+../../../templates/readme-skill.md.mtpl.txt

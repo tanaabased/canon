@@ -1,1 +1,0 @@
-../../../references/release-destinations.md

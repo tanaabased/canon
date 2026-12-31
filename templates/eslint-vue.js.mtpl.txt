@@ -1,0 +1,22 @@
+// model-template-partial: eslint-vue.js.mtpl.txt
+import vuePlugin from 'eslint-plugin-vue';
+import vueParser from 'vue-eslint-parser';
+
+const vueLintLayer = [
+  {
+    files: ['**/*.vue'],
+    extends: [vuePlugin.configs['flat/recommended']],
+    languageOptions: {
+      parser: vueParser,
+      parserOptions: {
+{% if Vue components use TypeScript scripts %}
+        parser: { ts: tseslint.parser, tsx: tseslint.parser },
+{% endif %}
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      },
+      globals: globals.browser,
+    },
+  },
+];
+// /model-template-partial

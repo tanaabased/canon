@@ -1,0 +1,1 @@
+../../../guides/skill-operation-authoring.md

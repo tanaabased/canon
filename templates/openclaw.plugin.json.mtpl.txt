@@ -1,0 +1,10 @@
+{
+  "id": "{% fill the stable native plugin ID used at registration, not a registry name %}",
+{% if the plugin declares a manifest version %}
+  "version": "{% fill the package version stamped by the release process %}",
+{% endif %}
+{% if the host needs other manifest fields %}
+  {% fill the applicable JSON members, including static capabilities, activation and UI hints. Preserve existing declarations. Omit id, version and configSchema. %},
+{% endif %}
+  "configSchema": {% fill the strict JSON schema for accepted settings. For no settings use {"type":"object","properties":{},"additionalProperties":false}. %}
+}

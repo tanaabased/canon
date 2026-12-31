@@ -1,0 +1,1 @@
+../../../scripts/validate-template.js

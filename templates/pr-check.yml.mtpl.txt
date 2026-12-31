@@ -1,0 +1,40 @@
+# model-template: pr-check.yml.mtpl.txt
+# model-template-partials: {% fill a YAML list of selected partial filenames in include order, or [] if none %}
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: {% fill the existing workflow name or Lint, Unit Tests or Component Tests as a YAML scalar %}
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  {% fill a stable job ID such as lint, unit-tests or component-tests %}:
+{% if one runner covers the check %}
+    runs-on: {% fill the pinned runner label, preferring Ubuntu %}
+{% endif %}
+{% if the check needs multiple operating systems %}
+    name: {% fill the existing check name as a YAML scalar or use ${{ matrix.os }} %}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: {% fill a literal YAML list of pinned runner labels for the supported platforms %}
+{% endif %}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+{% if the check needs a Node runtime %}
+      - name: Install Node.js
+        uses: tanaabased/actions/setup-node@v1
+{% endif %}
+{% if the project uses Bun with a frozen lockfile %}
+{% include workflow-bun-setup.yml.mtpl.txt %}
+{% endif %}
+{% if the check needs other setup %}
+      {% fill only the remaining setup as YAML steps indented six spaces. Respect the project lockfile and avoid repeating installation. %}
+{% endif %}
+      - name: {% fill a short label for the check %}
+        run: {% fill the project's actual check command as a YAML scalar. Use a block scalar and indent commands ten spaces for multiple checks in one gate. %}

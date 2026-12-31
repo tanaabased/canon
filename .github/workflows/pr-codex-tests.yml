@@ -1,0 +1,78 @@
+# model-template: pr-selective-examples-tests.yml.mtpl.txt
+# model-template-partials: [workflow-test-discovery.yml.mtpl.txt, workflow-bun-setup.yml.mtpl.txt, workflow-codex-setup.yml.mtpl.txt]
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: Codex Tests
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  # model-template-partial: workflow-test-discovery.yml.mtpl.txt
+  discover:
+    name: Discover Codex examples
+    if: >-
+      github.event.label.name == 'ci:discovery-done' ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ci:discovery-done'))
+    runs-on: ubuntu-24.04
+    outputs:
+      codex: ${{ steps.codex.outputs.files }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: codex
+        uses: tanaabased/actions/test-discovery@v1
+        with:
+          patterns: |
+            examples/codex*/README.md
+  # /model-template-partial
+
+  codex:
+    needs: discover
+    if: needs.discover.outputs.codex != '[]'
+    name: ${{ matrix.scenario }} / ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: ${{ fromJSON(needs.discover.outputs.codex) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      # model-template-partial: workflow-bun-setup.yml.mtpl.txt
+      - name: Install Bun
+        uses: tanaabased/actions/setup-bun@v1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+      # /model-template-partial
+      - name: Build candidate plugin skills
+        run: bun run build:plugin --in-place
+      - name: Pack candidate
+        id: pack
+        uses: tanaabased/actions/npm-pack@v1
+      - name: Unpack the candidate outside the checkout
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball-path }}
+        run: tar -xzf "$TARBALL" -C "$RUNNER_TEMP"
+      # model-template-partial: workflow-codex-setup.yml.mtpl.txt
+      - name: Set up Codex
+        id: codex
+        uses: tanaabased/actions/setup-codex@v1
+        with:
+          version: '0.154.0'
+      # /model-template-partial
+      - name: Run example
+        uses: tanaabased/actions/run-leia@v1
+        env:
+          HOME: ${{ steps.codex.outputs.state-dir }}
+          CANON: ${{ runner.temp }}/package
+          CANON_CACHE: ${{ steps.codex.outputs.codex-home }}/plugins/cache/personal/tanaab/${{ steps.pack.outputs.package-version }}
+        with:
+          scenarios: ${{ matrix.scenario }}
+          shell: bash
+          retry: 0
+          stdin: false

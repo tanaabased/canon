@@ -1,0 +1,1 @@
+../../../templates/plugin.json.mtpl.txt

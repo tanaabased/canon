@@ -1,0 +1,43 @@
+<!--
+model-template: CONTRIBUTING.md.mtpl.txt
+model-template-partials: [contributing-guides.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Contributing
+
+{% fill invite the reader to try one concrete change to this project. Link to the README for ordinary use when available. Keep commands in sh fences with a short lowercase comment describing each expected result. %}
+
+{% if contributors need a checkout or development setup %}
+## Install
+
+{% fill start with required tools and access. Show how to get the source, install dependencies and build if needed. Give the working directory and a safe first result. Separate optional linking or host installation from checkout setup, using a subsection per target when useful. Explain side effects and how to return to the previous installation before changing it. %}
+{% endif %}
+
+{% if there is a development loop to explain %}
+## Development
+
+{% fill walk through one small edit, where to make it, how to see the change and what success looks like. Include rebuilds, reloads, generated files and debugging only where they affect that loop. %}
+{% endif %}
+
+{% if the change can be checked manually, locally or in CI %}
+## Testing
+{% endif %}
+{% if contributors can check the change by hand or with safe local commands %}
+
+{% fill show the narrowest useful local check and any broader checks needed before review. For several commands use a Command and Purpose table. Include a manual check when appropriate. %}
+{% endif %}
+{% if the project runs checks in CI %}
+
+{% fill link to the relevant workflows and explain what they verify. Identify checks to leave to CI and the reason. Warn before any instructions that could change the host or use real credentials. %}
+{% endif %}
+
+{% include contributing-guides.md.mtpl.txt %}
+
+{% if the project accepts changes %}
+## Submitting changes
+
+{% fill link to the project's private reporting path for vulnerabilities or, if unknown, warn readers to keep vulnerability details out of public issues. Briefly link to the issue tracker. Ask readers to search first, add evidence to a match or choose the closest form when available. %}
+
+{% fill point to applicable commit and pull request guidance in Guides. Only fill gaps. If the project requires a commit format and has no guide, show one example. Without a pull request guide, name the target branch, ask readers to link the issue and show how they verified the change. Use a draft while work remains. Keep release procedures out of this section. %}
+{% endif %}

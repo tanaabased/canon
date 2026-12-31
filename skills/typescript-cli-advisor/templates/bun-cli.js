@@ -1,0 +1,1 @@
+../../../templates/bun-cli.js

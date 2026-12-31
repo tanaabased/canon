@@ -1,0 +1,52 @@
+<!--
+model-template: AGENTS.md.mtpl.txt
+model-template-partials: {% fill a YAML list of the selected include paths in order %}
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Agent instructions
+
+## Scope
+
+{% fill name the project or directory, what belongs here and any easily confused work that belongs elsewhere. For a nested file, state only what changes from the parent and omit inherited sections below. %}
+
+{% if this is the root and the maintainer has explicitly selected a persistent Canon policy for this repository %}
+## Canon
+
+**Policy:** `{% fill the chosen apply, ask or skip value. Never write an inferred default or a one-task decision %}`
+{% endif %}
+
+{% if this is the home workspace of an agent with established identity guidance %}
+{% include agents-identity.md.mtpl.txt %}
+{% endif %}
+
+{% if choosing the wrong source or component would cause a mistake %}
+## Organization
+
+{% fill identify the editable sources and their generated outputs or the boundaries between components. Point to a maintained map when available. %}
+{% endif %}
+
+{% if this scope uses Bun for local development %}
+## Development
+
+Use `bun` for local development and experiments. Use it to run JavaScript and TypeScript directly unless the host requires another runtime.
+{% fill name the project's Bun install and test commands. Use Bun for both by default. Preserve verified exceptions such as tests that need a Node.js host. When Node.js is the distribution target, say so explicitly and identify when to use `node`. Omit unverified commands and targets. %}
+{% endif %}
+
+{% include agents-guides.md.mtpl.txt %}
+
+{% if this scope owns documentation and the parent does not already cover it %}
+## Documentation
+
+{% fill point to the local writing style and entry points for users, contributors and agents when available. Use the project's voice for published text. Explain changed interfaces where people or agents use them. Keep essential warnings inline and link to examples for uncommon procedures. Skip edits when the existing instructions still work. %}
+{% endif %}
+
+{% if there are checks or operational limits specific to this scope %}
+## Validation
+
+{% fill give the shortest safe check and when to run broader checks. Name CI-only checks and their risks. Leave Leia to CI unless a specific scenario is documented as safe locally. State any restrictions on changing live systems before suggesting commands. %}
+{% endif %}
+
+{% if the project has other necessary local instructions %}
+{% fill retain or add focused sections for decisions an agent must make here, such as protected files or approval requirements. Keep existing headings and anchors when useful. %}
+{% endif %}

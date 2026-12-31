@@ -1,0 +1,15 @@
+  "openclaw": {
+{% if the plugin declares runtimeExtensions or ships separate compiled runtime entries %}
+    "runtimeExtensions": {% fill the JSON array of shipped paths paired in source order, e.g. ["./dist/index.js"] %},
+{% endif %}
+{% if the plugin declares compatibility or ships to ClawHub %}
+    "compat": {% fill the JSON object with the supported pluginApi range. Preserve other compatibility fields. %},
+{% endif %}
+{% if the plugin declares build metadata or ships to ClawHub %}
+    "build": {% fill the JSON object with openclawVersion set to the actual build host version. Preserve other build fields. %},
+{% endif %}
+{% if the plugin has additional OpenClaw fields %}
+    {% fill the remaining host-specific JSON members, excluding fields already rendered %},
+{% endif %}
+    "extensions": {% fill the JSON array of actual source entry paths relative to this manifest, e.g. ["./index.ts"] or ["./index.js"] %}
+  },

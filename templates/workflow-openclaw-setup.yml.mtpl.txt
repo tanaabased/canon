@@ -1,0 +1,9 @@
+# model-template-partial: workflow-openclaw-setup.yml.mtpl.txt
+      - name: Set up OpenClaw
+        uses: tanaabased/actions/setup-openclaw@v1
+{% if the OpenClaw setup needs explicit project inputs %}
+        with:
+          {% fill verified inputs as YAML entries indented ten spaces. Default to install mode for Leia. Auto reads the openclaw dependency. For a build pin use package-field: openclaw.build.openclawVersion. Use version for a compatibility target and export-env for paths later steps need.
+          Supply profile for isolated onboarding. Set agent-system only for a prerequisite available at this step. Setup inputs from profile through yolo trigger onboarding even when set to false. Omit them when the scenario handles setup. For run mode supply run without setup inputs. %}
+{% endif %}
+# /model-template-partial

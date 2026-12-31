@@ -1,0 +1,35 @@
+# model-template: pr-release-tests.yml.mtpl.txt
+# model-template-partials: {% fill a YAML list starting with release-repo-steps.yml.mtpl.txt followed by release-package-steps.yml.mtpl.txt once per selected registry job in order. Include only configured registries. %}
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+
+name: Release Tests
+
+on:
+  pull_request:
+
+jobs:
+  publish-repo:
+    name: Rehearse repository release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-repo-steps.yml.mtpl.txt %}
+{% if the package ships to npm %}
+  publish-npm:
+    name: Rehearse npm release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+{% endif %}
+{% if the native OpenClaw plugin ships to ClawHub %}
+  publish-clawhub:
+    name: Rehearse ClawHub release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+{% include release-package-steps.yml.mtpl.txt %}
+{% endif %}

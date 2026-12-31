@@ -1,0 +1,5 @@
+          {
+            "type": "command",
+            "statusMessage": "{% fill the plugin’s uppercase interface.displayName, falling back to its uppercase manifest name. Preserve spaces and JSON-escape the result %}: {% fill a short JSON-escaped action in progress, e.g. Loading project guidance %}",
+            "command": "{% fill the JSON-escaped command for the shipped handler. Quote the path from ${PLUGIN_ROOT}, e.g. node \"${PLUGIN_ROOT}/hooks/check.js\". Preserve other events, matchers and handlers on updates %}"
+          }

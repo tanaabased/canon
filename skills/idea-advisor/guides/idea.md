@@ -1,0 +1,1 @@
+../../../guides/work-idea-authoring.md

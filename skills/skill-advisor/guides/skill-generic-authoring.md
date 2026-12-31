@@ -1,0 +1,1 @@
+../../../guides/skill-generic-authoring.md

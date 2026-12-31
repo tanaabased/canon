@@ -1,0 +1,11 @@
+<!-- model-template-partial: skill-packaged-execution.md.mtpl.txt -->
+
+{% if build.config.js declares command entrypoints %}
+<!-- packaged-execution -->
+{% endif %}
+{% if build.config.js declares command entrypoints and a guide uses relative script paths %}
+
+When running a guide’s command from the target project, resolve the script path relative to the bundled guide first. Pass the absolute path to the installed or temporary script to `bun`.
+{% endif %}
+
+<!-- /model-template-partial -->

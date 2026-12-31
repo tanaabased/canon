@@ -1,0 +1,10 @@
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+interface:
+  display_name: 'Codex Plugin Advisor'
+  short_description: 'Check Codex plugin discovery, packaging and upgrades.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#00c88a'
+  default_prompt: 'Use $tanaab-codex-plugin-advisor to review this Codex plugin for skills or resources missing from the installed package.'

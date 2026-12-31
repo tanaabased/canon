@@ -1,0 +1,1 @@
+../../../templates/pr-check.yml.mtpl.txt

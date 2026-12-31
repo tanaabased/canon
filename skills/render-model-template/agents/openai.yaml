@@ -1,0 +1,10 @@
+# model-template: openai.yaml.mtpl.txt
+# model-template-partials: []
+# model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+interface:
+  display_name: 'Render Model Template'
+  short_description: 'Create or update a file from a .mtpl.txt template.'
+  icon_small: './assets/icon-small.svg'
+  icon_large: './assets/icon-large.png'
+  brand_color: '#748a81'
+  default_prompt: 'Use $tanaab-render-model-template to preview README.md from readme.md.mtpl.txt with the project’s current settings.'

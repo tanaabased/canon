@@ -726,6 +726,24 @@
     "cohort": "template extension"
   },
   {
+    "path": "references/sample.yml.mtpl.txt",
+    "bytes": 22,
+    "sha256": "b13ad266eb8135a8c856163e9c318e3f9f801d8cafc191dcce76c9e0be5f4964",
+    "cohort": "template extension"
+  },
+  {
+    "path": "references/.node-version.mtpl.txt",
+    "bytes": 22,
+    "sha256": "b13ad266eb8135a8c856163e9c318e3f9f801d8cafc191dcce76c9e0be5f4964",
+    "cohort": "template extension"
+  },
+  {
+    "path": "references/LICENSE.mtpl.txt",
+    "bytes": 22,
+    "sha256": "b13ad266eb8135a8c856163e9c318e3f9f801d8cafc191dcce76c9e0be5f4964",
+    "cohort": "template extension"
+  },
+  {
     "path": "references/sample.plist",
     "bytes": 22,
     "sha256": "b13ad266eb8135a8c856163e9c318e3f9f801d8cafc191dcce76c9e0be5f4964",

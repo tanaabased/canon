@@ -1,0 +1,1 @@
+../../../templates/cloud.config.js.mtpl.txt

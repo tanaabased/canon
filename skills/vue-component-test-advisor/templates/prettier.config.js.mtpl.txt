@@ -1,0 +1,1 @@
+../../../templates/prettier.config.js.mtpl.txt

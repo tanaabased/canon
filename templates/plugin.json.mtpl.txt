@@ -1,0 +1,14 @@
+{
+  "name": "{% fill the confirmed native Codex plugin name, e.g. tanaab. Preserve an existing name. Ask the maintainer if unknown. JSON-escape all string values %}",
+  "version": "{% fill the plugin package version from package.json, preserving any existing release placeholder %}",
+{% if the plugin ships skills %}
+  "skills": "{% fill the plugin-relative skills directory, normally ./skills/ %}",
+{% endif %}
+{% if the plugin uses a separate MCP configuration %}
+  "mcpServers": "{% fill the plugin-relative MCP configuration path, normally ./.mcp.json %}",
+{% endif %}
+{% if the plugin has listing metadata %}
+  "interface": {% fill a JSON object with the project's actual display name, descriptions, icon paths and other supplied listing fields. Preserve existing settings. For defaultPrompt use one string or an array of up to three strings. Check every suggested skill against the shipped catalog %},
+{% endif %}
+  "description": "{% fill a short description of what people can do with the plugin. Preserve other existing manifest fields when updating %}"
+}

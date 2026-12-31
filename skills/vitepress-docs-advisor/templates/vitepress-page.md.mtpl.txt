@@ -1,0 +1,1 @@
+../../../templates/vitepress-page.md.mtpl.txt

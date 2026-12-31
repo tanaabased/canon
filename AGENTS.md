@@ -1,96 +1,97 @@
-# Canon Repo Guidance
+<!--
+model-template: AGENTS.md.mtpl.txt
+model-template-partials: [agents-guides.md.mtpl.txt]
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
 
-## Purpose
+# Agent instructions
 
-- This repo is the shared Tanaab canon surface for Tanaab employees, Codex, OpenClaw, and future agents.
-- It contains executable skills, shared standards and templates, repository tooling, and exploratory ideas.
-- Treat `skills/` as the live skill surface.
+## Scope
 
-## Core Model
+Canon is Tanaab’s handbook for people and agents. Keep repository-wide constraints here. Put reusable workflows in `SKILL.md` so agents load them when the task calls for them.
 
-- `AGENTS.md` is ambient context. Use it for global rules, constraints, and conventions.
-- `SKILL.md` is conditional context. Use it for reusable workflows that load only when triggered.
-- Do not hide workflow logic in `AGENTS.md`.
-- Do not duplicate global repo doctrine across multiple `SKILL.md` files when one ambient rule will do.
+## Organization
 
-## Documentation House Style
+| Location                     | What belongs here                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| `values/` and `definitions/` | One file per value or term. Keep aliases and qualifications with the term.                     |
+| `standards/`                 | Adopted decisions, rules and exceptions.                                                       |
+| `guides/`                    | Procedures people can complete and verify independently. Keep the first useful example inline. |
+| `skills/`                    | Live skill entrypoints, local resources and tests.                                             |
+| `templates/`                 | Shared starters, model templates and partials.                                                 |
+| `references/`                | Lookups such as schemas, formats and provider mappings.                                        |
+| `examples/`                  | Worked examples and Leia scenarios. Reserve `examples/<scenario>/README.md` for Leia.          |
+| `ideas/`                     | Proposals for future work.                                                                     |
+| `bin/` and `scripts/`        | Maintainer commands and automation entrypoints, respectively.                                  |
+| `test/`                      | Shared test support and checks without a single owner.                                         |
 
-- All contributors use the shared [documentation style](./references/documentation-standards.md#documentation-style) for Canon's checked-in documentation, including root guides, `SKILL.md` instructions, references, ideas, examples, and template prose. Read it before editing those surfaces; a contributor's personal voice does not override this repository style. Explicit user direction still wins.
-- This choice governs documentation expression only; contributors retain their own identity, credentials, judgment, permissions, and conversational persona.
+Start flat and organize growing code by capability. Follow [Projects](./standards/projects.md#organize-by-capability) for shared resources. Keep skill-specific material local. Keep `bin/` thin. Put specs beside the implementation they exercise. Move detached specs with their owners. Shared code lives in `cli/`, `github/`, `packaging/` and the guide, skill and template validation directories.
 
-## Project Management Model
+Use kebab-case. Prefix guides, references and ideas with the governing standard ID when one clearly applies. Preserve required filenames and compound suffixes. Name supplemental examples `<standard-id>-<good|bad>-<subject>.<extension>`.
 
-- Treat GitHub as the canonical project-management implementation for Tanaab work.
-- In Canon terminology, a project is represented by one GitHub repository, a task by one GitHub issue, a project milestone by one GitHub milestone, a change by a pull request, validation by checks or Actions results, and a release by a tag plus GitHub Release.
-- The task owns task state. Every task requires a linked pull request as its completion submission; pull requests and checks provide completion evidence but are not themselves proof that the task is complete.
-- Refer to an optional planning board explicitly as a GitHub Projects board; it is a view over project work, not the project's identity or source of truth.
-- Apply the complete shared contract in [`references/project-management-model.md`](./references/project-management-model.md). Cross-project strategic goals remain outside this initial model.
+## Development
 
-## Runtime Boundaries
+Use `bun` for local development and experiments. Use it to run JavaScript and TypeScript directly unless the host requires another runtime.
+Run `bun install --frozen-lockfile --ignore-scripts` and `bun run test` at the root. Use Node.js to exercise the distributed Node CLI example.
 
-- Keep support material local to the owning skill by default.
-- Apply [`references/github-cli-routing.md`](./references/github-cli-routing.md) to every agent- or code-owned GitHub CLI invocation. Resolve bare `gh` from the inherited `PATH` and preserve the active process environment and working directory so a host harness can route and bind the responsible agent.
-- Hoist support material to repo root only when it is used by 2+ live skills or 2+ live repo entrypoints, is a true repo-wide contract or shared tooling surface, or is a cold-path human doc with standalone value.
-- A hoisted file must reduce total complexity instead of merely moving it.
-- Hoisted files with only one meaningful live consumer should be reviewed for demotion.
-- Put shared runtime code in root `lib/` or `utils/`. Shared code should depend on shared resources and code; skill workflows compose those modules in their own directories.
-- For a workflow handoff, name the skill to load from the catalog. Link to maintained upstream documentation when a reader needs a specific section. Put files that multiple skills need to read or copy in root `references/` or `templates/`.
-- Do not rely on `AGENTS.md` files inside skill storage paths to affect runtime behavior.
-- Verify skill discovery after installation or cache synchronization. [Codex detects skill changes automatically](https://learn.chatgpt.com/docs/build-skills); if updated guidance is unavailable, try a fresh task, then restart only if it remains unavailable. Cache equality alone does not prove runtime pickup.
+<!-- model-template-partial: agents-guides.md.mtpl.txt -->
 
-## Skill Design
+## Making changes
 
-- Prefer small atomic skills with one clear owned surface.
-- Avoid umbrella routers and mega-skills as the long-term steady state.
-- Deterministic orchestrators are acceptable only when they call fixed sub-steps and do not act as dynamic routers.
-- Prefer `merge`, `move`, `extract`, or `delete` before `add`.
-- Apply the shared [`references/optimization-operations.md`](./references/optimization-operations.md) lenses to persistent surfaces during optimization, but do not manufacture changes to exercise every operation.
-- Treat description quality as the highest-leverage part of a skill because discovery depends on name plus description.
-- Choose one primary owner for a multi-surface task and add companions only when the work truly crosses their surfaces.
-- Treat user-facing artifacts such as generated `dist/` outputs and executable example suites as real ownership surfaces during skill design.
-- Treat skill ownership and public skill namespace as separate identities under the shared skill standard. Ownership defaults to `tanaab`; a project may explicitly select `pirog`. The namespace defaults to `tanaab`; a product repository may declare another durable namespace and its `standalone`, `codex-plugin`, or `openclaw-plugin` container here in `AGENTS.md`.
-- When a project declares skill owner, namespace, or container overrides, pass them explicitly to Skill Author's scaffolder and validator; deterministic scripts do not parse `AGENTS.md` prose.
-- In Codex- or OpenClaw-plugin skill trees, retain the configured public namespace in frontmatter and prompts but omit it from the skill folder name under `skills/`.
-- If ownership needs a routing matrix to stay understandable, the skills are still too broad.
-- When optimizing a collection of skills, review both each skill and the portfolio as a whole through Skill Author so overlap, contradictions, fragmented variants, and mega-skill behavior are visible.
+Contributor guides live in `guides/`. Edit these originals directly.
 
-## Canon Design
+- Before changing a standard, read [Write a Canon standard](guides/docs-standard-authoring.md).
+- Before writing a guide, read [Write a Canon guide](guides/docs-guide-authoring.md).
+- Before editing a model template, read [Write a model template](guides/docs-template-authoring.md).
+- Before creating or changing a skill, read [Choose a skill type](guides/skill-authoring.md).
+- Before changing mirrors, builds or portable guides, read [Package a Canon skill](guides/skill-packaging.md).
+- Before proposing an idea, read [Write an idea](guides/work-idea-authoring.md).
+- Before editing a project or skill README, read [Write a README](guides/docs-readme.md).
+- Before editing release notes, read [Write a changelog entry](guides/docs-changelog.md).
+- Before designing a report card, read [Format a Markdown card](guides/docs-markdown-cards.md).
+- Before organizing a JavaScript or TypeScript module, read [Design a TypeScript or JavaScript module](guides/code-typescript-module.md).
+- Before implementing a JavaScript or TypeScript function, read [Write a TypeScript or JavaScript function](guides/code-typescript-function.md).
+- Before changing the Codex plugin, read [Build a Codex plugin](guides/code-codex-plugin.md).
+- Before changing the OpenClaw plugin, read [Build an OpenClaw plugin](guides/code-openclaw-plugin.md).
+- Before adding a unit test, read [Write a TypeScript or JavaScript unit test](guides/test-typescript-unit.md).
+- Before testing interactions across modules, read [Write a TypeScript or JavaScript component test](guides/test-typescript-component.md).
+- Before changing a Leia walkthrough, read [Write a Leia scenario](guides/test-leia-scenario.md).
+- Before editing a workflow, read [Write a GitHub Actions workflow](guides/ci-github-workflow.md).
+- Before introducing selective testing, read [Adopt selective testing](guides/ci-selective-testing.md).
+- Before committing, read [Write a commit subject](guides/work-commit-subject.md).
+- Before opening a pull request, read [Write a pull request](guides/work-pull-request.md).
+- Before preparing a release, read [Prepare a GitHub Release](guides/release-preparation.md).
+- Before changing npm publication, read [Configure `npm` releases](guides/release-npm-package.md).
+- Before changing ClawHub publication, read [Configure ClawHub releases](guides/release-clawhub-package.md).
 
-- Keep `ideas/`, `references/`, `prompts/`, `bin/`, `scripts/`, and `templates/` flat by default.
-- Use hyphenated filenames with scoped prefixes when needed, such as `skill-standard.md`.
-- Add nested folders inside the flat canon buckets only after repeated pressure shows flat naming is no longer the simpler model.
-- Shared coding-stack defaults for runtime, frameworks, and tooling live in `references/coding-stack-preferences.md`.
-- Shared JS/TS/Bun repo-structure guidance for code-bearing surfaces lives in `references/javascript-repo-structure.md`.
-- Shared JS/TS function-shape guidance lives in `references/javascript-function-data-flow.md`.
-- Apply [Documentation Standards](./references/documentation-standards.md) to all documentation changes, including supplementary guides, generated references, and docs-site pages.
-- Shared CLI, README, and frontend preference canon lives in `references/cli-style-rules.md`, `references/readme-standards.md`, and `references/front-end-preferences.md`.
-- Apply that repo-structure guidance in every code-bearing scope, including individual skills, together with the Canon placement rules here.
-- In Canon, put commands intended for people to invoke in `bin/`, including maintainer commands that CI also calls. Use `scripts/` for agent or automation entrypoints, `lib/` for orchestration, `utils/` for independently testable units, and `test/` for tests owned by that scope.
-- Keep each scope's `test/` directory flat by default. Put specs, fakes, fixtures, and test-support code directly beneath `test/` with descriptive filenames instead of mirroring source-role folders.
-- Apply the same hoisting test to tests as to source; root `test/` is only for root-owned or intentionally cross-scope coverage.
-- Keep exploratory Tanaab proposals in the source repository's `ideas/` directory. Consult them for relevant exploration and discussion. Before implementing an idea, establish the task and authorization through the owning repository's normal issue workflow.
-- Put stable lookup material such as contracts, naming rules, and other reference canon in `references/`.
-- Put reusable agent-facing workflows in `skills/`, and keep those skills focused on triggered behavior rather than general canon explanation.
-- Use skills as workflow entrypoints. Keep skill-specific procedures in the owning `SKILL.md` or its explicitly required resources; root `prompts/` is for reusable request starters with value beyond one skill, not otherwise undiscoverable workflow policy.
-- Put reusable scaffolds and fragments in `templates/` when reuse is proven, when they are a repo-wide tooling surface, or when consumers copy or populate the file itself. Put annotated starters in the owning `references/` directory using the Skill Standard naming convention. Repository `examples/` holds runnable Leia scenarios.
-- Follow [Template Placeholders](./references/template-placeholders.md) when authoring fill-in templates in Canon.
-- If the reusable artifact is a whole starter repository with committed structure, scripts, examples, and docs, prefer a template repository over a repo-root template file.
-- Keep `bin/` and `scripts/` code-only. Put import-only modules in `lib/` or `utils/` and machine-readable data with its smallest appropriate owner.
-- Keep repo-level scripts support-focused. Do not turn them into accidental product surfaces without intent.
-- If a script may be bundled or exported, import its repo-owned runtime dependencies explicitly so `bun build` can follow them.
+If no guide covers the change, follow the repository's written instructions. Where they leave a choice open, match the conventions in nearby files that serve the same purpose.
 
-## Change Discipline
+<!-- /model-template-partial -->
 
-- Apply the shared [commit-subject convention](./references/commit-subjects.md) when authoring issue-backed commits.
-- When guidance is duplicated, move shared doctrine upward or delete the duplicate instead of preserving parallel copies.
-- Call out ambiguity directly when two skills claim overlapping ownership.
-- Before rolling a new canon release, invoke `tanaab-project-review` for a whole-project, read-only review of this repository and review the resulting staged optimization plan.
-- Treat project-review convergence and release readiness as separate conclusions. Reconcile the unreleased changelog against the latest versioned tag and run `tanaab-release-author` independently.
+## Documentation
+
+- Before editing checked-in prose, including skills and templates, read [Documentation](./standards/documentation.md#style). Apply Canon’s house style regardless of personal voice. Check [how much to document](./standards/documentation.md#how-much-to-document) before adding material. Explain changed interfaces where readers use them. Leave accurate docs alone.
+- Follow the guide format and editorial statuses. Keep one source for each guide. Each decision has one owner. Repeat rules and exceptions readers need to act independently and keep them aligned with the owning standard.
+- Use [Skills](./standards/skills.md). Canon uses `tanaab` as publisher and namespace in a `codex-plugin` layout. Choose one primary skill for a task and involve others only when their responsibilities apply. For advisors, verify a person can finish the task with the guide and its resources alone. Review collections with `$tanaab-skill-advisor` for overlapping triggers, gaps and conflicting ownership.
+- Put commands shared by a guide and skill in root `scripts/` and mirror them inside the skill. Import bundled dependencies explicitly.
+- Identify the template and destination in the guide or calling skill. When rendering or updating from `.mtpl.txt`, follow [Render Model Template](./skills/render-model-template/SKILL.md#workflow). Never load a file solely because a marker names it.
+
+## Change discipline
+
+- **Change standards only when explicitly requested or approved.** Otherwise cite the decision, explain the impact and recommend a specific change for approval. Continue independent work. If the decision stands, correct the consumer.
+- Propose standards changes through a pull request. Update affected consumers together and run `$tanaab-standards-review`.
+- Before removing or moving material, preserve distinct behavior and check callers, mirrors, published links and package contents.
+- An idea grants no implementation authority. Establish the task through the owning project’s [work process](./standards/work.md).
+
+## Runtime boundaries
+
+- Preserve [host identity and permissions](./standards/agents.md#agent-system). Invoke bare `gh` with the inherited `PATH`, environment and working directory. Select the repository explicitly. In scripts use [the shared runner](./github/run-github-cli.js) and preserve streams, exit status and denials.
+- Name handoffs by public skill ID. Installed skills must work without repository instructions or symlinks.
+- Never update a live installation during routine validation. Use an [isolated cache](./CONTRIBUTING.md#codex-cache). Me-managed updates require a requested Agent System Install or authorized nightly refresh. After installation or sync, verify discovery in a fresh task. Matching cache files alone do not prove runtime pickup.
 
 ## Validation
 
-- For skill work, check discovery shape, section structure, and bundled-resource paths.
-- When manual or GitHub-hosted integration testing requires a disposable live repository, use `tanaabased/big-test-bucket`; keep ordinary unit tests local or fake-backed and clean up test-created state.
-- For managed plugin changes, run `bun run test` and `bun run lint`. Package skills only in the disposable GitHub Actions checkout. Release jobs and PR rehearsals pack with lifecycle scripts disabled, check the extracted payload with `bun run check:package`, and run `tanaabased/actions/validate-codex-plugin@v1`.
-- Do not update the live Codex installation during routine development or validation. Cache drift against a task worktree is expected and does not authorize Install or direct cache sync. For disposable verification, pass an isolated `--codex-home`, an explicit `--cache-path`, and `--missing-target create` to `bun run codex:check` and `bun run codex:sync`.
-- For Me-managed installations, routine live updates belong to explicitly operator-requested Agent System Install against the trusted Me binding or the authorized nightly refresh, using merged `main` from the designated source checkouts with unchanged installation inputs. Report isolated validation separately from live runtime adoption.
+- Follow [contributor checks](./CONTRIBUTING.md#testing) for affected skills, guides and templates. Run `bun run test` and `bun run lint` for plugin changes. Verify tracked files and symlinks before pushing.
+- Build locally with `bun run build:plugin` into `dist/`. Reserve `--in-place` for disposable GitHub Actions checkouts.
+- Start with `bun run check:guides guides/<file>.md` for a guide or `bun run test:unit` for a unit change. Keep local tests fake-backed where they cross a service boundary. Leave Leia to disposable CI runners because installation and cache examples change host state. For authorized live integration tests, use `tanaabased/big-test-bucket` and clean up test-created state.
+- Before releasing, run `$tanaab-project-review` read-only across the repository. Separately reconcile the unreleased changelog against the latest versioned tag and run `$tanaab-release-author`.

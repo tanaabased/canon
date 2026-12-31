@@ -1,0 +1,122 @@
+---
+standard: release
+owner: release
+tags: [release, packaging, publishing]
+status: complete
+---
+
+<!--
+model-template: guide.md.mtpl.txt
+model-template-partials: []
+model-template-instructions: https://github.com/tanaabased/canon/blob/main/skills/render-model-template/SKILL.md#workflow
+-->
+
+# Configure `npm` releases
+
+**STANDARD:** [Releases](../standards/releases.md)
+
+## Why
+
+A package can pass its tests and still ship without its executable or land on the wrong installation channel. Check what consumers will install and give the release workflow permission to publish that exact archive.
+
+## Before you start
+
+Identify the package, registry, intended access and directory to pack. Have Node.js, `npm` and the project’s build tools available. A package maintainer needs access to npm settings for [trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+
+For a new name on npm, a maintainer can [stage the first candidate](https://docs.npmjs.com/staged-publishing/) or publish an initial pilot with explicit approval. Staging creates a **public** `0.0.0-stage` placeholder. The candidate stays private until approved. Reserve a fresh version for the first automated release. A GitHub Release alone cannot establish the `npm` package.
+
+## Steps
+
+1. Select the publishable package and check its [manifest](#inventory). Confirm the [project version and destinations](../standards/releases.md) before automating a workspace release.
+2. Select `publish-npm` in the [release template](../templates/release.yml.mtpl.txt) for `.github/workflows/release.yml` and the [rehearsal template](../templates/pr-release-tests.yml.mtpl.txt) for `.github/workflows/pr-release-tests.yml`. Keep the repository and registry jobs independent.
+3. For existing workflows, merge just the applicable jobs or steps under `jobs:`. Preserve gates, other destinations and filenames required by callers or trusted publishers. Match preparation, build and archive checks across workflows. Keep publication off pull request triggers.
+4. Rehearse on a pull request. Put the approved workflow in the GitHub repository before connecting it on npm. A release event isn't needed to save the connection.
+5. On npmjs.com, open the package’s **Settings → Trusted Publisher → GitHub Actions**. Apply the [trusted publisher settings](#trusted-publisher) for each package, then [verify the delivery path](#verification).
+
+### Trusted publisher
+
+| Setting              | Tanaab default                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Organization or user | `tanaabased` or the actual GitHub owner                                                                         |
+| Repository           | Exact repository name, without the owner                                                                        |
+| Workflow filename    | `release.yml` only. Match the actual filename, including case and extension.                                    |
+| Environment          | Leave blank                                                                                                     |
+| Allowed actions      | Enable `npm publish` and `npm dist-tag`. Confirm `npm stage publish` is allowed (automatic on new connections). |
+| Label / comment      | `GHA`                                                                                                           |
+
+Use a GitHub-hosted runner with `id-token: write` on the publishing job. Verify the [publisher’s toolchain and inputs](https://github.com/tanaabased/actions/blob/main/publish-npm/README.md) and the registry permissions before removing tokens. Keep required token authentication for unsupported registries, runners or clients. Leave other destinations’ credentials alone.
+
+## Inventory
+
+Use the selected package directory unless another target was specified. Reuse its existing manifest and effective workspace settings. Leave any changes to the coordinator separate.
+
+| Destination    | Template                                           | When needed                                                                                         | Ownership |
+| -------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------- |
+| `package.json` | [package.json](../templates/package.json.mtpl.txt) | Required for each package. Preserve existing fields and confirm access before enabling publication. | `starter` |
+
+## Rules
+
+- Keep coordinators private. A published package must have the intended name, registry and access and must allow publication. Use `@tanaab` for new Tanaab packages. Preserve existing package names and third-party scopes. For a rename, update the owning manifests, publish configuration, workspace dependencies, aliases, overrides and consumers together. Regenerate the lockfile with the package manager.
+- Stamp the bare version in `package.json` before building generated files. For the `git` tag `v2.1.0`, use `2.1.0`. Pack the directory containing the finished manifest. Disable lifecycle scripts when packing. Keep repository synchronization outside `npm` preparation.
+- For workspaces, select packages explicitly. Prepare each manifest with the same project version before building. The `package-directory` input only selects what to pack. Inspect and exercise each tarball separately.
+- Follow the [channel policy](../standards/releases.md#channels). Check the publisher's `latest-tag`, `edge-tag` and `sync-edge-tag` settings. A regular non-Latest release must leave `latest` and `edge` unchanged. Check the selected publisher before relying on that behavior. Outside a GitHub release event, `publish-npm` falls back to the version suffix. It selects `edge` for prerelease versions and `latest` otherwise. Check that fallback against the intended channels before publishing.
+- If delivery fails, check the package version and channel state before retrying. If only the tag update failed, repair that tag with authorization. Never republish an existing version.
+
+## Examples
+
+### Release job
+
+Use the [package steps](../templates/release-package-steps.yml.mtpl.txt) to prepare, build and pack the candidate. Set `package-directory: dist` on both packing steps only if the complete package, including its manifest, lives there. If only compiled files live in `dist/`, pack from the package root.
+
+After checking the archive from the `pack` step, include the first step below in both jobs. Include the second only on `release.published`. For trusted publishing, grant `id-token: write` only to the live job.
+
+```yaml
+- name: Dry-run npm publication
+  uses: tanaabased/actions/publish-npm@v1
+  with:
+    tarball: ${{ steps.pack.outputs.tarball-path }}
+    dry-run: true
+- name: Publish npm
+  uses: tanaabased/actions/publish-npm@v1
+  with:
+    tarball: ${{ steps.pack.outputs.tarball-path }}
+```
+
+## Verification
+
+### Pull request rehearsal
+
+On `pull_request`, use the rehearsal template’s synthetic version, date and URL. Verify the job has read-only permissions, receives no publishing credentials and stops after the dry run.
+
+Check that each job passes the same tarball to the [consumer check](#package-consumption) and dry run. The release job must publish its own checked archive without repacking.
+
+### Package consumption
+
+For packages that rely on a framework or bundler, build a small app or site outside the checkout against the installed tarball. Use public imports for components and styles. Reuse an existing consumer check when it covers the same candidate.
+
+For an ESM library that runs directly in Node, set `TARBALL` to the absolute archive path and `PACKAGE_NAME` to the expected public import. Run this check in a disposable environment.
+
+```sh
+# should create a consumer outside the checkout
+consumer="$(mktemp -d)"
+# should install the tested archive
+npm install --prefix "$consumer" --ignore-scripts --no-audit --no-fund "$TARBALL"
+# should load the installed public entrypoint
+(cd "$consumer" && node --input-type=module -e 'await import(process.argv[1])' "$PACKAGE_NAME")
+```
+
+Inspect the packed manifest, name, version, dependencies, exports, binaries, required files and exclusions. Exercise the promised imports and commands under their declared runtimes. For a plugin, run the host's checks on the extracted package.
+
+### Live publication
+
+Check the [trusted publisher settings](#trusted-publisher) against the actual owner, repository and workflow filename. A local import proves the package loads. A successful rehearsal also proves the publisher accepted the candidate in dry-run mode. Neither proves registry authorization.
+
+Use evidence from an approved release to confirm the published version and distribution tags. Check the [GitHub release table](../standards/releases.md#github-releases) for Latest, regular non-Latest and prerelease cases. Report unavailable settings or missing live results as unverified. Never trigger publication solely to verify setup.
+
+## Related material
+
+- To check readiness and prepare a GitHub Release draft, see [Prepare a GitHub Release](https://github.com/tanaabased/canon/blob/main/guides/release-preparation.md).
+- To adjust release triggers, job permissions or repository synchronization, see [Write a GitHub Actions workflow](https://github.com/tanaabased/canon/blob/main/guides/ci-github-workflow.md).
+- To expose Vue components and styles from a theme or library, see [Build a Vue component](https://github.com/tanaabased/canon/blob/main/guides/code-vue-component.md#shared-packages).
+- To verify the packed plugin installs and loads in Codex, see [Build a Codex plugin](https://github.com/tanaabased/canon/blob/main/guides/code-codex-plugin.md).
+- To verify the packed plugin installs and loads in OpenClaw, see [Build an OpenClaw plugin](https://github.com/tanaabased/canon/blob/main/guides/code-openclaw-plugin.md).

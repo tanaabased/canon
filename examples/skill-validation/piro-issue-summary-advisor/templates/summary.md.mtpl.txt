@@ -1,0 +1,7 @@
+**Outcome**
+
+{% fill the requested outcome %}
+
+**Blockers**
+
+{% fill the stated blockers or None stated. %}

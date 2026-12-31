@@ -1,0 +1,83 @@
+{
+  "schema-version": 2,
+  "defaults": {
+    "creation": {
+      "visibility": "public",
+      "initialize-with-readme": true
+    },
+    "repository": {
+      "default_branch": "main",
+      "has_issues": true,
+      "has_projects": true,
+      "has_wiki": false,
+      "has_discussions": false,
+      "allow_squash_merge": true,
+      "allow_merge_commit": true,
+      "allow_rebase_merge": true,
+      "allow_auto_merge": false,
+      "delete_branch_on_merge": true,
+      "allow_update_branch": true,
+      "use_squash_pr_title_as_default": false,
+      "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+      "squash_merge_commit_message": "COMMIT_MESSAGES",
+      "merge_commit_title": "MERGE_MESSAGE",
+      "merge_commit_message": "PR_TITLE",
+      "web_commit_signoff_required": false
+    },
+    "branches": {
+      "main": {
+        "required_signatures": false,
+        "protection": {
+          "required_status_checks": {
+            "strict": true,
+            "checks": []
+          },
+          "required_pull_request_reviews": {
+            "dismissal_restrictions": {
+              "users": [],
+              "teams": [],
+              "apps": []
+            },
+            "dismiss_stale_reviews": true,
+            "require_code_owner_reviews": false,
+            "require_last_push_approval": false
+          },
+          "required_linear_history": true,
+          "allow_force_pushes": false,
+          "allow_deletions": false,
+          "block_creations": false,
+          "required_conversation_resolution": false,
+          "lock_branch": false,
+          "allow_fork_syncing": false
+        }
+      }
+    }
+  },
+  "owners": {
+    "tanaabased": {
+      "type": "Organization",
+      "mode": "manage",
+      "issue-policy": "canon",
+      "description-prefix": "Tanaab-based ",
+      "collaborators": ["pirog", "tanaabot"],
+      "required-approvals": 1,
+      "enforce_admins": true,
+      "restricted-pushes": ["pirog", "tanaabot"],
+      "pr-bypass": ["pirog", "tanaabot"]
+    },
+    "pirog": {
+      "type": "User",
+      "mode": "manage",
+      "issue-policy": "canon"
+    },
+    "lando": {
+      "type": "Organization",
+      "mode": "preview",
+      "collaborators": ["rtfm-47"],
+      "required-approvals": 2,
+      "enforce_admins": false,
+      "restricted-pushes": null,
+      "pr-bypass": ["rtfm-47"]
+    }
+  }
+}
