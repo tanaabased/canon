@@ -65,15 +65,15 @@ bun add --dev sass
 
 Destinations are relative to the selected theme package unless marked as repository root. Reuse inherited configuration. A demo site's own settings belong to that site.
 
-| Destination          | Template                                                       | When needed                                                                 | Ownership |
-| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                             | `starter` |
-| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.               | `starter` |
-| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                            | `starter` |
-| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools. | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | For package-owned linting. Include Vue for owned single-file components.    | `starter` |
-| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required for a packaged theme. Include all public entrypoints.              | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | When the package owns its Prettier settings.                                | `starter` |
+| Destination          | Template                                                       | When needed                                                                       | Ownership |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- |
+| `.bun-version`       | [.bun-version](../templates/.bun-version.mtpl.txt)             | At the repository root when Bun setup reads it.                                   | `starter` |
+| `.gitignore`         | [.gitignore](../templates/.gitignore.mtpl.txt)                 | When local caches or build output would otherwise be tracked.                     | `starter` |
+| `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | At the repository root when Node setup reads it.                                  | `starter` |
+| `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.       | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited. | `starter` |
+| `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required for a packaged theme. Include all public entrypoints.                    | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited. | `starter` |
 
 ## Rules
 

@@ -68,9 +68,9 @@ Use the package that owns the unit suite unless another target directory was spe
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                                | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.                          | `starter` |
 | `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                               | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on specs. Enable Mocha globals only when used.                                 | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.                         | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when runner dependencies, test discovery or unit commands need setup. Reuse the existing runner. | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for unit tests and lacks shared settings.                         | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.                         | `starter` |
 | `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when unit specs need type coverage or test declarations.                                         | `starter` |
 
 ## Rules

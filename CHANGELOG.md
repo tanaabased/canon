@@ -1,5 +1,8 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Added [`lintkit`](kits/lint/README.md) to `@tanaab/canon` so projects can share ESLint and Prettier settings without copying them. [#175](https://github.com/tanaabased/canon/issues/175)
+- Updated Tanaab project starters to use `lintkit` by default while preserving local overrides. [#175](https://github.com/tanaabased/canon/issues/175)
+
 ## v1.0.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.0.0)
 
 **Rebuilt Canon as a handbook for people and agents, with shared values and definitions, 12 standards and 45 practical guides. [#144](https://github.com/tanaabased/canon/issues/144)**

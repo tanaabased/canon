@@ -39,10 +39,10 @@ For new tooling, prepare `package.json` first. Add only missing dependencies for
 
 ```sh
 # should install the dependencies for the shared lint and format configuration
-bun add -d eslint @eslint/js globals eslint-config-prettier prettier
+bun add -d @tanaab/canon eslint@10 prettier@3
 
-# should add the compiler and lint rules for TYPESCRIPT
-bun add -d typescript typescript-eslint
+# should add the compiler for TYPESCRIPT
+bun add -d typescript@6
 
 # should provide runtime declarations for TYPESCRIPT targeting BUN
 bun add -d @types/bun
@@ -69,9 +69,9 @@ Use the package that owns the source file unless another target directory was sp
 | `.node-version`      | [.node-version](../templates/.node-version.mtpl.txt)           | Required at the root when developing or testing with Node.                                     | `starter` |
 | `.prettierignore`    | [.prettierignore](../templates/.prettierignore.mtpl.txt)       | Optional when generated or literal files need to stay outside formatting checks.               | `starter` |
 | `Brewfile`           | [Brewfile](../templates/Brewfile.mtpl.txt)                     | Required at the repository root for core and project-specific system tools.                    | `starter` |
-| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required when using ESLint on owned source. Include TypeScript rules only where needed.        | `starter` |
+| `eslint.config.js`   | [eslint.config.js](../templates/eslint.config.js.mtpl.txt)     | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.              | `starter` |
 | `package.json`       | [package.json](../templates/package.json.mtpl.txt)             | Required when the function needs a dependency or a missing check script.                       | `starter` |
-| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Optional when the project uses Prettier for source files and lacks shared settings.            | `starter` |
+| `prettier.config.js` | [prettier.config.js](../templates/prettier.config.js.mtpl.txt) | Required for Tanaab projects. Seed `lintkit` at the owning root unless inherited.              | `starter` |
 | `tsconfig.json`      | [tsconfig.json](../templates/tsconfig.json.mtpl.txt)           | Required when the source is type-checked. Keep JavaScript checking opt-in.                     | `starter` |
 
 ## Rules

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -46,9 +46,11 @@ Include new capabilities, fixes, security changes, and other outcomes readers wo
 
 ### Write the entries
 
-Use a dash bullet and start with a past-tense verb such as “Added” or “Fixed.” Describe the outcome in one sentence. Aim for under 150 visible characters before trailing issue or PR links. Name affected commands, packages, and versions in backticks. For a skill, use its declared name with a `$` prefix. Use plain language for a project-wide change.
+Write one short sentence per dash bullet. Start with a past-tense verb such as “Added” or “Fixed.” Aim for under 150 visible characters before trailing issue or PR links. Leave feature lists and configuration details in the linked documentation.
 
-Combine commits that deliver one outcome into a single bullet. Split distinct outcomes even when they shipped in one pull request. Append relevant issue or PR links on the same line. Look for those links in commit messages.
+Give each reader-visible outcome its own bullet. When you write “added … and updated …,” ask whether each change would be worth announcing on its own. If so, split them even when they shipped in one pull request. Combine commits that deliver one outcome.
+
+Name affected commands, packages, and versions in backticks. For a skill, use its declared name with a `$` prefix. Use plain language for a project-wide change. Look for issue or PR links in commit messages and append them to each relevant bullet. Several bullets can share the same link.
 
 ### Group the entries
 
@@ -64,11 +66,17 @@ Use one level of H3s, omit empty groups and alphabetize bullets within each grou
 
 ## Examples
 
-Suppose a pull request adds title search for saved reports, fixes CSV export dropping the final row, and refactors the internal query builder. The first two changes affect readers. Add the following entries under the existing unreleased heading:
+This entry combines two changes to saved reports, even though it fits the length target.
+
+```md
+- Added title search for saved reports and updated the dashboard to search titles by default.
+```
+
+Anyone who searches saved reports can use the new feature. Dashboard users also need to know the default changed. Give each change its own entry and skip internal work such as refactoring the query builder.
 
 ```md
 - Added title search for saved reports.
-- Fixed `reports export` dropping the final row of CSV output.
+- Updated the dashboard to search report titles by default.
 ```
 
 In an actions catalog, the same release can cover several actions. Only the actions with changes appear below the unreleased heading.
@@ -89,11 +97,13 @@ Here are more examples of individual entries.
 - Added `$tanaab-vue-component-test-advisor` for rendered Vue tests.
 - Added `PREPARE_RELEASE_VERSION` and the `resolved-version` action output so later steps can reuse the resolved release version.
 - Fixed `version=dev` to fall back to `package.json.version` or `v0.0.0-unreleased.<sha>` when no matching tags exist.
-- Updated `example-tool` to `1.2.3` and published it on the `edge` channel.
+- Published `example-tool` version `1.2.3` on the `edge` channel.
 - Updated sync test workflows to validate unsigned (`sync-test`) and verified (`sync-test-verified`) branch flows. [#6](https://github.com/tanaabased/prepare-release-action/pull/6)
 ```
 
 ## Verification
+
+Check each bullet for one reader-visible change in one sentence. Split distinct changes first, even in short entries. For bullets of 150 visible characters or more before trailing links, cut details readers can find in the documentation.
 
 Check grouping, order, formatting and links in the selected sections. Confirm that release headings, placeholders and out-of-scope entries are unchanged.
 
