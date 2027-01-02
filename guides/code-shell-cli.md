@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, cli]
-status: needs-review
+status: complete
 ---
 
 <!--

@@ -1,7 +1,7 @@
 ---
 id: code
 tags: [code, frontend, javascript, typescript, vitepress, bun, cli, plugins, codex, openclaw]
-status: needs-review
+status: complete
 ---
 
 <!--

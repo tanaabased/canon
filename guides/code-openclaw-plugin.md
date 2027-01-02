@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, plugins, openclaw]
-status: needs-review
+status: complete
 ---
 
 <!--

@@ -16,7 +16,7 @@
       "devDependencies": {
         "@lando/leia": "^2.0.0",
         "@lezer/markdown": "1.8.3",
-        "@tanaab/actions": "github:tanaabased/actions#75f7aac03e82dba25d3e0aecb935bc1cbda04652",
+        "@tanaab/actions": "1.4.0",
         "@tanaab/clikit": "0.1.0",
         "@tanaab/codex-tools": "1.2.1",
         "@types/node": "^26",
@@ -90,7 +90,7 @@
 
     "@pkgjs/parseargs": ["@pkgjs/parseargs@0.11.0", "", {}, "sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg=="],
 
-    "@tanaab/actions": ["@tanaab/actions@github:tanaabased/actions#75f7aac", { "dependencies": { "yaml": "^2.9.1" } }, "tanaabased-actions-75f7aac", "sha512-RR3t6getijIUssgJvpt5rog/etkC4BM48Uyq1MbggX1TT32qXqUGHzB6H5+abm7EsWYSZe23LtUoBjjzKs3CyQ=="],
+    "@tanaab/actions": ["@tanaab/actions@1.4.0", "", { "dependencies": { "yaml": "^2.9.1" } }, "sha512-2F37Id7QC534KjXvAigmPCVtPUx3eHPkYQ83lpGh2sq/37iFbo1/0kwKxGBs9mg24Uy5ddXcNizBbx6BNLq0lw=="],
 
     "@tanaab/clikit": ["@tanaab/clikit@0.1.0", "", { "dependencies": { "@tanaab/merge": "^1.0.0", "ansis": "^4.6.2", "js-yaml": "^5.6.2", "marked": "^18.2.1", "wrap-ansi": "^9.0.2" } }, "sha512-XpXkylbLMRrYS0lgDU9Cxj5nrEMQoqcdOFkmYkVvBXk3DlDjCdr72ewZZkXJg7Ne94YLcxBDPpA6YO3QHg9KIw=="],
 

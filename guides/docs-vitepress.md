@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, vitepress]
-status: needs-review
+status: complete
 ---
 
 <!--

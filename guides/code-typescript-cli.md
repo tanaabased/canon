@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, cli, javascript, typescript, bun]
-status: needs-review
+status: complete
 ---
 
 <!--
