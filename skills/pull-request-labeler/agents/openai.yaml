@@ -8,5 +8,3 @@ interface:
   icon_large: './assets/icon-large.png'
   brand_color: '#db2777'
   default_prompt: 'Use $tanaab-pull-request-labeler to preview the test selection for this PR.'
-policy:
-  allow_implicit_invocation: false

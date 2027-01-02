@@ -1,8 +1,7 @@
 ---
 name: tanaab-pull-request-labeler
-description: Preview or apply selective CI test labels to one pull request based on its diff, dependencies and available test groups.
+description: Recommend which selective CI test groups should run for one GitHub pull request. Preview by default; apply labels only when explicitly authorized.
 license: MIT
-disable-model-invocation: true
 metadata:
   type: operation
   org: tanaab
@@ -33,7 +32,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 ## Target and inputs
 
-Require one open GitHub PR. Use `preview` unless the operator or an authorized workflow explicitly requests selection for that PR. Review admission alone grants no label permissions. Never issue a verdict, publish comments, edit workflows, rerun jobs directly or merge.
+Require one open GitHub PR. Use `preview` unless the operator or an authorized workflow explicitly requests selection for that PR. Treat requests for recommendations or previews as read-only, including during review. Neither automatic discovery nor review admission grants permission to change labels or trigger CI. Never issue a verdict, publish comments, edit workflows, rerun jobs directly or merge.
 
 ## Workflow
 
