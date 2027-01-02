@@ -42,14 +42,14 @@ export function runIssueCli(argv, dependencies = {}, streams = {}) {
   }
   return run(
     {
-      name: 'project-issues.js',
+      name: 'project-issues',
       version: manifest.version,
       debug: false,
       description:
         'preview issue settings as JSON. writes require a managed owner and a final --apply.',
       examples: [
         {
-          command: 'project-issues.js inspect ORG|OWNER/REPO',
+          command: 'bun project-issues.js inspect tanaabased/canon',
           outcome: 'compare issue definitions without writing',
         },
       ],

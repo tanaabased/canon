@@ -26,9 +26,17 @@ function route(description, select) {
 }
 
 process.exitCode = await run({
-  name: 'labeler.js',
+  name: 'labeler',
+  envPrefix: 'LABELER_JS',
+  debug: { namespace: 'labeler.js' },
   version: manifest.version,
   description: 'inspect available test groups or preview a selection without changing labels.',
+  examples: [
+    {
+      command: 'bun labeler.js inventory request.json',
+      outcome: 'list test groups for the checkout specified in request.json',
+    },
+  ],
   commands: {
     inventory: route('list groups and workflow coverage.', (catalog) => catalog),
     preview: route('preview the proposed test labels.', previewTests),

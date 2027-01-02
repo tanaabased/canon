@@ -69,6 +69,8 @@ Use the directory that owns the command unless another scope was requested. Reus
 
 ### Entrypoints
 
+- Name installed commands and multi-command CLIs without a file extension, even when the entrypoint is JavaScript. Use `slug` for an installed single command and `sites` for `sites list`.
+- Keep `.js` in the command name when callers run a single-purpose script by filename, such as `bun validate-skill.js --help`. When a CLI ships only as a script, show the actual launcher and filename in examples, such as `bun repository-policy.js inspect tanaabased/canon`.
 - Keep one thin source entrypoint per command in `bin/`. Put testable decisions beside their capability and specs. Use `scripts/` for automation.
 - Give `bin/tool.ts` a `#!/usr/bin/env bun` shebang and executable permissions. Run it directly during development with `./bin/tool.ts` or `bun bin/tool.ts`. Build each distribution from that same file.
 - Omit the hashbang and treat the file as an ordinary script when it does not expose normal CLI behavior.

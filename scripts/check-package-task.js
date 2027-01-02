@@ -99,8 +99,8 @@ async function checkPackage(directory) {
   }
   // packaged commands must start from the guide directory without GITHUB access.
   for (const [command, usage] of [
-    ['repository-policy.js', 'inspect <OWNER/REPO>'],
-    ['project-issues.js', 'inspect <ORG|OWNER/REPO>'],
+    ['repository-policy.js', 'repository-policy inspect <OWNER/REPO>'],
+    ['project-issues.js', 'project-issues inspect <ORG|OWNER/REPO>'],
   ]) {
     const help = execFileSync(
       process.execPath,

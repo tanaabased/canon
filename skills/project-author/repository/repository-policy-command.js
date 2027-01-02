@@ -84,14 +84,15 @@ export function runCli(argv, dependencies = {}) {
     };
   }
   const cli = {
-    name: 'repository-policy.js',
+    name: 'repository-policy',
+    envPrefix: 'REPOSITORY_POLICY_JS',
     version: manifest.version,
     debug: false,
     json: true,
     description: 'inspect or update repository settings. only managed owners can apply changes.',
     examples: [
       {
-        command: 'repository-policy.js inspect OWNER/REPO --json',
+        command: 'bun repository-policy.js inspect tanaabased/canon --json',
         outcome: 'report drift without writing',
       },
     ],
