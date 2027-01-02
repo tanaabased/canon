@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import { run } from '@tanaab/clikit';
 
+import version from '../../../cli/command-version.js';
 import { collectPluginInfo } from '../../../packaging/plugin-info.js' with { type: 'macro' };
 
 const info = collectPluginInfo();
@@ -15,7 +16,7 @@ function describeCheckout(root) {
   ) {
     return;
   }
-  const git = spawnSync('git', ['describe', '--tags', '--long', '--always', '--dirty'], {
+  const git = spawnSync('git', ['describe', '--tags', '--match', 'v[0-9]*', '--always'], {
     cwd: root,
     encoding: 'utf8',
   });
@@ -23,12 +24,12 @@ function describeCheckout(root) {
 }
 process.exitCode = await run({
   name: 'plugin-info.js',
-  version: info.package.version,
+  version,
   command: {
     description: 'print the Canon package identity and shipped skills as JSON.',
     options: {},
     run() {
-      const developmentVersion = describeCheckout(root);
+      const developmentVersion = version ? undefined : describeCheckout(root);
       return JSON.stringify(developmentVersion ? { ...info, developmentVersion } : info, null, 2);
     },
   },

@@ -2,7 +2,7 @@
 
 import { defineCommand, run } from '@tanaab/clikit';
 
-import manifest from '../package.json' with { type: 'json' };
+import version from '../cli/command-version.js';
 import {
   DEFAULT_SKILL_NAMESPACE,
   DEFAULT_SKILL_ORG,
@@ -14,7 +14,7 @@ import formatSkillValidationReport from '../skills/skill-advisor/cli/format-skil
 
 export const cli = {
   name: 'validate-skill.js',
-  version: manifest.version,
+  version,
   command: defineCommand({
     description: 'check a skill’s metadata, section order, artwork and linked resources.',
     options: {

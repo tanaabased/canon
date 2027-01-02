@@ -1,12 +1,12 @@
 import { run } from '@tanaab/clikit';
 
-import manifest from '../package.json' with { type: 'json' };
+import version from './command-version.js';
 
 /** check every requested path, even when an earlier check failed. */
 export default function checkFiles(name, description, check, discover) {
   return run({
     name,
-    version: manifest.version,
+    version,
     command: {
       description,
       options: {

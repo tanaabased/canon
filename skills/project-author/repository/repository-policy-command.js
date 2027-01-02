@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { run } from '@tanaab/clikit';
 
-import manifest from '../../../package.json' with { type: 'json' };
+import version from '../../../cli/command-version.js';
 import { RepositoryPolicyClient, RepositoryPolicyError } from './repository-policy-client.js';
 import renderRepositoryPolicyReport from './render-repository-policy-report.js';
 
@@ -86,7 +86,7 @@ export function runCli(argv, dependencies = {}) {
   const cli = {
     name: 'repository-policy',
     envPrefix: 'REPOSITORY_POLICY_JS',
-    version: manifest.version,
+    version,
     debug: false,
     json: true,
     description: 'inspect or update repository settings. only managed owners can apply changes.',

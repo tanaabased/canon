@@ -111,6 +111,16 @@ async function checkPackage(directory) {
       },
     );
     assert.ok(help.includes(usage), command);
+    const version = execFileSync(
+      process.execPath,
+      ['--no-install', '../scripts/' + command, '--version'],
+      {
+        cwd: path.join(root, 'skills/project-author/guides'),
+        encoding: 'utf8',
+        env: { ...process.env, REPOSITORY_POLICY_JS_JSON: '0' },
+      },
+    );
+    assert.equal(version.trim(), 'v' + packedInfo.package.version, command);
   }
   assert.deepEqual(openClaw.skills, ['./skills'], 'OpenClaw must expose the shared skills.');
   const pluginInfo = execFileSync(

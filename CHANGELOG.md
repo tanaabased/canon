@@ -10,6 +10,8 @@
 - Updated `$tanaab-shell-cli-advisor` to use the native Bash and PowerShell starters from `clikit`.
 - Updated `$tanaab-typescript-cli-advisor` to use `@tanaab/clikit` for standalone commands.
 - Updated Canon’s command-line tools to generate quick and full help with `clikit`.
+- Updated Canon’s command-line tools to report the Git revision from source and the package version after distribution.
+- Updated the coding standard to prefer `clikit` and `lintkit` for new work and migrations.
 
 ## v1.1.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.1.0)
 

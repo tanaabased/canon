@@ -1,6 +1,6 @@
 import { run } from '@tanaab/clikit';
 
-import manifest from '../package.json' with { type: 'json' };
+import version from '../cli/command-version.js';
 import { runProjectIssues } from '../skills/project-author/schema/project-issues-command.js';
 
 export { runProjectIssues };
@@ -43,7 +43,7 @@ export function runIssueCli(argv, dependencies = {}, streams = {}) {
   return run(
     {
       name: 'project-issues',
-      version: manifest.version,
+      version,
       debug: false,
       description:
         'preview issue settings as JSON. writes require a managed owner and a final --apply.',

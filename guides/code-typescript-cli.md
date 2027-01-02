@@ -44,7 +44,7 @@ bun add --dev @lando/leia@^2
 
 1. Identify existing callers, inputs, results and exit codes. Follow [Design a command-line interface](./code-cli-output.md) for the decisions a command owns.
 2. Use [`clikit`](https://github.com/tanaabased/clikit/blob/main/docs/authoring.md) for standalone commands with custom option handling, including small scripts. Keep an existing framework or host in charge of its interface. For those commands, consider the kit only for project-owned output and keep the existing documentation path. Adapt the [Bun starter](../templates/bun-cli.js). Choose a runtime dependency for unbundled consumers or a development dependency when the tool runs only during development or ships bundled.
-3. For a `clikit` command, export the definition without reading arguments or starting services. Pass it to `run` in the launcher and assign the returned status to `process.exitCode`. Keep validation and side effects specific to the job in the handler.
+3. A standalone script can pass its definition directly to `run`. Export an import-safe definition when generating documentation, sharing a command or testing its definition directly. Importing it must not parse arguments or start services. In the launcher, assign the returned status to `process.exitCode`. Keep job-specific validation and side effects in the handler.
 4. [Build for the distribution target](#distribution) and [test the shipped command](#verification) outside the source tree.
 
 ## Inventory

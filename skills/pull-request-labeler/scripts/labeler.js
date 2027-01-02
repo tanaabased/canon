@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { run } from '@tanaab/clikit';
 
-import manifest from '../../../package.json' with { type: 'json' };
+import version from '../../../cli/command-version.js';
 import { inspectInventory, previewTests } from '../inventory.js';
 
 function route(description, select) {
@@ -29,7 +29,7 @@ process.exitCode = await run({
   name: 'labeler',
   envPrefix: 'LABELER_JS',
   debug: { namespace: 'labeler.js' },
-  version: manifest.version,
+  version,
   description: 'inspect available test groups or preview a selection without changing labels.',
   examples: [
     {

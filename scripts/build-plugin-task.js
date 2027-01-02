@@ -1,5 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, realpath, rename, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -83,12 +83,15 @@ async function packageSkills(root, tracked, revision) {
     }
   }
   rewriteResources(root, resources, revision);
+  const { version } = await bunFile(path.join(root, 'package.json')).json();
+  const stamp = path.join(root, 'cli/command-version.js');
+  if ((await realpath(stamp)) !== stamp) throw new Error('Expected a regular CLI version module.');
+  await writeFile(stamp, `export default ${JSON.stringify(version)};\n`);
   await step('package skills with Codex Tools', async () => {
     const status = await runCLI(['cloud', 'package', configPath]);
     if (status !== 0) throw new Error(`Skill packaging failed (exit ${status}).`);
   });
   await step('prepare externalized copies', async () => {
-    const { version } = await bunFile(path.join(root, 'package.json')).json();
     await processResources(root, resources, revision, version, true);
   });
 }
