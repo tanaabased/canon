@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+## v1.2.0 - [January 2, 2027](https://github.com/tanaabased/canon/releases/tag/v1.2.0)
+
 ### Features
 
 - Added `bun run docs:cli` to regenerate the [merge example reference](https://github.com/tanaabased/canon/blob/main/examples/typescript-cli/reference.md) from its command definition. [#181](https://github.com/tanaabased/canon/pull/181)
