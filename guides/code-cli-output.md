@@ -37,6 +37,10 @@ When ownership is unclear, show the operator the affected entrypoints and ask wh
 
 Choose the inputs, permitted values and safe defaults. In a kit definition, declare options, environment mappings and validation once. Let `clikit` parse them and render both help views. Add configuration sources only when callers need them. Choose their order explicitly and document which value wins.
 
+Give each boolean one switch. Omit it to inherit the configured value, use `--json` to enable it or `--json=false` to override an inherited true value. Use native syntax such as `-Json:$false` in PowerShell. Don’t add a second switch just to negate the first.
+
+Reserve negative names for distinct operations. For example, `--no-cache` bypasses the cache for one run. Setting `--no-cache=false` cancels that bypass and leaves the configured cache policy in effect.
+
 During migration, inventory package scripts, CI, wrappers and direct callers. Preserve explicit false values, empty arguments, list replacement and forwarded arguments. Reject newly recognized spellings that would authorize a write. Test write controls with fake targets before running a migrated command against real data.
 
 ### Interaction

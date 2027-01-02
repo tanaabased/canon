@@ -29,9 +29,9 @@
   "devDependencies": {
     "@lando/leia": "^2.0.0",
     "@lezer/markdown": "1.8.3",
-    "@tanaab/actions": "1.4.0",
-    "@tanaab/clikit": "0.1.0",
-    "@tanaab/codex-tools": "1.2.1",
+    "@tanaab/actions": "^1.4.0",
+    "@tanaab/clikit": "^0.1.0",
+    "@tanaab/codex-tools": "^1.2.1",
     "@types/node": "^26",
     "clawhub": "^0.28.0",
     "eslint": "^10.10.0",

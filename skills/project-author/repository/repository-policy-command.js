@@ -25,6 +25,14 @@ const metadata = {
 };
 const plan = { ...metadata, required: true };
 
+// Let clikit validate output switches. Keep write controls and plan paths exact.
+function isSupportedFlag(arg) {
+  return (
+    ['--initialize', '--rename-default', '--metadata', '--json', '--no-json'].includes(arg) ||
+    arg?.startsWith('--json=')
+  );
+}
+
 export function runCli(argv, dependencies = {}) {
   const stdout = dependencies.stdout ?? process.stdout;
   const stderr = dependencies.stderr ?? process.stderr;
@@ -44,13 +52,7 @@ export function runCli(argv, dependencies = {}) {
         ...options,
       },
       run({ options, json, setExitCode }) {
-        if (
-          argv.some(
-            (t) =>
-              t.startsWith('-') &&
-              !['--initialize', '--rename-default', '--json', '--metadata'].includes(t),
-          )
-        )
+        if (argv.some((t) => t.startsWith('-') && !isSupportedFlag(t)))
           throw new Error('Use the documented flags exactly as shown.');
         if (
           argv.filter((t) => t === '--metadata').length > 1 ||
@@ -139,11 +141,11 @@ export function runCli(argv, dependencies = {}) {
   };
   // Older callers may put command options before the command.
   let first = 0;
-  while (['--json', '--metadata', '--initialize', '--rename-default'].includes(args[first]))
-    first += args[first] === '--metadata' ? 2 : 1;
+  while (isSupportedFlag(args[first])) first += args[first] === '--metadata' ? 2 : 1;
   if (first && args[first]) args.unshift(...args.splice(first, 1));
   return run(cli, {
     argv: args,
+    env: dependencies.env,
     stdout(text) {
       // Preserve the repository policy protocol, including pretty JSON errors on stderr.
       if (jsonStream) jsonStream.write(JSON.stringify(JSON.parse(text), null, 2) + '\n');

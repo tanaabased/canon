@@ -1,6 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
 - Added `bun run docs:cli` to regenerate the [merge example reference](https://github.com/tanaabased/canon/blob/main/examples/typescript-cli/reference.md) from its command definition.
+- Fixed `$tanaab-project-author` so `--json=false` overrides inherited JSON output in `repository-policy`.
 - Fixed `$tanaab-typescript-cli-advisor` setup to select TypeScript 6 for compatibility with `lintkit`.
 - Updated `$tanaab-openclaw-plugin-advisor` to keep command registration and parsing in OpenClaw when styling output.
 - Updated `$tanaab-project-migrator` to adopt `clikit` for standalone scripts while preserving existing CLI frameworks.

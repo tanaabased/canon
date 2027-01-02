@@ -35,6 +35,23 @@ describe('skills/project-author/scripts/repository-policy', async () => {
     assert.equal(stderr.read(), '');
   });
 
+  it('should let an explicit false override inherited JSON before or after the command', async () => {
+    const client = { inspect: (target) => ({ changes: [], status: 'aligned', target }) };
+    const env = { REPOSITORY_POLICY_JS_JSON: '1' };
+    const inherited = captureStream();
+    assert.equal(await runCli(['inspect', TARGET], { client, env, stdout: inherited }), 0);
+    assert.equal(JSON.parse(inherited.read()).target, TARGET);
+    for (const args of [
+      ['--json=false', 'inspect', TARGET],
+      ['inspect', TARGET, '--json=false'],
+    ]) {
+      const stdout = captureStream();
+      const status = await runCli(args, { client, env, stdout });
+      assert.equal(status, 0);
+      assert.ok(stdout.read().startsWith('target: ' + TARGET));
+    }
+  });
+
   it('should pass apply authorization flags to the client', async () => {
     const stdout = captureStream();
     const calls = [];
