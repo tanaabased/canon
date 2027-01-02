@@ -1,18 +1,29 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-- Added `bun run docs:cli` to regenerate the [merge example reference](https://github.com/tanaabased/canon/blob/main/examples/typescript-cli/reference.md) from its command definition.
-- Fixed `$tanaab-project-author` so `--json=false` overrides inherited JSON output in `repository-policy`.
-- Fixed `$tanaab-typescript-cli-advisor` setup to select TypeScript 6 for compatibility with `lintkit`.
-- Updated `$tanaab-openclaw-plugin-advisor` to keep command registration and parsing in OpenClaw when styling output.
-- Updated `$tanaab-project-migrator` to adopt `clikit` for standalone scripts while preserving existing CLI frameworks.
-- Updated `$tanaab-project-migrator` to adopt `lintkit` while preserving local overrides.
-- Updated `$tanaab-project-review` to verify that ESLint and Prettier load `lintkit` in each component.
-- Updated `$tanaab-readme-advisor` to generate published CLI references from full help.
-- Updated `$tanaab-shell-cli-advisor` to use the native Bash and PowerShell starters from `clikit`.
-- Updated `$tanaab-typescript-cli-advisor` to use `@tanaab/clikit` for standalone commands.
-- Updated Canon’s command-line tools to generate quick and full help with `clikit`.
-- Updated Canon’s command-line tools to report the Git revision from source and the package version after distribution.
-- Updated the coding standard to prefer `clikit` and `lintkit` for new work and migrations.
+### Features
+
+- Added `bun run docs:cli` to regenerate the [merge example reference](https://github.com/tanaabased/canon/blob/main/examples/typescript-cli/reference.md) from its command definition. [#181](https://github.com/tanaabased/canon/pull/181)
+- Enabled automatic discovery of `$tanaab-pull-request-labeler` for read-only test selection previews in Codex and OpenClaw. [#180](https://github.com/tanaabased/canon/pull/180)
+
+### Improvements
+
+- Updated `$tanaab-openclaw-plugin-advisor` to keep command registration and parsing in OpenClaw when styling output. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-project-migrator` to adopt `clikit` for standalone scripts while preserving existing CLI frameworks. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-project-migrator` to adopt `lintkit` while preserving local overrides. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-project-review` to verify that ESLint and Prettier load `lintkit` in each component. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-readme-advisor` to generate published CLI references from full help. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-shell-cli-advisor` to use the native Bash and PowerShell starters from `clikit`. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated `$tanaab-typescript-cli-advisor` to use `@tanaab/clikit` for standalone commands. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated Canon’s command-line tools to generate quick and full help with `clikit`. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated Canon’s command-line tools to report the Git revision from source and the package version after distribution. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated the CLI design guide to use a single switch with explicit boolean overrides such as `--json=false`. [#181](https://github.com/tanaabased/canon/pull/181)
+- Updated the coding standard to prefer `clikit` and `lintkit` for new work and migrations. [#181](https://github.com/tanaabased/canon/pull/181)
+
+### Bug fixes
+
+- Fixed `lintkit`’s ESLint preset to ignore `.tmp/` and `.scratch/` directories at any depth. [#178](https://github.com/tanaabased/canon/pull/178)
+- Fixed `$tanaab-project-author` so `--json=false` overrides inherited JSON output in `repository-policy`. [#181](https://github.com/tanaabased/canon/pull/181)
+- Fixed `$tanaab-typescript-cli-advisor` setup to select TypeScript 6 for compatibility with `lintkit`. [#181](https://github.com/tanaabased/canon/pull/181)
 
 ## v1.1.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.1.0)
 
