@@ -1,11 +1,6 @@
 #!/usr/bin/env bun
-import { main } from '../slug';
+import { run } from '@tanaab/clikit';
+import { command } from '../slug';
 
 const SCRIPT_VERSION = '';
-
-try {
-  console.log(main(process.argv.slice(2), SCRIPT_VERSION));
-} catch (error) {
-  console.error('error', error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-}
+process.exitCode = await run({ name: 'slug', command, version: SCRIPT_VERSION });

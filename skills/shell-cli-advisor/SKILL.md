@@ -57,7 +57,7 @@ The bundled guide is [Build a shell CLI](./guides/shell-cli.md).
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [shell starter notes](./references/shell-cli-templates.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
+Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
 
 ### Set up supporting files
 
@@ -70,6 +70,8 @@ Use the directory that owns the command. Reuse the existing shell and test harne
 For `write`, follow the primary guide and verify the result. When rendering `.mtpl.txt` files, use `$tanaab-render-model-template` or its workflow from the same source revision. For template-based updates, confirm the selection against the guide before reusing a marker. Preserve markers on unrelated edits. For `review` or `normalize`, follow the corresponding instructions below. In `preview`, show the proposed changes without writing.
 
 ## Search criteria
+
+Identify the owner of each command before changing it. Use `clikit` native starters for standalone Bash and PowerShell commands with hand-written option handling. Preserve existing frameworks and host-owned registration, parsing and help. Limit those changes to project-owned output. Ask the operator about unclear boundaries and continue independent work.
 
 Check [quick and full help](./guides/code-cli-output.md#help-output) against the parser and examples. Verify the preferred form comes first, aliases agree and distinct operations explain their outcomes and show only applicable flags.
 

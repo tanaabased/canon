@@ -50,7 +50,7 @@ A shell command does not require Bun just because the test harness uses it.
 ## Steps
 
 1. Identify the public entrypoint, supported arguments, environment variables, streams and exit codes. Follow [Design a command-line interface](./code-cli-output.md) for option precedence, prompts, quick and full help, styles, diagnostics and machine output.
-2. Default to Bash for new shell commands. Keep existing `sh` and `zsh` scripts native to their interpreter. For Bash and PowerShell, adapt the [Bash starter](../templates/bash-cli.sh) or the [PowerShell example](../references/powershell-cli-example.ps1.md). Keep only the options, environment variables, helpers and dependencies the command uses. Match the name, description, version reporting, help and runner to the actual command.
+2. For standalone Bash or PowerShell commands with custom option handling, adapt the native [`clikit` starters](https://github.com/tanaabased/clikit/blob/main/docs/authoring.md#start-from-a-shell-script). Copy `items.sh` or `items.ps1` from the release’s `dist/starters/` directory. Clear the example’s version stamp, replace its inputs and handler, and edit both help views. Leave framework parsers and forwarding wrappers in place. Keep existing sh and zsh commands native.
 3. Preserve quoting, empty arguments and child status through wrappers. Validate destructive targets before performing any action. Keep platform-specific paths distinct when their behavior differs.
 4. [Verify the shipped command](#verification) on the shells the project supports.
 
@@ -80,8 +80,7 @@ For saved commands, use a stable launcher or the configured `PATH`. Honor delibe
 
 - Forward quoted spaces, empty arguments, streams and child status intact. Use `exec command "$@"` for a direct Bash wrapper.
 - Directly executed files need a shebang and the executable bit. Keep scripts without a shebang non-executable.
-- In shell, prefer `tty_*` helpers or variables such as `tty_tp`, `tty_ts`, `tty_dim`, `tty_bold`, `tty_green`, `tty_red`, and `tty_yellow`.
-- In PowerShell CLIs, prefer one small local helper layer that exposes the shared style names `bold`, `dim`, `green`, `red`, `yellow`, `tp`, and `ts` while still using conventional PowerShell parameters such as `-Force` and `-Help`.
+- Use the starter’s styling helpers and native parameter conventions. Keep the [output roles](./code-cli-output.md#style-surface) understandable without color.
 - Support boolean debugging without namespace parsing. In PowerShell, honor explicit `-Debug` and `-Debug:$false` first. Use native `$DebugPreference` and `Write-Debug`. Apply environment defaults only when the switch is absent. Use native success, information, warning and error streams and preserve failure status.
 - Preserve the distinction between an omitted switch and an explicit `-Force:$false`. An explicit array such as `-Item a,b` replaces the environment list.
 
@@ -95,14 +94,7 @@ Use one top-level `SCRIPT_VERSION=""` or `$SCRIPT_VERSION = ''` assignment. Stam
 
 ### Documentation
 
-Follow the [help layout](./code-cli-output.md#help-output) for both views. Lead with the preferred form. Group equivalent inputs and give distinct operations separate `# should` comments and flag lists.
-
-- Change documentation when a reader needs it to install, configure, use, operate, or recover the product.
-- Treat help output, version output, logging text, and error text as the maintained shell CLI's user-facing documentation.
-- Keep sparse inline comments around shell safety, quoting, platform differences, destructive operations, environment assumptions, and other non-obvious shell edge cases.
-- Keep comments sparse; do not narrate ordinary shell syntax or duplicate help output in the source.
-
-For a published reference, compare the installed command’s full help with the parser, including examples and environment overrides. Update the reference from that evidence. Keep quickstarts focused on first use.
+Maintain the [full help](./code-cli-output.md#help-output) with the native parser. Keep the quick view short. Native shell starters have no JavaScript command definition. Use the installed full help when a reference is needed. A forwarding wrapper can link to its underlying command.
 
 ### Testing
 

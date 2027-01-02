@@ -15,7 +15,7 @@ Run from this directory with Bun. Try `./bin/sites.ts` to see the available comm
 ```bash
 # should show the filter in quick help for list
 help=$(./bin/sites.ts list -h)
-grep -F 'sites [options] list' <<< "$help"
+grep -F 'sites list [options]' <<< "$help"
 grep -F -- '--prefix' <<< "$help"
 
 # should include an example in the full reference for url

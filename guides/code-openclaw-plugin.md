@@ -92,9 +92,9 @@ Use the requested directory or the plugin root. Select only the starters the plu
 
 ### Commands
 
-Register one plugin namespace with the public CLI registrar and its discovery metadata. Leave global parsing, usage, help and version handling to OpenClaw. Parse options at the boundary and pass typed values and injected dependencies to a focused `cli/<command>.ts` or `.js` module for each nontrivial command. Keep standalone executables separate.
+Register one plugin namespace with the public CLI registrar and its discovery metadata. Leave option parsing, help and version handling to OpenClaw. Read resolved options at the boundary and pass typed values and injected dependencies to a focused `cli/<command>.ts` or `.js` module for each nontrivial command. Keep standalone executables separate.
 
-Apply [Canon’s CLI style](./code-cli-output.md#style-surface) to output the plugin controls. Use the host’s primary output API for results and the registrar’s logger for diagnostics. Derive human and machine output from the same result. Preserve exit status and readable no-color output. JSON prints one value and a newline. JSONL prints one value per line. Neither includes ANSI escapes or prose.
+For human-readable text, you can use `renderTerminal` from `@tanaab/clikit` without calling its runner. Apply [Canon’s CLI style](./code-cli-output.md#style-surface) to output the plugin controls. Use the host’s primary output API for results and the registrar’s logger for diagnostics. Derive human and machine output from the same result. Preserve exit status and readable no-color output. JSON prints one value and a newline. JSONL prints one value per line. Neither includes ANSI escapes or prose.
 
 ### Distribution
 

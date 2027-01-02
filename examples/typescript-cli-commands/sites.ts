@@ -1,107 +1,44 @@
 import { readFileSync } from 'node:fs';
-import { parseArgs, styleText } from 'node:util';
+import { defineCommand, type MultiCli } from '@tanaab/clikit';
 
-type Sites = Record<string, string>;
-
-const commands = {
-  list: {
-    summary: 'list site names',
-    usage: 'list',
-    example: 'sites list --prefix doc',
-    run(sites: Sites, args: string[]) {
-      const { values } = parseArgs({ args, options: { prefix: { type: 'string' } } });
-      return Object.keys(sites)
-        .filter((name) => name.startsWith(values.prefix ?? ''))
-        .join('\n');
-    },
-  },
-  url: {
-    summary: 'print the address of one site',
-    usage: 'url <name>',
-    example: 'sites url docs',
-    run(sites: Sites, args: string[]) {
-      const { positionals } = parseArgs({ args, allowPositionals: true });
-      const [name] = positionals;
-      if (positionals.length !== 1 || name === undefined || !Object.hasOwn(sites, name))
-        throw new Error('choose one name from sites list');
-      return sites[name];
-    },
-  },
-};
-
-function help(command: keyof typeof commands | undefined, full: boolean) {
-  const name = styleText('bold', 'sites');
-  const item = command && commands[command];
-  const usage = item?.usage ?? '<command>';
-  type Row = [string, string];
-  const options: Row[] = [
-    ['--file <path>', 'read this inventory before running a command. defaults to sites.json.'],
-    ['-h / --help', 'show quick / full help'],
-  ];
-  if (command === 'list')
-    options.unshift([
-      '--prefix <text>',
-      'keep names starting with this text. defaults to all names.',
-    ]);
-  const gap = full ? '\n\n' : '\n';
-  function section(title: string, rows: Row[]) {
-    return (
-      styleText('green', title + ':') +
-      gap +
-      rows
-        .map(([key, description]) =>
-          full
-            ? '  ' + styleText('bold', key) + '\n\n  ' + description
-            : '  ' + key.padEnd(19) + description.split('.')[0],
-        )
-        .join(gap)
-    );
-  }
-  const sections = [
-    'USAGE:' +
-      gap +
-      '  ' +
-      name +
-      ' ' +
-      styleText('dim', full ? '[--file <path>]' : '[options]') +
-      ' ' +
-      usage,
-  ];
-  if (full) {
-    if (command === 'list') sections[0] += '\n    [--prefix <text>]';
-    sections[0] += '\n    [-h]\n    [--help]';
-    sections.push(
-      'DESCRIPTION:\n\n  ' + (item?.summary ?? 'look up sites in a JSON inventory') + '.',
-    );
-  }
-  if (!item)
-    sections.push(
-      section(
-        'COMMANDS',
-        Object.entries(commands).map(([key, c]) => [key, c.summary]),
-      ),
-    );
-  sections.push(section('OPTIONS', options));
-  if (full)
-    sections.push(
-      'EXAMPLES:\n\n  ' +
-        styleText('dim', '# should ' + (item?.summary ?? 'list site names')) +
-        '\n  ' +
-        (item?.example ?? 'sites list'),
-    );
-  return sections.join('\n\n');
+function inventory(file: unknown): Record<string, string> {
+  if (typeof file !== 'string' || !file) throw new Error('--file needs a path');
+  return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-export function main(args: string[]) {
-  const file = args[0] === '--file' ? args.splice(0, 2)[1] : 'sites.json';
-  if (!file) throw new Error('--file needs a path');
-  const command = args[0] === 'list' || args[0] === 'url' ? args[0] : undefined;
-  if (command) args.shift();
-  const end = args.indexOf('--');
-  const options = end === -1 ? args : args.slice(0, end);
-  if (options.includes('--help') || options.includes('-h') || (!command && !args.length))
-    return help(command, options.includes('--help'));
-  if (!command) throw new Error('choose list or url. try sites -h');
-  const sites: Sites = JSON.parse(readFileSync(file, 'utf8'));
-  return commands[command].run(sites, args);
-}
+export const cli = {
+  name: 'sites',
+  description: 'look up sites in a JSON inventory.',
+  globals: {
+    file: {
+      type: 'string',
+      metavar: 'path',
+      default: 'sites.json',
+      description: 'read this inventory',
+    },
+  },
+  commands: {
+    list: defineCommand({
+      description: 'list site names.',
+      options: { prefix: { type: 'string', description: 'keep names starting with this text' } },
+      examples: [{ command: 'sites list --prefix doc', outcome: 'list documentation sites' }],
+      run({ globals, options }) {
+        return Object.keys(inventory(globals.file))
+          .filter((name) => name.startsWith(options.prefix ?? ''))
+          .join('\n');
+      },
+    }),
+    url: defineCommand({
+      description: 'print the address of one site.',
+      options: {
+        name: { type: 'string', positional: 'only', required: true, description: 'site name' },
+      },
+      examples: [{ command: 'sites url docs', outcome: 'print the documentation address' }],
+      run({ globals, options }) {
+        const sites = inventory(globals.file);
+        if (!Object.hasOwn(sites, options.name)) throw new Error('choose one name from sites list');
+        return sites[options.name];
+      },
+    }),
+  },
+} satisfies MultiCli;

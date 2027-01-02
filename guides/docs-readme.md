@@ -134,9 +134,11 @@ Several companions can share a type. For example, global operator settings and a
 
 ### Link commands and settings
 
-For a CLI reference, use the installed command’s `--help` at each documented level. Check examples and declared defaults against the implementation. Use generated Markdown when available. Otherwise adapt the CLI partial from that evidence. Keep installation and the first useful invocation in the README.
+Use the installed command’s full help as the source of truth at each documented level. Keep installation and the first useful invocation in the README. For an existing framework or host, keep its documentation generator. If no generator exists, adapt the CLI partial from verified full help.
 
-Use one table of contents near the top of every CLI reference and any configuration reference with several sections or separately documented keys. Follow the document’s section order and omit sections that don’t apply. For a CLI, use **Usage**, **Commands**, **Global options**, then **Environment**.
+For a published `clikit` reference, import the command definition without starting the CLI. Use `renderMarkdown(cli)` from `@tanaab/clikit/docs` for the root and `renderMarkdown(cli, ['cache', 'sync'])` for a nested command. Generate tracked pages with `bun run docs:cli`. Check for stale pages in CI by comparing freshly rendered output with the tracked files. For a site that already generates pages at build time, reuse that step instead. Verify examples and defaults against the installed command. Edit the definition to fix drift.
+
+Use one table of contents near the top of every hand-written CLI reference and any configuration reference with several sections or separately documented keys. Follow the document’s section order and omit sections that don’t apply. For a CLI, use **Usage**, **Commands**, **Global options**, then **Environment**.
 
 - Indent entries one level under **Commands**, **Configuration** or the filename. Keep full names such as `cache sync` and `git.worktrees` on the same level as their peers. A space or dot in a name doesn’t require another level.
 - Use one link per line. Give `setup host` and `setup agent` separate links if they have distinct sections. Combine names only when they share a destination. Keep the names in backticks.

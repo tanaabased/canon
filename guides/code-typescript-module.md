@@ -80,7 +80,7 @@ Use the package that owns the module unless another target directory was specifi
 
 Configure checks at the package or workspace that owns them. For ESLint 10 and Prettier 3.5 or later in major 3, use `lintkit` from `@tanaab/canon` 1.1.0 or later. Re-export the defaults from `@tanaab/canon/lint/eslint` and `@tanaab/canon/lint/prettier`. TypeScript and Vue support apply by file. Keep type checking separate.
 
-When migrating, compare the old and new file lists and effective settings for representative files. Replace copied defaults, retain custom scripts and remove a dependency only after checking its other uses. Keep incompatible toolchains in place. Flag unexplained differences for review. Repeat the migration and verify it produces no further changes.
+When migrating, trace both presets from the files each command checks. Replace copied defaults, retain custom scripts and remove a dependency only after checking its other uses. Compare file lists and effective settings before and after the switch. Flag unexplained differences for review. If the toolchain is incompatible, keep it working and name the upgrade needed to finish the migration. Repeat the migration and verify it produces no further changes.
 
 Match file patterns and globals to the sources and tests it maintains. Preserve local exclusions and exceptions. For example, a Vue snippet in documentation alone doesn’t require a Vue lint configuration. Use `.mjs` for ES module configs in a CommonJS package.
 

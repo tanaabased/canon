@@ -21,90 +21,65 @@ People should be able to learn a command at the terminal. Agents and scripts nee
 
 ## Steps
 
-1. Identify the command’s job, callers and supported runtimes. Preserve existing interfaces and let the host control its own presentation.
-2. Define the inputs, defaults, prompts, results and exit status. Write [quick and full help](#help-output) from the same information.
-3. Choose the [streams](#logging-rules) and styles for each result. [Check the installed command](#verification) as a person and through a pipe.
+1. Name the job, the people and scripts that call it, and the runtimes they have. Keep one command flat. Add subcommands when the jobs differ.
+2. Identify who owns each entrypoint. Use [`clikit`](https://github.com/tanaabased/clikit) for standalone commands with hand-written option handling, including maintainer scripts. Start with a command definition for JavaScript or TypeScript and the native starters for Bash or PowerShell.
+3. Write the full help alongside the behavior. Check the installed command at a terminal and through a pipe.
 
 ## Rules
 
+### Command ownership
+
+Keep an existing framework or host in control of registration, parsing, help and execution. Style only the human output your code owns. For example, Agent System’s standalone Codex CLI can use the whole kit. Its OpenClaw subcommands keep OpenClaw’s registrar and can use `renderTerminal` for a summary passed to the host. Never parse the host’s arguments again.
+
+When ownership is unclear, show the operator the affected entrypoints and ask which parts to migrate before changing them.
+
 ### Options
 
-Support only controls the command needs. Resolve each value once in this order of precedence, from highest to lowest.
+Choose the inputs, permitted values and safe defaults. In a kit definition, declare options, environment mappings and validation once. Let `clikit` parse them and render both help views. Add configuration sources only when callers need them. Choose their order explicitly and document which value wins.
 
-**Explicit option → environment → configuration when supported → detected or declared default.**
+Give each boolean one switch. Omit it to inherit the configured value, use `--json` to enable it or `--json=false` to override an inherited true value. Use native syntax such as `-Json:$false` in PowerShell. Don’t add a second switch just to negate the first.
 
-Keep an explicit false, zero or empty list distinct from omission.
+Reserve negative names for distinct operations. For example, `--no-cache` bypasses the cache for one run. Setting `--no-cache=false` cancels that bypass and leaves the configured cache policy in effect.
 
-| Common type | Command line        | Environment        |
-| ----------- | ------------------- | ------------------ |
-| Switch      | `--debug`           | `TOOL_DEBUG=1`     |
-| String      | `--name mike`       | `TOOL_NAME=mike`   |
-| Number      | `--port 8080`       | `TOOL_PORT=8080`   |
-| Choice      | `--format json`     | `TOOL_FORMAT=json` |
-| List        | `--item a --item b` | `TOOL_ITEM=a,b`    |
-
-- Show a switch by itself. Accept explicit values such as `--debug=false` to override inherited settings. Avoid automatic `--no-` variants. Preserve established flags and native syntax such as `-Force:$false`.
-- Prefer `1` and `0` for environment switches. Accept `true`, `yes`, `on` and `enabled` or `false`, `no`, `off` and `disabled` without regard to case. Empty means off. Unset inherits. Reject unknown values unless the option documents another form.
-- Check numbers and choices against the supported range or set. Split environment lists on commas and trim entries. Repeated flags replace the entire inherited list. For example, `TOOL_ITEM=a,b tool --item c --item d` selects only `c,d`.
-- Stop interpreting options at `--`. Forward the remaining arguments intact when wrapping another command.
+During migration, inventory package scripts, CI, wrappers and direct callers. Preserve explicit false values, empty arguments, list replacement and forwarded arguments. Reject newly recognized spellings that would authorize a write. Test write controls with fake targets before running a migrated command against real data.
 
 ### Interaction
 
-Ask only for unresolved choices. An explicit answer wins even in an interactive terminal.
-
-- Offer `--auto` on commands that prompt. Use available defaults and accept routine confirmations. Avoid adding separate `--yes` and `--non-interactive` flags for new commands.
-- Skip prompts when `CI` or `NONINTERACTIVE` is enabled or interactive input is unavailable. Use safe defaults. If a required answer or authorization is missing, exit nonzero and name the input needed.
-- Keep `--force` separate for a specific documented override. Neither `--auto` nor a missing terminal grants destructive consent.
+Ask only for unresolved choices. Offer `--auto` when a command prompts. Without an interactive terminal, use safe defaults or explain which input is missing and exit nonzero. Neither automation nor a missing terminal grants destructive consent.
 
 ### Help output
 
-Make help available offline before setup, prompts or credentials. Use `lower w EMPHACASE` for terminal prose. Keep identifiers literal. Print plain text when piped and reserve paging for interactive terminals.
+Full help is the source of truth for command documentation. Make it available offline before setup, credentials or prompts. In `clikit`, use `-h` for quick usage and `--help` for the full reference at each level. Respect native switches such as PowerShell’s `-Help`.
 
-At every command depth, `-h` shows quick usage and `--help` opens the full reference for that command and its immediate children. A bare multi-command tool shows quick usage. A single command can run without arguments. Skip a separate `help` subcommand. Respect native help when a host owns the interface.
+Lead with the preferred invocation. Describe the result, important defaults, side effects and recovery steps. Give each example an expected outcome. Use real aliases only for equivalent operations. Keep warnings beside the action that needs them.
 
-- **Quick help.** Put the preferred invocation with `[options]` below **USAGE**. Show compact **COMMANDS** and **OPTIONS** rows where applicable. Combine `-h / --help` with “show quick / full help” on one row. Save the description and reference material for full help.
-- **Full help.** Start with [expanded usage](#expanded-usage), then **DESCRIPTION**, **COMMANDS**, **OPTIONS**, **ENVIRONMENT**, **EXAMPLES** and **NOTES** as applicable. Put additional sections such as exit status where they help. Skip the quick summary. Leave a blank line after each heading and between each bold item and its explanation. Align both at the same indent.
-- **Options.** In both views, alphabetize by long name within each group. Put local options first, then a blank line and the applicable globals. Document aliases together. In full help, explain arguments, accepted values, defaults, configuration keys and environment overrides beside the relevant option. Use `on` and `off` for switches. Omit defaults for actions like `--version`.
-- **Environment and examples.** Reserve **ENVIRONMENT** for shared controls and explain when each takes effect. Introduce each runnable example with a dim `# should …` comment naming its expected result. Separate notes with blank lines and use a bullet per caveat. Keep essential warnings beside the action.
-- **Published references.** Check Markdown against the installed command. Reuse its definitions and examples. Map sections to headings, inline literals to backticks and commands to fenced blocks. Leave out ANSI, terminal wrapping and local values.
-
-### Expanded usage
-
-Lead with the recommended invocation. Write required values as `<value>`, optional parts as `[optional]` and repetitions with `...`. Bold the executable, leave subcommands and required arguments plain and dim optional groups. Use ordinary line breaks. Reserve shell continuations for copyable commands that need them.
-
-- **One form.** Indent one optional flag per line under the invocation, in reference order. Show the long spelling for true aliases. List `-h` and `--help` separately because they do different things. Include version and help in the list.
-- **Equivalent forms.** When only the input syntax changes, list each form with `[options]`, preferred first. Repeat the preferred form below and expand the shared flags once. Keep input alternatives out of that list.
-- **Different behavior or options.** Give each form its own flag list. Above each, add a dim `# should …` comment explaining the difference. For large command trees, list immediate children and leave each child’s flags to its own help.
+For commands defined with `clikit`, generate published Markdown from the same definitions with [renderMarkdown](https://github.com/tanaabased/clikit/blob/main/docs/api.md#rendermarkdown). Check it against the installed command. Keep quickstarts focused on first use.
 
 ### Multiple commands
 
-Keep global options at the root and local options on their command. For example, `items --verbose add --name pen` passes global verbosity to `add`. Reject `items list --name pen` if only `add` accepts `--name`. Reject unknown commands with a useful error and nonzero status before running any handler.
+Keep global settings at the root and local options with the command that accepts them. Load expensive handlers only after routing and validation. Check that a neighboring command rejects another command’s options.
 
 ### Version reporting
 
-- Print exactly one leading `v` for every version. Keep `package.json` and internal versions unprefixed. Both `1.2.3` and `v1.2.3` display as `v1.2.3`.
-- From source, run `git describe --tags --match 'v[0-9]*' --always` in the CLI’s checkout. Resolve it from the entrypoint, never the caller’s working directory. Show the exact tag (`v1.2.3`), the tag plus distance and hash (`v1.2.3-4-gabcdef0`) or the prefixed short hash when no matching tag is reachable.
-- Stamp the version into the distribution. Installed commands report that version without invoking `git`. Display `v0.0.0-unreleased` for an unstamped copy without a source checkout.
+Let `clikit` resolve the source version from the entrypoint. Stamp the release version into distributed commands. Check for exactly one leading `v` and verify the installed command outside the checkout.
 
 ### Style surface
 
 Use lowercase action and status labels. Align labels within each summary. Emphasize only the key words. Respect terminal color controls and keep every message understandable without color.
 
-| Style                    | Use                                                    |
-| ------------------------ | ------------------------------------------------------ |
-| `bold`                   | Executable, item titles and important status           |
-| `dim`                    | Optional groups, defaults, inline code and comments    |
-| `tp` · `#00c88a`         | All section headings, including `USAGE`, and key verbs |
-| `ts` · `#db2777`         | Targets and destinations                               |
-| `green`, `yellow`, `red` | Success, warning and failure labels, respectively      |
+| Style                         | Use                                                    |
+| ----------------------------- | ------------------------------------------------------ |
+| `bold`                        | Executable, item titles and important status           |
+| `dim`                         | Optional groups, defaults, inline code and comments    |
+| `action` · `#00c88a`          | All section headings, including `USAGE`, and key verbs |
+| `target` · `#db2777`          | Targets and destinations                               |
+| `success`, `warning`, `error` | Green, yellow and red status labels, respectively      |
+
+Use the kit’s theme and semantic styles. Keep native shell output consistent with the same roles.
 
 ### Logging rules
 
-Send results to `stdout` and diagnostics to `stderr` or the corresponding native streams. Preserve child output and exit status. A reporting failure must never hide the original failure.
-
-- Resolve debugging from the explicit switch, the tool’s own variable, a supported `DEBUG` namespace selector and finally `RUNNER_DEBUG=1` in GitHub Actions. Default to off. Explicit off wins over inherited debugging.
-- With namespace support, accept `--debug=tool:config,tool:engine`. Interpret boolean values first. Bare `--debug` enables the tool’s own diagnostics and leaves the next argument alone.
-- Log useful decisions and safe arguments. Redact secrets before displaying or retaining diagnostics. Skip raw dumps of unreviewed arguments or environment variables.
+Send results to stdout and diagnostics to stderr or the corresponding native streams. Preserve child output and exit status. Use the kit’s scoped debug output. Redact secrets before logging and avoid raw argument or environment dumps.
 
 ### Machine-readable output
 
@@ -112,106 +87,14 @@ Derive human and machine output from the same result. For JSON, write one value 
 
 ## Examples
 
-### Quick help
+A command that looks up sites can share `--file` across subcommands. Only listing needs a prefix. Help should work even when the inventory is missing.
 
-```text
-USAGE:
-  merge [options] <file> <file>...
+```sh
+# should list sites starting with doc
+sites --file preview.json list --prefix doc
 
-OPTIONS:
-  -a, --arrays <mode>   choose an array strategy [default: auto]
-  --compact             print JSON on one line
-  -i, --input <file>    add a file (repeatable)
-
-  --debug               send diagnostics to stderr
-  -h / --help           show quick / full help
-  -V, --version         show the version
-```
-
-### Equivalent inputs
-
-The same command accepts positional paths or repeated flags. Here’s the start of its full help.
-
-```text
-USAGE:
-
-  merge <file> <file>... [options]
-  merge --input <file> --input <file>... [options]
-
-  merge <file> <file>...
-    [--arrays <mode>]
-    [--compact]
-    [--debug]
-    [-h]
-    [--help]
-    [--version]
-
-DESCRIPTION:
-
-  merge two or more JSON files from left to right. later values win.
-```
-
-### Different operations
-
-Only the second form accepts `--dry-run`.
-
-```text
-USAGE:
-
-  # should list files that differ from the cache
-  tool cache check
-    [--json]
-
-  # should update the cache or preview the changes
-  tool cache sync
-    [--dry-run]
-    [--json]
-```
-
-### Full command reference
-
-```text
-USAGE:
-
-  devtool start [service...]
-    [--timeout <seconds>]
-    [-h]
-    [--help]
-
-DESCRIPTION:
-
-  start all services or just the named services and their dependencies.
-
-OPTIONS:
-
-  --timeout <seconds>
-
-  wait up to 60 seconds by default. a positive integer overrides
-  DEVTOOL_TIMEOUT and the start.timeout setting.
-
-  -h / --help
-
-  show quick usage with -h or this reference with --help.
-
-ENVIRONMENT:
-
-  NO_COLOR
-
-  set a nonempty value to disable terminal colors.
-
-EXAMPLES:
-
-  # should wait up to 90 seconds for the database
-  devtool start database --timeout 90
-
-EXIT STATUS:
-
-  0   ready
-  1   startup failed
-
-NOTES:
-
-  • a timeout stops the wait. services may still be starting.
+# should explain how to look up one site without reading preview.json
+sites url --help
 ```
 
 ## Verification

@@ -71,15 +71,15 @@ jobs:
           echo "$RUNNER_TEMP/package/skills/guide-advisor/scripts" >> "$GITHUB_PATH"
           echo "$RUNNER_TEMP/package/skills/skill-advisor/scripts" >> "$GITHUB_PATH"
           echo "$RUNNER_TEMP/package/skills/template-advisor/scripts" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/package/skills/shell-cli-advisor/templates" >> "$GITHUB_PATH"
       - name: Bundle the packaged Bun starter
         env:
           NODE_PATH: ${{ github.workspace }}/node_modules
         run: bun build "$RUNNER_TEMP/package/skills/typescript-cli-advisor/templates/bun-cli.js" --target=bun --outfile="$RUNNER_TEMP/packing-list"
-      - name: Stage the PowerShell starter from its reference
+      - name: Stage native clikit starters
         run: |
-          source="$RUNNER_TEMP/package/skills/shell-cli-advisor/references/powershell-cli-example.ps1.md"
-          sed -n '/^```powershell$/,/^```$/p' "$source" | sed '1d;$d' > "$RUNNER_TEMP/packing-list.ps1"
+          starters=node_modules/@tanaab/clikit/dist/starters
+          install -m 755 "$starters/items.sh" "$RUNNER_TEMP/bash-cli.sh"
+          cp "$starters/items.ps1" "$RUNNER_TEMP/packing-list.ps1"
           # provide the pwsh.exe path LEIA expects on LINUX
           ln -s "$(command -v pwsh)" "$RUNNER_TEMP/pwsh.exe"
       - name: Run example

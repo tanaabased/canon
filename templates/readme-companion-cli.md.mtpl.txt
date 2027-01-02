@@ -2,7 +2,7 @@
 
 ## Usage
 
-{% fill the invocation syntax from the installed CLI’s full help at each selected command. Prefer generated Markdown when available and check it against the installed CLI. Show quick and full help where supported. Put usage in a fenced text block. Lead with the preferred form. List equivalent inputs together and expand their shared options under the preferred form once. For distinct operations, put a # should comment above each form and show only its own applicable flags. Keep different behaviors such as -h and --help separate. Omit shell continuations in usage. Explain aliases, argument conventions and how to open help. Link to installation and state any shared prerequisites. Include shared output and exit behavior when it affects callers. %}
+{% fill use this partial only when the command has no reference generator. For clikit commands use renderMarkdown from @tanaab/clikit/docs instead. Preserve another framework’s generator. For a manual reference, show the preferred invocation and distinct alternatives in a fenced text block. Verify options, prerequisites, examples and exit behavior against the installed command’s full help. Link to installation. %}
 
 ## Commands
 

@@ -1,9 +1,5 @@
 #!/usr/bin/env bun
-import { main } from '../merge';
+import { run } from '@tanaab/clikit';
+import { cli } from '../merge';
 
-try {
-  console.log(main(process.argv.slice(2)));
-} catch (error) {
-  console.error('error', error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-}
+process.exitCode = await run(cli);

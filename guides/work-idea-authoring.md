@@ -60,8 +60,8 @@ Once the owner agrees to close a tracked idea, update incoming links and remove 
 For example, a deletion commit might include this note.
 
 ```text
-ideas/code-help-export.md — duplicate. moved the markdown export
-example to ideas/code-cli-kit.md.
+ideas/code-site-navigation.md — duplicate. moved the navigation
+example to ideas/code-vitepress-plugin.md.
 ```
 
 ## Examples

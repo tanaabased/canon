@@ -20,7 +20,7 @@ These are the tools and rules we use to build software at Tanaab.
 - **Runtime and builds.** [Bun](#bun) runs our code, manages packages and builds applications.
 - **Technology choices.** Find the approved [languages](#languages), [frameworks](#frameworks) and [styling options](#styling) for your project.
 - **Code quality.** Use the [code checks](#checks) for linting, formatting and type checking.
-- **Libraries.** Start with our [preferred packages](#libraries) for common tasks.
+- **Shared tools.** Start with our [preferred kits](#preferred-kits) for project checks and commands. See [libraries](#libraries) for other common tasks.
 - **Design decisions.** Check the [rules](#rules) for reusing code and adopting tools, and the [exceptions](#exceptions) for existing projects and installers.
 
 These decisions and exceptions govern guides and skills that declare `standard: code`, along with the templates and examples they use.
@@ -103,6 +103,19 @@ Use [Node.js](https://nodejs.org/en) when the host, compatibility tests or `npm`
 | [`tsc`](https://www.typescriptlang.org/docs/handbook/compiler-options.html) | Check TypeScript and any JavaScript included in the project’s type configuration. |
 | [`vue-tsc`](https://vuejs.org/guide/typescript/overview.html#project-setup) | Check TypeScript in Vue projects, including single-file components.               |
 
+## Preferred kits
+
+<!-- canon-section: inventory -->
+
+Use these kits by default for new work and Canon migrations.
+
+| Kit                                                             | Use                                                                                                                                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`clikit`](https://github.com/tanaabased/clikit)                | Use `@tanaab/clikit` for standalone JavaScript and TypeScript commands that parse options, including small scripts. Adapt its native starters for Bash and PowerShell. |
+| [`lintkit`](../guides/code-typescript-module.md#project-checks) | Use both ESLint and Prettier presets from `@tanaab/canon` in every project. Configure them at the owning root or inherit them from the workspace.                      |
+
+Keep existing CLI frameworks and hosts in charge of registration, parsing, help and execution. Use `clikit` for [terminal output](../guides/code-cli-output.md#style-surface) the project controls. If a toolchain blocks `lintkit`, keep the current checks working and record the upgrade needed to complete the migration.
+
 ## Libraries
 
 <!-- canon-section: inventory -->
@@ -113,15 +126,13 @@ This list is non-exhaustive. Prefer the listed library when it fits the task and
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | [`@tanaab/merge`](https://github.com/tanaabased/merge)                               | Merge nested objects when arrays need an explicit merge strategy.             |
 | [`@tanaab/component-playground`](https://github.com/tanaabased/component-playground) | Show how a Vue component responds to changes in its props.                    |
-| [`ansis`](https://www.npmjs.com/package/ansis)                                       | Style terminal output.                                                        |
-| [`debug`](https://www.npmjs.com/package/debug)                                       | Enable diagnostics by namespace.                                              |
+| [`debug`](https://www.npmjs.com/package/debug)                                       | Enable namespaced diagnostics in libraries outside `clikit`.                  |
 | [`json5`](https://www.npmjs.com/package/json5)                                       | Parse configuration written in JSON5, including comments and trailing commas. |
 | [`jsonfile`](https://www.npmjs.com/package/jsonfile)                                 | Read and write JSON files with consistent indentation.                        |
 | [`lodash-es`](https://www.npmjs.com/package/lodash-es)                               | Group, sort and transform collections with ES module imports.                 |
 | [`nanoid`](https://www.npmjs.com/package/nanoid)                                     | Generate short, random identifiers for items such as build contexts and tags. |
 | [`semver`](https://www.npmjs.com/package/semver)                                     | Compare versions and check whether a version satisfies a range.               |
 | [`yaml`](https://www.npmjs.com/package/yaml)                                         | Read and write YAML documents.                                                |
-| [`yargs-parser`](https://www.npmjs.com/package/yargs-parser)                         | Parse command-line arguments.                                                 |
 
 ## Rules
 

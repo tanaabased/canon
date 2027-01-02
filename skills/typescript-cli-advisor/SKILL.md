@@ -57,7 +57,7 @@ The bundled guide is [Build a TypeScript or JavaScript CLI](./guides/typescript-
 
 **Read the selected primary guide in full before acting in any mode.** If it is empty or unreadable, report the problem and stop for that target.
 
-Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. When adapting a starter, consult the [Bun starter notes](./references/bun-cli-template.md). Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
+Read **Design a command-line interface** in full when the selected guide links to it. Follow the selected guide’s own links and local decisions. Use the [optional project instructions](./references/repo-agents-lines.md) only when requested.
 
 ### Set up supporting files
 
@@ -71,11 +71,13 @@ For `write`, follow the primary guide and verify the result. When rendering `.mt
 
 ## Search criteria
 
+Identify the owner of each command before changing it. Use `clikit` for standalone commands and small scripts with hand-written option handling. Preserve existing frameworks and host-owned registration, parsing and help. Limit those changes to project-owned output. Ask the operator about unclear boundaries and continue independent work.
+
 Check [quick and full help](./guides/code-cli-output.md#help-output) against the parser and examples. Verify the preferred form comes first, aliases agree and distinct operations explain their outcomes and show only applicable flags.
 
 Find command names in `package.json` bin mappings, workspace manifests, documented invocations and executable JavaScript or TypeScript entrypoints. Trace each source entrypoint through imports and build scripts to its shipped commands. Check script shebangs, installed launchers and native executables as applicable. Include the parser, defaults, environment handling, prompt policy, quick and full help, debug selection, version, output and tests for each selected command. Exclude ordinary modules and automation scripts without a CLI contract.
 
-Compare the source and shipped entrypoints with their package metadata, supported runtime and examples. Treat generated files as evidence and correct their source. Check for duplicated option logic, overloaded entrypoints, misplaced internals and stale public claims. Preserve aligned behavior. Extract a parser or renderer when it removes conflicting implementations. Split commands only for distinct public interfaces.
+Compare the source and shipped entrypoints with their package metadata, supported runtime and examples. Treat generated files as evidence and correct their source. Check for duplicated option logic, overloaded entrypoints, misplaced internals and stale public claims. Preserve aligned behavior. Replace duplicate parsing and help code with the kit’s definitions. Split commands only for distinct public interfaces.
 
 Check the command's Leia scenarios and relevant CI against the guide, including artifact selection, setup, shell, retries, stdin and cleanup. Use workflow files as evidence. Leave workflow design, dependencies, generated copies and unrelated code outside repairs.
 

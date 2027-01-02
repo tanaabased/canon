@@ -8,7 +8,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 
 Give the [Bun starter](../../templates/bun-cli.js) a comma-separated packing list in `TANAAB_ITEM`. Use repeated `--item` flags to replace it for one trip.
 
-The [Example Tests](https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml) runner bundles the packaged starter with `ansis` and `debug` and puts `packing-list` on `PATH`. Try `packing-list -h` for quick usage or `packing-list --help` for examples.
+The [Example Tests](https://github.com/tanaabased/canon/actions/workflows/pr-examples-tests.yml) runner bundles the packaged starter with `@tanaab/clikit` and puts `packing-list` on `PATH`. Try `packing-list -h` for quick usage or `packing-list --help` for examples.
 
 ## Testing
 

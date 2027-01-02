@@ -20,5 +20,9 @@ jobs:
         run: bun run lint
       - name: Check TypeScript examples
         run: bun run typecheck
+      - name: Check generated CLI reference
+        run: |
+          bun run docs:cli
+          git diff --exit-code -- examples/typescript-cli/reference.md
       - name: Validate Codex plugin
         uses: tanaabased/actions/validate-codex-plugin@v1

@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 import { spawnSync } from 'node:child_process';
 
+import { run } from '@tanaab/clikit';
+
 import { syncTemplates } from '../template-validation/sync-templates.js';
 
 const baselines = new Map();
@@ -12,18 +14,27 @@ function previous(file) {
   return baselines.get(file);
 }
 
-const args = process.argv.slice(2);
-const write = !args.length;
-try {
-  if (!write && args.join(' ') !== '--check')
-    throw new Error('USAGE: bun bin/sync-templates.js [--check]');
-  const count = syncTemplates({
-    write,
-    previous,
-    report: (message) => process.stdout.write(message + '\n'),
-  });
-  if (!write && count) throw new Error('Run bun run sync:templates and review the changes.');
-} catch (error) {
-  process.stderr.write(error.message + '\n');
-  process.exitCode = 1;
-}
+const argv = process.argv.slice(2);
+process.exitCode = await run(
+  {
+    name: 'sync-templates.js',
+    debug: false,
+    command: {
+      description: 'update template copies. use --check to report drift without writing.',
+      options: { check: { type: 'boolean', default: false, description: 'only check for drift' } },
+      run({ options }) {
+        // Writing is the bare invocation only. Explicit false must never enable it.
+        if (argv.length && !(argv.length === 1 && argv[0] === '--check'))
+          throw new Error('Expected no arguments or --check.');
+        const count = syncTemplates({
+          write: !options.check,
+          previous,
+          report: (message) => process.stdout.write(message + '\n'),
+        });
+        if (options.check && count)
+          throw new Error('Run bun run sync:templates and review the changes.');
+      },
+    },
+  },
+  { argv },
+);
