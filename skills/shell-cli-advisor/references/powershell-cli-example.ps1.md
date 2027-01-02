@@ -1,1 +1,0 @@
-../../../references/powershell-cli-example.ps1.md

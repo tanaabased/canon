@@ -104,6 +104,10 @@ Use `$tanaab-typescript-module-advisor` and the advisors for the project's actua
 | T5 Ignores  | Check ignore rules against generated output and real source paths, including nested components.                                                                            |
 | T6 Runtimes | For Bun development, check direct source execution. Confirm build targets match consumer runtimes and local commands honor the project's supported shells.                 |
 
+**T4 · `lintkit`.** For every project adopting Canon, trace the lint and format commands to the configurations they load. Verify that ESLint uses `@tanaab/canon/lint/eslint` and Prettier uses `@tanaab/canon/lint/prettier`, directly or through a shared configuration. A dependency or a matching copy of the rules alone leaves T4 open. Check representative files in each component. A nested `.prettierrc`, for example, can replace the workspace preset.
+
+**T6 · CLI migrations.** Inventory each command that accepts options, including scripts called only by maintainers or CI. Identify who registers the command, parses inputs and provides help. Check standalone commands with custom parsers for `@tanaab/clikit` adoption or its native shell starters. Preserve existing frameworks and host registrations. Check only project-controlled output for styling opportunities on those commands. Compare each shipped command’s full help with its behavior, examples and any published reference.
+
 ## 🧪 05 · Testing
 
 Use `$tanaab-typescript-unit-test-advisor`, `$tanaab-typescript-component-test-advisor`, `$tanaab-vue-component-test-advisor` and `$tanaab-leia-advisor` where applicable.

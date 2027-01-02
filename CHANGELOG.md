@@ -1,5 +1,16 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Added `bun run docs:cli` to regenerate the [merge example reference](https://github.com/tanaabased/canon/blob/main/examples/typescript-cli/reference.md) from its command definition.
+- Fixed `$tanaab-typescript-cli-advisor` setup to select TypeScript 6 for compatibility with `lintkit`.
+- Updated `$tanaab-openclaw-plugin-advisor` to keep command registration and parsing in OpenClaw when styling output.
+- Updated `$tanaab-project-migrator` to adopt `clikit` for standalone scripts while preserving existing CLI frameworks.
+- Updated `$tanaab-project-migrator` to adopt `lintkit` while preserving local overrides.
+- Updated `$tanaab-project-review` to verify that ESLint and Prettier load `lintkit` in each component.
+- Updated `$tanaab-readme-advisor` to generate published CLI references from full help.
+- Updated `$tanaab-shell-cli-advisor` to use the native Bash and PowerShell starters from `clikit`.
+- Updated `$tanaab-typescript-cli-advisor` to use `@tanaab/clikit` for standalone commands.
+- Updated Canon’s command-line tools to generate quick and full help with `clikit`.
+
 ## v1.1.0 - [December 31, 2026](https://github.com/tanaabased/canon/releases/tag/v1.1.0)
 
 - Added [`lintkit`](https://github.com/tanaabased/canon/blob/main/kits/lint/README.md) to `@tanaab/canon` so projects can share ESLint and Prettier settings without copying them. [#175](https://github.com/tanaabased/canon/issues/175)

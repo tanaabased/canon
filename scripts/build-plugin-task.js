@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
+import { run as runCommand } from '@tanaab/clikit';
 import { runCLI } from '@tanaab/codex-tools';
 import { file as bunFile } from 'bun';
 
@@ -15,12 +16,6 @@ import {
 import { snapshotFiles, statIfPresent } from '../packaging/snapshot-files.js';
 import guideRevision from '../packaging/guide-revision.js';
 import stampDevelopmentVersion from '../packaging/stamp-development-version.js';
-
-const args = process.argv.slice(2);
-const inPlace = args.length === 1 && args[0] === '--in-place';
-if (args.length && (!inPlace || process.env.CI !== 'true')) {
-  throw new Error('Use bun run build:plugin, or add --in-place in a disposable CI checkout.');
-}
 
 function isSelected(file, input = []) {
   const patterns = Array.isArray(input) ? input : [input];
@@ -125,7 +120,7 @@ async function publishOutput(staged, output, backup) {
   }
 }
 
-async function buildDist(root, tracked) {
+async function buildDist(root, tracked, revision) {
   const scratch = path.join(root, '.temp');
   const output = path.join(root, 'dist');
   await mkdir(scratch, { recursive: true });
@@ -195,8 +190,40 @@ async function buildDist(root, tracked) {
   }
 }
 
-const root = await step('resolve build directory', () => realpath('.'));
-const revision = guideRevision(root);
-const tracked = await trackedFiles(root, 'list tracked source files (git ls-files --cached -z)');
-if (inPlace) await packageSkills(root, tracked, revision);
-else await buildDist(root, tracked);
+const argv = process.argv.slice(2);
+process.exitCode = await runCommand(
+  {
+    name: 'build-plugin-task.js',
+    debug: false,
+    command: {
+      description: 'build the Canon plugin into dist/.',
+      options: {
+        'in-place': {
+          type: 'boolean',
+          default: false,
+          description: 'replace source files in a disposable CI checkout',
+        },
+      },
+      async run({ options }) {
+        const inPlace = options['in-place'];
+        if (
+          argv.length &&
+          !(argv.length === 1 && argv[0] === '--in-place' && process.env.CI === 'true')
+        ) {
+          throw new Error(
+            'Use bun run build:plugin, or add --in-place in a disposable CI checkout.',
+          );
+        }
+        const root = await step('resolve build directory', () => realpath('.'));
+        const revision = guideRevision(root);
+        const tracked = await trackedFiles(
+          root,
+          'list tracked source files (git ls-files --cached -z)',
+        );
+        if (inPlace) await packageSkills(root, tracked, revision);
+        else await buildDist(root, tracked, revision);
+      },
+    },
+  },
+  { argv },
+);

@@ -2,7 +2,7 @@
 standard: docs
 owner: docs
 tags: [docs, vitepress]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -42,7 +42,7 @@ bun install --frozen-lockfile --ignore-scripts
 | --------- | --------------------------------------------------------------------------------------------- |
 | `regular` | A walkthrough, concept, collection entry or [component page](#component-pages).               |
 | `install` | Supported installation paths, activation and a first successful run.                          |
-| `cli`     | Commands and examples from the CLI’s full help or generated Markdown.                         |
+| `cli`     | Generate from full help with `@tanaab/clikit/docs` or the current framework.                  |
 | `config`  | Settings, defaults, precedence and working examples.                                          |
 | `api`     | Handwritten API references. Use the structure only to check coverage of generated references. |
 

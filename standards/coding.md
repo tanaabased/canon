@@ -1,7 +1,7 @@
 ---
 id: code
 tags: [code, frontend, javascript, typescript, vitepress, bun, cli, plugins, codex, openclaw]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -111,6 +111,7 @@ This list is non-exhaustive. Prefer the listed library when it fits the task and
 
 | Package                                                                              | Use                                                                           |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| [`@tanaab/clikit`](https://github.com/tanaabased/clikit)                             | Build standalone CLIs. Preserve existing frameworks and host registration.    |
 | [`@tanaab/merge`](https://github.com/tanaabased/merge)                               | Merge nested objects when arrays need an explicit merge strategy.             |
 | [`@tanaab/component-playground`](https://github.com/tanaabased/component-playground) | Show how a Vue component responds to changes in its props.                    |
 | [`ansis`](https://www.npmjs.com/package/ansis)                                       | Style terminal output.                                                        |
@@ -121,7 +122,6 @@ This list is non-exhaustive. Prefer the listed library when it fits the task and
 | [`nanoid`](https://www.npmjs.com/package/nanoid)                                     | Generate short, random identifiers for items such as build contexts and tags. |
 | [`semver`](https://www.npmjs.com/package/semver)                                     | Compare versions and check whether a version satisfies a range.               |
 | [`yaml`](https://www.npmjs.com/package/yaml)                                         | Read and write YAML documents.                                                |
-| [`yargs-parser`](https://www.npmjs.com/package/yargs-parser)                         | Parse command-line arguments.                                                 |
 
 ## Rules
 

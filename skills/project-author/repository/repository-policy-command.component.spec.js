@@ -14,8 +14,8 @@ function captureStream() {
   };
 }
 
-describe('skills/project-author/scripts/repository-policy', () => {
-  it('should dispatch inspect and print JSON', () => {
+describe('skills/project-author/scripts/repository-policy', async () => {
+  it('should dispatch inspect and print JSON', async () => {
     const stdout = captureStream();
     const stderr = captureStream();
     const report = { changes: [], status: 'aligned', target: TARGET };
@@ -27,7 +27,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
       },
     };
 
-    const status = runCli(['inspect', TARGET, '--json'], { client, stderr, stdout });
+    const status = await runCli(['inspect', TARGET, '--json'], { client, stderr, stdout });
 
     assert.equal(status, 0);
     assert.deepEqual(calls, [{ command: 'inspect', slug: TARGET }]);
@@ -35,7 +35,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
     assert.equal(stderr.read(), '');
   });
 
-  it('should pass apply authorization flags to the client', () => {
+  it('should pass apply authorization flags to the client', async () => {
     const stdout = captureStream();
     const calls = [];
     const client = {
@@ -45,7 +45,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
       },
     };
 
-    const status = runCli(['apply', TARGET, '--initialize', '--rename-default'], {
+    const status = await runCli(['apply', TARGET, '--initialize', '--rename-default'], {
       client,
       stdout,
     });
@@ -54,16 +54,16 @@ describe('skills/project-author/scripts/repository-policy', () => {
     assert.deepEqual(calls, [{ options: { initialize: true, renameDefault: true }, slug: TARGET }]);
   });
 
-  it('should print usage errors without constructing a client', () => {
+  it('should print usage errors without constructing a client', async () => {
     const stderr = captureStream();
 
-    const status = runCli(['inspect'], { stderr });
+    const status = await runCli(['inspect'], { stderr });
 
     assert.equal(status, 1);
-    assert.match(stderr.read(), /Expected one command and one explicit OWNER\/REPO slug/);
+    assert.match(stderr.read(), /OWNER\/REPO/);
   });
 
-  it('should pass the JSON plan to creation and metadata commands', () => {
+  it('should pass the JSON plan to creation and metadata commands', async () => {
     for (const [command, method] of [
       ['create', 'create'],
       ['inspect-metadata', 'inspectMetadata'],
@@ -77,7 +77,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
           return { changes: [], status: 'aligned', target: slug };
         },
       };
-      const status = runCli([command, TARGET, '--metadata', 'plan.json', '--json'], {
+      const status = await runCli([command, TARGET, '--metadata', 'plan.json', '--json'], {
         client,
         stdout,
         readFile: () => JSON.stringify(CREATION_PLAN),
@@ -87,7 +87,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
     }
   });
 
-  it('should reject unreadable or malformed plans before mutation', () => {
+  it('should reject unreadable or malformed plans before mutation', async () => {
     for (const readFile of [
       () => '{invalid',
       () => {
@@ -97,7 +97,7 @@ describe('skills/project-author/scripts/repository-policy', () => {
       const stderr = captureStream();
       let calls = 0;
       assert.equal(
-        runCli(['create', TARGET, '--metadata', 'plan.json', '--json'], {
+        await runCli(['create', TARGET, '--metadata', 'plan.json', '--json'], {
           client: {
             create: () => {
               calls += 1;
@@ -111,5 +111,49 @@ describe('skills/project-author/scripts/repository-policy', () => {
       assert.equal(calls, 0);
       assert.ok(JSON.parse(stderr.read()).error);
     }
+  });
+
+  it('should reject unexpected flags and ambiguous plans before contacting GitHub', async () => {
+    const calls = [];
+    const client = new Proxy({}, { get: (_, method) => () => calls.push(method) });
+    for (const args of [
+      ['delete', TARGET],
+      ['inspect', TARGET, '--force'],
+      ['inspect', TARGET, '--rename-default'],
+      ['apply', TARGET, '--initialize=false'],
+      ['apply', TARGET, '--no-rename-default'],
+      ['create', TARGET],
+      ['apply-metadata', TARGET],
+      ['apply', TARGET, '--metadata', 'plan.json'],
+      ['inspect-metadata', TARGET, '--metadata'],
+      ['create', TARGET, '--metadata', 'one', '--metadata', 'two'],
+      ['create', TARGET, '--metadata', '--json', 'plan.json'],
+    ]) {
+      assert.equal(
+        await runCli(args, {
+          client,
+          stderr: captureStream(),
+          stdout: captureStream(),
+          readFile: () => '{}',
+        }),
+        1,
+        args.join(' '),
+      );
+    }
+    assert.deepEqual(calls, []);
+  });
+  it('should keep flags before the command and skip the client on help', async () => {
+    const stdout = captureStream();
+    const calls = [];
+    const client = {
+      apply(slug, opts) {
+        calls.push([slug, opts]);
+        return { status: 'ok' };
+      },
+    };
+    assert.equal(await runCli(['--json', '--initialize', 'apply', TARGET], { stdout, client }), 0);
+    assert.deepEqual(JSON.parse(stdout.read()), { status: 'ok' });
+    assert.equal(await runCli(['apply', '--help'], { stdout, client }), 0);
+    assert.deepEqual(calls, [[TARGET, { initialize: true, renameDefault: false }]]);
   });
 });

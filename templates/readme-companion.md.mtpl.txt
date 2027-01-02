@@ -9,7 +9,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% fill who needs this page and what it helps them do. Link closely related tasks only where readers need to switch documents. %}
 
 [Back to the README]({% fill the relative path to the owning README from the final document, normally ../README.md or ./README.md for an existing sibling %})
-{% if this is a CLI reference, a configuration reference with multiple sections or delegated keys, or another long guide without its own index %}
+{% if this is a hand-written CLI reference, a configuration reference with multiple sections or delegated keys, or another long guide without its own index %}
 
 {% fill one unordered table of contents in final section order. For a CLI use Usage, Commands, Global options and Environment where applicable. Indent full commands or configuration keys one level under the actual section or filename. Keep peers at the same depth. Use backticks and one link per line. Only combine names that share a destination. Link delegated entries directly to the owning section alongside local entries. Omit invented groups and secondary links. %}
 {% endif %}
@@ -23,7 +23,7 @@ model-template-instructions: https://github.com/tanaabased/canon/blob/main/skill
 {% if the companion type is install %}
 {% include readme-companion-install.md.mtpl.txt %}
 {% endif %}
-{% if the companion type is cli %}
+{% if the companion type is cli and no reference generator exists %}
 {% include readme-companion-cli.md.mtpl.txt %}
 {% endif %}
 {% if the companion type is config %}

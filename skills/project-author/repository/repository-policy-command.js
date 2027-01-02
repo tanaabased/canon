@@ -1,29 +1,9 @@
 import { readFileSync } from 'node:fs';
+import { run } from '@tanaab/clikit';
 
+import manifest from '../../../package.json' with { type: 'json' };
 import { RepositoryPolicyClient, RepositoryPolicyError } from './repository-policy-client.js';
-import parseRepositoryPolicyArgs from './parse-repository-policy-args.js';
 import renderRepositoryPolicyReport from './render-repository-policy-report.js';
-
-function usage() {
-  return `USAGE: bun repository-policy.js <command> OWNER/REPO [options]
-
-COMMANDS:
-  inspect OWNER/REPO          read managed settings and report canonical drift
-  apply OWNER/REPO            apply managed settings, then verify canonical state
-  create OWNER/REPO           create a public README-initialized repo, apply, and verify
-  inspect-metadata OWNER/REPO read description/topics or preview a metadata plan
-  apply-metadata OWNER/REPO   apply an approved description and complete topic set
-
-Only managed owners can apply changes. Lando and unlisted owners are preview only.
-
-OPTIONS:
-  --json                      print machine-readable JSON
-  --metadata <path>           JSON plan; required for create and apply-metadata
-  --initialize                allow apply to initialize an existing empty repository
-  --rename-default            allow apply to rename the current default branch to main
-  -h, --help                  show this help
-`;
-}
 
 function renderError(error) {
   const payload = {
@@ -38,68 +18,136 @@ function renderError(error) {
   return payload;
 }
 
-/**
- * runs the non-interactive repository-policy command.
- *
- * @param {string[]} argv command arguments without the executable path.
- * @param {object} [dependencies] injectable client and output streams for tests.
- * @returns {number} process-style exit status.
- */
+const metadata = {
+  type: 'string',
+  metavar: 'path',
+  description: 'reviewed JSON plan for the repository description and topics',
+};
+const plan = { ...metadata, required: true };
+
 export function runCli(argv, dependencies = {}) {
   const stdout = dependencies.stdout ?? process.stdout;
   const stderr = dependencies.stderr ?? process.stderr;
-  let parsed;
-
-  try {
-    parsed = parseRepositoryPolicyArgs(argv);
-  } catch (error) {
-    stderr.write(`${error.message}\n\n${usage()}`);
-    return 1;
+  const args = [...argv];
+  let jsonStream;
+  function route(description, options, execute) {
+    return {
+      description,
+      options: {
+        slug: {
+          type: 'string',
+          positional: 'only',
+          metavar: 'OWNER/REPO',
+          required: true,
+          description: 'repository to inspect or change',
+        },
+        ...options,
+      },
+      run({ options, json, setExitCode }) {
+        if (
+          argv.some(
+            (t) =>
+              t.startsWith('-') &&
+              !['--initialize', '--rename-default', '--json', '--metadata'].includes(t),
+          )
+        )
+          throw new Error('Use the documented flags exactly as shown.');
+        if (
+          argv.filter((t) => t === '--metadata').length > 1 ||
+          argv.some((t, i) => t === '--metadata' && (!argv[i + 1] || argv[i + 1].startsWith('-')))
+        )
+          throw new Error('--metadata requires one JSON file path and cannot be repeated.');
+        try {
+          const data = options.metadata
+            ? JSON.parse((dependencies.readFile ?? readFileSync)(options.metadata, 'utf8'))
+            : null;
+          const client = dependencies.client ?? new RepositoryPolicyClient();
+          const report = execute(client, options.slug, data, options);
+          if (json) jsonStream = stdout;
+          return json ? report : renderRepositoryPolicyReport(report);
+        } catch (error) {
+          const knownError =
+            error instanceof RepositoryPolicyError
+              ? error
+              : new RepositoryPolicyError(error.message);
+          setExitCode(1);
+          if (json) {
+            jsonStream = stderr;
+            return renderError(knownError);
+          } else {
+            stderr.write('error: ' + knownError.message + '\n');
+            if (knownError.step) stderr.write('step: ' + knownError.step + '\n');
+            if (knownError.report) stderr.write(renderRepositoryPolicyReport(knownError.report));
+          }
+        }
+      },
+    };
   }
-
-  if (parsed.help) {
-    stdout.write(usage());
-    return 0;
-  }
-
-  const { command, slug } = parsed;
-  const client = dependencies.client ?? new RepositoryPolicyClient();
-
-  try {
-    const metadata = parsed.metadataPath
-      ? JSON.parse((dependencies.readFile ?? readFileSync)(parsed.metadataPath, 'utf8'))
-      : null;
-    const report =
-      command === 'inspect'
-        ? client.inspect(slug)
-        : command === 'create'
-          ? client.create(slug, metadata)
-          : command === 'inspect-metadata'
-            ? client.inspectMetadata(slug, metadata)
-            : command === 'apply-metadata'
-              ? client.applyMetadata(slug, metadata)
-              : client.apply(slug, {
-                  initialize: parsed.initialize,
-                  renameDefault: parsed.renameDefault,
-                });
-    stdout.write(
-      parsed.json ? `${JSON.stringify(report, null, 2)}\n` : renderRepositoryPolicyReport(report),
-    );
-    return 0;
-  } catch (error) {
-    const knownError =
-      error instanceof RepositoryPolicyError ? error : new RepositoryPolicyError(error.message);
-    if (parsed.json) {
-      stderr.write(`${JSON.stringify(renderError(knownError), null, 2)}\n`);
-    } else {
-      stderr.write(`error: ${knownError.message}\n`);
-      if (knownError.step) {
-        stderr.write(`step: ${knownError.step}\n`);
-      }
-      if (knownError.report) {
-        stderr.write(renderRepositoryPolicyReport(knownError.report));
-      }
-    }
-    return 1;
-  }
+  const cli = {
+    name: 'repository-policy.js',
+    version: manifest.version,
+    debug: false,
+    json: true,
+    description: 'inspect or update repository settings. only managed owners can apply changes.',
+    examples: [
+      {
+        command: 'repository-policy.js inspect OWNER/REPO --json',
+        outcome: 'report drift without writing',
+      },
+    ],
+    commands: {
+      inspect: route('report managed settings and drift.', {}, (client, slug) =>
+        client.inspect(slug),
+      ),
+      apply: route(
+        'apply and verify managed settings.',
+        {
+          initialize: {
+            type: 'boolean',
+            default: false,
+            description: 'allow initialization of an existing empty repository',
+          },
+          'rename-default': {
+            type: 'boolean',
+            default: false,
+            description: 'allow renaming the default branch to main',
+          },
+        },
+        (client, slug, _, options) =>
+          client.apply(slug, {
+            initialize: options.initialize,
+            renameDefault: options['rename-default'],
+          }),
+      ),
+      create: route(
+        'create a public repository with a README, apply settings and verify.',
+        { metadata: plan },
+        (client, slug, data) => client.create(slug, data),
+      ),
+      'inspect-metadata': route(
+        'inspect description and topics or preview a plan.',
+        { metadata },
+        (client, slug, data) => client.inspectMetadata(slug, data),
+      ),
+      'apply-metadata': route(
+        'apply an approved description and complete topic set.',
+        { metadata: plan },
+        (client, slug, data) => client.applyMetadata(slug, data),
+      ),
+    },
+  };
+  // Older callers may put command options before the command.
+  let first = 0;
+  while (['--json', '--metadata', '--initialize', '--rename-default'].includes(args[first]))
+    first += args[first] === '--metadata' ? 2 : 1;
+  if (first && args[first]) args.unshift(...args.splice(first, 1));
+  return run(cli, {
+    argv: args,
+    stdout(text) {
+      // Preserve the repository policy protocol, including pretty JSON errors on stderr.
+      if (jsonStream) jsonStream.write(JSON.stringify(JSON.parse(text), null, 2) + '\n');
+      else stdout.write(text);
+    },
+    stderr: (text) => stderr.write(text),
+  });
 }

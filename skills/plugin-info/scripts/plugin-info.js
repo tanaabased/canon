@@ -2,15 +2,9 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-import { collectPluginInfo } from '../../../packaging/plugin-info.js' with { type: 'macro' };
+import { run } from '@tanaab/clikit';
 
-const args = process.argv.slice(2);
-const usage = 'USAGE: bun plugin-info.js';
-if (args.length === 1 && args[0] === '--help') {
-  process.stdout.write(`${usage}\nprint the CANON package identity and shipped skills as JSON.\n`);
-  process.exit(0);
-}
-if (args.length) throw new Error(usage);
+import { collectPluginInfo } from '../../../packaging/plugin-info.js' with { type: 'macro' };
 
 const info = collectPluginInfo();
 const root = path.resolve(import.meta.dir, '../../..');
@@ -27,6 +21,15 @@ function describeCheckout(root) {
   });
   if (git.status === 0) return git.stdout.trim();
 }
-const developmentVersion = describeCheckout(root);
-const result = developmentVersion ? { ...info, developmentVersion } : info;
-process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+process.exitCode = await run({
+  name: 'plugin-info.js',
+  version: info.package.version,
+  command: {
+    description: 'print the Canon package identity and shipped skills as JSON.',
+    options: {},
+    run() {
+      const developmentVersion = describeCheckout(root);
+      return JSON.stringify(developmentVersion ? { ...info, developmentVersion } : info, null, 2);
+    },
+  },
+});

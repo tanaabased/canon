@@ -2,7 +2,7 @@
 standard: code
 owner: code
 tags: [code, cli, javascript, typescript, bun]
-status: complete
+status: needs-review
 ---
 
 <!--
@@ -30,17 +30,11 @@ brew bundle install --file=./Brewfile --no-upgrade
 # should restore the project's dependencies at the lockfile root
 bun install --frozen-lockfile
 
-# should add styling when using the starter’s colors
-bun add ansis
+# should add the runtime only for a new unbundled standalone CLI
+bun add @tanaab/clikit
 
-# should add diagnostics when using a debug namespace
-bun add debug
-
-# should add missing declarations for TYPESCRIPT commands that import debug
-bun add --dev @types/debug
-
-# should add type checking for a TYPESCRIPT CLI when missing
-bun add --dev typescript @types/bun
+# should add a lintkit-compatible compiler for a TYPESCRIPT CLI
+bun add --dev typescript@6 @types/bun
 
 # should add LEIA to a project that needs installed command scenarios
 bun add --dev @lando/leia@^2
@@ -48,9 +42,9 @@ bun add --dev @lando/leia@^2
 
 ## Steps
 
-1. Identify the public entrypoint, supported arguments, environment variables, streams and exit codes. Follow [Design a command-line interface](./code-cli-output.md) for option precedence, prompts, quick and full help, styles, diagnostics and machine output.
-2. Reuse an existing command or adapt the [Bun starter](../templates/bun-cli.js). Keep only the options, environment variables, helpers and dependencies the command uses. For example, drop the sample `--item` flag and its list handling unless the command accepts repeated values.
-3. Set the command name, version reporting, defaults and runner. Match help to the parser and any debug namespace to the command. For TypeScript, type the parser, environment and runtime boundaries without changing behavior.
+1. Identify existing callers, inputs, results and exit codes. Follow [Design a command-line interface](./code-cli-output.md) for the decisions a command owns.
+2. Use [`clikit`](https://github.com/tanaabased/clikit/blob/main/docs/authoring.md) for standalone commands with custom option handling, including small scripts. Keep an existing framework or host in charge of its interface. For those commands, consider the kit only for project-owned output and keep the existing documentation path. Adapt the [Bun starter](../templates/bun-cli.js). Choose a runtime dependency for unbundled consumers or a development dependency when the tool runs only during development or ships bundled.
+3. For a `clikit` command, export the definition without reading arguments or starting services. Pass it to `run` in the launcher and assign the returned status to `process.exitCode`. Keep validation and side effects specific to the job in the handler.
 4. [Build for the distribution target](#distribution) and [test the shipped command](#verification) outside the source tree.
 
 ## Inventory
@@ -91,9 +85,7 @@ When capturing a subprocess, drain both streams continuously. Keep only bounded 
 
 ### Command routing
 
-Keep a single command flat. For several commands, register each command’s options, description, examples and handler together. Show quick usage on bare invocation. Route to the selected command before loading expensive services. Resolve `-h` and `--help` at that level before initializing the application. Keep global and local flags distinct. Do not introduce a `help` command.
-
-Use `debug` with a lowercase namespace per capability. Resolve [debug selection](./code-cli-output.md#logging-rules) from parsed options before starting handlers. Limit bare `--debug` to the tool’s namespaces. Use the attached form `--debug=tool:config` for selectors so the next word stays available as a command.
+For one job, use `{ name, command }`. Use a [command tree](https://github.com/tanaabased/clikit/blob/main/docs/commands.md) for separate jobs. Declare options and examples with their handler. Use the kit’s lazy loading for costly services. Let the kit handle help, parsing, environment overrides and diagnostics.
 
 Check the installed launcher with `tool exec -- --debug` and with a leading separator if supported. Bun 1.4.4 consumes a leading `--` when launching a script. When a wrapper must forward arbitrary leading flags, use a named command before the separator or a launcher that preserves it. Never recover lost separators by guessing from flag names.
 
@@ -124,45 +116,36 @@ On Windows, let [`npm`](https://docs.npmjs.com/cli/v11/configuring-npm/package-j
 
 ### Version reporting
 
-Keep one top-level `const SCRIPT_VERSION = '';` in the entrypoint. Stamp the release copy before bundling or compiling. Never reassign the constant. Keep `SCRIPT_VERSION` internal unless callers already rely on it. Print exactly one leading `v`. Follow the [version rules](./code-cli-output.md#version-reporting) for source and installed commands.
+Pass the stamped release version to `clikit`. Leave it empty during development. Follow the [version rules](./code-cli-output.md#version-reporting).
 
 ### Documentation
 
-Follow the [help layout](./code-cli-output.md#help-output) for both views. Lead with the preferred form. Group equivalent inputs and give distinct operations separate `# should` comments and flag lists.
-
-- Change documentation when a reader needs it to install, configure, use, operate, or recover the product.
-- Treat `--help`, `--version`, displayed defaults, and maintained examples as the CLI's primary user-facing documentation.
-- Keep sparse inline comments around non-obvious parser behavior, option precedence, environment handling, build-artifact assumptions, or shell/runtime edge cases.
-- Do not duplicate the full CLI contract in prose when help output and examples already expose it clearly.
-
-For a published reference, compare the installed command’s full help with the parser, including examples and environment overrides. Update the reference from that evidence. Keep quickstarts focused on first use.
+Maintain descriptions, defaults, examples and warnings in the command definition. Review the installed [full help](./code-cli-output.md#help-output). For a published `clikit` manual, use `renderMarkdown(cli)` from `@tanaab/clikit/docs` for the root and pass a command path for each additional page. Keep generation separate from ordinary execution.
 
 ### Testing
 
-Test parser decisions and option precedence in units. Use component tests for command wiring with injected services. Keep the existing runner for those checks.
-
-Use Leia to catch failures specific to the entrypoint, packaging or runtime. Run built executables outside the checkout under the declared consumer runtime. For Node, avoid Bun overrides that redirect the shebang. Cover distinct stdin, stream, help, exit status and file effects. Repeat installations or snapshot help only when those differences matter to callers.
-
-For [multiple commands](./code-cli-output.md#multiple-commands), check routing and option scope. Keep one observable flow per `examples/<scenario>/README.md`. Follow [Write a Leia scenario](./test-leia-scenario.md) for local setup, assertions and [invocation](./test-leia-scenario.md#run-leia). Run machine-changing scenarios in isolated CI by default.
-
-### GitHub Actions
-
-For CI-backed scenarios, render the [workflow template](../templates/pr-examples-tests.yml.mtpl.txt) into `.github/workflows/pr-examples-tests.yml`. Follow [Leia’s GitHub Actions guidance](./test-leia-scenario.md#github-actions) for the matrix, action inputs and cleanup. Build the executable, put it on `PATH` and use `setup-bun` for the build and harness. Add `setup-node` for Node targets.
+Test the command’s decisions, including failure before a write. Check representative inputs through the real parser and verify output, diagnostics and exit status separately. Use [Leia](./test-leia-scenario.md) for installed launchers, argument forwarding and differences between runtimes. Run machine-changing scenarios only in isolated CI.
 
 ## Examples
 
-### Repeatable options
+### A single command
 
-For a repeatable option, select the source before normalizing the values. With `TANAAB_ITEM=a,b tool --item c --item d` the effective list is `["c", "d"]`. For a parser that leaves an absent option undefined:
+```ts
+import { defineCommand, run } from '@tanaab/clikit';
 
-```js
-const items =
-  values.item ??
-  (env.TANAAB_ITEM ?? '')
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
+const command = defineCommand({
+  description: 'list the selected files.',
+  options: {
+    input: { type: 'list', env: true, default: [], description: 'add a file' },
+  },
+  run: ({ options }) => options.input.join('\n'),
+});
+
+export const cli = { name: 'files', command };
+if (import.meta.main) process.exitCode = await run(cli);
 ```
+
+With `FILES_INPUT=a,b files --input c --input d`, the command prints only `c` and `d`.
 
 ### Command checks
 
@@ -179,7 +162,7 @@ my-cli --version | grep -E '^v[0-9]'
 ## Verification
 
 - Run the source with Bun and type-check TypeScript separately. Build, then invoke the installed command or standalone executable directly outside the checkout. An explicit `node` or `bun` can hide a broken launcher. For Windows support, check the installed command in the supported shell, including an argument with spaces and a failing exit status.
-- Try `-h`, `--help`, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and `SCRIPT_VERSION` against the [output conventions](./code-cli-output.md).
+- Try `-h`, `--help`, version and maintained examples. Check changed defaults, optional placeholders, repeatable flags, environment precedence and release stamps against the [output conventions](./code-cli-output.md).
 - Run relevant scenarios, including each changed README, against the shipped command with the project's installed Leia. Check one observable flow per README.
 
 For a project with a `leia` script, substitute the changed scenario’s path and run it only in an appropriate environment.

@@ -59,10 +59,10 @@ Try one prompt at a time. These examples leave your files unchanged.
 Use $tanaab-idea-advisor to review ideas/ for overlapping proposals and work that has already shipped.
 
 # preview a new idea
-Use $tanaab-idea-advisor to preview a proposal by pirog for generating CLI help and Markdown from one command definition. Our two copies keep drifting.
+Use $tanaab-idea-advisor to preview a proposal by pirog for generating site navigation from guide metadata. Our two copies keep drifting.
 
 # preserve evidence when updating older ideas
-Use $tanaab-idea-advisor to preview normalizing ideas/code-cli-kit.md. Keep its experiments and flag any missing attribution.
+Use $tanaab-idea-advisor to preview normalizing ideas/code-vitepress-plugin.md. Keep its experiments and flag any missing attribution.
 
 # check the decision before removing a proposal
 Use $tanaab-idea-advisor to preview closing this idea as completed. Show the evidence, affected links and proposed deletion commit note.

@@ -1,1 +1,0 @@
-../../../templates/bash-cli.sh
